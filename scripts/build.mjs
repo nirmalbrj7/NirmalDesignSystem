@@ -28,6 +28,8 @@ components.sort((a, b) => GROUP_ORDER.indexOf(a.meta.group) - GROUP_ORDER.indexO
 const seen = new Set();
 for (const c of components) { if (seen.has(c.name)) throw new Error('Duplicate component ' + c.name); seen.add(c.name); }
 
+const measured = fs.existsSync(path.join(ROOT, 'src/components/heights.json')) ? readJSON('src/components/heights.json') : {};
+
 /* ---------- shared CSS + JS ---------- */
 const baseCss = read('src/css/base.css');
 const componentCss = components.filter((c) => c.css).map((c) => `/* ${c.name} */\n${c.css}`).join('\n\n');
@@ -238,7 +240,11 @@ function buildTheme(id) {
   const trad = readJSON('src/patterns/patterns.json');
   for (const [name, def] of Object.entries(trad)) assets.Patterns[`${name}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${def.w} ${def.h}" width="${def.w}" height="${def.h}">${fill(def.svg, 'day')}</svg>\n`;
 
-  for (const [g, files] of Object.entries(assets)) for (const [f, svg] of Object.entries(files)) write(`${out}/${g.toLowerCase()}/${f}`, svg);
+  // dist keeps currentColor icons; the artifact's uploads are staged separately
+  for (const [g, files] of Object.entries(assets)) for (const [f, svg] of Object.entries(files)) {
+    if (g !== 'Icons') write(`${out}/${g.toLowerCase()}/${f}`, svg);
+    write(`build/artifact/${id}/uploads/${g}/${f}`, svg);
+  }
 
   /* ---- docs ---- */
   const ctx = { theme: T, prose, F, version: VERSION, modes: F.modes, val, check, components, assets };
@@ -281,7 +287,7 @@ function buildTheme(id) {
   const uploads = [];
   for (const [g, files] of Object.entries(assets)) {
     write(`${art}/assets/${g}/README.md`, `# ${g}\n\n${groupReadme[g]}`);
-    for (const f of Object.keys(files)) uploads.push({ group: g, name: f, path: path.join(ROOT, out, g.toLowerCase(), f) });
+    for (const f of Object.keys(files)) uploads.push({ group: g, name: f, path: path.join(ROOT, `build/artifact/${id}/uploads`, g, f) });
   }
   write(`build/artifact/${id}/uploads.json`, JSON.stringify(uploads, null, 2));
 }
@@ -289,8 +295,9 @@ function buildTheme(id) {
 /* ---------- preview document ---------- */
 function previewDoc(c) {
   const g = c.meta.group ? ` group="${c.meta.group}"` : '';
+  const height = measured[c.name] || c.meta.height || 200;
   const sub = c.meta.subtitle ? ` subtitle="${c.meta.subtitle}"` : '';
-  return `<!-- @dsCard${g} height=${c.meta.height || 200}${sub} -->\n<div class="nds-preview" data-preview="${c.name}">\n${c.preview}\n</div>\n<script>window.NDS && NDS.init(document.currentScript.previousElementSibling);</script>\n`;
+  return `<!-- @dsCard${g} height=${height}${sub} -->\n<div class="nds-preview" data-preview="${c.name}">\n${c.preview}\n</div>\n<script>window.NDS && NDS.init(document.currentScript.previousElementSibling);</script>\n`;
 }
 
 /* ---------- playground site ---------- */
