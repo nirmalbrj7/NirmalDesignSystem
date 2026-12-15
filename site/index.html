@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nirmal Design System 0.2.0</title>
+<title>Nirmal Design System 0.3.0</title>
 <meta name="claude:search" content="A live playground for the Nirmal Design System: colour, type, icons, illustrations and fifty working components shown side by side. Switch theme and mode (day, evening, night, bright sun) from the top bar and every card redraws. A component gallery and style guide in the manner of a design system documentation site.">
 <meta name="description" content="Nirmal Design System: four themes from Sanzo Wada's colour plates, four modes from dawn to direct sun, one component library.">
 <link rel="stylesheet" href="nds.css">
@@ -69,7 +69,7 @@
 <header class="pg-bar">
   <div class="pg-bar__title">
     <span data-nds-logo data-size="36" data-lockup aria-label="Nirmal"></span>
-    <small>Design System 0.2.0</small>
+    <small>Design System 0.3.0</small>
   </div>
   <div class="nds-field__control nds-field__control--select" style="width: 200px;">
     <i data-nds-icon="palette"></i>
@@ -719,7 +719,7 @@
 </div></section>
 
     <footer class="pg-foot nds-body-sm">
-      Nirmal Design System 0.2.0. Colours after Sanzo Wada, <em>A Dictionary of Color Combinations</em>. Fonts under the SIL Open Font License.
+      Nirmal Design System 0.3.0. Colours after Sanzo Wada, <em>A Dictionary of Color Combinations</em>. Fonts under the SIL Open Font License.
     </footer>
   </main>
 </div>
@@ -744,7 +744,7 @@
     document.getElementById('pg-kanji').textContent = t.kanji || '';
     document.getElementById('pg-name').textContent = t.title || 'Nirmal';
     document.getElementById('pg-tagline').textContent = t.tagline || '';
-    document.title = (t.title || 'Nirmal') + ' · Nirmal Design System 0.2.0';
+    document.title = (t.title || 'Nirmal') + ' · Nirmal Design System 0.3.0';
   }
   function setTheme(id) {
     var link = document.getElementById('pg-theme');

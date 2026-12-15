@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0 (Ichimatsu motif layer)
+
+Ichimatsu now commits to its motifs on every component: the checkered coat, a red sun on a playing card, a blade with a hexagonal guard, water and flame. All of it is original artwork drawn from tokens.
+
+- **Icons**: all 136 icons redrawn for Ichimatsu in a blade-cut style (faceted curves, diamond dots, octagon frames), with hand-drawn sun, home, flag, status, pin and anchor icons that carry an accent disc. Five new motif icons: `sun-card`, `blade`, `tsuba`, `flame` and `water`.
+- **Motif layer (剣 Ken, the cut)**: cut corners, checker strips and hems, ink offset shadows and sun details across all 50 components, from buttons, inputs and badges to navigation, overlays and spatial elements.
+- **Loaders**: a blade progress bar with a pointed tip and a slash for indeterminate work, a turning sun spinner and a drifting checker skeleton. Motion stops under reduced motion.
+- **Charts**: mitred lines, diamond markers and blade-cut bars, set from the theme (`chart.marker`, `chart.bar`).
+- **Build**: themes may add `src/themes/<id>.css` and `src/themes/<id>.icons.mjs`. `NDS.theme.icons` replaces shared drawings, and `NDS.refresh()` repaints icons and charts.
+- Contrast: all 228 pairs per theme still pass.
+
 ## 0.2.0 (all four themes)
 
 Fuji, Asanoha and Homura join Ichimatsu. Each product can now pick one of four complete themes.

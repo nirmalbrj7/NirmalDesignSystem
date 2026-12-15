@@ -365,8 +365,8 @@
   // Theme hooks for chart marks: NDS.theme.chart = { marker: 'diamond', bar: 'blade' }.
   function chartStyle() { return (NDS.theme || {}).chart || {}; }
   function bladeBar(x, y, w, h, horizontal) {
-    if (horizontal) { var c1 = Math.min(h * 0.8, w); return 'M' + x + ' ' + y + 'H' + (x + w) + 'L' + (x + w - c1) + ' ' + (y + h) + 'H' + x + 'Z'; }
-    var c = Math.min(w * 0.7, h);
+    if (horizontal) { var c1 = Math.min(h * 0.8, w * 0.4); return 'M' + x + ' ' + y + 'H' + (x + w) + 'L' + (x + w - c1) + ' ' + (y + h) + 'H' + x + 'Z'; }
+    var c = Math.min(w * 0.7, h * 0.4);
     return 'M' + x + ' ' + (y + h) + 'V' + (y + c) + 'L' + (x + w) + ' ' + y + 'V' + (y + h) + 'Z';
   }
   function barPath(x, y, w, h, r, horizontal) { return chartStyle().bar === 'blade' ? bladeBar(x, y, w, h, horizontal) : roundedBar(x, y, w, h, r, horizontal); }
