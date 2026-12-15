@@ -16,12 +16,16 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   /* ---------- icons ---------- */
+  // A theme may redraw any icon (NDS.theme.icons); the shared drawing is the fallback.
+  function iconBody(name) { var t = (NDS.theme || {}).icons; return (t && t[name]) || ICONS[name]; }
   function icon(name, cls, label) {
-    var body = ICONS[name];
+    var body = iconBody(name);
     if (!body) return '';
     var a11y = label ? ' role="img" aria-label="' + esc(label) + '"' : ' aria-hidden="true" focusable="false"';
-    return '<svg class="nds-icon' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24"' + a11y + '>' + body + '</svg>';
+    return '<svg class="nds-icon' + (cls ? ' ' + cls : '') + '" data-nds-i="' + esc(name) + '" viewBox="0 0 24 24"' + a11y + '>' + body + '</svg>';
   }
+  // after a theme switch, redraw icons already on the page
+  function repaintIcons(scope) { $all('svg[data-nds-i]', scope).forEach(function (s) { var b = iconBody(s.getAttribute('data-nds-i')); if (b) s.innerHTML = b; }); }
   function renderIcons(scope) {
     $all('i[data-nds-icon]', scope).forEach(function (i) {
       var html = icon(i.getAttribute('data-nds-icon'), i.className, i.getAttribute('aria-label'));
@@ -358,6 +362,33 @@
     if (horizontal) return 'M' + x + ' ' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + r) + 'V' + (y + h - r) + 'Q' + (x + w) + ' ' + (y + h) + ' ' + (x + w - r) + ' ' + (y + h) + 'H' + x + 'Z';
     return 'M' + x + ' ' + (y + h) + 'V' + (y + r) + 'Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + r) + 'V' + (y + h) + 'Z';
   }
+  // Theme hooks for chart marks: NDS.theme.chart = { marker: 'diamond', bar: 'blade' }.
+  function chartStyle() { return (NDS.theme || {}).chart || {}; }
+  function bladeBar(x, y, w, h, horizontal) {
+    if (horizontal) { var c1 = Math.min(h * 0.8, w * 0.4); return 'M' + x + ' ' + y + 'H' + (x + w) + 'L' + (x + w - c1) + ' ' + (y + h) + 'H' + x + 'Z'; }
+    var c = Math.min(w * 0.7, h * 0.4);
+    return 'M' + x + ' ' + (y + h) + 'V' + (y + c) + 'L' + (x + w) + ' ' + y + 'V' + (y + h) + 'Z';
+  }
+  function barPath(x, y, w, h, r, horizontal) { return chartStyle().bar === 'blade' ? bladeBar(x, y, w, h, horizontal) : roundedBar(x, y, w, h, r, horizontal); }
+  // Optional colour hooks: chart.fill = 'gradient' paints bars and areas with a fade of their series colour,
+  // chart.area = true fills under lines, chart.rowColors = true gives each row of a one-series hbar its own colour.
+  var chartSeq = 0;
+  function gradDefs(uid, n, horizontal) {
+    var d = '<defs>';
+    for (var i = 0; i < n; i++) {
+      var c = seriesColor(i);
+      d += '<linearGradient id="' + uid + '-b' + i + '" x1="0" y1="0" x2="' + (horizontal ? 1 : 0) + '" y2="' + (horizontal ? 0 : 1) + '">' +
+        (horizontal ? '<stop offset="0" style="stop-color:' + c + ';stop-opacity:.78"/><stop offset="1" style="stop-color:' + c + '"/>'
+                    : '<stop offset="0" style="stop-color:' + c + '"/><stop offset="1" style="stop-color:' + c + ';stop-opacity:.78"/>') + '</linearGradient>' +
+        '<linearGradient id="' + uid + '-a' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:' + c + ';stop-opacity:.32"/><stop offset="1" style="stop-color:' + c + ';stop-opacity:0"/></linearGradient>';
+    }
+    return d + '</defs>';
+  }
+  function barFill(uid, i) { return chartStyle().fill === 'gradient' ? 'url(#' + uid + '-b' + i + ')' : seriesColor(i); }
+  function marker(x, y, fill) {
+    if (chartStyle().marker === 'diamond') return '<path class="marker" d="M' + x + ' ' + (y - 6) + 'l6 6-6 6-6-6z" fill="' + fill + '"/>';
+    return '<circle class="marker" cx="' + x + '" cy="' + y + '" r="4.5" fill="' + fill + '"/>';
+  }
   function chart(el, opts) {
     opts = opts || {};
     var type = opts.type || el.getAttribute('data-nds-chart') || 'bar';
@@ -375,6 +406,8 @@
     var svg = '', H, ticks = 4;
     var tip = doc.createElement('div'); tip.className = 'nds-chart__tip'; tip.hidden = true;
     var hits = [];
+    var cs = chartStyle(), uid = 'nds-ch' + (++chartSeq);
+    if (cs.fill === 'gradient' || cs.area) svg += gradDefs(uid, Math.min(5, type === 'hbar' && cs.rowColors ? labels.length : series.length), type === 'hbar');
     if (type === 'hbar') {
       var rowH = 34, padL = Math.min(180, Math.max.apply(null, labels.map(function (l) { return String(l).length; })) * 7 + 12), padR = 56;
       H = labels.length * rowH + 24;
@@ -384,7 +417,8 @@
       labels.forEach(function (l, i) {
         var y = i * rowH + 6, v = series[0].values[i], bw = Math.max(0, x(v) - padL);
         svg += '<text class="direct-label" x="' + (padL - 8) + '" y="' + (y + 15) + '" text-anchor="end" style="font-weight:500">' + esc(l) + '</text>';
-        svg += '<path class="bar" d="' + roundedBar(padL, y, bw, 20, 4, true) + '" fill="' + seriesColor(0) + '"/>';
+        var ci = cs.rowColors && series.length === 1 ? i % 5 : 0;
+        svg += '<path class="bar" d="' + barPath(padL, y, bw, 20, 4, true) + '" fill="' + barFill(uid, ci) + '"/>';
         svg += '<text class="direct-label" x="' + (padL + bw + 6) + '" y="' + (y + 15) + '">' + num(v) + esc(unit) + '</text>';
         hits.push({ x: padL, y: y, w: Math.max(bw, 24), h: 20, i: i, s: [0] });
       });
@@ -401,8 +435,9 @@
         var cx = function (i) { return pl + step * i + step / 2; };
         series.forEach(function (s, si) {
           var d = s.values.map(function (v, i) { return (i ? 'L' : 'M') + cx(i).toFixed(1) + ' ' + y2(v).toFixed(1); }).join('');
+          if (cs.area && si < 5) svg += '<path class="series-area" d="' + d + 'L' + cx(s.values.length - 1).toFixed(1) + ' ' + y2(0) + 'L' + cx(0).toFixed(1) + ' ' + y2(0) + 'Z" fill="url(#' + uid + '-a' + si + ')"/>';
           svg += '<path class="series-line" d="' + d + '" stroke="' + seriesColor(si) + '"/>';
-          s.values.forEach(function (v, i) { svg += '<circle class="marker" cx="' + cx(i) + '" cy="' + y2(v) + '" r="4.5" fill="' + seriesColor(si) + '"/>'; });
+          s.values.forEach(function (v, i) { svg += marker(cx(i), y2(v), seriesColor(si)); });
           if (series.length <= 4) { var lv = s.values[s.values.length - 1]; svg += '<text class="direct-label" x="' + (cx(s.values.length - 1) + 10) + '" y="' + (y2(lv) + 4) + '">' + esc(s.name) + '</text>'; }
         });
         svg += '<line class="crosshair" x1="0" x2="0" y1="' + pt + '" y2="' + (pt + ih) + '" visibility="hidden"/>';
@@ -413,7 +448,7 @@
           var gx = pl + step * i + (step - gw) / 2;
           series.forEach(function (s, si) {
             var v = s.values[i], bx = gx + si * (bw2 + 2), by = y2(v);
-            svg += '<path class="bar" d="' + roundedBar(bx, by, bw2, y2(0) - by, 4) + '" fill="' + seriesColor(si) + '"/>';
+            svg += '<path class="bar" d="' + barPath(bx, by, bw2, y2(0) - by, 4) + '" fill="' + (si < 5 ? barFill(uid, si) : seriesColor(si)) + '"/>';
             hits.push({ x: bx, y: pt, w: bw2, h: ih, i: i, s: [si] });
           });
         });
@@ -483,6 +518,8 @@
   NDS.illustration = function (name) { var d = ILLUSTRATIONS[name]; return d ? '<svg viewBox="0 0 320 240" role="img" aria-label="' + esc(d.label) + '">' + paint(floors(d.svg)) + '</svg>' : ''; };
   NDS.refresh = function (scope) {
     scope = scope || doc;
+    repaintIcons(scope);
+    $all('[data-nds-chart][data-labels]', scope).forEach(function (el) { if (el.__ndschart) chart(el); });
     $all('[data-nds-logo]', scope).forEach(function (el) { el.__ndslogo = false; });
     $all('[data-nds-illustration]', scope).forEach(function (el) { el.__ndsillustration = false; });
     renderArt(scope);

@@ -1,6 +1,6 @@
 **炎 Homura**: Flame on ivory paper. Fire red, sumi ink and gold, set like a poster, for launches, talks and anything that needs energy.
 
-Nirmal Homura is one of four themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All four themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.2.0.
+Nirmal Homura is one of four themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All four themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.3.0.
 
 ## Principles
 
@@ -46,7 +46,7 @@ Homura speaks like a good stage announcer: short, bold, generous. It names the m
 
 ## Iconography
 
-Icons are cut with square caps and mitred joins at a heavy 2.5px stroke, to stand beside poster type. Drawn on a 24px grid with 2px padding, the same set as every Nirmal theme. 136 icons cover navigation, actions, status, content, media, places, spatial and MR (anchor, headset, hand, pinch, gaze, reticle states), data, system and research. Write `<i data-nds-icon="name"></i>` and the behaviour layer draws them inline in `currentColor`. Illicons (two-tone, 64px) mark features and small empty states; spot illustrations (checker, discs, the sun) mark welcome, empty, offline, error, success and onboarding. No emoji in the interface. No characters or faces in illustrations.
+Icons are cut with square caps and mitred joins at a heavy 2.5px stroke, to stand beside poster type. Drawn on a 24px grid with 2px padding, the same set as every Nirmal theme. 141 icons cover navigation, actions, status, content, media, places, spatial and MR (anchor, headset, hand, pinch, gaze, reticle states), data, system and research. Write `<i data-nds-icon="name"></i>` and the behaviour layer draws them inline in `currentColor`. Illicons (two-tone, 64px) mark features and small empty states; spot illustrations (checker, discs, the sun) mark welcome, empty, offline, error, success and onboarding. No emoji in the interface. No characters or faces in illustrations.
 
 ## Logo
 

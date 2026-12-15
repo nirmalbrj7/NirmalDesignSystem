@@ -16,6 +16,7 @@ export const iconCategories = {
   Data: ['chart-bar', 'chart-line', 'chart-pie', 'table', 'database', 'trend-up', 'trend-down', 'activity'],
   System: ['sun', 'moon', 'sunset', 'contrast', 'wifi', 'wifi-off', 'cloud', 'cloud-off', 'battery', 'bluetooth', 'smartphone', 'desktop', 'qr', 'language', 'accessibility'],
   Research: ['book', 'story', 'notebook', 'lightbulb', 'flask', 'palette', 'type', 'ruler', 'checker', 'wave'],
+  Motifs: ['sun-card', 'blade', 'tsuba', 'flame', 'water'],
 };
 
 export const icons = {
@@ -164,6 +165,13 @@ export const icons = {
   ruler: p('M3 16L16 3l5 5L8 21zM7 12l2 2M10 9l2 2M13 6l2 2'),
   checker: r(4, 4, 16, 16) + p('M4 12h8V4M12 20v-8h8'),
   wave: p('M3 12c2-3.5 4-3.5 6 0s4 3.5 6 0 4-3.5 6 0'),
+
+  // Motifs: original drawings of traditional craft shapes, shared by every theme.
+  'sun-card': r(7, 2.5, 10, 19, 1) + c(12, 5.5, 0.6) + c(12, 13.5, 2.5) + p('M12 8.5v1.5M12 17v1.5M8.5 13.5H10M14 13.5h1.5'),
+  blade: p('M10 14L20 4M7.5 11.5l5 5M8.8 15.2L4 20'),
+  tsuba: p('M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9zM12 9v6') + c(8.5, 12, 0.6) + c(15.5, 12, 0.6),
+  flame: p('M12 21c-3.9 0-7-2.8-7-6.5 0-2.6 1.5-4.4 3-5.5.2 1.7 1 2.8 2.2 3.3C10 9 11 5.5 13.5 3c.5 3 2.5 4.3 4 6.3 1 1.3 1.5 3 1.5 4.7 0 4-3.1 7-7 7zM12 21c-1.7 0-3-1.3-3-3 0-1.5 1.2-2.3 2-3.5.8 1.2 4 2 4 3.5 0 1.7-1.3 3-3 3z'),
+  water: p('M2 16c2.5 0 3.5-2 5-4.5S10.5 6 14 6c2.8 0 4.5 2 4.5 4s-1.5 3-3 3-2.3-1-2.3-2M2 20.5c2 0 3-1.5 5-1.5s3 1.5 5 1.5 3-1.5 5-1.5 3 1.5 5 1.5'),
 };
 
 for (const [cat, names] of Object.entries(iconCategories)) for (const n of names) if (!icons[n]) throw new Error(`icon ${n} in ${cat} has no drawing`);

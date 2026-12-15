@@ -1,5 +1,5 @@
 {
-  "$description": "Nirmal Ichimatsu 0.2.0. Import with scripts/figma-import.js or the Figma MCP. Colour aliases point into Primitives.",
+  "$description": "Nirmal Ichimatsu 0.3.0. Import with scripts/figma-import.js or the Figma MCP. Colour aliases point into Primitives.",
   "collections": [
     {
       "name": "Primitives",
@@ -436,9 +436,7 @@
           "type": "COLOR",
           "description": "Page background behind every surface.",
           "values": {
-            "Day": {
-              "alias": "Primitives/slate/50"
-            },
+            "Day": "#EEF6F0",
             "Night": {
               "alias": "Primitives/slate/950"
             },
@@ -453,9 +451,7 @@
           "type": "COLOR",
           "description": "Alternating sections, table zebra rows, sidebar ground.",
           "values": {
-            "Day": {
-              "alias": "Primitives/slate/100"
-            },
+            "Day": "#E2EFE6",
             "Night": "#15191A",
             "Evening": "#1B1712",
             "Bright sun": "#F3F4F4"
@@ -496,9 +492,7 @@
           "type": "COLOR",
           "description": "Wells, code blocks, track of sliders and progress bars.",
           "values": {
-            "Day": {
-              "alias": "Primitives/slate/100"
-            },
+            "Day": "#E6EEE9",
             "Night": "#0C0E0F",
             "Evening": "#120F0B",
             "Bright sun": "#F3F4F4"
@@ -1193,37 +1187,29 @@
         {
           "name": "chart/1",
           "type": "COLOR",
-          "description": "Series 1, the theme green. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17.",
+          "description": "Series 1, deep water indigo. Charts use water and flame only. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17.",
           "values": {
-            "Day": {
-              "alias": "Primitives/green/600"
-            },
-            "Night": "#56AE6C",
-            "Evening": "#56AE6C",
-            "Bright sun": {
-              "alias": "Primitives/green/600"
-            }
+            "Day": "#005B8D",
+            "Night": "#8DB8DA",
+            "Evening": "#8DB8DA",
+            "Bright sun": "#005B8D"
           }
         },
         {
           "name": "chart/2",
           "type": "COLOR",
-          "description": "Series 2, Helvetia blue.",
+          "description": "Series 2, shallow water teal.",
           "values": {
-            "Day": {
-              "alias": "Primitives/blue/700"
-            },
-            "Night": "#5099D0",
-            "Evening": "#5099D0",
-            "Bright sun": {
-              "alias": "Primitives/blue/700"
-            }
+            "Day": "#0E6E78",
+            "Night": "#62C6BF",
+            "Evening": "#62C6BF",
+            "Bright sun": "#0E6E78"
           }
         },
         {
           "name": "chart/3",
           "type": "COLOR",
-          "description": "Series 3, amber.",
+          "description": "Series 3, flame gold.",
           "values": {
             "Day": {
               "alias": "Primitives/amber/500"
@@ -1238,18 +1224,18 @@
         {
           "name": "chart/4",
           "type": "COLOR",
-          "description": "Series 4, plum.",
+          "description": "Series 4, flame orange.",
           "values": {
-            "Day": "#814893",
-            "Night": "#AA6EBC",
-            "Evening": "#AA6EBC",
-            "Bright sun": "#814893"
+            "Day": "#C2410C",
+            "Night": "#F08A5D",
+            "Evening": "#F08A5D",
+            "Bright sun": "#C2410C"
           }
         },
         {
           "name": "chart/5",
           "type": "COLOR",
-          "description": "Series 5, carmine. Also the one highlighted series in a focus chart.",
+          "description": "Series 5, crimson flame. Also the one highlighted series in a focus chart.",
           "values": {
             "Day": {
               "alias": "Primitives/carmine/600"

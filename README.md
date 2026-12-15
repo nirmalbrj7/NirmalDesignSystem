@@ -11,7 +11,7 @@ The system is one component library with four themes. Each product picks one the
 | **Asanoha** | 麻の葉 | Sakura and bamboo. Soft pink, bamboo green and a warm ember, for products that look after people. Plates 242 and 276. | Zen Maru Gothic, Nunito Sans | Day |
 | **Homura** | 炎 | Flame on ivory paper. Fire red, sumi ink and gold, set like a poster, for launches and talks. Plates 190 and 298. | Dela Gothic One, Work Sans | Day |
 
-All four themes are complete in 0.2.0. Each has its own colours, type, corner radius, borders, shadows, motion, haptics, icon stroke, logo motif, pattern and illustration floor, on the same 50 components and the same token names. A product switches theme by loading a different stylesheet.
+All four themes are complete in 0.2.0. Each has its own colours, type, corner radius, borders, shadows, motion, haptics, icon stroke, logo motif, pattern and illustration floor, on the same 50 components and the same token names. A product switches theme by loading a different stylesheet. From 0.3.0 a theme can also carry a motif layer and its own icon drawings; Ichimatsu is the first, with blade-cut icons and a checker-and-sun treatment on every component.
 
 Theme colours come from Sanzo Wada's *A Dictionary of Color Combinations*. The themes take only colour, traditional Japanese patterns and mood from their inspirations: no characters, logos or quotations.
 
@@ -75,6 +75,8 @@ Source layout:
 
 - `src/themes/<id>.json`: primitives, semantic colours per mode, type, radius, border, motion, haptics, logo and pattern.
 - `src/themes/<id>.md`: the theme's prose and cover.
+- `src/themes/<id>.css` (optional): the theme's motif layer, appended after its component CSS.
+- `src/themes/<id>.icons.mjs` (optional): the theme's own icon drawings, used in place of the shared set.
 - `src/foundations.json`: modes, spacing, sizes, layout, z-index, opacity, material and spatial tokens shared by every theme.
 - `src/components/*.md`: each component's guidance, live preview and CSS.
 - `src/js/nds.js`: the behaviour layer. `src/js/nds.d.ts` documents its API.

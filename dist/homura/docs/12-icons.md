@@ -1,6 +1,6 @@
 # Icons
 
-Icons are cut with square caps and mitred joins at a heavy 2.5px stroke, to stand beside poster type. Drawn on a 24px grid with 2px padding, the same set as every Nirmal theme. 136 icons ship in ten categories.
+Icons are cut with square caps and mitred joins at a heavy 2.5px stroke, to stand beside poster type. Drawn on a 24px grid with 2px padding, the same set as every Nirmal theme. 141 icons ship in ten categories.
 
 ## Using icons
 
@@ -21,6 +21,7 @@ Icons are cut with square caps and mitred joins at a heavy 2.5px stroke, to stan
 - **Data** (8): `chart-bar`, `chart-line`, `chart-pie`, `table`, `database`, `trend-up`, `trend-down`, `activity`
 - **System** (15): `sun`, `moon`, `sunset`, `contrast`, `wifi`, `wifi-off`, `cloud`, `cloud-off`, `battery`, `bluetooth`, `smartphone`, `desktop`, `qr`, `language`, `accessibility`
 - **Research** (10): `book`, `story`, `notebook`, `lightbulb`, `flask`, `palette`, `type`, `ruler`, `checker`, `wave`
+- **Motifs** (5): `sun-card`, `blade`, `tsuba`, `flame`, `water`
 
 ## Drawing new icons
 

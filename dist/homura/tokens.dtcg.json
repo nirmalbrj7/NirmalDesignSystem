@@ -1,5 +1,5 @@
 {
-  "$description": "Nirmal Homura 0.2.0. Semantic colours are grouped per mode.",
+  "$description": "Nirmal Homura 0.3.0. Semantic colours are grouped per mode.",
   "primitive": {
     "red": {
       "50": {

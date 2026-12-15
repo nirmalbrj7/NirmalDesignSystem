@@ -1,5 +1,5 @@
 {
-  "$description": "Nirmal Ichimatsu 0.2.0. Semantic colours are grouped per mode.",
+  "$description": "Nirmal Ichimatsu 0.3.0. Semantic colours are grouped per mode.",
   "primitive": {
     "green": {
       "50": {
@@ -258,12 +258,12 @@
     "day": {
       "bg": {
         "$type": "color",
-        "$value": "{primitive.slate.50}",
+        "$value": "#EEF6F0",
         "$description": "Page background behind every surface."
       },
       "bg-subtle": {
         "$type": "color",
-        "$value": "{primitive.slate.100}",
+        "$value": "#E2EFE6",
         "$description": "Alternating sections, table zebra rows, sidebar ground."
       },
       "surface": {
@@ -278,7 +278,7 @@
       },
       "surface-sunken": {
         "$type": "color",
-        "$value": "{primitive.slate.100}",
+        "$value": "#E6EEE9",
         "$description": "Wells, code blocks, track of sliders and progress bars."
       },
       "surface-inverse": {
@@ -503,28 +503,28 @@
       },
       "chart-1": {
         "$type": "color",
-        "$value": "{primitive.green.600}",
-        "$description": "Series 1, the theme green. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
+        "$value": "#005B8D",
+        "$description": "Series 1, deep water indigo. Charts use water and flame only. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
       },
       "chart-2": {
         "$type": "color",
-        "$value": "{primitive.blue.700}",
-        "$description": "Series 2, Helvetia blue."
+        "$value": "#0E6E78",
+        "$description": "Series 2, shallow water teal."
       },
       "chart-3": {
         "$type": "color",
         "$value": "{primitive.amber.500}",
-        "$description": "Series 3, amber."
+        "$description": "Series 3, flame gold."
       },
       "chart-4": {
         "$type": "color",
-        "$value": "#814893",
-        "$description": "Series 4, plum."
+        "$value": "#C2410C",
+        "$description": "Series 4, flame orange."
       },
       "chart-5": {
         "$type": "color",
         "$value": "{primitive.carmine.600}",
-        "$description": "Series 5, carmine. Also the one highlighted series in a focus chart."
+        "$description": "Series 5, crimson flame. Also the one highlighted series in a focus chart."
       },
       "chart-other": {
         "$type": "color",
@@ -820,28 +820,28 @@
       },
       "chart-1": {
         "$type": "color",
-        "$value": "#56AE6C",
-        "$description": "Series 1, the theme green. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
+        "$value": "#8DB8DA",
+        "$description": "Series 1, deep water indigo. Charts use water and flame only. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
       },
       "chart-2": {
         "$type": "color",
-        "$value": "#5099D0",
-        "$description": "Series 2, Helvetia blue."
+        "$value": "#62C6BF",
+        "$description": "Series 2, shallow water teal."
       },
       "chart-3": {
         "$type": "color",
         "$value": "#CD9130",
-        "$description": "Series 3, amber."
+        "$description": "Series 3, flame gold."
       },
       "chart-4": {
         "$type": "color",
-        "$value": "#AA6EBC",
-        "$description": "Series 4, plum."
+        "$value": "#F08A5D",
+        "$description": "Series 4, flame orange."
       },
       "chart-5": {
         "$type": "color",
         "$value": "#E45B67",
-        "$description": "Series 5, carmine. Also the one highlighted series in a focus chart."
+        "$description": "Series 5, crimson flame. Also the one highlighted series in a focus chart."
       },
       "chart-other": {
         "$type": "color",
@@ -1137,28 +1137,28 @@
       },
       "chart-1": {
         "$type": "color",
-        "$value": "#56AE6C",
-        "$description": "Series 1, the theme green. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
+        "$value": "#8DB8DA",
+        "$description": "Series 1, deep water indigo. Charts use water and flame only. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
       },
       "chart-2": {
         "$type": "color",
-        "$value": "#5099D0",
-        "$description": "Series 2, Helvetia blue."
+        "$value": "#62C6BF",
+        "$description": "Series 2, shallow water teal."
       },
       "chart-3": {
         "$type": "color",
         "$value": "#CD9130",
-        "$description": "Series 3, amber."
+        "$description": "Series 3, flame gold."
       },
       "chart-4": {
         "$type": "color",
-        "$value": "#AA6EBC",
-        "$description": "Series 4, plum."
+        "$value": "#F08A5D",
+        "$description": "Series 4, flame orange."
       },
       "chart-5": {
         "$type": "color",
         "$value": "#E45B67",
-        "$description": "Series 5, carmine. Also the one highlighted series in a focus chart."
+        "$description": "Series 5, crimson flame. Also the one highlighted series in a focus chart."
       },
       "chart-other": {
         "$type": "color",
@@ -1454,28 +1454,28 @@
       },
       "chart-1": {
         "$type": "color",
-        "$value": "{primitive.green.600}",
-        "$description": "Series 1, the theme green. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
+        "$value": "#005B8D",
+        "$description": "Series 1, deep water indigo. Charts use water and flame only. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
       },
       "chart-2": {
         "$type": "color",
-        "$value": "{primitive.blue.700}",
-        "$description": "Series 2, Helvetia blue."
+        "$value": "#0E6E78",
+        "$description": "Series 2, shallow water teal."
       },
       "chart-3": {
         "$type": "color",
         "$value": "{primitive.amber.500}",
-        "$description": "Series 3, amber."
+        "$description": "Series 3, flame gold."
       },
       "chart-4": {
         "$type": "color",
-        "$value": "#814893",
-        "$description": "Series 4, plum."
+        "$value": "#C2410C",
+        "$description": "Series 4, flame orange."
       },
       "chart-5": {
         "$type": "color",
         "$value": "{primitive.carmine.600}",
-        "$description": "Series 5, carmine. Also the one highlighted series in a focus chart."
+        "$description": "Series 5, crimson flame. Also the one highlighted series in a focus chart."
       },
       "chart-other": {
         "$type": "color",
