@@ -482,39 +482,39 @@
       "usage": "Fill of disabled controls."
     },
     "nds-chart-1": {
-      "day": "green.600",
-      "night": "#56AE6C",
-      "evening": "#56AE6C",
-      "bright": "green.600",
-      "usage": "Series 1, the theme green. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
+      "day": "#005B8D",
+      "night": "#8DB8DA",
+      "evening": "#8DB8DA",
+      "bright": "#005B8D",
+      "usage": "Series 1, deep water indigo. Charts use water and flame only. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
     },
     "nds-chart-2": {
-      "day": "blue.700",
-      "night": "#5099D0",
-      "evening": "#5099D0",
-      "bright": "blue.700",
-      "usage": "Series 2, Helvetia blue."
+      "day": "#0E6E78",
+      "night": "#62C6BF",
+      "evening": "#62C6BF",
+      "bright": "#0E6E78",
+      "usage": "Series 2, shallow water teal."
     },
     "nds-chart-3": {
       "day": "amber.500",
       "night": "#CD9130",
       "evening": "#CD9130",
       "bright": "amber.500",
-      "usage": "Series 3, amber."
+      "usage": "Series 3, flame gold."
     },
     "nds-chart-4": {
-      "day": "#814893",
-      "night": "#AA6EBC",
-      "evening": "#AA6EBC",
-      "bright": "#814893",
-      "usage": "Series 4, plum."
+      "day": "#C2410C",
+      "night": "#F08A5D",
+      "evening": "#F08A5D",
+      "bright": "#C2410C",
+      "usage": "Series 4, flame orange."
     },
     "nds-chart-5": {
       "day": "carmine.600",
       "night": "#E45B67",
       "evening": "#E45B67",
       "bright": "carmine.600",
-      "usage": "Series 5, carmine. Also the one highlighted series in a focus chart."
+      "usage": "Series 5, crimson flame. Also the one highlighted series in a focus chart."
     },
     "nds-chart-other": {
       "day": "slate.500",
@@ -625,7 +625,7 @@
       "mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", Menlo, monospace",
       "kanji": "\"Shippori Mincho\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif"
     },
-    "google": "family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:ital,wght@0,400..800;1,400..600&family=Mukta:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400..700&family=Shippori+Mincho:wght@600;800",
+    "google": "family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:ital,wght@0,400..800;1,400..600&family=Mukta:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400..700&family=Shippori+Mincho:wght@600;800&family=Yuji+Boku&family=Yuji+Syuku",
     "displayStretch": "85%",
     "groups": [
       {

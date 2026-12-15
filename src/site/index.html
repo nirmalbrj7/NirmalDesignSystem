@@ -131,6 +131,48 @@
     .pg-main { padding: var(--nds-space-5) var(--nds-space-4) var(--nds-space-16); }
     .pg-hero { grid-template-columns: 1fr; padding: var(--nds-space-6); }
   }
+
+  /* 墨 Sumi gallery: washi paper, coat checks, ink, water and flame. */
+  [data-pg-theme="ichimatsu"] body { background: var(--sumi-washi) var(--sumi-washi-tex) 0 0 / 260px 260px; }
+  [data-pg-theme="ichimatsu"] .pg-bar { background: var(--sumi-card) var(--sumi-washi-tex) 0 0 / 260px 260px; border-bottom: 0; }
+  [data-pg-theme="ichimatsu"] .pg-bar::after { bottom: -12px; height: 12px; background: var(--sumi-checker-lg) 0 0 / 24px 24px; }
+  [data-theme="bright"][data-pg-theme="ichimatsu"] .pg-bar::after { background: var(--nds-border-strong); height: 3px; bottom: -3px; }
+  [data-pg-theme="ichimatsu"] .pg-nav { background: var(--sumi-checker-lg) right top / 28px 28px repeat-y, var(--sumi-card) var(--sumi-washi-tex) 0 0 / 260px 260px; border-right: 3px solid var(--manga-ink); padding-right: 32px; }
+  [data-theme="bright"][data-pg-theme="ichimatsu"] .pg-nav { background: var(--nds-surface); padding-right: initial; }
+  [data-pg-theme="ichimatsu"] .pg-nav .nds-overline { font-family: var(--sumi-brush); font-weight: 400; letter-spacing: 0.12em; border-radius: 2px 9px 2px 9px; box-shadow: 2px 2px 0 var(--manga-drop); }
+  [data-pg-theme="ichimatsu"] .pg-nav a:hover { background: var(--manga-sun); border-radius: var(--sumi-r-sm); }
+  [data-pg-theme="ichimatsu"] .pg-hero { border-width: 4px 5px 4px 3px; border-radius: 8px 18px 10px 22px / 18px 8px 22px 10px;
+    background: var(--sumi-wave-crest) left -10px bottom -6px / 54% auto no-repeat, var(--sumi-splatter) right 34% top -10px / 150px 150px no-repeat, var(--sumi-flame-swirl) right 18px bottom 14px / 70px 82px no-repeat, var(--sumi-card) var(--sumi-washi-tex) 0 0 / 260px 260px; }
+  [data-pg-theme="ichimatsu"] .pg-hero h1 { font-family: var(--sumi-brush); font-weight: 400; text-transform: none; letter-spacing: 0.01em; font-size: clamp(40px, 6vw, 72px); line-height: 1.05; color: var(--sumi-ink); text-shadow: 3px 3px 0 color-mix(in srgb, var(--sumi-scar) 70%, transparent); }
+  [data-pg-theme="ichimatsu"] .pg-hero p { background: color-mix(in srgb, var(--sumi-card) 88%, transparent); border-width: 2px 3px 2px 2px; border-radius: var(--sumi-r-sm); border-left: 8px solid var(--ichi-coat-b); }
+  [data-pg-theme="ichimatsu"] .pg-hero__kanji { font-family: var(--sumi-brush); background: var(--sumi-scar); border-radius: 3px; transform: rotate(-4deg); box-shadow: 2px 2px 0 var(--manga-drop); }
+  [data-pg-theme="ichimatsu"] .pg-hero__art { border-width: 4px 5px 4px 3px; border-radius: 6px 14px 6px 14px; }
+  [data-pg-theme="ichimatsu"] .pg-section > h2 { font-family: var(--sumi-brush); font-weight: 400; text-transform: none; font-size: 34px; line-height: 1.2; padding: 4px 16px 4px 30px; background: var(--sumi-checker-lg) left top / 14px 14px repeat-y, var(--sumi-card); border-width: 3px 4px 3px 2px; border-radius: var(--sumi-r-sm); transform: rotate(-1deg); }
+  [data-pg-theme="ichimatsu"] .pg-card { border-width: 4px 5px 4px 3px; border-radius: 6px 16px 8px 18px / 16px 6px 18px 8px;
+    background: var(--sumi-splatter) right -30px top 30px / 150px 150px no-repeat, var(--manga-sky) var(--sumi-washi-tex) 0 0 / 260px 260px; }
+  [data-pg-theme="ichimatsu"] .pg-card:nth-of-type(4n+2) { background-color: var(--manga-rose); }
+  [data-pg-theme="ichimatsu"] .pg-card:nth-of-type(4n+3) { background-color: var(--manga-sun); }
+  [data-pg-theme="ichimatsu"] .pg-card:nth-of-type(4n) { background-color: var(--manga-mint); }
+  [data-pg-theme="ichimatsu"] .pg-card-head, [data-pg-theme="ichimatsu"] .pg-card:nth-of-type(n) .pg-card-head { background: var(--sumi-checker-lg) left bottom / 16px 16px repeat-x, var(--ichi-coat-a); padding-bottom: calc(var(--nds-space-3) + 16px); border-radius: 2px 10px 0 0; border-bottom: 3px solid var(--manga-ink); }
+  [data-pg-theme="ichimatsu"] .pg-card:nth-of-type(4n+2) .pg-card-head { background: var(--sumi-checker-lg) left bottom / 16px 16px repeat-x, var(--ichi-water-a); }
+  [data-pg-theme="ichimatsu"] .pg-card:nth-of-type(4n+3) .pg-card-head { background: var(--sumi-checker-lg) left bottom / 16px 16px repeat-x, var(--ichi-flame-a); }
+  [data-pg-theme="ichimatsu"] .pg-card:nth-of-type(4n) .pg-card-head { background: var(--sumi-checker-lg) left bottom / 16px 16px repeat-x, var(--sumi-crimson-2); }
+  [data-pg-theme="ichimatsu"] .pg-card-head h2 { font-family: var(--sumi-brush); font-weight: 400; text-transform: none; font-size: 24px; letter-spacing: 0.04em; }
+  [data-pg-theme="ichimatsu"] .pg-card-head .nds-caption { background: var(--sumi-card); border-radius: 2px 8px 2px 8px; }
+  [data-pg-theme="ichimatsu"] .pg-icons figure { border-width: 2.5px 3px 2.5px 2px !important; border-radius: var(--sumi-r-sm); background-image: var(--sumi-washi-tex); background-size: 260px 260px; }
+  [data-pg-theme="ichimatsu"] .pg-icons figure:nth-child(4n) { background-color: var(--manga-sun); color: var(--sumi-crimson-2); }
+  [data-pg-theme="ichimatsu"] .pg-icons figure .nds-icon { filter: drop-shadow(0.5px 0.7px 0 currentColor); }
+  /* the seven motif icons lead the set, on hanafuda cards */
+  [data-pg-theme="ichimatsu"] .pg-icons figure:nth-last-child(-n+7) { order: -1; grid-column: span 2; padding: var(--nds-space-4) var(--nds-space-2);
+    background: var(--sumi-hanafuda-sun) right -26px top -26px / 80px 80px no-repeat, var(--sumi-card) var(--sumi-washi-tex) 0 0 / 260px 260px;
+    box-shadow: inset 0 0 0 4px var(--sumi-card), inset 0 0 0 5.5px var(--sumi-scar), 4px 4px 0 var(--manga-drop); color: var(--sumi-ink); }
+  [data-pg-theme="ichimatsu"] .pg-icons figure:nth-last-child(-n+7) .nds-icon { width: 46px; height: 46px; }
+  [data-pg-theme="ichimatsu"] .pg-icons figure:nth-last-child(-n+7) figcaption { font-family: var(--sumi-brush); font-size: 15px; font-weight: 400; }
+  [data-pg-theme="ichimatsu"] .pg-art figure { background: var(--sumi-card) var(--sumi-washi-tex) 0 0 / 260px 260px; border-radius: var(--sumi-r-sm); }
+  [data-pg-theme="ichimatsu"] .pg-swatch { border-radius: var(--sumi-r-sm); }
+  [data-theme="bright"][data-pg-theme="ichimatsu"] .pg-card, [data-theme="bright"][data-pg-theme="ichimatsu"] .pg-hero { background: var(--nds-surface); }
+  [data-theme="bright"][data-pg-theme="ichimatsu"] .pg-icons figure:nth-last-child(-n+7) { background: var(--nds-surface); }
+  [data-theme="bright"][data-pg-theme="ichimatsu"] .pg-card-head, [data-theme="bright"][data-pg-theme="ichimatsu"] .pg-card:nth-of-type(n) .pg-card-head { background: var(--nds-primary); padding-bottom: var(--nds-space-3); }
 </style>
 </head>
 <body>
