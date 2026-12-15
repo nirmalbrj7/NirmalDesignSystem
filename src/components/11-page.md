@@ -138,7 +138,7 @@ The foot of every page: a short line about the site, columns of links (the site'
 
 ## DescriptionList
 <!-- meta: group="Content" height=300 -->
-Named facts about one thing: role, dates, place, funding. Rows read as term then value. The grid variant turns each fact into a tile with the value large, for a few headline numbers with their sources.
+Named facts about one thing: role, dates, place, funding. Rows read as term then value. The grid variant turns each fact into a tile with the value large, for a few headline numbers with their sources. In a narrow space, such as a sidebar card under 24rem, each term sits above its value.
 
 **Consumer provides**: `<dl class="nds-dl">` with `<div class="nds-dl__item">` around each `dt` and `dd`. Add `nds-dl--grid` for tiles; a second `dd.nds-dl__note` carries a source or a footnote.
 
@@ -158,7 +158,7 @@ Named facts about one thing: role, dates, place, funding. Rows read as term then
 ```
 
 ```css
-.nds-dl { display: grid; margin: 0; }
+.nds-dl { display: grid; margin: 0; container-type: inline-size; }
 .nds-dl__item { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: var(--nds-space-4); padding: var(--nds-space-2) 0; border-top: var(--nds-border-hairline) solid var(--nds-border-subtle); }
 .nds-dl__item:first-child { border-top: 0; }
 .nds-dl dt { color: var(--nds-text-muted); font-size: 14px; line-height: 22px; font-weight: 600; }
@@ -168,6 +168,7 @@ Named facts about one thing: role, dates, place, funding. Rows read as term then
 .nds-dl--grid .nds-dl__item { display: flex; flex-direction: column; justify-content: flex-start; gap: var(--nds-space-1); padding: var(--nds-space-4); border: var(--nds-border-panel) solid var(--nds-panel-edge); border-radius: var(--nds-radius-lg); background: var(--nds-surface); }
 .nds-dl--grid dt { order: 2; font-size: 13px; line-height: 18px; }
 .nds-dl--grid dd { order: 1; font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: 700; font-variant-numeric: tabular-nums; }
+@container (max-width: 24rem) { .nds-dl:not(.nds-dl--grid) .nds-dl__item { grid-template-columns: minmax(0, 1fr); gap: 0; } .nds-dl:not(.nds-dl--grid) dd.nds-dl__note { grid-column: 1; } }
 .nds-dl--grid dd.nds-dl__note { order: 3; font-family: inherit; font-size: 12px; line-height: 16px; font-weight: 400; }
 ```
 
