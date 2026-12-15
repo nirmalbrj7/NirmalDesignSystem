@@ -9,6 +9,7 @@ Fourteen components for content sites, found by rebuilding nirmalad.com.np on th
 - **Overlays**: Lightbox (always dark, arrows, zoom, thumbnails, focus returns on close) and CommandPalette (combobox and listbox with grouped results and arrow-key selection).
 - **Woodblock layer**: checker hems, sun overlines, ink offset shadows and kiri corners for every new part, with bright-mode and forced-colors fallbacks.
 - **Fix**: ghost buttons inside a coloured nav bar now use the bar's on-colour, so a Search button there stays readable.
+- **DescriptionList** stacks each term above its value when its space is narrower than 24rem.
 - **Checks**: 63 shared fixtures now render the same markup in all three frameworks. Contrast: all 228 pairs per theme still pass.
 
 ## Unreleased (React, Vue and Angular packages)
