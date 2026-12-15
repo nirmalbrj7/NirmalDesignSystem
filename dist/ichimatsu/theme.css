@@ -1,0 +1,3 @@
+/* Nirmal Ichimatsu — theme layer. Load after nds.css. */
+.nds-display-xl, .nds-display, .nds-h1, .nds-h2 { font-stretch: 85%; }
+

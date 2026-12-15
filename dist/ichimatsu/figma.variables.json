@@ -1,0 +1,2042 @@
+{
+  "$description": "Nirmal Ichimatsu 0.1.0. Import with scripts/figma-import.js or the Figma MCP. Colour aliases point into Primitives.",
+  "collections": [
+    {
+      "name": "Primitives",
+      "modes": [
+        "Value"
+      ],
+      "variables": [
+        {
+          "name": "green/50",
+          "type": "COLOR",
+          "values": {
+            "Value": "#EBFCF0"
+          }
+        },
+        {
+          "name": "green/100",
+          "type": "COLOR",
+          "values": {
+            "Value": "#DBF2E1"
+          }
+        },
+        {
+          "name": "green/200",
+          "type": "COLOR",
+          "values": {
+            "Value": "#BFE2C9"
+          }
+        },
+        {
+          "name": "green/300",
+          "type": "COLOR",
+          "values": {
+            "Value": "#9CCBAB"
+          }
+        },
+        {
+          "name": "green/400",
+          "type": "COLOR",
+          "values": {
+            "Value": "#75B28A"
+          }
+        },
+        {
+          "name": "green/500",
+          "type": "COLOR",
+          "values": {
+            "Value": "#50986B"
+          }
+        },
+        {
+          "name": "green/600",
+          "type": "COLOR",
+          "values": {
+            "Value": "#1A7444"
+          }
+        },
+        {
+          "name": "green/700",
+          "type": "COLOR",
+          "values": {
+            "Value": "#08683A"
+          }
+        },
+        {
+          "name": "green/800",
+          "type": "COLOR",
+          "values": {
+            "Value": "#004F29"
+          }
+        },
+        {
+          "name": "green/900",
+          "type": "COLOR",
+          "values": {
+            "Value": "#00351A"
+          }
+        },
+        {
+          "name": "carmine/50",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFF4F3"
+          }
+        },
+        {
+          "name": "carmine/100",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFE4E3"
+          }
+        },
+        {
+          "name": "carmine/200",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFC8C6"
+          }
+        },
+        {
+          "name": "carmine/300",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FF9F9F"
+          }
+        },
+        {
+          "name": "carmine/400",
+          "type": "COLOR",
+          "values": {
+            "Value": "#F96F74"
+          }
+        },
+        {
+          "name": "carmine/500",
+          "type": "COLOR",
+          "values": {
+            "Value": "#E44351"
+          }
+        },
+        {
+          "name": "carmine/600",
+          "type": "COLOR",
+          "values": {
+            "Value": "#CC1236"
+          }
+        },
+        {
+          "name": "carmine/700",
+          "type": "COLOR",
+          "values": {
+            "Value": "#A40027"
+          }
+        },
+        {
+          "name": "carmine/800",
+          "type": "COLOR",
+          "values": {
+            "Value": "#7E001B"
+          }
+        },
+        {
+          "name": "carmine/900",
+          "type": "COLOR",
+          "values": {
+            "Value": "#580010"
+          }
+        },
+        {
+          "name": "slate/0",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFFFFF"
+          }
+        },
+        {
+          "name": "slate/50",
+          "type": "COLOR",
+          "values": {
+            "Value": "#F5F7F8"
+          }
+        },
+        {
+          "name": "slate/100",
+          "type": "COLOR",
+          "values": {
+            "Value": "#E8ECED"
+          }
+        },
+        {
+          "name": "slate/200",
+          "type": "COLOR",
+          "values": {
+            "Value": "#D4D8DA"
+          }
+        },
+        {
+          "name": "slate/300",
+          "type": "COLOR",
+          "values": {
+            "Value": "#B6BFC1"
+          }
+        },
+        {
+          "name": "slate/400",
+          "type": "COLOR",
+          "values": {
+            "Value": "#9BA3A6"
+          }
+        },
+        {
+          "name": "slate/500",
+          "type": "COLOR",
+          "values": {
+            "Value": "#7F888C"
+          }
+        },
+        {
+          "name": "slate/600",
+          "type": "COLOR",
+          "values": {
+            "Value": "#656F73"
+          }
+        },
+        {
+          "name": "slate/700",
+          "type": "COLOR",
+          "values": {
+            "Value": "#4F585D"
+          }
+        },
+        {
+          "name": "slate/800",
+          "type": "COLOR",
+          "values": {
+            "Value": "#34454C"
+          }
+        },
+        {
+          "name": "slate/900",
+          "type": "COLOR",
+          "values": {
+            "Value": "#242D30"
+          }
+        },
+        {
+          "name": "slate/950",
+          "type": "COLOR",
+          "values": {
+            "Value": "#111314"
+          }
+        },
+        {
+          "name": "blue/50",
+          "type": "COLOR",
+          "values": {
+            "Value": "#F0F8FF"
+          }
+        },
+        {
+          "name": "blue/100",
+          "type": "COLOR",
+          "values": {
+            "Value": "#DAEEFF"
+          }
+        },
+        {
+          "name": "blue/200",
+          "type": "COLOR",
+          "values": {
+            "Value": "#BFDCF3"
+          }
+        },
+        {
+          "name": "blue/300",
+          "type": "COLOR",
+          "values": {
+            "Value": "#9BC3E3"
+          }
+        },
+        {
+          "name": "blue/400",
+          "type": "COLOR",
+          "values": {
+            "Value": "#75A8CF"
+          }
+        },
+        {
+          "name": "blue/500",
+          "type": "COLOR",
+          "values": {
+            "Value": "#508DBA"
+          }
+        },
+        {
+          "name": "blue/600",
+          "type": "COLOR",
+          "values": {
+            "Value": "#2D73A4"
+          }
+        },
+        {
+          "name": "blue/700",
+          "type": "COLOR",
+          "values": {
+            "Value": "#005B8D"
+          }
+        },
+        {
+          "name": "blue/800",
+          "type": "COLOR",
+          "values": {
+            "Value": "#00456D"
+          }
+        },
+        {
+          "name": "blue/900",
+          "type": "COLOR",
+          "values": {
+            "Value": "#002E4B"
+          }
+        },
+        {
+          "name": "amber/50",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFF5E7"
+          }
+        },
+        {
+          "name": "amber/100",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFE8C4"
+          }
+        },
+        {
+          "name": "amber/200",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFCF82"
+          }
+        },
+        {
+          "name": "amber/300",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FCB315"
+          }
+        },
+        {
+          "name": "amber/400",
+          "type": "COLOR",
+          "values": {
+            "Value": "#D39400"
+          }
+        },
+        {
+          "name": "amber/500",
+          "type": "COLOR",
+          "values": {
+            "Value": "#B07B00"
+          }
+        },
+        {
+          "name": "amber/600",
+          "type": "COLOR",
+          "values": {
+            "Value": "#906400"
+          }
+        },
+        {
+          "name": "amber/700",
+          "type": "COLOR",
+          "values": {
+            "Value": "#734F00"
+          }
+        },
+        {
+          "name": "amber/800",
+          "type": "COLOR",
+          "values": {
+            "Value": "#573B00"
+          }
+        },
+        {
+          "name": "amber/900",
+          "type": "COLOR",
+          "values": {
+            "Value": "#3B2700"
+          }
+        },
+        {
+          "name": "teal/100",
+          "type": "COLOR",
+          "values": {
+            "Value": "#CCF5F1"
+          }
+        },
+        {
+          "name": "teal/300",
+          "type": "COLOR",
+          "values": {
+            "Value": "#62C6BF"
+          }
+        },
+        {
+          "name": "teal/500",
+          "type": "COLOR",
+          "values": {
+            "Value": "#399791"
+          }
+        },
+        {
+          "name": "teal/700",
+          "type": "COLOR",
+          "values": {
+            "Value": "#11645F"
+          }
+        },
+        {
+          "name": "yellow/50",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFFBB1"
+          }
+        },
+        {
+          "name": "yellow/100",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFF200"
+          }
+        },
+        {
+          "name": "jasper/500",
+          "type": "COLOR",
+          "values": {
+            "Value": "#EB5324"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Color",
+      "modes": [
+        "Day",
+        "Night",
+        "Evening",
+        "Bright sun"
+      ],
+      "variables": [
+        {
+          "name": "bg",
+          "type": "COLOR",
+          "description": "Page background behind every surface.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/50"
+            },
+            "Night": {
+              "alias": "Primitives/slate/950"
+            },
+            "Evening": "#17140F",
+            "Bright sun": {
+              "alias": "Primitives/slate/0"
+            }
+          }
+        },
+        {
+          "name": "bg/subtle",
+          "type": "COLOR",
+          "description": "Alternating sections, table zebra rows, sidebar ground.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/100"
+            },
+            "Night": "#15191A",
+            "Evening": "#1B1712",
+            "Bright sun": "#F3F4F4"
+          }
+        },
+        {
+          "name": "surface",
+          "type": "COLOR",
+          "description": "Cards, panels, inputs and sheets.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/0"
+            },
+            "Night": "#1A1F21",
+            "Evening": "#221D17",
+            "Bright sun": {
+              "alias": "Primitives/slate/0"
+            }
+          }
+        },
+        {
+          "name": "surface/raised",
+          "type": "COLOR",
+          "description": "Menus, popovers and dialogs that float above a surface.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/0"
+            },
+            "Night": "#222829",
+            "Evening": "#2A241D",
+            "Bright sun": {
+              "alias": "Primitives/slate/0"
+            }
+          }
+        },
+        {
+          "name": "surface/sunken",
+          "type": "COLOR",
+          "description": "Wells, code blocks, track of sliders and progress bars.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/100"
+            },
+            "Night": "#0C0E0F",
+            "Evening": "#120F0B",
+            "Bright sun": "#F3F4F4"
+          }
+        },
+        {
+          "name": "surface/inverse",
+          "type": "COLOR",
+          "description": "Tooltips and toasts: the one surface that flips.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/950"
+            },
+            "Night": "#ECEFF0",
+            "Evening": "#F2E8D8",
+            "Bright sun": "#000000"
+          }
+        },
+        {
+          "name": "scrim",
+          "type": "COLOR",
+          "description": "Overlay behind dialogs and sheets.",
+          "values": {
+            "Day": "rgba(17, 19, 20, 0.56)",
+            "Night": "rgba(0, 0, 0, 0.66)",
+            "Evening": "rgba(10, 8, 5, 0.68)",
+            "Bright sun": "rgba(0, 0, 0, 0.74)"
+          }
+        },
+        {
+          "name": "glass",
+          "type": "COLOR",
+          "description": "Translucent material for spatial windows, sticky bars and camera overlays. Opaque in Bright.",
+          "values": {
+            "Day": "rgba(255, 255, 255, 0.74)",
+            "Night": "rgba(26, 31, 33, 0.78)",
+            "Evening": "rgba(34, 29, 23, 0.80)",
+            "Bright sun": "#FFFFFF"
+          }
+        },
+        {
+          "name": "glass/rim",
+          "type": "COLOR",
+          "description": "1px rim light on glass edges.",
+          "values": {
+            "Day": "rgba(255, 255, 255, 0.90)",
+            "Night": "rgba(236, 239, 240, 0.16)",
+            "Evening": "rgba(242, 232, 216, 0.16)",
+            "Bright sun": "#000000"
+          }
+        },
+        {
+          "name": "border/subtle",
+          "type": "COLOR",
+          "description": "Dividers, table rules and card hairlines. Decorative, never the only boundary of a control.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/200"
+            },
+            "Night": "#2C3438",
+            "Evening": "#3A3128",
+            "Bright sun": "#6B7276"
+          }
+        },
+        {
+          "name": "border",
+          "type": "COLOR",
+          "description": "Boundary of inputs, checkboxes and other controls; holds 3:1 on bg and surface.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/500"
+            },
+            "Night": "#6E787C",
+            "Evening": "#857561",
+            "Bright sun": "#000000"
+          }
+        },
+        {
+          "name": "border/strong",
+          "type": "COLOR",
+          "description": "Ink frames: Ichimatsu's 2px panel border, secondary buttons, selected outlines.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/950"
+            },
+            "Night": {
+              "alias": "Primitives/slate/300"
+            },
+            "Evening": "#D2C4AD",
+            "Bright sun": "#000000"
+          }
+        },
+        {
+          "name": "panel/edge",
+          "type": "COLOR",
+          "description": "Edge of cards and panels drawn at border-panel width. Ichimatsu frames panels in ink by day; at night the frame steps back so text leads.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/950"
+            },
+            "Night": "#3A4448",
+            "Evening": "#4A3F33",
+            "Bright sun": "#000000"
+          }
+        },
+        {
+          "name": "text",
+          "type": "COLOR",
+          "description": "Body copy and headings on bg, bg-subtle, surface and surface-raised.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/950"
+            },
+            "Night": "#ECEFF0",
+            "Evening": "#F2E8D8",
+            "Bright sun": "#000000"
+          }
+        },
+        {
+          "name": "text/muted",
+          "type": "COLOR",
+          "description": "Secondary copy, helper text, placeholders and captions on bg, bg-subtle, surface and surface-raised.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/700"
+            },
+            "Night": {
+              "alias": "Primitives/slate/400"
+            },
+            "Evening": "#BFB29E",
+            "Bright sun": "#1A1A1A"
+          }
+        },
+        {
+          "name": "text/inverse",
+          "type": "COLOR",
+          "description": "Text on surface-inverse (tooltips, toasts).",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/50"
+            },
+            "Night": {
+              "alias": "Primitives/slate/950"
+            },
+            "Evening": "#17140F",
+            "Bright sun": "#FFFFFF"
+          }
+        },
+        {
+          "name": "text/disabled",
+          "type": "COLOR",
+          "description": "Disabled labels on disabled-bg. Exempt from contrast minimums but kept readable.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/500"
+            },
+            "Night": "#5E686C",
+            "Evening": "#6F6252",
+            "Bright sun": "#4F585D"
+          }
+        },
+        {
+          "name": "link",
+          "type": "COLOR",
+          "description": "Inline links on bg and surface; always underlined.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/green/700"
+            },
+            "Night": {
+              "alias": "Primitives/green/300"
+            },
+            "Evening": {
+              "alias": "Primitives/green/300"
+            },
+            "Bright sun": {
+              "alias": "Primitives/green/800"
+            }
+          }
+        },
+        {
+          "name": "primary",
+          "type": "COLOR",
+          "description": "Primary action fill, selected state, progress, the checker's green.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/green/600"
+            },
+            "Night": {
+              "alias": "Primitives/green/400"
+            },
+            "Evening": {
+              "alias": "Primitives/green/300"
+            },
+            "Bright sun": {
+              "alias": "Primitives/green/800"
+            }
+          }
+        },
+        {
+          "name": "primary/hover",
+          "type": "COLOR",
+          "description": "Primary fill on hover.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/green/700"
+            },
+            "Night": {
+              "alias": "Primitives/green/300"
+            },
+            "Evening": {
+              "alias": "Primitives/green/200"
+            },
+            "Bright sun": {
+              "alias": "Primitives/green/900"
+            }
+          }
+        },
+        {
+          "name": "primary/active",
+          "type": "COLOR",
+          "description": "Primary fill while pressed.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/green/800"
+            },
+            "Night": {
+              "alias": "Primitives/green/200"
+            },
+            "Evening": {
+              "alias": "Primitives/green/100"
+            },
+            "Bright sun": "#00240F"
+          }
+        },
+        {
+          "name": "on/primary",
+          "type": "COLOR",
+          "description": "Text and icons on primary, primary-hover and primary-active.",
+          "values": {
+            "Day": "#FFFFFF",
+            "Night": {
+              "alias": "Primitives/slate/950"
+            },
+            "Evening": "#17140F",
+            "Bright sun": "#FFFFFF"
+          }
+        },
+        {
+          "name": "primary/subtle",
+          "type": "COLOR",
+          "description": "Selected rows, active nav item, tinted chips.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/green/100"
+            },
+            "Night": "#0F2A1C",
+            "Evening": "#1F2A1D",
+            "Bright sun": {
+              "alias": "Primitives/green/100"
+            }
+          }
+        },
+        {
+          "name": "on/primary/subtle",
+          "type": "COLOR",
+          "description": "Text and icons on primary-subtle.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/green/800"
+            },
+            "Night": {
+              "alias": "Primitives/green/200"
+            },
+            "Evening": {
+              "alias": "Primitives/green/200"
+            },
+            "Bright sun": {
+              "alias": "Primitives/green/900"
+            }
+          }
+        },
+        {
+          "name": "accent",
+          "type": "COLOR",
+          "description": "The red sun: one moment per screen. Notification dots, live markers, the logo sun, a hero highlight.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/carmine/600"
+            },
+            "Night": {
+              "alias": "Primitives/carmine/400"
+            },
+            "Evening": {
+              "alias": "Primitives/carmine/300"
+            },
+            "Bright sun": {
+              "alias": "Primitives/carmine/700"
+            }
+          }
+        },
+        {
+          "name": "accent/hover",
+          "type": "COLOR",
+          "description": "Accent fill on hover.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/carmine/700"
+            },
+            "Night": {
+              "alias": "Primitives/carmine/300"
+            },
+            "Evening": {
+              "alias": "Primitives/carmine/200"
+            },
+            "Bright sun": {
+              "alias": "Primitives/carmine/800"
+            }
+          }
+        },
+        {
+          "name": "on/accent",
+          "type": "COLOR",
+          "description": "Text and icons on accent and accent-hover.",
+          "values": {
+            "Day": "#FFFFFF",
+            "Night": {
+              "alias": "Primitives/slate/950"
+            },
+            "Evening": "#17140F",
+            "Bright sun": "#FFFFFF"
+          }
+        },
+        {
+          "name": "accent/subtle",
+          "type": "COLOR",
+          "description": "Tinted ground for accent badges and callouts.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/carmine/100"
+            },
+            "Night": "#3A1216",
+            "Evening": "#3A1A17",
+            "Bright sun": {
+              "alias": "Primitives/carmine/100"
+            }
+          }
+        },
+        {
+          "name": "on/accent/subtle",
+          "type": "COLOR",
+          "description": "Text on accent-subtle.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/carmine/800"
+            },
+            "Night": {
+              "alias": "Primitives/carmine/200"
+            },
+            "Evening": {
+              "alias": "Primitives/carmine/200"
+            },
+            "Bright sun": {
+              "alias": "Primitives/carmine/900"
+            }
+          }
+        },
+        {
+          "name": "highlight",
+          "type": "COLOR",
+          "description": "Marker highlight behind text, search hits, text selection.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/yellow/100"
+            },
+            "Night": {
+              "alias": "Primitives/yellow/100"
+            },
+            "Evening": {
+              "alias": "Primitives/amber/300"
+            },
+            "Bright sun": {
+              "alias": "Primitives/yellow/100"
+            }
+          }
+        },
+        {
+          "name": "on/highlight",
+          "type": "COLOR",
+          "description": "Text on highlight.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/950"
+            },
+            "Night": {
+              "alias": "Primitives/slate/950"
+            },
+            "Evening": "#17140F",
+            "Bright sun": "#000000"
+          }
+        },
+        {
+          "name": "focus",
+          "type": "COLOR",
+          "description": "Focus ring, drawn 2px outside the control (3px in Bright). Holds 3:1 on every ground.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/blue/700"
+            },
+            "Night": {
+              "alias": "Primitives/blue/300"
+            },
+            "Evening": {
+              "alias": "Primitives/amber/200"
+            },
+            "Bright sun": {
+              "alias": "Primitives/blue/800"
+            }
+          }
+        },
+        {
+          "name": "success",
+          "type": "COLOR",
+          "description": "Success fill (badge, toast stripe). Pair with an icon and a word.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/green/600"
+            },
+            "Night": {
+              "alias": "Primitives/green/400"
+            },
+            "Evening": {
+              "alias": "Primitives/green/300"
+            },
+            "Bright sun": {
+              "alias": "Primitives/green/800"
+            }
+          }
+        },
+        {
+          "name": "on/success",
+          "type": "COLOR",
+          "description": "Text on success.",
+          "values": {
+            "Day": "#FFFFFF",
+            "Night": {
+              "alias": "Primitives/slate/950"
+            },
+            "Evening": "#17140F",
+            "Bright sun": "#FFFFFF"
+          }
+        },
+        {
+          "name": "success/subtle",
+          "type": "COLOR",
+          "description": "Success banner ground.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/green/100"
+            },
+            "Night": "#0E2A1B",
+            "Evening": "#1F2A1D",
+            "Bright sun": {
+              "alias": "Primitives/green/100"
+            }
+          }
+        },
+        {
+          "name": "success/text",
+          "type": "COLOR",
+          "description": "Success text and icons on success-subtle, surface and bg.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/green/800"
+            },
+            "Night": {
+              "alias": "Primitives/green/300"
+            },
+            "Evening": {
+              "alias": "Primitives/green/200"
+            },
+            "Bright sun": {
+              "alias": "Primitives/green/900"
+            }
+          }
+        },
+        {
+          "name": "warning",
+          "type": "COLOR",
+          "description": "Warning fill. Always carries dark on-warning text.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/amber/300"
+            },
+            "Night": {
+              "alias": "Primitives/amber/300"
+            },
+            "Evening": {
+              "alias": "Primitives/amber/300"
+            },
+            "Bright sun": {
+              "alias": "Primitives/amber/300"
+            }
+          }
+        },
+        {
+          "name": "on/warning",
+          "type": "COLOR",
+          "description": "Text on warning.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/950"
+            },
+            "Night": {
+              "alias": "Primitives/slate/950"
+            },
+            "Evening": "#17140F",
+            "Bright sun": "#000000"
+          }
+        },
+        {
+          "name": "warning/subtle",
+          "type": "COLOR",
+          "description": "Warning banner ground.",
+          "values": {
+            "Day": "#FFF1C7",
+            "Night": "#2E2108",
+            "Evening": "#33260F",
+            "Bright sun": "#FFF1C7"
+          }
+        },
+        {
+          "name": "warning/text",
+          "type": "COLOR",
+          "description": "Warning text and icons on warning-subtle, surface and bg.",
+          "values": {
+            "Day": "#7A4F00",
+            "Night": {
+              "alias": "Primitives/amber/200"
+            },
+            "Evening": {
+              "alias": "Primitives/amber/200"
+            },
+            "Bright sun": {
+              "alias": "Primitives/amber/800"
+            }
+          }
+        },
+        {
+          "name": "danger",
+          "type": "COLOR",
+          "description": "Destructive buttons and error fills. Deeper than the accent sun.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/carmine/700"
+            },
+            "Night": {
+              "alias": "Primitives/carmine/400"
+            },
+            "Evening": {
+              "alias": "Primitives/carmine/300"
+            },
+            "Bright sun": {
+              "alias": "Primitives/carmine/700"
+            }
+          }
+        },
+        {
+          "name": "on/danger",
+          "type": "COLOR",
+          "description": "Text on danger.",
+          "values": {
+            "Day": "#FFFFFF",
+            "Night": {
+              "alias": "Primitives/slate/950"
+            },
+            "Evening": "#17140F",
+            "Bright sun": "#FFFFFF"
+          }
+        },
+        {
+          "name": "danger/subtle",
+          "type": "COLOR",
+          "description": "Error banner ground, invalid field tint.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/carmine/100"
+            },
+            "Night": "#3A1216",
+            "Evening": "#3A1A17",
+            "Bright sun": {
+              "alias": "Primitives/carmine/100"
+            }
+          }
+        },
+        {
+          "name": "danger/text",
+          "type": "COLOR",
+          "description": "Error messages and icons on danger-subtle, surface and bg.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/carmine/700"
+            },
+            "Night": {
+              "alias": "Primitives/carmine/300"
+            },
+            "Evening": {
+              "alias": "Primitives/carmine/200"
+            },
+            "Bright sun": {
+              "alias": "Primitives/carmine/800"
+            }
+          }
+        },
+        {
+          "name": "info",
+          "type": "COLOR",
+          "description": "Informational fill.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/blue/700"
+            },
+            "Night": {
+              "alias": "Primitives/blue/400"
+            },
+            "Evening": {
+              "alias": "Primitives/blue/300"
+            },
+            "Bright sun": {
+              "alias": "Primitives/blue/800"
+            }
+          }
+        },
+        {
+          "name": "on/info",
+          "type": "COLOR",
+          "description": "Text on info.",
+          "values": {
+            "Day": "#FFFFFF",
+            "Night": {
+              "alias": "Primitives/slate/950"
+            },
+            "Evening": "#17140F",
+            "Bright sun": "#FFFFFF"
+          }
+        },
+        {
+          "name": "info/subtle",
+          "type": "COLOR",
+          "description": "Info banner ground.",
+          "values": {
+            "Day": "#E2EEF7",
+            "Night": "#0D2433",
+            "Evening": "#1E2328",
+            "Bright sun": {
+              "alias": "Primitives/blue/100"
+            }
+          }
+        },
+        {
+          "name": "info/text",
+          "type": "COLOR",
+          "description": "Info text and icons on info-subtle, surface and bg.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/blue/700"
+            },
+            "Night": {
+              "alias": "Primitives/blue/300"
+            },
+            "Evening": "#B9CFDD",
+            "Bright sun": {
+              "alias": "Primitives/blue/900"
+            }
+          }
+        },
+        {
+          "name": "disabled/bg",
+          "type": "COLOR",
+          "description": "Fill of disabled controls.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/100"
+            },
+            "Night": "#222829",
+            "Evening": "#2A241D",
+            "Bright sun": {
+              "alias": "Primitives/slate/100"
+            }
+          }
+        },
+        {
+          "name": "chart/1",
+          "type": "COLOR",
+          "description": "Series 1, the theme green. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/green/600"
+            },
+            "Night": "#56AE6C",
+            "Evening": "#56AE6C",
+            "Bright sun": {
+              "alias": "Primitives/green/600"
+            }
+          }
+        },
+        {
+          "name": "chart/2",
+          "type": "COLOR",
+          "description": "Series 2, Helvetia blue.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/blue/700"
+            },
+            "Night": "#5099D0",
+            "Evening": "#5099D0",
+            "Bright sun": {
+              "alias": "Primitives/blue/700"
+            }
+          }
+        },
+        {
+          "name": "chart/3",
+          "type": "COLOR",
+          "description": "Series 3, amber.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/amber/500"
+            },
+            "Night": "#CD9130",
+            "Evening": "#CD9130",
+            "Bright sun": {
+              "alias": "Primitives/amber/500"
+            }
+          }
+        },
+        {
+          "name": "chart/4",
+          "type": "COLOR",
+          "description": "Series 4, plum.",
+          "values": {
+            "Day": "#814893",
+            "Night": "#AA6EBC",
+            "Evening": "#AA6EBC",
+            "Bright sun": "#814893"
+          }
+        },
+        {
+          "name": "chart/5",
+          "type": "COLOR",
+          "description": "Series 5, carmine. Also the one highlighted series in a focus chart.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/carmine/600"
+            },
+            "Night": "#E45B67",
+            "Evening": "#E45B67",
+            "Bright sun": {
+              "alias": "Primitives/carmine/600"
+            }
+          }
+        },
+        {
+          "name": "chart/other",
+          "type": "COLOR",
+          "description": "Other, totals, baselines and de-emphasised context. A grey, never a sixth series.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/500"
+            },
+            "Night": {
+              "alias": "Primitives/slate/500"
+            },
+            "Evening": "#857561",
+            "Bright sun": {
+              "alias": "Primitives/slate/700"
+            }
+          }
+        },
+        {
+          "name": "chart/grid",
+          "type": "COLOR",
+          "description": "Gridlines. Axis labels use text-muted.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/200"
+            },
+            "Night": "#2C3438",
+            "Evening": "#3A3128",
+            "Bright sun": "#9BA3A6"
+          }
+        },
+        {
+          "name": "pattern/a",
+          "type": "COLOR",
+          "description": "Checker squares, light half. Never behind text.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/green/600"
+            },
+            "Night": {
+              "alias": "Primitives/green/700"
+            },
+            "Evening": "#3E6B4B",
+            "Bright sun": {
+              "alias": "Primitives/green/800"
+            }
+          }
+        },
+        {
+          "name": "pattern/b",
+          "type": "COLOR",
+          "description": "Checker squares, dark half.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/950"
+            },
+            "Night": "#0A0C0D",
+            "Evening": "#0E0C09",
+            "Bright sun": "#000000"
+          }
+        },
+        {
+          "name": "logo/tile",
+          "type": "COLOR",
+          "description": "Logo tile ground; flips to light on dark modes so the mark never sinks.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/slate/950"
+            },
+            "Night": "#ECEFF0",
+            "Evening": "#F2E8D8",
+            "Bright sun": "#000000"
+          }
+        },
+        {
+          "name": "logo/check",
+          "type": "COLOR",
+          "description": "Logo checker quadrants.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/green/600"
+            },
+            "Night": {
+              "alias": "Primitives/green/600"
+            },
+            "Evening": {
+              "alias": "Primitives/green/600"
+            },
+            "Bright sun": {
+              "alias": "Primitives/green/800"
+            }
+          }
+        },
+        {
+          "name": "logo/ink",
+          "type": "COLOR",
+          "description": "The N in the logo tile.",
+          "values": {
+            "Day": "#FFFFFF",
+            "Night": {
+              "alias": "Primitives/slate/950"
+            },
+            "Evening": "#17140F",
+            "Bright sun": "#FFFFFF"
+          }
+        },
+        {
+          "name": "logo/sun",
+          "type": "COLOR",
+          "description": "The sun in the logo.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/carmine/600"
+            },
+            "Night": {
+              "alias": "Primitives/carmine/600"
+            },
+            "Evening": {
+              "alias": "Primitives/carmine/600"
+            },
+            "Bright sun": {
+              "alias": "Primitives/carmine/700"
+            }
+          }
+        },
+        {
+          "name": "anchor",
+          "type": "COLOR",
+          "description": "World anchor dot and leader line of spatial labels.",
+          "values": {
+            "Day": {
+              "alias": "Primitives/carmine/600"
+            },
+            "Night": {
+              "alias": "Primitives/carmine/400"
+            },
+            "Evening": {
+              "alias": "Primitives/carmine/300"
+            },
+            "Bright sun": {
+              "alias": "Primitives/carmine/700"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dimension",
+      "modes": [
+        "Value"
+      ],
+      "variables": [
+        {
+          "name": "space/0",
+          "type": "FLOAT",
+          "description": "Flush joins.",
+          "values": {
+            "Value": 0
+          }
+        },
+        {
+          "name": "space/0-5",
+          "type": "FLOAT",
+          "description": "Icon to badge nudge, hairline insets.",
+          "values": {
+            "Value": 2
+          }
+        },
+        {
+          "name": "space/1",
+          "type": "FLOAT",
+          "description": "Gap between an icon and its label in compact controls.",
+          "values": {
+            "Value": 4
+          }
+        },
+        {
+          "name": "space/2",
+          "type": "FLOAT",
+          "description": "Gap inside controls, between chips, list item rows.",
+          "values": {
+            "Value": 8
+          }
+        },
+        {
+          "name": "space/3",
+          "type": "FLOAT",
+          "description": "Input horizontal padding, gap between form label and field.",
+          "values": {
+            "Value": 12
+          }
+        },
+        {
+          "name": "space/4",
+          "type": "FLOAT",
+          "description": "Card padding (compact), gap between related fields, mobile page margin.",
+          "values": {
+            "Value": 16
+          }
+        },
+        {
+          "name": "space/5",
+          "type": "FLOAT",
+          "description": "Button horizontal padding at md and lg.",
+          "values": {
+            "Value": 20
+          }
+        },
+        {
+          "name": "space/6",
+          "type": "FLOAT",
+          "description": "Card padding, gap between cards, dialog padding.",
+          "values": {
+            "Value": 24
+          }
+        },
+        {
+          "name": "space/8",
+          "type": "FLOAT",
+          "description": "Gap between form groups, tablet page margin.",
+          "values": {
+            "Value": 32
+          }
+        },
+        {
+          "name": "space/10",
+          "type": "FLOAT",
+          "description": "Desktop page margin.",
+          "values": {
+            "Value": 40
+          }
+        },
+        {
+          "name": "space/12",
+          "type": "FLOAT",
+          "description": "Gap between page sections.",
+          "values": {
+            "Value": 48
+          }
+        },
+        {
+          "name": "space/16",
+          "type": "FLOAT",
+          "description": "Large section breaks.",
+          "values": {
+            "Value": 64
+          }
+        },
+        {
+          "name": "space/20",
+          "type": "FLOAT",
+          "description": "Hero padding.",
+          "values": {
+            "Value": 80
+          }
+        },
+        {
+          "name": "space/24",
+          "type": "FLOAT",
+          "description": "Marketing section rhythm.",
+          "values": {
+            "Value": 96
+          }
+        },
+        {
+          "name": "space/32",
+          "type": "FLOAT",
+          "description": "Title screens and spatial window margins.",
+          "values": {
+            "Value": 128
+          }
+        },
+        {
+          "name": "radius/none",
+          "type": "FLOAT",
+          "description": "Tables, full-bleed media, the checker.",
+          "values": {
+            "Value": 0
+          }
+        },
+        {
+          "name": "radius/xs",
+          "type": "FLOAT",
+          "description": "Checkbox, progress bar, keyboard keys.",
+          "values": {
+            "Value": 2
+          }
+        },
+        {
+          "name": "radius/sm",
+          "type": "FLOAT",
+          "description": "Chips, badges, tags, tooltips.",
+          "values": {
+            "Value": 4
+          }
+        },
+        {
+          "name": "radius/md",
+          "type": "FLOAT",
+          "description": "Buttons, inputs, menus.",
+          "values": {
+            "Value": 8
+          }
+        },
+        {
+          "name": "radius/lg",
+          "type": "FLOAT",
+          "description": "Cards and panels.",
+          "values": {
+            "Value": 12
+          }
+        },
+        {
+          "name": "radius/xl",
+          "type": "FLOAT",
+          "description": "Dialogs, sheets and spatial windows.",
+          "values": {
+            "Value": 16
+          }
+        },
+        {
+          "name": "radius/full",
+          "type": "FLOAT",
+          "description": "Avatars, switches, the sun.",
+          "values": {
+            "Value": 9999
+          }
+        },
+        {
+          "name": "border/border-hairline",
+          "type": "FLOAT",
+          "description": "Dividers and table rules (border-subtle).",
+          "values": {
+            "Value": 1
+          }
+        },
+        {
+          "name": "border/border-control",
+          "type": "FLOAT",
+          "description": "Inputs, checkboxes, radios and secondary buttons.",
+          "values": {
+            "Value": 2
+          }
+        },
+        {
+          "name": "border/border-panel",
+          "type": "FLOAT",
+          "description": "Ichimatsu ink frame on cards and panels (border-strong).",
+          "values": {
+            "Value": 2
+          }
+        },
+        {
+          "name": "border/focus-width",
+          "type": "FLOAT",
+          "description": "Focus ring width; Bright mode uses 3px.",
+          "values": {
+            "Value": 2
+          }
+        },
+        {
+          "name": "border/focus-offset",
+          "type": "FLOAT",
+          "description": "Gap between control edge and focus ring.",
+          "values": {
+            "Value": 2
+          }
+        },
+        {
+          "name": "size/control-sm",
+          "type": "FLOAT",
+          "description": "Height of small buttons, inputs and chips. Pointer-only surfaces.",
+          "values": {
+            "Value": 32
+          }
+        },
+        {
+          "name": "size/control-md",
+          "type": "FLOAT",
+          "description": "Default control height.",
+          "values": {
+            "Value": 40
+          }
+        },
+        {
+          "name": "size/control-lg",
+          "type": "FLOAT",
+          "description": "Touch-first screens and primary calls to action.",
+          "values": {
+            "Value": 48
+          }
+        },
+        {
+          "name": "size/control-xl",
+          "type": "FLOAT",
+          "description": "Field and glove mode, kiosk, Bright sun.",
+          "values": {
+            "Value": 56
+          }
+        },
+        {
+          "name": "size/touch",
+          "type": "FLOAT",
+          "description": "Minimum touch target, even when the visible control is smaller.",
+          "values": {
+            "Value": 44
+          }
+        },
+        {
+          "name": "size/touch-field",
+          "type": "FLOAT",
+          "description": "Touch target for outdoor field work and gloves.",
+          "values": {
+            "Value": 56
+          }
+        },
+        {
+          "name": "size/avatar-xs",
+          "type": "FLOAT",
+          "description": "Inline mentions.",
+          "values": {
+            "Value": 24
+          }
+        },
+        {
+          "name": "size/avatar-sm",
+          "type": "FLOAT",
+          "description": "Lists and comments.",
+          "values": {
+            "Value": 32
+          }
+        },
+        {
+          "name": "size/avatar-md",
+          "type": "FLOAT",
+          "description": "Default avatar.",
+          "values": {
+            "Value": 40
+          }
+        },
+        {
+          "name": "size/avatar-lg",
+          "type": "FLOAT",
+          "description": "Profile headers.",
+          "values": {
+            "Value": 56
+          }
+        },
+        {
+          "name": "size/avatar-xl",
+          "type": "FLOAT",
+          "description": "Profile pages.",
+          "values": {
+            "Value": 80
+          }
+        },
+        {
+          "name": "size/nav",
+          "type": "FLOAT",
+          "description": "Top app bar height.",
+          "values": {
+            "Value": 64
+          }
+        },
+        {
+          "name": "size/bottom-nav",
+          "type": "FLOAT",
+          "description": "Bottom navigation height, safe area excluded.",
+          "values": {
+            "Value": 72
+          }
+        },
+        {
+          "name": "size/sidebar",
+          "type": "FLOAT",
+          "description": "Expanded side navigation width.",
+          "values": {
+            "Value": 272
+          }
+        },
+        {
+          "name": "size/sidebar-rail",
+          "type": "FLOAT",
+          "description": "Collapsed side navigation rail.",
+          "values": {
+            "Value": 72
+          }
+        },
+        {
+          "name": "size/dialog-sm",
+          "type": "FLOAT",
+          "description": "Confirmations.",
+          "values": {
+            "Value": 400
+          }
+        },
+        {
+          "name": "size/dialog-md",
+          "type": "FLOAT",
+          "description": "Forms in dialogs.",
+          "values": {
+            "Value": 560
+          }
+        },
+        {
+          "name": "size/dialog-lg",
+          "type": "FLOAT",
+          "description": "Rich content dialogs.",
+          "values": {
+            "Value": 800
+          }
+        },
+        {
+          "name": "size/container",
+          "type": "FLOAT",
+          "description": "Maximum content width.",
+          "values": {
+            "Value": 1280
+          }
+        },
+        {
+          "name": "icon/xs",
+          "type": "FLOAT",
+          "description": "Inside badges and dense chips.",
+          "values": {
+            "Value": 12
+          }
+        },
+        {
+          "name": "icon/sm",
+          "type": "FLOAT",
+          "description": "Inside small controls and inline with body-sm.",
+          "values": {
+            "Value": 16
+          }
+        },
+        {
+          "name": "icon/md",
+          "type": "FLOAT",
+          "description": "Default icon inside controls and lists.",
+          "values": {
+            "Value": 20
+          }
+        },
+        {
+          "name": "icon/lg",
+          "type": "FLOAT",
+          "description": "Navigation, standalone icon buttons.",
+          "values": {
+            "Value": 24
+          }
+        },
+        {
+          "name": "icon/xl",
+          "type": "FLOAT",
+          "description": "Empty states and feature rows.",
+          "values": {
+            "Value": 32
+          }
+        }
+      ]
+    },
+    {
+      "name": "Type",
+      "modes": [
+        "Value"
+      ],
+      "variables": [
+        {
+          "name": "font/display",
+          "type": "STRING",
+          "values": {
+            "Value": "Bricolage Grotesque"
+          }
+        },
+        {
+          "name": "font/sans",
+          "type": "STRING",
+          "values": {
+            "Value": "Hanken Grotesk"
+          }
+        },
+        {
+          "name": "font/deva",
+          "type": "STRING",
+          "values": {
+            "Value": "Mukta"
+          }
+        },
+        {
+          "name": "font/mono",
+          "type": "STRING",
+          "values": {
+            "Value": "JetBrains Mono"
+          }
+        },
+        {
+          "name": "font/kanji",
+          "type": "STRING",
+          "values": {
+            "Value": "Shippori Mincho"
+          }
+        }
+      ]
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "Display/display-xl",
+      "family": "Bricolage Grotesque",
+      "size": 72,
+      "lineHeight": 72,
+      "weight": 800,
+      "letterSpacing": "-0.02em"
+    },
+    {
+      "name": "Display/display",
+      "family": "Bricolage Grotesque",
+      "size": 56,
+      "lineHeight": 60,
+      "weight": 800,
+      "letterSpacing": "-0.015em"
+    },
+    {
+      "name": "Display/h1",
+      "family": "Bricolage Grotesque",
+      "size": 40,
+      "lineHeight": 48,
+      "weight": 800,
+      "letterSpacing": "-0.01em"
+    },
+    {
+      "name": "Display/h2",
+      "family": "Bricolage Grotesque",
+      "size": 32,
+      "lineHeight": 40,
+      "weight": 700,
+      "letterSpacing": "-0.005em"
+    },
+    {
+      "name": "Interface/h3",
+      "family": "Hanken Grotesk",
+      "size": 24,
+      "lineHeight": 32,
+      "weight": 700,
+      "letterSpacing": "0"
+    },
+    {
+      "name": "Interface/h4",
+      "family": "Hanken Grotesk",
+      "size": 20,
+      "lineHeight": 28,
+      "weight": 700,
+      "letterSpacing": "0"
+    },
+    {
+      "name": "Interface/body-lg",
+      "family": "Hanken Grotesk",
+      "size": 18,
+      "lineHeight": 30,
+      "weight": 400,
+      "letterSpacing": "0"
+    },
+    {
+      "name": "Interface/body",
+      "family": "Hanken Grotesk",
+      "size": 16,
+      "lineHeight": 26,
+      "weight": 400,
+      "letterSpacing": "0"
+    },
+    {
+      "name": "Interface/body-sm",
+      "family": "Hanken Grotesk",
+      "size": 14,
+      "lineHeight": 22,
+      "weight": 400,
+      "letterSpacing": "0"
+    },
+    {
+      "name": "Interface/label-lg",
+      "family": "Hanken Grotesk",
+      "size": 16,
+      "lineHeight": 24,
+      "weight": 600,
+      "letterSpacing": "0"
+    },
+    {
+      "name": "Interface/label",
+      "family": "Hanken Grotesk",
+      "size": 14,
+      "lineHeight": 20,
+      "weight": 600,
+      "letterSpacing": "0"
+    },
+    {
+      "name": "Interface/label-sm",
+      "family": "Hanken Grotesk",
+      "size": 12,
+      "lineHeight": 16,
+      "weight": 600,
+      "letterSpacing": "0.01em"
+    },
+    {
+      "name": "Mono/overline",
+      "family": "JetBrains Mono",
+      "size": 12,
+      "lineHeight": 16,
+      "weight": 600,
+      "letterSpacing": "0.08em"
+    },
+    {
+      "name": "Mono/caption",
+      "family": "JetBrains Mono",
+      "size": 12,
+      "lineHeight": 16,
+      "weight": 400,
+      "letterSpacing": "0"
+    },
+    {
+      "name": "Mono/code",
+      "family": "JetBrains Mono",
+      "size": 14,
+      "lineHeight": 22,
+      "weight": 400,
+      "letterSpacing": "0"
+    },
+    {
+      "name": "Devanagari/deva-h",
+      "family": "Mukta",
+      "size": 32,
+      "lineHeight": 48,
+      "weight": 700,
+      "letterSpacing": "0"
+    },
+    {
+      "name": "Devanagari/deva-body",
+      "family": "Mukta",
+      "size": 17,
+      "lineHeight": 30,
+      "weight": 400,
+      "letterSpacing": "0"
+    },
+    {
+      "name": "Kanji/kanji",
+      "family": "Shippori Mincho",
+      "size": 48,
+      "lineHeight": 48,
+      "weight": 800,
+      "letterSpacing": "0"
+    }
+  ],
+  "effectStyles": [
+    {
+      "name": "elevation/1",
+      "day": "0 1px 2px rgba(17, 19, 20, 0.08), 0 1px 1px rgba(17, 19, 20, 0.04)",
+      "night": "0 1px 2px rgba(0, 0, 0, 0.5)"
+    },
+    {
+      "name": "elevation/2",
+      "day": "0 4px 12px rgba(17, 19, 20, 0.10), 0 1px 3px rgba(17, 19, 20, 0.08)",
+      "night": "0 4px 12px rgba(0, 0, 0, 0.55)"
+    },
+    {
+      "name": "elevation/3",
+      "day": "0 12px 28px rgba(17, 19, 20, 0.14), 0 2px 6px rgba(17, 19, 20, 0.08)",
+      "night": "0 12px 28px rgba(0, 0, 0, 0.6)"
+    },
+    {
+      "name": "elevation/4",
+      "day": "0 24px 56px rgba(17, 19, 20, 0.20), 0 4px 12px rgba(17, 19, 20, 0.10)",
+      "night": "0 24px 56px rgba(0, 0, 0, 0.7)"
+    },
+    {
+      "name": "elevation/frame",
+      "day": "4px 4px 0 #111314",
+      "night": "4px 4px 0 #000000"
+    }
+  ]
+}

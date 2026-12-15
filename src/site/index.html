@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nirmal Design System __VERSION__</title>
+<meta name="description" content="Nirmal Design System: four themes from Sanzo Wada's colour plates, four modes from dawn to direct sun, one component library.">
+<link rel="stylesheet" id="pg-theme" href="themes/ichimatsu.css">
+<link rel="stylesheet" href="nds.css">
+<script src="themes/ichimatsu.js" id="pg-theme-js"></script>
+<script>window.NDS.manual = true;</script>
+<script src="nds.js"></script>
+<style>
+  body { margin: 0; background: var(--nds-bg); color: var(--nds-text); }
+  .pg-bar { position: sticky; top: 0; z-index: var(--nds-z-sticky, 20); display: flex; align-items: center; gap: var(--nds-space-4); flex-wrap: wrap; padding: var(--nds-space-3) var(--nds-space-6); background: var(--nds-surface); border-bottom: var(--nds-border-panel) solid var(--nds-panel-edge); }
+  .pg-bar__title { display: flex; align-items: center; gap: var(--nds-space-3); margin-right: auto; }
+  .pg-bar__title small { color: var(--nds-text-muted); font-family: var(--font-mono); font-size: 12px; }
+  .pg-bar select { min-height: 40px; }
+  .pg-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); }
+  .pg-nav { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 72px); overflow: auto; padding: var(--nds-space-6) var(--nds-space-4) var(--nds-space-12) var(--nds-space-6); border-right: var(--nds-border-hairline) solid var(--nds-border-subtle); }
+  .pg-nav .nds-overline { margin: var(--nds-space-5) 0 var(--nds-space-1); color: var(--nds-text-muted); }
+  .pg-nav a { display: block; padding: 4px 8px; margin-left: -8px; border-radius: var(--nds-radius-sm); color: var(--nds-text); text-decoration: none; font-size: 14px; line-height: 22px; }
+  .pg-nav a:hover { background: var(--nds-primary-subtle); color: var(--nds-on-primary-subtle); }
+  .pg-main { padding: var(--nds-space-8) var(--nds-space-8) var(--nds-space-24); min-width: 0; }
+  .pg-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--nds-space-8); align-items: end; padding: var(--nds-space-10) var(--nds-space-8); background: var(--nds-surface); border: var(--nds-border-panel) solid var(--nds-panel-edge); border-radius: var(--nds-radius-xl); overflow: hidden; margin-bottom: var(--nds-space-10); }
+  .pg-hero h1 { margin: 0; }
+  .pg-hero p { margin: var(--nds-space-3) 0 0; color: var(--nds-text-muted); max-width: 52ch; }
+  .pg-hero__kanji { font-family: var(--font-kanji); font-size: 20px; color: var(--nds-accent); letter-spacing: 0.2em; }
+  .pg-hero__art { height: 200px; border-radius: var(--nds-radius-lg); position: relative; overflow: hidden; }
+  .pg-hero__art .nds-pattern { position: absolute; inset: 0; }
+  .pg-hero__sun { position: absolute; right: 28px; top: 28px; width: 96px; height: 96px; border-radius: 50%; background: var(--nds-accent); }
+  .pg-hero__slab { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: var(--nds-primary); }
+  .pg-section { margin: var(--nds-space-12) 0 var(--nds-space-6); scroll-margin-top: 96px; }
+  .pg-section > h2 { margin: 0 0 var(--nds-space-2); }
+  .pg-section > p { margin: 0 0 var(--nds-space-6); color: var(--nds-text-muted); max-width: 68ch; }
+  .pg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--nds-space-3); }
+  .pg-swatch { border: var(--nds-border-hairline) solid var(--nds-border-subtle); border-radius: var(--nds-radius-md); overflow: hidden; background: var(--nds-surface); }
+  .pg-swatch__chip { height: 64px; border-bottom: var(--nds-border-hairline) solid var(--nds-border-subtle); }
+  .pg-swatch__meta { padding: var(--nds-space-2) var(--nds-space-3); }
+  .pg-swatch__meta code { display: block; font-family: var(--font-mono); font-size: 12px; line-height: 18px; color: var(--nds-text); overflow-wrap: anywhere; }
+  .pg-swatch__meta span { font-family: var(--font-mono); font-size: 12px; color: var(--nds-text-muted); }
+  .pg-type > * { margin: 0 0 var(--nds-space-4); }
+  .pg-type .pg-type__meta { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--nds-text-muted); margin-bottom: 2px; }
+  .pg-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--nds-space-2); }
+  .pg-icons figure { margin: 0; display: grid; justify-items: center; gap: 6px; padding: var(--nds-space-3) var(--nds-space-1); border-radius: var(--nds-radius-md); border: var(--nds-border-hairline) solid var(--nds-border-subtle); background: var(--nds-surface); }
+  .pg-icons figcaption { font-family: var(--font-mono); font-size: 11px; line-height: 14px; color: var(--nds-text-muted); text-align: center; overflow-wrap: anywhere; }
+  .pg-art { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--nds-space-3); }
+  .pg-art--wide { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .pg-art figure { margin: 0; padding: var(--nds-space-3); border-radius: var(--nds-radius-md); background: var(--nds-surface); border: var(--nds-border-hairline) solid var(--nds-border-subtle); display: grid; gap: var(--nds-space-2); }
+  .pg-art figure > span svg { width: 100%; height: auto; display: block; }
+  .pg-art .pg-art__illicon svg { width: 64px; height: 64px; margin: 0 auto; }
+  .pg-art figcaption { font-family: var(--font-mono); font-size: 12px; color: var(--nds-text-muted); text-align: center; }
+  .pg-card { margin: 0 0 var(--nds-space-6); border: var(--nds-border-panel) solid var(--nds-panel-edge); border-radius: var(--nds-radius-lg); background: var(--nds-bg); scroll-margin-top: 96px; overflow: clip; }
+  .pg-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--nds-space-4); padding: var(--nds-space-3) var(--nds-space-5); background: var(--nds-surface); border-bottom: var(--nds-border-hairline) solid var(--nds-border-subtle); }
+  .pg-card-head h2 { margin: 0; }
+  .pg-card-head .nds-caption { color: var(--nds-text-muted); }
+  .pg-card .nds-preview { padding: var(--nds-space-6) var(--nds-space-5); }
+  .pg-foot { margin-top: var(--nds-space-16); padding-top: var(--nds-space-6); border-top: var(--nds-border-hairline) solid var(--nds-border-subtle); color: var(--nds-text-muted); }
+  @media (max-width: 900px) {
+    .pg-layout { grid-template-columns: 1fr; }
+    .pg-nav { display: none; }
+    .pg-main { padding: var(--nds-space-5) var(--nds-space-4) var(--nds-space-16); }
+    .pg-hero { grid-template-columns: 1fr; padding: var(--nds-space-6); }
+  }
+</style>
+</head>
+<body>
+<header class="pg-bar">
+  <div class="pg-bar__title">
+    <span data-nds-logo data-size="36" data-lockup aria-label="Nirmal"></span>
+    <small>Design System __VERSION__</small>
+  </div>
+  <div class="nds-field__control nds-field__control--select" style="width: 200px;">
+    <i data-nds-icon="palette"></i>
+    <select class="nds-field__select" id="pg-theme-select" aria-label="Theme"><!--THEMES--></select>
+    <i data-nds-icon="chevron-down"></i>
+  </div>
+  <div class="nds-segmented" role="radiogroup" aria-label="Display mode" data-nds-mode-switch>
+    <button type="button" role="radio" aria-checked="false" data-mode="auto"><i data-nds-icon="contrast"></i>Auto</button>
+    <button type="button" role="radio" aria-checked="true" data-mode="day"><i data-nds-icon="sun"></i>Day</button>
+    <button type="button" role="radio" aria-checked="false" data-mode="evening"><i data-nds-icon="sunset"></i>Evening</button>
+    <button type="button" role="radio" aria-checked="false" data-mode="night"><i data-nds-icon="moon"></i>Night</button>
+    <button type="button" role="radio" aria-checked="false" data-mode="bright"><i data-nds-icon="eye"></i>Bright sun</button>
+  </div>
+  <label class="nds-switch" style="align-items: center;"><span class="nds-label">Haptics</span><input type="checkbox" role="switch" id="pg-haptics"></label>
+</header>
+
+<div class="pg-layout">
+  <nav class="pg-nav" aria-label="Contents">
+    <p class="nds-overline">Foundations</p>
+    <a href="#f-color">Colour</a><a href="#f-type">Typography</a><a href="#f-icons">Icons</a><a href="#f-illicons">Illicons</a><a href="#f-illustrations">Illustrations</a>
+    <!--NAV-->
+  </nav>
+
+  <main class="pg-main" id="main">
+    <section class="pg-hero" aria-labelledby="pg-name">
+      <div>
+        <div class="pg-hero__kanji" id="pg-kanji"></div>
+        <h1 class="nds-display" id="pg-name">Nirmal</h1>
+        <p class="nds-body-lg" id="pg-tagline"></p>
+        <div class="nds-row" style="margin-top: var(--nds-space-6); --nds-gap: 12px; flex-wrap: wrap;">
+          <a class="nds-btn nds-btn--primary" href="#c-Button"><i data-nds-icon="grid"></i>Components</a>
+          <a class="nds-btn nds-btn--secondary" href="#f-color"><i data-nds-icon="palette"></i>Foundations</a>
+        </div>
+      </div>
+      <div class="pg-hero__art" aria-hidden="true"><div class="nds-pattern"></div><div class="pg-hero__sun"></div><div class="pg-hero__slab"></div></div>
+    </section>
+
+    <section class="pg-section" id="f-color">
+      <h2 class="nds-h2">Colour</h2>
+      <p>Live semantic tokens. Change the mode above: every value below is read from the page, so it shows exactly what a product gets.</p>
+      <div class="pg-swatches" id="pg-swatches"></div>
+      <h3 class="nds-h4" style="margin: var(--nds-space-8) 0 var(--nds-space-3);">Charts</h3>
+      <div class="pg-swatches" id="pg-chart-swatches"></div>
+    </section>
+
+    <section class="pg-section" id="f-type">
+      <h2 class="nds-h2">Typography</h2>
+      <p>Display, interface, mono, Devanagari and kanji faces, set from the type tokens.</p>
+      <div class="pg-type">
+        <div><span class="pg-type__meta">nds-display-xl</span><div class="nds-display-xl">Walk the story</div></div>
+        <div><span class="pg-type__meta">nds-h1</span><div class="nds-h1">Stories placed in the world</div></div>
+        <div><span class="pg-type__meta">nds-h2</span><div class="nds-h2">Anchors, paths and people</div></div>
+        <div><span class="pg-type__meta">nds-h3</span><div class="nds-h3">Research notes from the field</div></div>
+        <div><span class="pg-type__meta">nds-h4</span><div class="nds-h4">Session 14 · Patan Durbar Square</div></div>
+        <div><span class="pg-type__meta">nds-body-lg</span><p class="nds-body-lg" style="max-width: 68ch; margin: 0;">A locative story unfolds as you walk. Each anchor holds a scene, and the path between them is part of the telling.</p></div>
+        <div><span class="pg-type__meta">nds-body</span><p class="nds-body" style="max-width: 68ch; margin: 0;">Place an anchor where the story begins. People nearby will see a marker in the camera view and on the map.</p></div>
+        <div><span class="pg-type__meta">nds-deva-body</span><p class="nds-deva-body" lang="ne" style="margin: 0;">कथा हिँड्दै खुल्छ। हरेक एंकरमा एउटा दृश्य छ।</p></div>
+        <div><span class="pg-type__meta">nds-label · nds-caption · nds-code</span><div class="nds-row" style="--nds-gap: 24px; flex-wrap: wrap;"><span class="nds-label">Start walk</span><span class="nds-caption">UPDATED 2 MIN AGO</span><code class="nds-code">--nds-primary</code></div></div>
+      </div>
+    </section>
+
+    <section class="pg-section" id="f-icons">
+      <h2 class="nds-h2">Icons</h2>
+      <p>Line icons on a 24px grid, drawn in the current text colour.</p>
+      <div class="pg-icons" id="pg-icons"></div>
+    </section>
+
+    <section class="pg-section" id="f-illicons">
+      <h2 class="nds-h2">Illicons</h2>
+      <p>Two-tone feature icons on a 64px grid, painted with live tokens.</p>
+      <div class="pg-art" id="pg-illicons"></div>
+    </section>
+
+    <section class="pg-section" id="f-illustrations">
+      <h2 class="nds-h2">Illustrations</h2>
+      <p>Spot illustrations for empty, offline, success and onboarding moments.</p>
+      <div class="pg-art pg-art--wide" id="pg-illustrations"></div>
+    </section>
+
+    <section class="pg-section" id="components">
+      <h2 class="nds-h2">Components</h2>
+      <p>Every component, live. Keyboard, screen reader and touch behaviour come from the behaviour layer.</p>
+    </section>
+<!--CARDS-->
+
+    <footer class="pg-foot nds-body-sm">
+      Nirmal Design System __VERSION__. Colours after Sanzo Wada, <em>A Dictionary of Color Combinations</em>. Fonts under the SIL Open Font License.
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var themeSel = document.getElementById('pg-theme-select');
+  var SWATCHES = ['nds-bg', 'nds-surface', 'nds-surface-raised', 'nds-surface-inverse', 'nds-text', 'nds-text-muted', 'nds-border', 'nds-primary', 'nds-primary-subtle', 'nds-accent', 'nds-accent-subtle', 'nds-highlight', 'nds-link', 'nds-focus', 'nds-success', 'nds-warning', 'nds-danger', 'nds-info'];
+  var CHARTS = ['nds-chart-1', 'nds-chart-2', 'nds-chart-3', 'nds-chart-4', 'nds-chart-5', 'nds-chart-other'];
+
+  function swatch(name) {
+    return '<div class="pg-swatch"><div class="pg-swatch__chip" style="background: var(--' + name + ')"></div><div class="pg-swatch__meta"><code>' + name + '</code><span data-token="' + name + '"></span></div></div>';
+  }
+  function readValues() {
+    document.querySelectorAll('[data-token]').forEach(function (el) {
+      el.textContent = (NDS.token(el.getAttribute('data-token')) || '').toUpperCase();
+    });
+  }
+  function themeText() {
+    var t = NDS.theme || {};
+    document.getElementById('pg-kanji').textContent = t.kanji || '';
+    document.getElementById('pg-name').textContent = t.title || 'Nirmal';
+    document.getElementById('pg-tagline').textContent = t.tagline || '';
+    document.title = (t.title || 'Nirmal') + ' · Nirmal Design System __VERSION__';
+  }
+  function setTheme(id) {
+    var link = document.getElementById('pg-theme');
+    if (link.getAttribute('href') === 'themes/' + id + '.css') return;
+    link.setAttribute('href', 'themes/' + id + '.css');
+    var s = document.createElement('script');
+    s.src = 'themes/' + id + '.js';
+    s.onload = function () { NDS.refresh(); themeText(); setTimeout(readValues, 150); };
+    document.head.appendChild(s);
+    params.set('theme', id); history.replaceState(null, '', '?' + params.toString() + location.hash);
+  }
+
+  document.getElementById('pg-swatches').innerHTML = SWATCHES.map(swatch).join('');
+  document.getElementById('pg-chart-swatches').innerHTML = CHARTS.map(swatch).join('');
+  document.getElementById('pg-icons').innerHTML = NDS.icons.map(function (n) { return '<figure>' + NDS.icon(n) + '<figcaption>' + n + '</figcaption></figure>'; }).join('');
+
+  NDS.init(document);
+  var ill = document.getElementById('pg-illicons'), illu = document.getElementById('pg-illustrations');
+  (NDS.illiconNames || []).forEach(function (n) { ill.insertAdjacentHTML('beforeend', '<figure><span class="pg-art__illicon">' + NDS.illicon(n) + '</span><figcaption>' + n + '</figcaption></figure>'); });
+  (NDS.illustrationNames || []).forEach(function (n) { illu.insertAdjacentHTML('beforeend', '<figure><span>' + NDS.illustration(n) + '</span><figcaption>' + n + '</figcaption></figure>'); });
+
+  var startMode = params.get('mode');
+  if (startMode) NDS.mode.set(startMode); else NDS.mode.restore();
+  var startTheme = params.get('theme');
+  if (startTheme && themeSel.querySelector('option[value="' + startTheme + '"]')) { themeSel.value = startTheme; setTheme(startTheme); }
+  themeText();
+  readValues();
+  themeSel.addEventListener('change', function () { setTheme(themeSel.value); });
+  document.addEventListener('nds:modechange', function () { setTimeout(readValues, 30); });
+  var hap = document.getElementById('pg-haptics');
+  hap.checked = NDS.haptics.enabled;
+  hap.addEventListener('change', function () { NDS.haptics.enabled = hap.checked; if (hap.checked) NDS.haptic('confirm'); });
+})();
+</script>
+</body>
+</html>

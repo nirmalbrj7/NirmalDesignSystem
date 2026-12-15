@@ -1,0 +1,81 @@
+# Data
+
+## Chart
+<!-- meta: group="Data" height=640 -->
+Bar, horizontal bar and line charts drawn as inline SVG from data attributes, painted with the theme's validated chart tokens so they follow every mode. Each chart ships a legend for two or more series, a hover tooltip, and a table view.
+
+**Pick the form first**: change over time is a line; comparing categories is bars (horizontal when labels are long or the list is ranked); a single headline number is a Stat, not a chart. Never use two y-axes: draw two charts.
+
+**Colour**: series take `nds-chart-1` to `nds-chart-5` in fixed order and keep their colour when filters change. A sixth series folds into "Other" (`nds-chart-other`). Status colours never stand in for series. Labels, values and legends use text tokens, never the series colour.
+
+**Marks**: 2px lines, 8px markers, bars with 4px rounded data ends anchored to the baseline, a 2px surface gap between adjacent bars, recessive gridlines (`nds-chart-grid`) and axis labels in `nds-text-muted`.
+
+**Consumer provides**: `<figure class="nds-chart" data-nds-chart="bar|hbar|line">` with `data-labels` (JSON array), `data-series` (JSON array of `{name, values}`), optional `data-unit`, and a `<figcaption>` title. Call `NDS.chart(el, options)` to render from script instead.
+
+```html preview
+<figure class="nds-chart" data-nds-chart="line" data-unit=" walks" data-labels='["Jul","Aug","Sep","Oct","Nov","Dec"]' data-series='[{"name":"Phone","values":[120,180,210,260,240,318]},{"name":"Headset","values":[20,34,52,61,88,104]}]'>
+  <figcaption><span class="nds-label">Completed walks per month</span><span class="nds-caption nds-text-muted">Patan pilot, 2026</span></figcaption>
+</figure>
+<div class="nds-grid" style="--nds-grid-columns-sm: 2; --nds-grid-columns-md: 2; --nds-grid-columns-lg: 2;">
+  <figure class="nds-chart" data-nds-chart="bar" data-unit=" m" data-labels='["Patan","Bhaktapur","Kirtipur","Halifax"]' data-series='[{"name":"Geospatial","values":[0.8,1.1,2.6,1.4]},{"name":"Image target","values":[0.4,0.3,0.9,0.5]}]'>
+    <figcaption><span class="nds-label">Median anchor error by method</span></figcaption>
+  </figure>
+  <figure class="nds-chart" data-nds-chart="hbar" data-unit="%" data-labels='["Felt present","Wanted more stories","Got lost","Felt unsafe"]' data-series='[{"name":"Participants","values":[82,64,18,6]}]'>
+    <figcaption><span class="nds-label">Post-walk survey, n = 48</span></figcaption>
+  </figure>
+</div>
+```
+
+```css
+.nds-chart { margin: 0; display: flex; flex-direction: column; gap: var(--nds-space-3); padding: var(--nds-space-4); background: var(--nds-surface); border: var(--nds-border-panel) solid var(--nds-panel-edge); border-radius: var(--nds-radius-lg); position: relative; min-width: 0; }
+.nds-chart > figcaption { display: flex; flex-direction: column; }
+.nds-chart__legend { display: flex; flex-wrap: wrap; gap: var(--nds-space-4); margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 18px; color: var(--nds-text); }
+.nds-chart__legend li { display: inline-flex; align-items: center; gap: var(--nds-space-2); }
+.nds-chart__key { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.nds-chart__key--line { height: 3px; border-radius: 2px; width: 16px; }
+.nds-chart svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-sans); }
+.nds-chart .grid line { stroke: var(--nds-chart-grid); stroke-width: 1; }
+.nds-chart .axis text { fill: var(--nds-text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.nds-chart .baseline { stroke: var(--nds-chart-other); stroke-width: 1; }
+.nds-chart .series-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.nds-chart .marker { stroke: var(--nds-surface); stroke-width: 2; }
+.nds-chart .bar { stroke: var(--nds-surface); stroke-width: 2; paint-order: stroke; }
+.nds-chart .direct-label { fill: var(--nds-text); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.nds-chart .hit { fill: transparent; cursor: crosshair; }
+.nds-chart .crosshair { stroke: var(--nds-text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.nds-chart__tip { position: absolute; z-index: var(--nds-z-tooltip); pointer-events: none; min-width: 140px; padding: 8px 10px; border-radius: var(--nds-radius-sm); background: var(--nds-surface-inverse); color: var(--nds-text-inverse); font-size: 12px; line-height: 18px; box-shadow: var(--nds-shadow-2); font-variant-numeric: tabular-nums; }
+.nds-chart__tip b { display: block; font-size: 12px; margin-bottom: 2px; }
+.nds-chart__tip span { display: flex; align-items: center; gap: 6px; }
+.nds-chart__tip i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.nds-chart__table summary { font-size: 13px; font-weight: 600; color: var(--nds-link); cursor: pointer; width: max-content; }
+.nds-chart__table table { margin-top: var(--nds-space-2); width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.nds-chart__table th, .nds-chart__table td { padding: 4px 8px; border-bottom: 1px solid var(--nds-border-subtle); text-align: right; }
+.nds-chart__table th:first-child, .nds-chart__table td:first-child { text-align: left; }
+```
+
+## Stat
+<!-- meta: group="Data" height=220 -->
+A single headline number with its label, the change since the last period, and an optional sparkline for shape only. When the job is one number, use a Stat, not a chart.
+
+**Content**: label names the measure and period ("Walks this month"); delta says direction in words and an arrow, not colour alone; units are written out once.
+
+```html preview
+<div class="nds-grid" style="--nds-grid-columns-sm: 3; --nds-grid-columns-md: 3; --nds-grid-columns-lg: 3;">
+  <div class="nds-stat"><p class="nds-stat__label">Walks this month</p><p class="nds-stat__value">318</p><p class="nds-stat__delta is-up"><i data-nds-icon="trend-up" class="nds-icon--sm"></i>32% more than November</p><span class="nds-stat__spark" data-nds-spark='[120,180,210,260,240,318]' aria-hidden="true"></span></div>
+  <div class="nds-stat"><p class="nds-stat__label">Median anchor error</p><p class="nds-stat__value">0.8<span class="nds-stat__unit"> m</span></p><p class="nds-stat__delta is-up"><i data-nds-icon="trend-down" class="nds-icon--sm"></i>0.3 m better</p></div>
+  <div class="nds-stat"><p class="nds-stat__label">Drop-off before chapter 3</p><p class="nds-stat__value">18<span class="nds-stat__unit">%</span></p><p class="nds-stat__delta is-down"><i data-nds-icon="trend-up" class="nds-icon--sm"></i>4 points worse</p></div>
+</div>
+```
+
+```css
+.nds-stat { display: flex; flex-direction: column; gap: var(--nds-space-1); padding: var(--nds-space-5); background: var(--nds-surface); border: var(--nds-border-panel) solid var(--nds-panel-edge); border-radius: var(--nds-radius-lg); min-width: 0; }
+.nds-stat__label { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--nds-text-muted); }
+.nds-stat__value { font-family: var(--font-display); font-weight: 800; font-size: 44px; line-height: 48px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.nds-stat__unit { font-size: 0.5em; font-weight: 700; color: var(--nds-text-muted); letter-spacing: 0; }
+.nds-stat__delta { display: inline-flex; align-items: center; gap: var(--nds-space-1); font-size: 13px; line-height: 18px; font-weight: 600; }
+.nds-stat__delta.is-up { color: var(--nds-success-text); }
+.nds-stat__delta.is-down { color: var(--nds-danger-text); }
+.nds-stat__spark svg { display: block; width: 100%; height: 36px; margin-top: var(--nds-space-2); }
+.nds-stat__spark path { fill: none; stroke: var(--nds-chart-1); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nds-stat__spark circle { fill: var(--nds-chart-1); stroke: var(--nds-surface); stroke-width: 2; }
+```
