@@ -671,14 +671,14 @@ body { background-color: var(--manga-paper); background-image: var(--manga-halft
 .nds-avatar { box-shadow: 0 0 0 2px var(--nds-surface), 0 0 0 5px var(--manga-ink), 3px 3px 0 5px var(--manga-drop); font-family: var(--font-display); font-weight: 900; }
 
 /* Cards: comic panels with pop fills and a dot screen in the corner. */
-.nds-card { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background-color: var(--manga-sky);
-  background-image: var(--ichi-dawn), radial-gradient(circle at 100% 0, transparent 0 0, var(--manga-sky) 75%), var(--manga-halftone);
+.nds-card { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background-color: var(--manga-rose);
+  background-image: var(--ichi-dawn), radial-gradient(circle at 100% 0, transparent 0 0, var(--manga-rose) 75%), var(--manga-halftone);
   background-size: 100% 6px, 100% 100%, 7px 7px; background-repeat: no-repeat, no-repeat, repeat; background-position: left bottom, 0 0, 0 0; }
 .nds-card:nth-child(3n+2) { background-color: var(--manga-sun); background-image: var(--ichi-dawn), radial-gradient(circle at 100% 0, transparent 0 0, var(--manga-sun) 75%), var(--manga-halftone); }
 .nds-card:nth-child(3n) { background-color: var(--manga-mint); background-image: var(--ichi-dawn), radial-gradient(circle at 100% 0, transparent 0 0, var(--manga-mint) 75%), var(--manga-halftone); }
 .nds-card--featured { background-color: var(--manga-sun); background-image: linear-gradient(var(--ichi-flame-b), var(--ichi-flame-b)), radial-gradient(circle at 100% 0, transparent 0 0, var(--manga-sun) 70%), var(--manga-halftone);
   background-size: 100% 8px, 100% 100%, 7px 7px; background-repeat: no-repeat, no-repeat, repeat; background-position: left bottom, 0 0, 0 0; box-shadow: 8px 8px 0 var(--ichi-flame-a); }
-.nds-card__media { background-image: var(--manga-speed), var(--manga-halftone-ramp), var(--ichi-water); background-size: auto, 6px 6px, auto; border-bottom: var(--manga-line) solid var(--manga-ink); }
+.nds-card__media { background-image: repeating-conic-gradient(from 0deg at 85% 15%, rgb(255 255 255 / 0.22) 0 2deg, transparent 2deg 9deg), var(--manga-halftone-ramp), var(--ichi-water); background-size: auto, 6px 6px, auto; border-bottom: var(--manga-line) solid var(--manga-ink); }
 .nds-card__footer { background: color-mix(in srgb, var(--nds-surface) 55%, transparent); border-top: 2px solid var(--manga-ink); }
 .nds-card--interactive:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ichi-water-b); }
 
@@ -729,7 +729,8 @@ body { background-color: var(--manga-paper); background-image: var(--manga-halft
 .nds-tooltip > [role="tooltip"]::after { content: ""; position: absolute; left: calc(50% - 7px); bottom: -10px; width: 14px; height: 10px; background: var(--manga-ink); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .nds-progress { border: var(--manga-line) solid var(--manga-ink); box-shadow: 3px 3px 0 var(--manga-drop); height: 18px; background: var(--manga-paper) var(--manga-halftone) 0 0 / 6px 6px; }
 .nds-progress::before { background: var(--manga-action), linear-gradient(90deg, var(--ichi-coat-b), var(--ichi-water-b) 55%, var(--ichi-flame-b) 85%, var(--ichi-ember)); background-size: 24px 100%, auto; animation: nds-manga-action 0.8s linear infinite; }
-.nds-progress--segmented { border: 0; box-shadow: none; background: none; height: auto; }
+.nds-progress--segmented { background: var(--manga-paper); }
+.nds-progress--segmented::after { background: repeating-linear-gradient(to right, transparent 0 calc(100% / var(--nds-steps) - 3px), var(--manga-ink) calc(100% / var(--nds-steps) - 3px) calc(100% / var(--nds-steps))); }
 @keyframes nds-manga-action { to { background-position: 24px 0, 0 0; } }
 .nds-spinner { filter: drop-shadow(2px 2px 0 var(--manga-drop)); }
 .nds-skeleton { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--manga-ink) 25%, transparent); }
@@ -761,6 +762,8 @@ body { background-color: var(--manga-paper); background-image: var(--manga-halft
 [data-theme="bright"] .nds-progress::before { animation: none; }
 
 .nds-link--standalone { align-self: flex-start; width: fit-content; }
+
+[data-theme="bright"] .nds-card__media { background-image: var(--ichi-water); }
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
