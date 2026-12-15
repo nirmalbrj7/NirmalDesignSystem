@@ -256,10 +256,10 @@ export function CodeBlock({ label, code, copyLabel, copiedLabel = 'Copied', onCo
     timer.current = setTimeout(() => setCopied(false), 2000);
   };
   return (
-    <div {...rest} className={cx('nds-code', className)}>
-      <div className="nds-code__head">
-        <span className="nds-code__label">{label}</span>
-        <button type="button" className={cx('nds-code__copy', copied && 'is-copied')} onClick={copy}><Icon name={copied ? 'check' : 'copy'} size="sm" />{copied ? copiedLabel : (copyLabel ?? `Copy ${label}`)}</button>
+    <div {...rest} className={cx('nds-codeblock', className)}>
+      <div className="nds-codeblock__head">
+        <span className="nds-codeblock__label">{label}</span>
+        <button type="button" className={cx('nds-codeblock__copy', copied && 'is-copied')} onClick={copy}><Icon name={copied ? 'check' : 'copy'} size="sm" />{copied ? copiedLabel : (copyLabel ?? `Copy ${label}`)}</button>
       </div>
       <pre tabIndex={0}><code>{code}</code></pre>
       <span className="nds-visually-hidden" role="status">{copied ? copiedLabel : ''}</span>

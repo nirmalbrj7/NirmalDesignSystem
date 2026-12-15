@@ -123,12 +123,12 @@ An action shown as an icon alone, for toolbars, app bars and dense rows. The hit
 <!-- meta: group="Actions" height=150 -->
 Moves to another place. Links are always underlined inside text; standalone links may drop the underline only when they carry an arrow icon.
 
-**Use**: inline in sentences, "View all" at the end of a list, external references (add the external icon and `rel="noopener"`, and wrap the last word with the icon in `.nds-nowrap` so the icon never starts a line alone).
+**Use**: inline in sentences, "View all" at the end of a list, external references (add the external icon and `rel="noopener noreferrer"`, and wrap the last word with the icon in `.nds-nowrap` so the icon never starts a line alone).
 
 **Content**: name the destination, not the gesture. "Read the field report", never "Click here".
 
 ```html preview
-<p class="nds-body nds-measure">Anchors were placed using the <a href="#" class="nds-link">courtyard survey method</a> described in the <a href="#" class="nds-link" target="_blank" rel="noopener">field <span class="nds-nowrap">report<i data-nds-icon="external" class="nds-icon--sm"></i></span></a>.</p>
+<p class="nds-body nds-measure">Anchors were placed using the <a href="#" class="nds-link">courtyard survey method</a> described in the <a href="#" class="nds-link" target="_blank" rel="noopener noreferrer">field <span class="nds-nowrap">report<i data-nds-icon="external" class="nds-icon--sm"></i></span></a>.</p>
 <a href="#" class="nds-link nds-link--standalone">View all chapters<i data-nds-icon="arrow-right" class="nds-icon--sm"></i></a>
 ```
 

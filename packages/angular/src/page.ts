@@ -252,10 +252,10 @@ export class NdsVideoEmbed {
   selector: 'div[ndsCodeBlock]',
   imports: [NdsIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { 'class': 'nds-code' },
-  template: `<div class="nds-code__head">
-      <span class="nds-code__label">{{ label() }}</span>
-      <button type="button" class="nds-code__copy" [class.is-copied]="copied()" (click)="copy()"><svg [ndsIcon]="copied() ? 'check' : 'copy'" [size]="'sm'"></svg>{{ copied() ? copiedLabel() : (copyLabel() ?? 'Copy ' + label()) }}</button>
+  host: { 'class': 'nds-codeblock' },
+  template: `<div class="nds-codeblock__head">
+      <span class="nds-codeblock__label">{{ label() }}</span>
+      <button type="button" class="nds-codeblock__copy" [class.is-copied]="copied()" (click)="copy()"><svg [ndsIcon]="copied() ? 'check' : 'copy'" [size]="'sm'"></svg>{{ copied() ? copiedLabel() : (copyLabel() ?? 'Copy ' + label()) }}</button>
     </div>
     <pre tabindex="0"><code>{{ code() }}</code></pre>
     <span class="nds-visually-hidden" role="status">{{ copied() ? copiedLabel() : '' }}</span>`,

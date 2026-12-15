@@ -1117,8 +1117,8 @@ body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-t
 .nds-video__play { box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 7px var(--nds-accent), var(--nds-shadow-3); }
 
 /* CodeBlock and Kbd: a sunken plate with an ink head rule; keycaps cut. */
-.nds-code { border-radius: var(--nds-kiri-md); box-shadow: var(--nds-ink-shadow); }
-.nds-code__head { border-bottom: var(--nds-border-control) solid var(--nds-panel-edge); background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-y; padding-left: calc(var(--nds-space-4) + 6px); }
+.nds-codeblock { border-radius: var(--nds-kiri-md); box-shadow: var(--nds-ink-shadow); }
+.nds-codeblock__head { border-bottom: var(--nds-border-control) solid var(--nds-panel-edge); background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-y; padding-left: calc(var(--nds-space-4) + 6px); }
 .nds-kbd { border-radius: var(--nds-kiri-xs); box-shadow: inset 0 -2px 0 var(--nds-border); }
 
 /* SiteFooter: the dawn strip on top, the coat under the base rule. */
