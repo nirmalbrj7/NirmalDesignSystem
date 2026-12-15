@@ -645,7 +645,7 @@
       "mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", Menlo, monospace",
       "kanji": "\"Dela Gothic One\", \"Hiragino Sans\", \"Yu Gothic\", sans-serif"
     },
-    "google": "family=Dela+Gothic+One&family=Work+Sans:ital,wght@0,400..800;1,400..600&family=Teko:wght@400..700&family=Mukta:wght@400;500;600;700&family=JetBrains+Mono:wght@400..700",
+    "google": "family=Dela+Gothic+One&family=Work+Sans:ital,wght@0,400..800;1,400..600&family=Teko:wght@400..700&family=Mukta:wght@400;500;600;700&family=JetBrains+Mono:wght@400..700&family=Yuji+Boku",
     "displayStretch": "100%",
     "groups": [
       {
@@ -1037,5 +1037,13 @@
     "motif": "a flame with a lemon heart",
     "panel": "a 3px sumi-ink border and a hard printed offset"
   },
-  "css": "/* Homura: poster type, ink borders on solid buttons, labels in capitals. */\n.nds-btn { text-transform: uppercase; letter-spacing: 0.06em; font-weight: 800; }\n.nds-btn--primary, .nds-btn--sun, .nds-btn--danger { border-color: var(--nds-border-strong); }\n.nds-badge, .nds-tabs__tab, .nds-segmented > label, .nds-segmented > button { text-transform: uppercase; letter-spacing: 0.05em; }\n.nds-hem { position: relative; }\n.nds-hem::after { content: \"\"; position: absolute; inset: auto 0 0 0; height: var(--nds-pattern-size, 24px); background-color: transparent; background-image: var(--nds-pattern-image); background-size: auto 100%; background-repeat: repeat-x; pointer-events: none; }"
+  "css": "/* Homura: poster type, ink borders on solid buttons, labels in capitals. */\n.nds-btn { text-transform: uppercase; letter-spacing: 0.06em; font-weight: 800; }\n.nds-btn--primary, .nds-btn--sun, .nds-btn--danger { border-color: var(--nds-border-strong); }\n.nds-badge, .nds-tabs__tab, .nds-segmented > label, .nds-segmented > button { text-transform: uppercase; letter-spacing: 0.05em; }\n.nds-hem { position: relative; }\n.nds-hem::after { content: \"\"; position: absolute; inset: auto 0 0 0; height: var(--nds-pattern-size, 24px); background-color: transparent; background-image: var(--nds-pattern-image); background-size: auto 100%; background-repeat: repeat-x; pointer-events: none; }",
+  "layer": "woodblock",
+  "chart": {
+    "marker": "diamond",
+    "bar": "blade",
+    "fill": "gradient",
+    "area": true,
+    "rowColors": true
+  }
 }
