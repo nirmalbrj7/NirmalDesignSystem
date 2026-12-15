@@ -1013,5 +1013,9 @@
     "illustration": "checker blocks, discs, the sun and ink lines",
     "motif": "a 2 by 2 checker with a red sun",
     "panel": "a 2px ink frame"
+  },
+  "chart": {
+    "marker": "diamond",
+    "bar": "blade"
   }
 }
