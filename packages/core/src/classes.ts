@@ -57,3 +57,9 @@ export const fieldControlClass = (o: { multiline?: boolean; select?: boolean } =
 
 /** Inline style values that the CSS reads as custom properties. */
 export const pct = (value: number, max = 100) => `${Math.max(0, Math.min(100, (value / (max || 1)) * 100))}%`;
+
+/* ---------- page parts ---------- */
+export const pageSectionClass = (stacked?: boolean) => cx('nds-page-section', stacked && 'nds-page-section--stacked');
+export const entryClass = (milestone?: boolean) => cx('nds-entry', milestone && 'nds-entry--milestone');
+export const dlClass = (grid?: boolean) => cx('nds-dl', grid && 'nds-dl--grid');
+export const galleryClass = (strip?: boolean) => cx('nds-gallery', strip && 'nds-gallery--strip');

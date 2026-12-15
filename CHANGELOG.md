@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 (page parts) and packages 0.6.0
+
+Fourteen components for content sites, found by rebuilding nirmalad.com.np on the system. Each has docs, a live preview, styles in all four themes and React, Vue and Angular versions with the same markup.
+
+- **Page**: SkipLink, PageHeader (overline, lede, actions and an aside that sits beside the title on wide screens), PageSection (heading in its own column), EntryList and Entry (dated items with milestones), SiteFooter.
+- **Content**: DescriptionList (rows or large-value tiles), StepList (numbered method steps), Figure (picture, caption, credit, optional zoom), Gallery (grid or scrolling strip), VideoEmbed (privacy-friendly, loads on play), CodeBlock (copy button with a spoken confirmation), Kbd.
+- **Overlays**: Lightbox (always dark, arrows, zoom, thumbnails, focus returns on close) and CommandPalette (combobox and listbox with grouped results and arrow-key selection).
+- **Woodblock layer**: checker hems, sun overlines, ink offset shadows and kiri corners for every new part, with bright-mode and forced-colors fallbacks.
+- **Checks**: 63 shared fixtures now render the same markup in all three frameworks. Contrast: all 228 pairs per theme still pass.
+
 ## Unreleased (React, Vue and Angular packages)
 
 - **Framework packages**: `packages/` adds `@nirmal/design-system-react`, `-vue` and `-angular` 0.5.0, each with all 65 components written natively, plus a shared `-core`. They load any of the four themes and work with server rendering.

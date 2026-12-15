@@ -21,7 +21,7 @@ const allThemes = fs.readdirSync(path.join(ROOT, 'src/themes')).filter((f) => f.
 const themeIds = argThemes.length ? argThemes : allThemes;
 
 /* ---------- components (shared by every theme) ---------- */
-const GROUP_ORDER = ['Brand', 'Actions', 'Inputs', 'Selection', 'Content', 'Navigation', 'Feedback', 'Overlays', 'Data', 'Spatial'];
+const GROUP_ORDER = ['Brand', 'Actions', 'Inputs', 'Selection', 'Content', 'Page', 'Navigation', 'Feedback', 'Overlays', 'Data', 'Spatial'];
 const componentFiles = fs.readdirSync(path.join(ROOT, 'src/components')).filter((f) => f.endsWith('.md')).sort();
 let components = [];
 for (const f of componentFiles) components.push(...parseComponents(read('src/components/' + f), f));
