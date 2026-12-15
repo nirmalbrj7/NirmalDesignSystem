@@ -1,0 +1,3 @@
+/*! Nirmal Ichimatsu 0.1.0: theme registration. Load before nds.js. */
+window.NDS = window.NDS || {};
+window.NDS.theme = {"id":"ichimatsu","name":"Ichimatsu","kanji":"市松","title":"Nirmal Ichimatsu","tagline":"A checkered field, one red sun. Calm green work surfaces with one red accent that marks the moment that matters.","logo":{"tileRx":12,"marks":"<path class=\"check\" d=\"M12 0H32V32H0V12A12 12 0 0 1 12 0Z\"/><path class=\"check\" d=\"M32 32H64V52A12 12 0 0 1 52 64H32Z\"/>","n":"<path class=\"ink\" d=\"M14 50V14h8.5L38 36.5V14h8.5v36H38L22.5 27.5V50z\"/>","sun":"<circle class=\"sun\" cx=\"54.5\" cy=\"10.5\" r=\"{sunR}\"/>"}};

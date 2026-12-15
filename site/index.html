@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nirmal Design System 0.1.0</title>
+<meta name="description" content="Nirmal Design System: four themes from Sanzo Wada's colour plates, four modes from dawn to direct sun, one component library.">
+<link rel="stylesheet" id="pg-theme" href="themes/ichimatsu.css">
+<link rel="stylesheet" href="nds.css">
+<script src="themes/ichimatsu.js" id="pg-theme-js"></script>
+<script>window.NDS.manual = true;</script>
+<script src="nds.js"></script>
+<style>
+  body { margin: 0; background: var(--nds-bg); color: var(--nds-text); }
+  .pg-bar { position: sticky; top: 0; z-index: var(--nds-z-sticky, 20); display: flex; align-items: center; gap: var(--nds-space-4); flex-wrap: wrap; padding: var(--nds-space-3) var(--nds-space-6); background: var(--nds-surface); border-bottom: var(--nds-border-panel) solid var(--nds-panel-edge); }
+  .pg-bar__title { display: flex; align-items: center; gap: var(--nds-space-3); margin-right: auto; }
+  .pg-bar__title small { color: var(--nds-text-muted); font-family: var(--font-mono); font-size: 12px; }
+  .pg-bar select { min-height: 40px; }
+  .pg-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); }
+  .pg-nav { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 72px); overflow: auto; padding: var(--nds-space-6) var(--nds-space-4) var(--nds-space-12) var(--nds-space-6); border-right: var(--nds-border-hairline) solid var(--nds-border-subtle); }
+  .pg-nav .nds-overline { margin: var(--nds-space-5) 0 var(--nds-space-1); color: var(--nds-text-muted); }
+  .pg-nav a { display: block; padding: 4px 8px; margin-left: -8px; border-radius: var(--nds-radius-sm); color: var(--nds-text); text-decoration: none; font-size: 14px; line-height: 22px; }
+  .pg-nav a:hover { background: var(--nds-primary-subtle); color: var(--nds-on-primary-subtle); }
+  .pg-main { padding: var(--nds-space-8) var(--nds-space-8) var(--nds-space-24); min-width: 0; }
+  .pg-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--nds-space-8); align-items: end; padding: var(--nds-space-10) var(--nds-space-8); background: var(--nds-surface); border: var(--nds-border-panel) solid var(--nds-panel-edge); border-radius: var(--nds-radius-xl); overflow: hidden; margin-bottom: var(--nds-space-10); }
+  .pg-hero h1 { margin: 0; }
+  .pg-hero p { margin: var(--nds-space-3) 0 0; color: var(--nds-text-muted); max-width: 52ch; }
+  .pg-hero__kanji { font-family: var(--font-kanji); font-size: 20px; color: var(--nds-accent); letter-spacing: 0.2em; }
+  .pg-hero__art { height: 200px; border-radius: var(--nds-radius-lg); position: relative; overflow: hidden; }
+  .pg-hero__art .nds-pattern { position: absolute; inset: 0; }
+  .pg-hero__sun { position: absolute; right: 28px; top: 28px; width: 96px; height: 96px; border-radius: 50%; background: var(--nds-accent); }
+  .pg-hero__slab { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: var(--nds-primary); }
+  .pg-section { margin: var(--nds-space-12) 0 var(--nds-space-6); scroll-margin-top: 96px; }
+  .pg-section > h2 { margin: 0 0 var(--nds-space-2); }
+  .pg-section > p { margin: 0 0 var(--nds-space-6); color: var(--nds-text-muted); max-width: 68ch; }
+  .pg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--nds-space-3); }
+  .pg-swatch { border: var(--nds-border-hairline) solid var(--nds-border-subtle); border-radius: var(--nds-radius-md); overflow: hidden; background: var(--nds-surface); }
+  .pg-swatch__chip { height: 64px; border-bottom: var(--nds-border-hairline) solid var(--nds-border-subtle); }
+  .pg-swatch__meta { padding: var(--nds-space-2) var(--nds-space-3); }
+  .pg-swatch__meta code { display: block; font-family: var(--font-mono); font-size: 12px; line-height: 18px; color: var(--nds-text); overflow-wrap: anywhere; }
+  .pg-swatch__meta span { font-family: var(--font-mono); font-size: 12px; color: var(--nds-text-muted); }
+  .pg-type > * { margin: 0 0 var(--nds-space-4); }
+  .pg-type .pg-type__meta { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--nds-text-muted); margin-bottom: 2px; }
+  .pg-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--nds-space-2); }
+  .pg-icons figure { margin: 0; display: grid; justify-items: center; gap: 6px; padding: var(--nds-space-3) var(--nds-space-1); border-radius: var(--nds-radius-md); border: var(--nds-border-hairline) solid var(--nds-border-subtle); background: var(--nds-surface); }
+  .pg-icons figcaption { font-family: var(--font-mono); font-size: 11px; line-height: 14px; color: var(--nds-text-muted); text-align: center; overflow-wrap: anywhere; }
+  .pg-art { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--nds-space-3); }
+  .pg-art--wide { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .pg-art figure { margin: 0; padding: var(--nds-space-3); border-radius: var(--nds-radius-md); background: var(--nds-surface); border: var(--nds-border-hairline) solid var(--nds-border-subtle); display: grid; gap: var(--nds-space-2); }
+  .pg-art figure > span svg { width: 100%; height: auto; display: block; }
+  .pg-art .pg-art__illicon svg { width: 64px; height: 64px; margin: 0 auto; }
+  .pg-art figcaption { font-family: var(--font-mono); font-size: 12px; color: var(--nds-text-muted); text-align: center; }
+  .pg-card { margin: 0 0 var(--nds-space-6); border: var(--nds-border-panel) solid var(--nds-panel-edge); border-radius: var(--nds-radius-lg); background: var(--nds-bg); scroll-margin-top: 96px; overflow: clip; }
+  .pg-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--nds-space-4); padding: var(--nds-space-3) var(--nds-space-5); background: var(--nds-surface); border-bottom: var(--nds-border-hairline) solid var(--nds-border-subtle); }
+  .pg-card-head h2 { margin: 0; }
+  .pg-card-head .nds-caption { color: var(--nds-text-muted); }
+  .pg-card .nds-preview { padding: var(--nds-space-6) var(--nds-space-5); }
+  .pg-foot { margin-top: var(--nds-space-16); padding-top: var(--nds-space-6); border-top: var(--nds-border-hairline) solid var(--nds-border-subtle); color: var(--nds-text-muted); }
+  @media (max-width: 900px) {
+    .pg-layout { grid-template-columns: 1fr; }
+    .pg-nav { display: none; }
+    .pg-main { padding: var(--nds-space-5) var(--nds-space-4) var(--nds-space-16); }
+    .pg-hero { grid-template-columns: 1fr; padding: var(--nds-space-6); }
+  }
+</style>
+</head>
+<body>
+<header class="pg-bar">
+  <div class="pg-bar__title">
+    <span data-nds-logo data-size="36" data-lockup aria-label="Nirmal"></span>
+    <small>Design System 0.1.0</small>
+  </div>
+  <div class="nds-field__control nds-field__control--select" style="width: 200px;">
+    <i data-nds-icon="palette"></i>
+    <select class="nds-field__select" id="pg-theme-select" aria-label="Theme"><option value="ichimatsu">Ichimatsu 市松</option></select>
+    <i data-nds-icon="chevron-down"></i>
+  </div>
+  <div class="nds-segmented" role="radiogroup" aria-label="Display mode" data-nds-mode-switch>
+    <button type="button" role="radio" aria-checked="false" data-mode="auto"><i data-nds-icon="contrast"></i>Auto</button>
+    <button type="button" role="radio" aria-checked="true" data-mode="day"><i data-nds-icon="sun"></i>Day</button>
+    <button type="button" role="radio" aria-checked="false" data-mode="evening"><i data-nds-icon="sunset"></i>Evening</button>
+    <button type="button" role="radio" aria-checked="false" data-mode="night"><i data-nds-icon="moon"></i>Night</button>
+    <button type="button" role="radio" aria-checked="false" data-mode="bright"><i data-nds-icon="eye"></i>Bright sun</button>
+  </div>
+  <label class="nds-switch" style="align-items: center;"><span class="nds-label">Haptics</span><input type="checkbox" role="switch" id="pg-haptics"></label>
+</header>
+
+<div class="pg-layout">
+  <nav class="pg-nav" aria-label="Contents">
+    <p class="nds-overline">Foundations</p>
+    <a href="#f-color">Colour</a><a href="#f-type">Typography</a><a href="#f-icons">Icons</a><a href="#f-illicons">Illicons</a><a href="#f-illustrations">Illustrations</a>
+    <p class="nds-overline">Brand</p><a href="#c-Logo">Logo</a><a href="#c-Pattern">Pattern</a><a href="#c-ModeSwitch">ModeSwitch</a><a href="#c-Icon">Icon</a><p class="nds-overline">Actions</p><a href="#c-Button">Button</a><a href="#c-IconButton">IconButton</a><a href="#c-Link">Link</a><p class="nds-overline">Inputs</p><a href="#c-TextField">TextField</a><a href="#c-TextArea">TextArea</a><a href="#c-Select">Select</a><a href="#c-Checkbox">Checkbox</a><a href="#c-Radio">Radio</a><a href="#c-Switch">Switch</a><a href="#c-Slider">Slider</a><a href="#c-SegmentedControl">SegmentedControl</a><a href="#c-Search">Search</a><a href="#c-DatePicker">DatePicker</a><a href="#c-FileUpload">FileUpload</a><p class="nds-overline">Selection</p><a href="#c-Chip">Chip</a><a href="#c-Badge">Badge</a><a href="#c-Avatar">Avatar</a><p class="nds-overline">Content</p><a href="#c-Card">Card</a><a href="#c-List">List</a><a href="#c-Table">Table</a><a href="#c-Accordion">Accordion</a><a href="#c-EmptyState">EmptyState</a><p class="nds-overline">Navigation</p><a href="#c-NavBar">NavBar</a><a href="#c-Sidebar">Sidebar</a><a href="#c-BottomNav">BottomNav</a><a href="#c-Tabs">Tabs</a><a href="#c-Breadcrumbs">Breadcrumbs</a><a href="#c-Pagination">Pagination</a><a href="#c-Stepper">Stepper</a><p class="nds-overline">Feedback</p><a href="#c-Banner">Banner</a><a href="#c-Toast">Toast</a><a href="#c-ProgressBar">ProgressBar</a><a href="#c-Spinner">Spinner</a><a href="#c-Skeleton">Skeleton</a><a href="#c-Tooltip">Tooltip</a><p class="nds-overline">Overlays</p><a href="#c-Dialog">Dialog</a><a href="#c-Sheet">Sheet</a><a href="#c-Menu">Menu</a><a href="#c-Popover">Popover</a><p class="nds-overline">Data</p><a href="#c-Chart">Chart</a><a href="#c-Stat">Stat</a><p class="nds-overline">Spatial</p><a href="#c-SpatialWindow">SpatialWindow</a><a href="#c-Ornament">Ornament</a><a href="#c-AnchorLabel">AnchorLabel</a><a href="#c-Reticle">Reticle</a><a href="#c-Waypoint">Waypoint</a>
+  </nav>
+
+  <main class="pg-main" id="main">
+    <section class="pg-hero" aria-labelledby="pg-name">
+      <div>
+        <div class="pg-hero__kanji" id="pg-kanji"></div>
+        <h1 class="nds-display" id="pg-name">Nirmal</h1>
+        <p class="nds-body-lg" id="pg-tagline"></p>
+        <div class="nds-row" style="margin-top: var(--nds-space-6); --nds-gap: 12px; flex-wrap: wrap;">
+          <a class="nds-btn nds-btn--primary" href="#c-Button"><i data-nds-icon="grid"></i>Components</a>
+          <a class="nds-btn nds-btn--secondary" href="#f-color"><i data-nds-icon="palette"></i>Foundations</a>
+        </div>
+      </div>
+      <div class="pg-hero__art" aria-hidden="true"><div class="nds-pattern"></div><div class="pg-hero__sun"></div><div class="pg-hero__slab"></div></div>
+    </section>
+
+    <section class="pg-section" id="f-color">
+      <h2 class="nds-h2">Colour</h2>
+      <p>Live semantic tokens. Change the mode above: every value below is read from the page, so it shows exactly what a product gets.</p>
+      <div class="pg-swatches" id="pg-swatches"></div>
+      <h3 class="nds-h4" style="margin: var(--nds-space-8) 0 var(--nds-space-3);">Charts</h3>
+      <div class="pg-swatches" id="pg-chart-swatches"></div>
+    </section>
+
+    <section class="pg-section" id="f-type">
+      <h2 class="nds-h2">Typography</h2>
+      <p>Display, interface, mono, Devanagari and kanji faces, set from the type tokens.</p>
+      <div class="pg-type">
+        <div><span class="pg-type__meta">nds-display-xl</span><div class="nds-display-xl">Walk the story</div></div>
+        <div><span class="pg-type__meta">nds-h1</span><div class="nds-h1">Stories placed in the world</div></div>
+        <div><span class="pg-type__meta">nds-h2</span><div class="nds-h2">Anchors, paths and people</div></div>
+        <div><span class="pg-type__meta">nds-h3</span><div class="nds-h3">Research notes from the field</div></div>
+        <div><span class="pg-type__meta">nds-h4</span><div class="nds-h4">Session 14 · Patan Durbar Square</div></div>
+        <div><span class="pg-type__meta">nds-body-lg</span><p class="nds-body-lg" style="max-width: 68ch; margin: 0;">A locative story unfolds as you walk. Each anchor holds a scene, and the path between them is part of the telling.</p></div>
+        <div><span class="pg-type__meta">nds-body</span><p class="nds-body" style="max-width: 68ch; margin: 0;">Place an anchor where the story begins. People nearby will see a marker in the camera view and on the map.</p></div>
+        <div><span class="pg-type__meta">nds-deva-body</span><p class="nds-deva-body" lang="ne" style="margin: 0;">कथा हिँड्दै खुल्छ। हरेक एंकरमा एउटा दृश्य छ।</p></div>
+        <div><span class="pg-type__meta">nds-label · nds-caption · nds-code</span><div class="nds-row" style="--nds-gap: 24px; flex-wrap: wrap;"><span class="nds-label">Start walk</span><span class="nds-caption">UPDATED 2 MIN AGO</span><code class="nds-code">--nds-primary</code></div></div>
+      </div>
+    </section>
+
+    <section class="pg-section" id="f-icons">
+      <h2 class="nds-h2">Icons</h2>
+      <p>Line icons on a 24px grid, drawn in the current text colour.</p>
+      <div class="pg-icons" id="pg-icons"></div>
+    </section>
+
+    <section class="pg-section" id="f-illicons">
+      <h2 class="nds-h2">Illicons</h2>
+      <p>Two-tone feature icons on a 64px grid, painted with live tokens.</p>
+      <div class="pg-art" id="pg-illicons"></div>
+    </section>
+
+    <section class="pg-section" id="f-illustrations">
+      <h2 class="nds-h2">Illustrations</h2>
+      <p>Spot illustrations for empty, offline, success and onboarding moments.</p>
+      <div class="pg-art pg-art--wide" id="pg-illustrations"></div>
+    </section>
+
+    <section class="pg-section" id="components">
+      <h2 class="nds-h2">Components</h2>
+      <p>Every component, live. Keyboard, screen reader and touch behaviour come from the behaviour layer.</p>
+    </section>
+<section class="pg-card" id="c-Logo"><header class="pg-card-head"><h2 class="nds-label-lg">Logo</h2><span class="nds-caption">Brand</span></header><div class="nds-preview" data-preview="Logo">
+<div class="nds-row" style="--nds-gap: 32px; align-items: center;">
+  <span data-nds-logo data-size="64" aria-label="Nirmal"></span>
+  <span data-nds-logo data-size="40" data-lockup aria-label="Nirmal"></span>
+  <span data-nds-logo data-size="24" aria-label="Nirmal"></span>
+  <span data-nds-logo data-size="16" aria-label="Nirmal"></span>
+</div>
+<p class="nds-body-sm nds-text-muted">The tile flips light in Night and Evening. Switch modes to see it.</p>
+</div></section>
+<section class="pg-card" id="c-Pattern"><header class="pg-card-head"><h2 class="nds-label-lg">Pattern</h2><span class="nds-caption">Brand</span></header><div class="nds-preview" data-preview="Pattern">
+<div class="nds-pattern" style="height: 40px; border-radius: var(--nds-radius-sm);"></div>
+<div class="nds-row" style="--nds-gap: 16px;">
+  <div class="nds-pattern" style="--nds-pattern-size: 14px; height: 14px; width: 220px;"></div>
+  <div class="nds-pattern" style="--nds-pattern-size: 80px; height: 80px; width: 160px; border-radius: var(--nds-radius-lg);"></div>
+</div>
+</div></section>
+<section class="pg-card" id="c-ModeSwitch"><header class="pg-card-head"><h2 class="nds-label-lg">ModeSwitch</h2><span class="nds-caption">Brand</span></header><div class="nds-preview" data-preview="ModeSwitch">
+<div class="nds-segmented" role="radiogroup" aria-label="Display mode" data-nds-mode-switch>
+  <button type="button" role="radio" aria-checked="false" data-mode="auto"><i data-nds-icon="contrast"></i>Auto</button>
+  <button type="button" role="radio" aria-checked="true" data-mode="day"><i data-nds-icon="sun"></i>Day</button>
+  <button type="button" role="radio" aria-checked="false" data-mode="evening"><i data-nds-icon="sunset"></i>Evening</button>
+  <button type="button" role="radio" aria-checked="false" data-mode="night"><i data-nds-icon="moon"></i>Night</button>
+  <button type="button" role="radio" aria-checked="false" data-mode="bright"><i data-nds-icon="eye"></i>Bright sun</button>
+</div>
+</div></section>
+<section class="pg-card" id="c-Icon"><header class="pg-card-head"><h2 class="nds-label-lg">Icon</h2><span class="nds-caption">Brand</span></header><div class="nds-preview" data-preview="Icon">
+<div class="nds-row" style="--nds-gap: 18px; font-size: 0;">
+  <i data-nds-icon="anchor" class="nds-icon--lg"></i><i data-nds-icon="headset" class="nds-icon--lg"></i><i data-nds-icon="hand" class="nds-icon--lg"></i><i data-nds-icon="gaze" class="nds-icon--lg"></i><i data-nds-icon="cube" class="nds-icon--lg"></i><i data-nds-icon="scan" class="nds-icon--lg"></i><i data-nds-icon="map-pin" class="nds-icon--lg"></i><i data-nds-icon="route" class="nds-icon--lg"></i><i data-nds-icon="walk" class="nds-icon--lg"></i><i data-nds-icon="story" class="nds-icon--lg"></i>
+</div>
+<div class="nds-row" style="--nds-gap: 18px; font-size: 0;">
+  <i data-nds-icon="search" class="nds-icon--lg"></i><i data-nds-icon="settings" class="nds-icon--lg"></i><i data-nds-icon="bell" class="nds-icon--lg"></i><i data-nds-icon="user" class="nds-icon--lg"></i><i data-nds-icon="calendar" class="nds-icon--lg"></i><i data-nds-icon="chart-line" class="nds-icon--lg"></i><i data-nds-icon="sun" class="nds-icon--lg"></i><i data-nds-icon="moon" class="nds-icon--lg"></i><i data-nds-icon="language" class="nds-icon--lg"></i><i data-nds-icon="checker" class="nds-icon--lg"></i>
+</div>
+<div class="nds-row" style="--nds-gap: 16px; color: var(--nds-text-muted);">
+  <i data-nds-icon="info" class="nds-icon--sm"></i><i data-nds-icon="info"></i><i data-nds-icon="info" class="nds-icon--lg"></i><i data-nds-icon="info" class="nds-icon--xl"></i>
+  <span class="nds-caption">16 · 20 · 24 · 32</span>
+</div>
+</div></section>
+<section class="pg-card" id="c-Button"><header class="pg-card-head"><h2 class="nds-label-lg">Button</h2><span class="nds-caption">Actions</span></header><div class="nds-preview" data-preview="Button">
+<div class="nds-row">
+  <button class="nds-btn nds-btn--primary" data-nds-haptic="tap"><i data-nds-icon="plus"></i>New story</button>
+  <button class="nds-btn nds-btn--secondary">Preview</button>
+  <button class="nds-btn nds-btn--ghost">Cancel</button>
+  <button class="nds-btn nds-btn--danger"><i data-nds-icon="trash"></i>Delete</button>
+</div>
+<div class="nds-row">
+  <button class="nds-btn nds-btn--sun nds-btn--lg" data-nds-haptic="confirm">Start walk<i data-nds-icon="arrow-right"></i></button>
+  <button class="nds-btn nds-btn--primary nds-btn--lg" aria-busy="true">Saving</button>
+  <button class="nds-btn nds-btn--primary" disabled>Publish</button>
+</div>
+<div class="nds-row">
+  <button class="nds-btn nds-btn--primary nds-btn--sm">Small</button>
+  <button class="nds-btn nds-btn--primary">Medium</button>
+  <button class="nds-btn nds-btn--primary nds-btn--lg">Large</button>
+  <button class="nds-btn nds-btn--primary nds-btn--xl">Field</button>
+</div>
+</div></section>
+<section class="pg-card" id="c-IconButton"><header class="pg-card-head"><h2 class="nds-label-lg">IconButton</h2><span class="nds-caption">Actions</span></header><div class="nds-preview" data-preview="IconButton">
+<div class="nds-row">
+  <button class="nds-icon-btn" aria-label="Back"><i data-nds-icon="arrow-left"></i></button>
+  <button class="nds-icon-btn" aria-label="Search"><i data-nds-icon="search"></i></button>
+  <button class="nds-icon-btn" aria-label="Bookmark" aria-pressed="true" data-nds-toggle><i data-nds-icon="bookmark"></i></button>
+  <button class="nds-icon-btn nds-icon-btn--outline" aria-label="Recenter"><i data-nds-icon="recenter"></i></button>
+  <button class="nds-icon-btn nds-icon-btn--filled nds-icon-btn--lg" aria-label="Add anchor" data-nds-haptic="confirm"><i data-nds-icon="plus"></i></button>
+  <button class="nds-icon-btn nds-icon-btn--sm" aria-label="More options"><i data-nds-icon="more-horizontal"></i></button>
+  <button class="nds-icon-btn" aria-label="Close" disabled><i data-nds-icon="close"></i></button>
+</div>
+</div></section>
+<section class="pg-card" id="c-Link"><header class="pg-card-head"><h2 class="nds-label-lg">Link</h2><span class="nds-caption">Actions</span></header><div class="nds-preview" data-preview="Link">
+<p class="nds-body nds-measure">Anchors were placed using the <a href="#" class="nds-link">courtyard survey method</a> described in the <a href="#" class="nds-link" target="_blank" rel="noopener">field <span class="nds-nowrap">report<i data-nds-icon="external" class="nds-icon--sm"></i></span></a>.</p>
+<a href="#" class="nds-link nds-link--standalone">View all chapters<i data-nds-icon="arrow-right" class="nds-icon--sm"></i></a>
+</div></section>
+<section class="pg-card" id="c-TextField"><header class="pg-card-head"><h2 class="nds-label-lg">TextField</h2><span class="nds-caption">Inputs</span></header><div class="nds-preview" data-preview="TextField">
+<div class="nds-grid" style="--nds-grid-columns-sm: 2; --nds-grid-columns-md: 2; --nds-grid-columns-lg: 2;">
+  <div class="nds-field">
+    <label class="nds-field__label" for="tf1">Story title</label>
+    <div class="nds-field__control"><input class="nds-field__input" id="tf1" value="The courtyard well" aria-describedby="tf1-h"></div>
+    <p class="nds-field__help" id="tf1-h">Shown on the map pin and in the chapter list.</p>
+  </div>
+  <div class="nds-field">
+    <label class="nds-field__label" for="tf2">Trigger radius</label>
+    <div class="nds-field__control"><i data-nds-icon="locate"></i><input class="nds-field__input" id="tf2" inputmode="decimal" value="20"><span class="nds-field__affix">m</span></div>
+    <p class="nds-field__help">Between 5 and 200 metres.</p>
+  </div>
+  <div class="nds-field">
+    <label class="nds-field__label" for="tf3">Email</label>
+    <div class="nds-field__control"><input class="nds-field__input" id="tf3" value="nirmal@" aria-invalid="true" aria-describedby="tf3-e"></div>
+    <p class="nds-field__error" id="tf3-e"><i data-nds-icon="error" class="nds-icon--sm"></i>Enter an email address like name@example.com</p>
+  </div>
+  <div class="nds-field">
+    <label class="nds-field__label" for="tf4">Project ID <span class="nds-field__optional">(read only)</span></label>
+    <div class="nds-field__control"><input class="nds-field__input" id="tf4" value="NDS-0313" disabled></div>
+  </div>
+</div>
+</div></section>
+<section class="pg-card" id="c-TextArea"><header class="pg-card-head"><h2 class="nds-label-lg">TextArea</h2><span class="nds-caption">Inputs</span></header><div class="nds-preview" data-preview="TextArea">
+<div class="nds-field" style="max-width: 520px;">
+  <label class="nds-field__label" for="ta1">Narration for this beat</label>
+  <div class="nds-field__control nds-field__control--multiline"><textarea class="nds-field__textarea" id="ta1" rows="4" maxlength="280" data-nds-count aria-describedby="ta1-c">The well was dug in 1846. Stand at its edge and listen: the voices you hear were recorded here.</textarea></div>
+  <p class="nds-field__help nds-spread"><span>Read aloud in about 20 seconds.</span><span id="ta1-c" class="nds-tabular" data-nds-counter>0 / 280</span></p>
+</div>
+</div></section>
+<section class="pg-card" id="c-Select"><header class="pg-card-head"><h2 class="nds-label-lg">Select</h2><span class="nds-caption">Inputs</span></header><div class="nds-preview" data-preview="Select">
+<div class="nds-row" style="align-items: flex-start; --nds-gap: 24px;">
+  <div class="nds-field" style="width: 260px;">
+    <label class="nds-field__label" for="se1">Language</label>
+    <div class="nds-field__control nds-field__control--select"><select class="nds-field__select" id="se1"><option>English</option><option selected>नेपाली (Nepali)</option><option>日本語 (Japanese)</option></select><i data-nds-icon="chevron-down"></i></div>
+  </div>
+  <div class="nds-field" style="width: 260px;">
+    <label class="nds-field__label" for="se2">Anchor type</label>
+    <div class="nds-field__control nds-field__control--select"><i data-nds-icon="anchor"></i><select class="nds-field__select" id="se2"><option>Geospatial</option><option>Image target</option><option>Plane</option></select><i data-nds-icon="chevron-down"></i></div>
+  </div>
+</div>
+</div></section>
+<section class="pg-card" id="c-Checkbox"><header class="pg-card-head"><h2 class="nds-label-lg">Checkbox</h2><span class="nds-caption">Inputs</span></header><div class="nds-preview" data-preview="Checkbox">
+<fieldset class="nds-fieldset">
+  <legend class="nds-field__label">Show on the map</legend>
+  <label class="nds-check"><input type="checkbox" checked> Story pins</label>
+  <label class="nds-check"><input type="checkbox" checked> Walking route</label>
+  <label class="nds-check"><input type="checkbox"> Other people's anchors</label>
+  <label class="nds-check"><input type="checkbox" data-indeterminate> All layers</label>
+  <label class="nds-check"><input type="checkbox" disabled> Satellite imagery (offline)</label>
+</fieldset>
+</div></section>
+<section class="pg-card" id="c-Radio"><header class="pg-card-head"><h2 class="nds-label-lg">Radio</h2><span class="nds-caption">Inputs</span></header><div class="nds-preview" data-preview="Radio">
+<fieldset class="nds-fieldset">
+  <legend class="nds-field__label">Narration voice</legend>
+  <label class="nds-radio"><input type="radio" name="voice" checked> Recorded by the community</label>
+  <label class="nds-radio"><input type="radio" name="voice"> Text on screen only</label>
+  <label class="nds-radio"><input type="radio" name="voice"> Both</label>
+</fieldset>
+</div></section>
+<section class="pg-card" id="c-Switch"><header class="pg-card-head"><h2 class="nds-label-lg">Switch</h2><span class="nds-caption">Inputs</span></header><div class="nds-preview" data-preview="Switch">
+<div class="nds-stack" style="max-width: 440px;">
+  <label class="nds-switch"><span class="nds-switch__text"><span>Follow time of day</span><span class="nds-switch__desc">Switch to Evening at sunset and Night after nine.</span></span><input type="checkbox" role="switch" checked data-nds-haptic="select"></label>
+  <label class="nds-switch"><span class="nds-switch__text"><span>Haptic feedback</span></span><input type="checkbox" role="switch" checked data-nds-haptic="select"></label>
+  <label class="nds-switch"><span class="nds-switch__text"><span>Share location with the team</span></span><input type="checkbox" role="switch" data-nds-haptic="select"></label>
+  <label class="nds-switch"><span class="nds-switch__text"><span>Offline maps (needs storage)</span></span><input type="checkbox" role="switch" disabled></label>
+</div>
+</div></section>
+<section class="pg-card" id="c-Slider"><header class="pg-card-head"><h2 class="nds-label-lg">Slider</h2><span class="nds-caption">Inputs</span></header><div class="nds-preview" data-preview="Slider">
+<div class="nds-stack" style="max-width: 420px;">
+  <div class="nds-field">
+    <div class="nds-spread"><label class="nds-field__label" for="sl1">Trigger radius</label><output for="sl1" class="nds-label nds-tabular" data-unit=" m">20 m</output></div>
+    <input type="range" class="nds-slider" id="sl1" min="5" max="100" step="5" value="20" data-nds-slider>
+  </div>
+  <div class="nds-field">
+    <div class="nds-spread"><label class="nds-field__label" for="sl2">Overlay opacity</label><output for="sl2" class="nds-label nds-tabular" data-unit="%">70%</output></div>
+    <input type="range" class="nds-slider" id="sl2" min="0" max="100" value="70" data-nds-slider>
+  </div>
+</div>
+</div></section>
+<section class="pg-card" id="c-SegmentedControl"><header class="pg-card-head"><h2 class="nds-label-lg">SegmentedControl</h2><span class="nds-caption">Inputs</span></header><div class="nds-preview" data-preview="SegmentedControl">
+<div class="nds-segmented" role="radiogroup" aria-label="View">
+  <label><input type="radio" name="view" checked><i data-nds-icon="map"></i>Map</label>
+  <label><input type="radio" name="view"><i data-nds-icon="table"></i>List</label>
+  <label><input type="radio" name="view"><i data-nds-icon="scan"></i>AR</label>
+</div>
+<div class="nds-segmented nds-segmented--sm" role="radiogroup" aria-label="Units">
+  <label><input type="radio" name="units" checked>Metres</label>
+  <label><input type="radio" name="units">Feet</label>
+</div>
+</div></section>
+<section class="pg-card" id="c-Search"><header class="pg-card-head"><h2 class="nds-label-lg">Search</h2><span class="nds-caption">Inputs</span></header><div class="nds-preview" data-preview="Search">
+<div class="nds-search" data-nds-search style="max-width: 480px;">
+  <label for="sr1" class="nds-visually-hidden">Search stories and places</label>
+  <i data-nds-icon="search"></i>
+  <input id="sr1" type="search" placeholder="Search stories and places" value="Patan courtyard">
+  <button type="button" class="nds-search__clear" aria-label="Clear search"><i data-nds-icon="close" class="nds-icon--sm"></i></button>
+  <kbd class="nds-kbd">/</kbd>
+</div>
+</div></section>
+<section class="pg-card" id="c-DatePicker"><header class="pg-card-head"><h2 class="nds-label-lg">DatePicker</h2><span class="nds-caption">Inputs</span></header><div class="nds-preview" data-preview="DatePicker">
+<div class="nds-stack" style="max-width: 320px;">
+  <div class="nds-field">
+    <label class="nds-field__label" for="dp1">Walk date</label>
+    <div class="nds-field__control"><i data-nds-icon="calendar"></i><input class="nds-field__input" id="dp1" value="15 Dec 2026" data-nds-date-input></div>
+  </div>
+  <div class="nds-calendar" data-nds-calendar data-value="2026-12-15" data-for="dp1" aria-label="Choose walk date"></div>
+</div>
+</div></section>
+<section class="pg-card" id="c-FileUpload"><header class="pg-card-head"><h2 class="nds-label-lg">FileUpload</h2><span class="nds-caption">Inputs</span></header><div class="nds-preview" data-preview="FileUpload">
+<div class="nds-stack" style="max-width: 520px;">
+  <label class="nds-dropzone" data-nds-dropzone>
+    <input type="file" multiple accept="image/*,audio/*,.glb,.usdz">
+    <span data-nds-illicon="upload" class="nds-dropzone__art"></span>
+    <span class="nds-label-lg">Drop photos, audio or 3D models</span>
+    <span class="nds-body-sm nds-text-muted">or <u>browse your files</u>. JPG, PNG, MP3, GLB, USDZ up to 50 MB each.</span>
+  </label>
+  <ul class="nds-filelist">
+    <li><i data-nds-icon="image"></i><span class="nds-filelist__name">courtyard-dawn.jpg</span><span class="nds-caption nds-text-muted">2.4 MB</span><i data-nds-icon="success" style="color: var(--nds-success-text)"></i></li>
+    <li><i data-nds-icon="cube"></i><span class="nds-filelist__name">stone-well.glb<span class="nds-progress nds-progress--inline" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Uploading stone-well.glb" style="--nds-value: 64%"></span></span><span class="nds-caption nds-text-muted">64%</span></li>
+    <li class="is-error"><i data-nds-icon="file"></i><span class="nds-filelist__name">narration.wav<span class="nds-field__error">Too large: 82 MB. Export as MP3.</span></span><button class="nds-btn nds-btn--ghost nds-btn--sm">Retry</button></li>
+  </ul>
+</div>
+</div></section>
+<section class="pg-card" id="c-Chip"><header class="pg-card-head"><h2 class="nds-label-lg">Chip</h2><span class="nds-caption">Selection</span></header><div class="nds-preview" data-preview="Chip">
+<div class="nds-row" role="group" aria-label="Filter stories">
+  <button class="nds-chip" aria-pressed="true" data-nds-toggle data-nds-haptic="select"><i data-nds-icon="check" class="nds-icon--sm"></i>Near me</button>
+  <button class="nds-chip" aria-pressed="false" data-nds-toggle data-nds-haptic="select">History</button>
+  <button class="nds-chip" aria-pressed="false" data-nds-toggle data-nds-haptic="select">Architecture</button>
+  <button class="nds-chip" aria-pressed="false" data-nds-toggle data-nds-haptic="select">Under 15 min</button>
+</div>
+<div class="nds-row">
+  <span class="nds-chip nds-chip--input">Patan<button aria-label="Remove Patan"><i data-nds-icon="close" class="nds-icon--sm"></i></button></span>
+  <span class="nds-chip nds-chip--input">Bhaktapur<button aria-label="Remove Bhaktapur"><i data-nds-icon="close" class="nds-icon--sm"></i></button></span>
+  <button class="nds-chip nds-chip--assist"><i data-nds-icon="route" class="nds-icon--sm"></i>Plan route</button>
+</div>
+</div></section>
+<section class="pg-card" id="c-Badge"><header class="pg-card-head"><h2 class="nds-label-lg">Badge</h2><span class="nds-caption">Selection</span></header><div class="nds-preview" data-preview="Badge">
+<div class="nds-row">
+  <span class="nds-badge">Draft</span>
+  <span class="nds-badge nds-badge--primary">Published</span>
+  <span class="nds-badge nds-badge--success"><i data-nds-icon="success" class="nds-icon--xs"></i>Anchored</span>
+  <span class="nds-badge nds-badge--warning"><i data-nds-icon="warning" class="nds-icon--xs"></i>Weak GPS</span>
+  <span class="nds-badge nds-badge--danger"><i data-nds-icon="error" class="nds-icon--xs"></i>Failed</span>
+  <span class="nds-badge nds-badge--info">Beta</span>
+</div>
+<div class="nds-row">
+  <span class="nds-badge nds-badge--sun nds-badge--solid">Live</span>
+  <span class="nds-badge nds-badge--primary nds-badge--solid">12 stories</span>
+  <span class="nds-badge-anchor"><button class="nds-icon-btn" aria-label="Notifications, 3 unread"><i data-nds-icon="bell"></i></button><span class="nds-badge nds-badge--sun nds-badge--solid nds-badge--count">3</span></span>
+  <span class="nds-badge-anchor"><button class="nds-icon-btn" aria-label="Messages, unread"><i data-nds-icon="chat"></i></button><span class="nds-badge--dot"></span></span>
+</div>
+</div></section>
+<section class="pg-card" id="c-Avatar"><header class="pg-card-head"><h2 class="nds-label-lg">Avatar</h2><span class="nds-caption">Selection</span></header><div class="nds-preview" data-preview="Avatar">
+<div class="nds-row" style="--nds-gap: 16px;">
+  <span class="nds-avatar nds-avatar--xl" aria-label="Nirmal Adhikari">NA</span>
+  <span class="nds-avatar nds-avatar--lg nds-avatar--alt" aria-label="Sita Rai">SR<span class="nds-avatar__status" aria-label="Online"></span></span>
+  <span class="nds-avatar" aria-label="Kenji Mori">KM</span>
+  <span class="nds-avatar nds-avatar--sm nds-avatar--alt" aria-label="Field team">FT</span>
+  <span class="nds-avatar nds-avatar--xs" aria-label="Ana Lima">AL</span>
+  <span class="nds-avatar-group" aria-label="5 collaborators">
+    <span class="nds-avatar nds-avatar--sm">NA</span><span class="nds-avatar nds-avatar--sm nds-avatar--alt">SR</span><span class="nds-avatar nds-avatar--sm">KM</span><span class="nds-avatar nds-avatar--sm nds-avatar--more">+2</span>
+  </span>
+</div>
+</div></section>
+<section class="pg-card" id="c-Card"><header class="pg-card-head"><h2 class="nds-label-lg">Card</h2><span class="nds-caption">Content</span></header><div class="nds-preview" data-preview="Card">
+<div class="nds-grid" style="--nds-grid-columns-sm: 3; --nds-grid-columns-md: 3; --nds-grid-columns-lg: 3; align-items: start;">
+  <article class="nds-card nds-card--interactive">
+    <div class="nds-card__media nds-pattern" style="--nds-pattern-size: 28px; height: 96px;"></div>
+    <div class="nds-card__body">
+      <p class="nds-overline nds-text-muted">Chapter 03</p>
+      <h3 class="nds-h4"><a href="#" class="nds-card__link">The courtyard well</a></h3>
+      <p class="nds-body-sm nds-text-muted">Stand at the well to hear the people who built it.</p>
+    </div>
+    <div class="nds-card__footer"><span class="nds-caption nds-text-muted">12 min · 400 m</span><span class="nds-badge nds-badge--success">Anchored</span></div>
+  </article>
+  <article class="nds-card nds-card--featured">
+    <div class="nds-card__body">
+      <p class="nds-overline" style="color: var(--nds-accent-hover)">Featured walk</p>
+      <h3 class="nds-h3">Patan at dusk</h3>
+      <p class="nds-body-sm nds-text-muted">Six story points, best after 5 pm.</p>
+    </div>
+    <div class="nds-card__footer"><button class="nds-btn nds-btn--sun nds-btn--sm">Start walk</button><button class="nds-btn nds-btn--ghost nds-btn--sm">Save</button></div>
+  </article>
+  <article class="nds-card">
+    <div class="nds-card__body">
+      <div class="nds-spread"><p class="nds-label nds-text-muted">Anchors placed</p><i data-nds-icon="anchor" class="nds-text-muted"></i></div>
+      <p class="nds-display nds-tabular" style="font-size: 44px; line-height: 48px;">128</p>
+      <p class="nds-body-sm" style="color: var(--nds-success-text)">+18 this week</p>
+    </div>
+  </article>
+</div>
+</div></section>
+<section class="pg-card" id="c-List"><header class="pg-card-head"><h2 class="nds-label-lg">List</h2><span class="nds-caption">Content</span></header><div class="nds-preview" data-preview="List">
+<ul class="nds-list" style="max-width: 560px;">
+  <li class="nds-list__item"><a href="#" class="nds-list__action" aria-current="true"><span class="nds-list__lead nds-list__lead--num">1</span><span class="nds-list__text"><span class="nds-list__title">Dhunge dhara: the stone spout</span><span class="nds-list__sub">Water, ritual, 6th century</span></span><span class="nds-caption nds-text-muted">2 min</span><i data-nds-icon="chevron-right"></i></a></li>
+  <li class="nds-list__item"><a href="#" class="nds-list__action"><span class="nds-list__lead nds-list__lead--num">2</span><span class="nds-list__text"><span class="nds-list__title">The courtyard well</span><span class="nds-list__sub">Recorded with 14 residents</span></span><span class="nds-caption nds-text-muted">4 min</span><i data-nds-icon="chevron-right"></i></a></li>
+  <li class="nds-list__item"><a href="#" class="nds-list__action"><span class="nds-list__lead nds-list__lead--num">3</span><span class="nds-list__text"><span class="nds-list__title">Carvers' lane</span><span class="nds-list__sub">Locked: walk closer to open</span></span><i data-nds-icon="lock" class="nds-text-muted"></i></a></li>
+  <li class="nds-list__item"><span class="nds-avatar nds-avatar--sm">SR</span><span class="nds-list__text"><span class="nds-list__title">Sita Rai</span><span class="nds-list__sub">Editor</span></span><label class="nds-switch"><span class="nds-visually-hidden">Can publish</span><input type="checkbox" role="switch" checked></label></li>
+</ul>
+</div></section>
+<section class="pg-card" id="c-Table"><header class="pg-card-head"><h2 class="nds-label-lg">Table</h2><span class="nds-caption">Content</span></header><div class="nds-preview" data-preview="Table">
+<div class="nds-table-wrap">
+  <table class="nds-table">
+    <caption>Anchor accuracy by site, December field week</caption>
+    <thead><tr><th scope="col" aria-sort="ascending"><button class="nds-table__sort">Site<i data-nds-icon="chevron-up" class="nds-icon--sm"></i></button></th><th scope="col">Method</th><th scope="col" class="is-num">Anchors</th><th scope="col" class="is-num">Median error</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Patan Durbar Square</th><td>Geospatial</td><td class="is-num">42</td><td class="is-num">0.8 m</td><td><span class="nds-badge nds-badge--success">Stable</span></td></tr>
+      <tr aria-selected="true"><th scope="row">Bhaktapur, Taumadhi</th><td>Image target</td><td class="is-num">31</td><td class="is-num">0.3 m</td><td><span class="nds-badge nds-badge--success">Stable</span></td></tr>
+      <tr><th scope="row">Kirtipur hill</th><td>Geospatial</td><td class="is-num">18</td><td class="is-num">2.6 m</td><td><span class="nds-badge nds-badge--warning">Drifting</span></td></tr>
+      <tr><th scope="row">Halifax waterfront</th><td>Plane</td><td class="is-num">37</td><td class="is-num">0.5 m</td><td><span class="nds-badge">Testing</span></td></tr>
+    </tbody>
+  </table>
+</div>
+</div></section>
+<section class="pg-card" id="c-Accordion"><header class="pg-card-head"><h2 class="nds-label-lg">Accordion</h2><span class="nds-caption">Content</span></header><div class="nds-preview" data-preview="Accordion">
+<div class="nds-accordion" style="max-width: 600px;">
+  <details class="nds-accordion__item" open>
+    <summary>What does the app record while I walk?<i data-nds-icon="chevron-down"></i></summary>
+    <div class="nds-accordion__panel"><p>Only your position near story points, to open chapters. Positions are kept on your phone and deleted after the walk unless you choose to share them with the research team.</p></div>
+  </details>
+  <details class="nds-accordion__item">
+    <summary>Can I use it without a headset?<i data-nds-icon="chevron-down"></i></summary>
+    <div class="nds-accordion__panel"><p>Yes. Every story works on a phone. A headset adds windows that stay in place around you.</p></div>
+  </details>
+  <details class="nds-accordion__item">
+    <summary>Is it available in Nepali?<i data-nds-icon="chevron-down"></i></summary>
+    <div class="nds-accordion__panel"><p lang="ne">हो। सबै कथाहरू नेपाली र अंग्रेजी दुवैमा उपलब्ध छन्।</p></div>
+  </details>
+</div>
+</div></section>
+<section class="pg-card" id="c-EmptyState"><header class="pg-card-head"><h2 class="nds-label-lg">EmptyState</h2><span class="nds-caption">Content</span></header><div class="nds-preview" data-preview="EmptyState">
+<div class="nds-empty">
+  <span class="nds-empty__art" data-nds-illustration="empty-stories"></span>
+  <h3 class="nds-h3">No stories near you yet</h3>
+  <p class="nds-body nds-text-muted">Widen the search radius, or be the first to start a story at this spot.</p>
+  <div class="nds-row" style="justify-content: center;"><button class="nds-btn nds-btn--primary"><i data-nds-icon="plus"></i>Start a story here</button><button class="nds-btn nds-btn--ghost">Widen to 2 km</button></div>
+</div>
+</div></section>
+<section class="pg-card" id="c-NavBar"><header class="pg-card-head"><h2 class="nds-label-lg">NavBar</h2><span class="nds-caption">Navigation</span></header><div class="nds-preview" data-preview="NavBar">
+<header class="nds-navbar">
+  <a href="#" class="nds-logo" style="--nds-logo-size: 32px;" aria-label="Nirmal home"><span data-nds-logo data-size="32"></span><span class="nds-logo__word">Nirmal</span></a>
+  <nav class="nds-navbar__nav" aria-label="Main"><a href="#" aria-current="page">Stories</a><a href="#">Map</a><a href="#">Research</a><a href="#">Studio</a></nav>
+  <div class="nds-navbar__actions"><button class="nds-icon-btn" aria-label="Search"><i data-nds-icon="search"></i></button><span class="nds-badge-anchor"><button class="nds-icon-btn" aria-label="Notifications, unread"><i data-nds-icon="bell"></i></button><span class="nds-badge--dot"></span></span><span class="nds-avatar nds-avatar--sm">NA</span></div>
+</header>
+<header class="nds-navbar nds-navbar--glass">
+  <button class="nds-icon-btn" aria-label="Back"><i data-nds-icon="arrow-left"></i></button>
+  <span class="nds-navbar__title">Chapter 3 · Carvers' lane</span>
+  <div class="nds-navbar__actions"><button class="nds-icon-btn" aria-label="Recenter"><i data-nds-icon="recenter"></i></button><button class="nds-icon-btn" aria-label="More"><i data-nds-icon="more-vertical"></i></button></div>
+</header>
+</div></section>
+<section class="pg-card" id="c-Sidebar"><header class="pg-card-head"><h2 class="nds-label-lg">Sidebar</h2><span class="nds-caption">Navigation</span></header><div class="nds-preview" data-preview="Sidebar">
+<div class="nds-row" style="align-items: stretch; --nds-gap: 24px;">
+  <nav class="nds-sidebar" aria-label="Studio">
+    <p class="nds-sidebar__group">Create</p>
+    <a href="#" aria-current="page"><i data-nds-icon="story"></i>Stories<span class="nds-badge nds-badge--primary">12</span></a>
+    <a href="#"><i data-nds-icon="map"></i>Map and routes</a>
+    <a href="#"><i data-nds-icon="anchor"></i>Anchors</a>
+    <a href="#"><i data-nds-icon="mic"></i>Recordings</a>
+    <p class="nds-sidebar__group">Research</p>
+    <a href="#"><i data-nds-icon="chart-line"></i>Sessions</a>
+    <a href="#"><i data-nds-icon="users"></i>Participants</a>
+    <a href="#"><i data-nds-icon="settings"></i>Settings</a>
+  </nav>
+  <nav class="nds-sidebar nds-sidebar--rail" aria-label="Studio, collapsed">
+    <a href="#" aria-current="page" aria-label="Stories"><i data-nds-icon="story"></i></a>
+    <a href="#" aria-label="Map"><i data-nds-icon="map"></i></a>
+    <a href="#" aria-label="Anchors"><i data-nds-icon="anchor"></i></a>
+    <a href="#" aria-label="Sessions"><i data-nds-icon="chart-line"></i></a>
+  </nav>
+</div>
+</div></section>
+<section class="pg-card" id="c-BottomNav"><header class="pg-card-head"><h2 class="nds-label-lg">BottomNav</h2><span class="nds-caption">Navigation</span></header><div class="nds-preview" data-preview="BottomNav">
+<nav class="nds-bottomnav" aria-label="Main">
+  <a href="#" aria-current="page"><i data-nds-icon="home"></i><span>Home</span></a>
+  <a href="#"><i data-nds-icon="map"></i><span>Map</span></a>
+  <a href="#" class="nds-bottomnav__primary"><i data-nds-icon="scan"></i><span>AR</span></a>
+  <a href="#"><i data-nds-icon="bookmark"></i><span>Saved</span></a>
+  <a href="#"><i data-nds-icon="user"></i><span>You</span></a>
+</nav>
+</div></section>
+<section class="pg-card" id="c-Tabs"><header class="pg-card-head"><h2 class="nds-label-lg">Tabs</h2><span class="nds-caption">Navigation</span></header><div class="nds-preview" data-preview="Tabs">
+<div class="nds-tabs" data-nds-tabs>
+  <div class="nds-tabs__list" role="tablist" aria-label="Story">
+    <button role="tab" id="t-1" aria-controls="p-1" aria-selected="true">Overview</button>
+    <button role="tab" id="t-2" aria-controls="p-2" aria-selected="false">Beats <span class="nds-badge">6</span></button>
+    <button role="tab" id="t-3" aria-controls="p-3" aria-selected="false">Anchors</button>
+    <button role="tab" id="t-4" aria-controls="p-4" aria-selected="false">Analytics</button>
+  </div>
+  <div class="nds-tabs__panel" role="tabpanel" id="p-1" aria-labelledby="t-1"><p class="nds-body">A walking story in six beats around Patan Durbar Square, recorded with residents in 2026.</p></div>
+  <div class="nds-tabs__panel" role="tabpanel" id="p-2" aria-labelledby="t-2" hidden><p class="nds-body">Six beats, each opens within 20 m of its anchor.</p></div>
+  <div class="nds-tabs__panel" role="tabpanel" id="p-3" aria-labelledby="t-3" hidden><p class="nds-body">42 anchors, median error 0.8 m.</p></div>
+  <div class="nds-tabs__panel" role="tabpanel" id="p-4" aria-labelledby="t-4" hidden><p class="nds-body">318 walks completed this month.</p></div>
+</div>
+</div></section>
+<section class="pg-card" id="c-Breadcrumbs"><header class="pg-card-head"><h2 class="nds-label-lg">Breadcrumbs</h2><span class="nds-caption">Navigation</span></header><div class="nds-preview" data-preview="Breadcrumbs">
+<nav class="nds-breadcrumbs" aria-label="Breadcrumb">
+  <ol><li><a href="#">Studio</a></li><li><a href="#">Patan at dusk</a></li><li><a href="#">Beats</a></li><li aria-current="page">The courtyard well</li></ol>
+</nav>
+</div></section>
+<section class="pg-card" id="c-Pagination"><header class="pg-card-head"><h2 class="nds-label-lg">Pagination</h2><span class="nds-caption">Navigation</span></header><div class="nds-preview" data-preview="Pagination">
+<nav class="nds-pagination" aria-label="Results pages">
+  <a href="#" class="nds-icon-btn" aria-label="Previous page"><i data-nds-icon="chevron-left"></i></a>
+  <a href="#">1</a><span aria-hidden="true">…</span><a href="#">4</a><a href="#" aria-current="page">5</a><a href="#">6</a><span aria-hidden="true">…</span><a href="#">12</a>
+  <a href="#" class="nds-icon-btn" aria-label="Next page"><i data-nds-icon="chevron-right"></i></a>
+</nav>
+</div></section>
+<section class="pg-card" id="c-Stepper"><header class="pg-card-head"><h2 class="nds-label-lg">Stepper</h2><span class="nds-caption">Navigation</span></header><div class="nds-preview" data-preview="Stepper">
+<ol class="nds-stepper" aria-label="Publish a story">
+  <li class="is-done"><span class="nds-stepper__dot"><i data-nds-icon="check" class="nds-icon--sm"></i></span><span class="nds-stepper__label">Write</span></li>
+  <li class="is-done"><span class="nds-stepper__dot"><i data-nds-icon="check" class="nds-icon--sm"></i></span><span class="nds-stepper__label">Place anchors</span></li>
+  <li aria-current="step"><span class="nds-stepper__dot">3</span><span class="nds-stepper__label">Test on site</span></li>
+  <li><span class="nds-stepper__dot">4</span><span class="nds-stepper__label">Publish</span></li>
+</ol>
+</div></section>
+<section class="pg-card" id="c-Banner"><header class="pg-card-head"><h2 class="nds-label-lg">Banner</h2><span class="nds-caption">Feedback</span></header><div class="nds-preview" data-preview="Banner">
+<div class="nds-banner nds-banner--info" role="status"><i data-nds-icon="info"></i><div class="nds-banner__body"><p class="nds-banner__title">New chapter available</p><p>Walk to Carvers' lane to unlock it.</p></div><button class="nds-icon-btn nds-icon-btn--sm" aria-label="Dismiss"><i data-nds-icon="close"></i></button></div>
+<div class="nds-banner nds-banner--success" role="status"><i data-nds-icon="success"></i><div class="nds-banner__body"><p class="nds-banner__title">Anchor locked</p><p>It will appear here for everyone on this walk.</p></div></div>
+<div class="nds-banner nds-banner--warning" role="status"><i data-nds-icon="warning"></i><div class="nds-banner__body"><p class="nds-banner__title">Weak GPS</p><p>Step into the open, or switch to image anchors.</p></div><button class="nds-btn nds-btn--secondary nds-btn--sm">Switch</button></div>
+<div class="nds-banner nds-banner--danger" role="alert"><i data-nds-icon="error"></i><div class="nds-banner__body"><p class="nds-banner__title">Upload failed</p><p>3 recordings were not saved. They are kept on this device.</p></div><button class="nds-btn nds-btn--secondary nds-btn--sm">Retry</button></div>
+</div></section>
+<section class="pg-card" id="c-Toast"><header class="pg-card-head"><h2 class="nds-label-lg">Toast</h2><span class="nds-caption">Feedback</span></header><div class="nds-preview" data-preview="Toast">
+<div class="nds-row">
+  <button class="nds-btn nds-btn--secondary" data-nds-toast='{"title":"Story saved","body":"Draft synced to Studio.","tone":"success","action":"Undo"}'>Show success toast</button>
+  <button class="nds-btn nds-btn--ghost" data-nds-toast='{"title":"Copied link","tone":"neutral"}'>Show neutral toast</button>
+</div>
+<div class="nds-toast nds-toast--success nds-toast--static" role="status"><span class="nds-toast__sun"></span><div class="nds-toast__body"><p class="nds-toast__title">Anchor placed</p><p>Visible to your team now.</p></div><button class="nds-toast__action">Undo</button></div>
+</div></section>
+<section class="pg-card" id="c-ProgressBar"><header class="pg-card-head"><h2 class="nds-label-lg">ProgressBar</h2><span class="nds-caption">Feedback</span></header><div class="nds-preview" data-preview="ProgressBar">
+<div class="nds-stack" style="max-width: 480px;">
+  <div class="nds-field"><div class="nds-spread"><span class="nds-label" id="pb1">Offline map, Patan</span><span class="nds-caption nds-tabular">72%</span></div><div class="nds-progress" role="progressbar" aria-labelledby="pb1" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" style="--nds-value: 72%"></div></div>
+  <div class="nds-field"><div class="nds-spread"><span class="nds-label" id="pb2">Chapters</span><span class="nds-caption">3 of 6</span></div><div class="nds-progress nds-progress--segmented" role="progressbar" aria-labelledby="pb2" aria-valuenow="3" aria-valuemin="0" aria-valuemax="6" style="--nds-value: 50%; --nds-steps: 6"></div></div>
+  <div class="nds-field"><span class="nds-label" id="pb3">Finding surfaces</span><div class="nds-progress nds-progress--indeterminate" role="progressbar" aria-labelledby="pb3"></div></div>
+</div>
+</div></section>
+<section class="pg-card" id="c-Spinner"><header class="pg-card-head"><h2 class="nds-label-lg">Spinner</h2><span class="nds-caption">Feedback</span></header><div class="nds-preview" data-preview="Spinner">
+<div class="nds-row" style="--nds-gap: 24px;">
+  <span class="nds-spinner nds-spinner--sm" role="status" aria-label="Loading"></span>
+  <span class="nds-spinner" role="status" aria-label="Loading"></span>
+  <span class="nds-spinner nds-spinner--lg" role="status" aria-label="Loading"></span>
+  <span class="nds-row" style="--nds-gap: 8px;"><span class="nds-spinner nds-spinner--sm" aria-hidden="true"></span><span class="nds-body-sm nds-text-muted">Syncing 4 recordings</span></span>
+</div>
+</div></section>
+<section class="pg-card" id="c-Skeleton"><header class="pg-card-head"><h2 class="nds-label-lg">Skeleton</h2><span class="nds-caption">Feedback</span></header><div class="nds-preview" data-preview="Skeleton">
+<div class="nds-card" style="max-width: 360px;" aria-busy="true" aria-label="Loading story">
+  <div class="nds-skeleton" style="height: 96px; border-radius: 0;"></div>
+  <div class="nds-card__body">
+    <div class="nds-skeleton" style="width: 30%; height: 12px;"></div>
+    <div class="nds-skeleton" style="width: 80%; height: 20px;"></div>
+    <div class="nds-skeleton" style="width: 95%; height: 14px;"></div>
+    <div class="nds-skeleton" style="width: 60%; height: 14px;"></div>
+  </div>
+</div>
+</div></section>
+<section class="pg-card" id="c-Tooltip"><header class="pg-card-head"><h2 class="nds-label-lg">Tooltip</h2><span class="nds-caption">Feedback</span></header><div class="nds-preview" data-preview="Tooltip">
+<div class="nds-row" style="--nds-gap: 40px; padding-top: 44px;">
+  <span class="nds-tooltip"><button class="nds-icon-btn nds-icon-btn--outline" aria-label="Recenter" aria-describedby="tt1"><i data-nds-icon="recenter"></i></button><span role="tooltip" id="tt1">Recenter on you</span></span>
+  <span class="nds-tooltip nds-tooltip--open"><button class="nds-icon-btn nds-icon-btn--outline" aria-label="Distance" aria-describedby="tt2"><i data-nds-icon="distance"></i></button><span role="tooltip" id="tt2">Measure distance</span></span>
+  <p class="nds-body-sm">Median error is <span class="nds-tooltip"><abbr tabindex="0" aria-describedby="tt3" class="nds-term">0.8 m</abbr><span role="tooltip" id="tt3">Half of anchors were within 0.8 m of the surveyed point.</span></span></p>
+</div>
+</div></section>
+<section class="pg-card" id="c-Dialog"><header class="pg-card-head"><h2 class="nds-label-lg">Dialog</h2><span class="nds-caption">Overlays</span></header><div class="nds-preview" data-preview="Dialog">
+<button class="nds-btn nds-btn--danger" data-nds-open="dlg-demo"><i data-nds-icon="trash"></i>Delete story</button>
+<div class="nds-dialog nds-dialog--static" role="dialog" aria-modal="false" aria-labelledby="dlg-static-t">
+  <div class="nds-dialog__head"><h2 class="nds-h4" id="dlg-static-t">Delete "Patan at dusk"?</h2><button class="nds-icon-btn nds-icon-btn--sm" aria-label="Close"><i data-nds-icon="close"></i></button></div>
+  <p class="nds-dialog__body">The story, its 6 beats and 42 anchors will be removed for everyone. Recordings stay in your library.</p>
+  <div class="nds-dialog__foot"><button class="nds-btn nds-btn--ghost">Keep it</button><button class="nds-btn nds-btn--danger">Delete story</button></div>
+</div>
+<dialog class="nds-dialog" id="dlg-demo" aria-labelledby="dlg-demo-t">
+  <div class="nds-dialog__head"><h2 class="nds-h4" id="dlg-demo-t">Delete "Patan at dusk"?</h2><button class="nds-icon-btn nds-icon-btn--sm" aria-label="Close" data-nds-close><i data-nds-icon="close"></i></button></div>
+  <p class="nds-dialog__body">The story, its 6 beats and 42 anchors will be removed for everyone. Recordings stay in your library.</p>
+  <div class="nds-dialog__foot"><button class="nds-btn nds-btn--ghost" data-nds-close autofocus>Keep it</button><button class="nds-btn nds-btn--danger" data-nds-close data-nds-haptic="confirm">Delete story</button></div>
+</dialog>
+</div></section>
+<section class="pg-card" id="c-Sheet"><header class="pg-card-head"><h2 class="nds-label-lg">Sheet</h2><span class="nds-caption">Overlays</span></header><div class="nds-preview" data-preview="Sheet">
+<button class="nds-btn nds-btn--secondary" data-nds-open="sheet-demo"><i data-nds-icon="filter"></i>Open filters</button>
+<div class="nds-sheet nds-sheet--static" role="dialog" aria-labelledby="sheet-static-t">
+  <span class="nds-sheet__handle" aria-hidden="true"></span>
+  <div class="nds-dialog__head"><h2 class="nds-h4" id="sheet-static-t">Courtyard well</h2><span class="nds-badge nds-badge--success">Anchored</span></div>
+  <div class="nds-sheet__body"><p class="nds-body-sm nds-text-muted">Chapter 2 · 120 m away · 4 min audio</p><div class="nds-row"><button class="nds-btn nds-btn--primary"><i data-nds-icon="navigation"></i>Walk there</button><button class="nds-btn nds-btn--ghost"><i data-nds-icon="play"></i>Listen now</button></div></div>
+</div>
+<dialog class="nds-sheet" id="sheet-demo" aria-labelledby="sheet-demo-t">
+  <span class="nds-sheet__handle" aria-hidden="true"></span>
+  <div class="nds-dialog__head"><h2 class="nds-h4" id="sheet-demo-t">Filters</h2><button class="nds-icon-btn nds-icon-btn--sm" aria-label="Close" data-nds-close><i data-nds-icon="close"></i></button></div>
+  <div class="nds-sheet__body"><fieldset class="nds-fieldset"><legend class="nds-field__label">Topics</legend><label class="nds-check"><input type="checkbox" checked> History</label><label class="nds-check"><input type="checkbox"> Architecture</label><label class="nds-check"><input type="checkbox"> Food</label></fieldset></div>
+  <div class="nds-dialog__foot"><button class="nds-btn nds-btn--ghost" data-nds-close>Reset</button><button class="nds-btn nds-btn--primary" data-nds-close>Show 18 stories</button></div>
+</dialog>
+</div></section>
+<section class="pg-card" id="c-Menu"><header class="pg-card-head"><h2 class="nds-label-lg">Menu</h2><span class="nds-caption">Overlays</span></header><div class="nds-preview" data-preview="Menu">
+<div class="nds-row" style="align-items: flex-start; --nds-gap: 32px;">
+  <div class="nds-menu" data-nds-menu>
+    <button class="nds-btn nds-btn--secondary" aria-haspopup="menu" aria-expanded="false">Story actions<i data-nds-icon="chevron-down"></i></button>
+    <div class="nds-menu__list" role="menu" hidden>
+      <button role="menuitem"><i data-nds-icon="edit"></i>Edit</button>
+      <button role="menuitem"><i data-nds-icon="copy"></i>Duplicate<kbd class="nds-kbd">D</kbd></button>
+      <button role="menuitem"><i data-nds-icon="share"></i>Share link</button>
+      <hr role="separator">
+      <button role="menuitem" class="is-danger"><i data-nds-icon="trash"></i>Delete</button>
+    </div>
+  </div>
+  <div class="nds-menu__list nds-menu__list--static" role="menu" aria-label="Example, open">
+    <button role="menuitem"><i data-nds-icon="edit"></i>Edit</button>
+    <button role="menuitemcheckbox" aria-checked="true"><i data-nds-icon="check"></i>Show route</button>
+    <button role="menuitem"><i data-nds-icon="download"></i>Download offline</button>
+    <hr role="separator">
+    <button role="menuitem" class="is-danger"><i data-nds-icon="trash"></i>Delete</button>
+  </div>
+</div>
+</div></section>
+<section class="pg-card" id="c-Popover"><header class="pg-card-head"><h2 class="nds-label-lg">Popover</h2><span class="nds-caption">Overlays</span></header><div class="nds-preview" data-preview="Popover">
+<div class="nds-row" style="align-items: flex-start; --nds-gap: 32px;">
+  <button class="nds-btn nds-btn--secondary" popovertarget="pop-demo"><i data-nds-icon="help"></i>What is an anchor?</button>
+  <div class="nds-popover nds-popover--static">
+    <p class="nds-label">What is an anchor?</p>
+    <p class="nds-body-sm nds-text-muted">A saved point in the real world. Content placed on it stays there for everyone who visits.</p>
+    <a href="#" class="nds-link nds-link--standalone">Anchor guide<i data-nds-icon="arrow-right" class="nds-icon--sm"></i></a>
+  </div>
+</div>
+<div popover id="pop-demo" class="nds-popover">
+  <p class="nds-label">What is an anchor?</p>
+  <p class="nds-body-sm nds-text-muted">A saved point in the real world. Content placed on it stays there for everyone who visits.</p>
+</div>
+</div></section>
+<section class="pg-card" id="c-Chart"><header class="pg-card-head"><h2 class="nds-label-lg">Chart</h2><span class="nds-caption">Data</span></header><div class="nds-preview" data-preview="Chart">
+<figure class="nds-chart" data-nds-chart="line" data-unit=" walks" data-labels='["Jul","Aug","Sep","Oct","Nov","Dec"]' data-series='[{"name":"Phone","values":[120,180,210,260,240,318]},{"name":"Headset","values":[20,34,52,61,88,104]}]'>
+  <figcaption><span class="nds-label">Completed walks per month</span><span class="nds-caption nds-text-muted">Patan pilot, 2026</span></figcaption>
+</figure>
+<div class="nds-grid" style="--nds-grid-columns-sm: 2; --nds-grid-columns-md: 2; --nds-grid-columns-lg: 2;">
+  <figure class="nds-chart" data-nds-chart="bar" data-unit=" m" data-labels='["Patan","Bhaktapur","Kirtipur","Halifax"]' data-series='[{"name":"Geospatial","values":[0.8,1.1,2.6,1.4]},{"name":"Image target","values":[0.4,0.3,0.9,0.5]}]'>
+    <figcaption><span class="nds-label">Median anchor error by method</span></figcaption>
+  </figure>
+  <figure class="nds-chart" data-nds-chart="hbar" data-unit="%" data-labels='["Felt present","Wanted more stories","Got lost","Felt unsafe"]' data-series='[{"name":"Participants","values":[82,64,18,6]}]'>
+    <figcaption><span class="nds-label">Post-walk survey, n = 48</span></figcaption>
+  </figure>
+</div>
+</div></section>
+<section class="pg-card" id="c-Stat"><header class="pg-card-head"><h2 class="nds-label-lg">Stat</h2><span class="nds-caption">Data</span></header><div class="nds-preview" data-preview="Stat">
+<div class="nds-grid" style="--nds-grid-columns-sm: 3; --nds-grid-columns-md: 3; --nds-grid-columns-lg: 3;">
+  <div class="nds-stat"><p class="nds-stat__label">Walks this month</p><p class="nds-stat__value">318</p><p class="nds-stat__delta is-up"><i data-nds-icon="trend-up" class="nds-icon--sm"></i>32% more than November</p><span class="nds-stat__spark" data-nds-spark='[120,180,210,260,240,318]' aria-hidden="true"></span></div>
+  <div class="nds-stat"><p class="nds-stat__label">Median anchor error</p><p class="nds-stat__value">0.8<span class="nds-stat__unit"> m</span></p><p class="nds-stat__delta is-up"><i data-nds-icon="trend-down" class="nds-icon--sm"></i>0.3 m better</p></div>
+  <div class="nds-stat"><p class="nds-stat__label">Drop-off before chapter 3</p><p class="nds-stat__value">18<span class="nds-stat__unit">%</span></p><p class="nds-stat__delta is-down"><i data-nds-icon="trend-up" class="nds-icon--sm"></i>4 points worse</p></div>
+</div>
+</div></section>
+<section class="pg-card" id="c-SpatialWindow"><header class="pg-card-head"><h2 class="nds-label-lg">SpatialWindow</h2><span class="nds-caption">Spatial</span></header><div class="nds-preview" data-preview="SpatialWindow">
+<div class="nds-spatial-scene">
+  <div class="nds-spatial-window" role="region" aria-label="Chapter 3">
+    <div class="nds-spatial-window__head"><span class="nds-overline nds-text-muted">Chapter 03 · 4 min</span><button class="nds-icon-btn nds-icon-btn--sm" aria-label="Close window"><i data-nds-icon="close"></i></button></div>
+    <h3 class="nds-h3">Carvers' lane</h3>
+    <p class="nds-body nds-text-muted">Look up at the window struts. Each one was carved by a different family.</p>
+    <div class="nds-row"><button class="nds-btn nds-btn--primary nds-btn--lg"><i data-nds-icon="play"></i>Listen</button><button class="nds-btn nds-btn--secondary nds-btn--lg">Next beat</button></div>
+  </div>
+  <span class="nds-spatial-window__bar" aria-hidden="true"></span>
+</div>
+</div></section>
+<section class="pg-card" id="c-Ornament"><header class="pg-card-head"><h2 class="nds-label-lg">Ornament</h2><span class="nds-caption">Spatial</span></header><div class="nds-preview" data-preview="Ornament">
+<div class="nds-spatial-scene" style="padding-bottom: var(--nds-space-10);">
+  <div class="nds-spatial-window" style="min-height: 110px;"><p class="nds-label">Courtyard well · 3D model</p><p class="nds-body-sm nds-text-muted">Pinch and drag to turn it.</p></div>
+  <div class="nds-ornament" role="toolbar" aria-label="Model tools">
+    <button class="nds-icon-btn" aria-label="Rotate" aria-pressed="true" data-nds-toggle><i data-nds-icon="refresh"></i></button>
+    <button class="nds-icon-btn" aria-label="Measure"><i data-nds-icon="distance"></i></button>
+    <button class="nds-icon-btn" aria-label="Layers"><i data-nds-icon="layers"></i></button>
+    <span class="nds-ornament__sep" aria-hidden="true"></span>
+    <button class="nds-icon-btn" aria-label="Place in room"><i data-nds-icon="cube"></i></button>
+  </div>
+</div>
+</div></section>
+<section class="pg-card" id="c-AnchorLabel"><header class="pg-card-head"><h2 class="nds-label-lg">AnchorLabel</h2><span class="nds-caption">Spatial</span></header><div class="nds-preview" data-preview="AnchorLabel">
+<div class="nds-spatial-scene" style="min-height: 260px; justify-content: flex-end;">
+  <div class="nds-row" style="--nds-gap: 48px; align-items: flex-end;">
+    <div class="nds-anchor-label"><span class="nds-anchor-label__card"><b>Stone spout</b><span>6th century</span></span><span class="nds-anchor-label__leader"></span><span class="nds-anchor-label__dot"></span></div>
+    <div class="nds-anchor-label is-locking"><span class="nds-anchor-label__card"><b>Courtyard well</b><span>Locking on…</span></span><span class="nds-anchor-label__leader"></span><span class="nds-anchor-label__dot"></span></div>
+    <div class="nds-anchor-label is-lost"><span class="nds-anchor-label__card"><b>Carvers' lane</b><span>Move closer</span></span><span class="nds-anchor-label__leader"></span><span class="nds-anchor-label__dot"></span></div>
+  </div>
+</div>
+</div></section>
+<section class="pg-card" id="c-Reticle"><header class="pg-card-head"><h2 class="nds-label-lg">Reticle</h2><span class="nds-caption">Spatial</span></header><div class="nds-preview" data-preview="Reticle">
+<div class="nds-row" style="--nds-gap: 40px; justify-content: center; padding: 16px;">
+  <figure class="nds-reticle-demo"><span class="nds-reticle"></span><figcaption class="nds-caption nds-text-muted">Idle</figcaption></figure>
+  <figure class="nds-reticle-demo"><span class="nds-reticle is-hover"></span><figcaption class="nds-caption nds-text-muted">Hover</figcaption></figure>
+  <figure class="nds-reticle-demo"><span class="nds-reticle is-dwell" style="--nds-value: 65%"></span><figcaption class="nds-caption nds-text-muted">Dwell 65%</figcaption></figure>
+  <figure class="nds-reticle-demo"><span class="nds-reticle is-confirmed"></span><figcaption class="nds-caption nds-text-muted">Confirmed</figcaption></figure>
+  <figure class="nds-reticle-demo"><span class="nds-reticle is-blocked"></span><figcaption class="nds-caption nds-text-muted">Blocked</figcaption></figure>
+</div>
+</div></section>
+<section class="pg-card" id="c-Waypoint"><header class="pg-card-head"><h2 class="nds-label-lg">Waypoint</h2><span class="nds-caption">Spatial</span></header><div class="nds-preview" data-preview="Waypoint">
+<div class="nds-row" style="--nds-gap: 32px; align-items: flex-end; padding: 8px 4px;">
+  <span class="nds-waypoint is-done" role="img" aria-label="Chapter 1, done"><span class="nds-waypoint__pin"><i data-nds-icon="check" class="nds-icon--sm"></i></span></span>
+  <span class="nds-waypoint is-next" role="img" aria-label="Chapter 2, next"><span class="nds-waypoint__pin"><span>2</span></span></span>
+  <span class="nds-waypoint is-live" role="img" aria-label="Chapter 3, playing"><span class="nds-waypoint__pin"><i data-nds-icon="volume" class="nds-icon--sm"></i></span></span>
+  <span class="nds-waypoint is-locked" role="img" aria-label="Chapter 4, locked"><span class="nds-waypoint__pin"><i data-nds-icon="lock" class="nds-icon--sm"></i></span></span>
+  <span class="nds-waypoint is-cluster" role="img" aria-label="5 story points"><span class="nds-waypoint__pin"><span>5</span></span></span>
+</div>
+</div></section>
+
+    <footer class="pg-foot nds-body-sm">
+      Nirmal Design System 0.1.0. Colours after Sanzo Wada, <em>A Dictionary of Color Combinations</em>. Fonts under the SIL Open Font License.
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var themeSel = document.getElementById('pg-theme-select');
+  var SWATCHES = ['nds-bg', 'nds-surface', 'nds-surface-raised', 'nds-surface-inverse', 'nds-text', 'nds-text-muted', 'nds-border', 'nds-primary', 'nds-primary-subtle', 'nds-accent', 'nds-accent-subtle', 'nds-highlight', 'nds-link', 'nds-focus', 'nds-success', 'nds-warning', 'nds-danger', 'nds-info'];
+  var CHARTS = ['nds-chart-1', 'nds-chart-2', 'nds-chart-3', 'nds-chart-4', 'nds-chart-5', 'nds-chart-other'];
+
+  function swatch(name) {
+    return '<div class="pg-swatch"><div class="pg-swatch__chip" style="background: var(--' + name + ')"></div><div class="pg-swatch__meta"><code>' + name + '</code><span data-token="' + name + '"></span></div></div>';
+  }
+  function readValues() {
+    document.querySelectorAll('[data-token]').forEach(function (el) {
+      el.textContent = (NDS.token(el.getAttribute('data-token')) || '').toUpperCase();
+    });
+  }
+  function themeText() {
+    var t = NDS.theme || {};
+    document.getElementById('pg-kanji').textContent = t.kanji || '';
+    document.getElementById('pg-name').textContent = t.title || 'Nirmal';
+    document.getElementById('pg-tagline').textContent = t.tagline || '';
+    document.title = (t.title || 'Nirmal') + ' · Nirmal Design System 0.1.0';
+  }
+  function setTheme(id) {
+    var link = document.getElementById('pg-theme');
+    if (link.getAttribute('href') === 'themes/' + id + '.css') return;
+    link.setAttribute('href', 'themes/' + id + '.css');
+    var s = document.createElement('script');
+    s.src = 'themes/' + id + '.js';
+    s.onload = function () { NDS.refresh(); themeText(); setTimeout(readValues, 150); };
+    document.head.appendChild(s);
+    params.set('theme', id); history.replaceState(null, '', '?' + params.toString() + location.hash);
+  }
+
+  document.getElementById('pg-swatches').innerHTML = SWATCHES.map(swatch).join('');
+  document.getElementById('pg-chart-swatches').innerHTML = CHARTS.map(swatch).join('');
+  document.getElementById('pg-icons').innerHTML = NDS.icons.map(function (n) { return '<figure>' + NDS.icon(n) + '<figcaption>' + n + '</figcaption></figure>'; }).join('');
+
+  NDS.init(document);
+  var ill = document.getElementById('pg-illicons'), illu = document.getElementById('pg-illustrations');
+  (NDS.illiconNames || []).forEach(function (n) { ill.insertAdjacentHTML('beforeend', '<figure><span class="pg-art__illicon">' + NDS.illicon(n) + '</span><figcaption>' + n + '</figcaption></figure>'); });
+  (NDS.illustrationNames || []).forEach(function (n) { illu.insertAdjacentHTML('beforeend', '<figure><span>' + NDS.illustration(n) + '</span><figcaption>' + n + '</figcaption></figure>'); });
+
+  var startMode = params.get('mode');
+  if (startMode) NDS.mode.set(startMode); else NDS.mode.restore();
+  var startTheme = params.get('theme');
+  if (startTheme && themeSel.querySelector('option[value="' + startTheme + '"]')) { themeSel.value = startTheme; setTheme(startTheme); }
+  themeText();
+  readValues();
+  themeSel.addEventListener('change', function () { setTheme(themeSel.value); });
+  document.addEventListener('nds:modechange', function () { setTimeout(readValues, 30); });
+  var hap = document.getElementById('pg-haptics');
+  hap.checked = NDS.haptics.enabled;
+  hap.addEventListener('change', function () { NDS.haptics.enabled = hap.checked; if (hap.checked) NDS.haptic('confirm'); });
+})();
+</script>
+</body>
+</html>

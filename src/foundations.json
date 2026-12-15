@@ -1,0 +1,103 @@
+{
+  "modes": [
+    { "id": "day", "name": "Day", "native": "昼 Hiru", "when": "Indoors and daylight. The default.", "auto": "06:00 to sunset" },
+    { "id": "night", "name": "Night", "native": "夜 Yoru", "when": "Dark rooms, headsets, late hours, OLED screens.", "auto": "system dark preference, or 21:00 to 06:00" },
+    { "id": "evening", "name": "Evening", "native": "夕暮れ Yūgure", "when": "Dusk and bedtime reading. Warm grounds, very little blue light.", "auto": "sunset to 21:00 when follow-time is on" },
+    { "id": "bright", "name": "Bright sun", "native": "日差し Hizashi", "when": "Outdoors in direct sun, field work, low-vision users. AAA contrast and borders instead of shadows.", "auto": "prefers-contrast: more, or ambient light above 10,000 lux" }
+  ],
+  "spacing": [
+    ["nds-space-0", "0", "Flush joins."],
+    ["nds-space-0-5", "2px", "Icon to badge nudge, hairline insets."],
+    ["nds-space-1", "4px", "Gap between an icon and its label in compact controls."],
+    ["nds-space-2", "8px", "Gap inside controls, between chips, list item rows."],
+    ["nds-space-3", "12px", "Input horizontal padding, gap between form label and field."],
+    ["nds-space-4", "16px", "Card padding (compact), gap between related fields, mobile page margin."],
+    ["nds-space-5", "20px", "Button horizontal padding at md and lg."],
+    ["nds-space-6", "24px", "Card padding, gap between cards, dialog padding."],
+    ["nds-space-8", "32px", "Gap between form groups, tablet page margin."],
+    ["nds-space-10", "40px", "Desktop page margin."],
+    ["nds-space-12", "48px", "Gap between page sections."],
+    ["nds-space-16", "64px", "Large section breaks."],
+    ["nds-space-20", "80px", "Hero padding."],
+    ["nds-space-24", "96px", "Marketing section rhythm."],
+    ["nds-space-32", "128px", "Title screens and spatial window margins."]
+  ],
+  "size": [
+    ["nds-size-control-sm", "32px", "Height of small buttons, inputs and chips. Pointer-only surfaces."],
+    ["nds-size-control-md", "40px", "Default control height."],
+    ["nds-size-control-lg", "48px", "Touch-first screens and primary calls to action."],
+    ["nds-size-control-xl", "56px", "Field and glove mode, kiosk, Bright sun."],
+    ["nds-size-touch", "44px", "Minimum touch target, even when the visible control is smaller."],
+    ["nds-size-touch-field", "56px", "Touch target for outdoor field work and gloves."],
+    ["nds-size-avatar-xs", "24px", "Inline mentions."],
+    ["nds-size-avatar-sm", "32px", "Lists and comments."],
+    ["nds-size-avatar-md", "40px", "Default avatar."],
+    ["nds-size-avatar-lg", "56px", "Profile headers."],
+    ["nds-size-avatar-xl", "80px", "Profile pages."],
+    ["nds-size-nav", "64px", "Top app bar height."],
+    ["nds-size-bottom-nav", "72px", "Bottom navigation height, safe area excluded."],
+    ["nds-size-sidebar", "272px", "Expanded side navigation width."],
+    ["nds-size-sidebar-rail", "72px", "Collapsed side navigation rail."],
+    ["nds-size-dialog-sm", "400px", "Confirmations."],
+    ["nds-size-dialog-md", "560px", "Forms in dialogs."],
+    ["nds-size-dialog-lg", "800px", "Rich content dialogs."],
+    ["nds-size-measure", "68ch", "Maximum line length for reading text."],
+    ["nds-size-container", "1280px", "Maximum content width."]
+  ],
+  "icon": [
+    ["nds-icon-xs", "12px", "Inside badges and dense chips."],
+    ["nds-icon-sm", "16px", "Inside small controls and inline with body-sm."],
+    ["nds-icon-md", "20px", "Default icon inside controls and lists."],
+    ["nds-icon-lg", "24px", "Navigation, standalone icon buttons."],
+    ["nds-icon-xl", "32px", "Empty states and feature rows."]
+  ],
+  "layout": [
+    ["nds-bp-sm", "480px", "Breakpoint: large phones. Below it: 4 columns, 16px margin, 16px gutter."],
+    ["nds-bp-md", "768px", "Breakpoint: tablets. 8 columns, 32px margin, 24px gutter."],
+    ["nds-bp-lg", "1024px", "Breakpoint: laptops. 12 columns, 40px margin, 24px gutter."],
+    ["nds-bp-xl", "1280px", "Breakpoint: desktops. 12 columns, 1280px container, 32px gutter."],
+    ["nds-bp-2xl", "1536px", "Breakpoint: wide screens and casting. Container stays 1280px; side panels may open."],
+    ["nds-grid-columns-sm", "4", "Columns below md."],
+    ["nds-grid-columns-md", "8", "Columns from md."],
+    ["nds-grid-columns-lg", "12", "Columns from lg."],
+    ["nds-grid-gutter-sm", "16px", "Gutter below md."],
+    ["nds-grid-gutter-md", "24px", "Gutter md to xl."],
+    ["nds-grid-gutter-xl", "32px", "Gutter from xl."],
+    ["nds-grid-margin-sm", "16px", "Page margin below sm."],
+    ["nds-grid-margin-md", "32px", "Page margin md."],
+    ["nds-grid-margin-lg", "40px", "Page margin lg and up."],
+    ["nds-baseline", "4px", "Baseline grid: every line height and spacing step is a multiple."]
+  ],
+  "zIndex": [
+    ["nds-z-base", "0", "Page content."],
+    ["nds-z-raised", "10", "Cards lifted on hover, sticky table headers."],
+    ["nds-z-sticky", "100", "Sticky bars inside content."],
+    ["nds-z-nav", "200", "App bar, sidebar, bottom navigation."],
+    ["nds-z-dropdown", "1000", "Menus, selects, popovers."],
+    ["nds-z-overlay", "1100", "Scrim."],
+    ["nds-z-modal", "1200", "Dialogs and sheets."],
+    ["nds-z-toast", "1300", "Toasts."],
+    ["nds-z-tooltip", "1400", "Tooltips: always on top."]
+  ],
+  "opacity": [
+    ["nds-opacity-hover", "0.08", "State layer on hover over a surface."],
+    ["nds-opacity-pressed", "0.14", "State layer while pressed."],
+    ["nds-opacity-drag", "0.20", "Item being dragged."],
+    ["nds-opacity-scrim", "0.56", "Scrim strength in Day."]
+  ],
+  "material": [
+    ["nds-blur-glass", "24px", "Backdrop blur of glass surfaces (spatial windows, sticky bars)."],
+    ["nds-blur-scrim", "4px", "Backdrop blur behind dialogs. Off in Bright and with reduced transparency."],
+    ["nds-saturate-glass", "1.4", "Backdrop saturation boost on glass."]
+  ],
+  "spatial": [
+    ["nds-spatial-near", "0.5m", "Closest comfortable distance for direct-touch panels."],
+    ["nds-spatial-default", "1.25m", "Default placement distance for windows."],
+    ["nds-spatial-far", "3m", "Farthest distance for readable windows; beyond it use labels only."],
+    ["nds-spatial-target", "32mm", "Minimum direct-touch target at arm's length."],
+    ["nds-spatial-target-angle", "2deg", "Minimum visual angle of a gaze or ray target (about 44mm at 1.25m)."],
+    ["nds-spatial-text-angle", "1deg", "Minimum cap height angle for body text in a headset."],
+    ["nds-spatial-label-max", "24ch", "Maximum length of a world-anchored label."],
+    ["nds-spatial-fov-comfort", "60deg", "Horizontal field where primary content stays without head turning."]
+  ]
+}

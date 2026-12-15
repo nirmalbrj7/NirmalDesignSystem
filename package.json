@@ -1,0 +1,23 @@
+{
+  "name": "@nirmal/design-system",
+  "version": "0.1.0",
+  "description": "Nirmal Design System: one component library, four themes (Ichimatsu, Fuji, Asanoha, Homura), four modes (Day, Night, Evening, Bright sun).",
+  "type": "module",
+  "license": "UNLICENSED",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./nds.css": "./dist/nds.css",
+    "./nds.js": "./dist/nds.js",
+    "./*": "./dist/*"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/check-contrast.mjs",
+    "wordmark": "node scripts/outline-wordmark.mjs"
+  },
+  "devDependencies": {
+    "opentype.js": "^1.3.4"
+  }
+}

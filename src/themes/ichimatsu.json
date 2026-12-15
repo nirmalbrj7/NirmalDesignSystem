@@ -1,0 +1,1004 @@
+{
+  "id": "ichimatsu",
+  "name": "Ichimatsu",
+  "kanji": "市松",
+  "reading": "ichimatsu",
+  "meaning": "checkerboard",
+  "title": "Nirmal Ichimatsu",
+  "tagline": "A checkered field, one red sun. Calm green work surfaces with one red accent that marks the moment that matters.",
+  "personality": [
+    "steady",
+    "earnest",
+    "precise",
+    "warm"
+  ],
+  "inspiration": "The ichimatsu checker is a centuries-old textile pattern, the same one worn by a steady, kind-hearted hero in a recent anime. The colours come from Sanzo Wada's plates. Only the traditional pattern and the mood are borrowed.",
+  "wada": [
+    {
+      "plate": 313,
+      "colors": [
+        [
+          "Carmine",
+          "#CC1236"
+        ],
+        [
+          "Yellow",
+          "#FFF200"
+        ],
+        [
+          "Diamine Green",
+          "#1A7444"
+        ],
+        [
+          "Black",
+          "#111314"
+        ]
+      ]
+    },
+    {
+      "plate": 216,
+      "colors": [
+        [
+          "Jasper Red",
+          "#EB5324"
+        ],
+        [
+          "Green",
+          "#489B6E"
+        ],
+        [
+          "Black",
+          "#111314"
+        ]
+      ]
+    }
+  ],
+  "primitives": {
+    "green": {
+      "50": "#EBFCF0",
+      "100": "#DBF2E1",
+      "200": "#BFE2C9",
+      "300": "#9CCBAB",
+      "400": "#75B28A",
+      "500": "#50986B",
+      "600": "#1A7444",
+      "700": "#08683A",
+      "800": "#004F29",
+      "900": "#00351A"
+    },
+    "carmine": {
+      "50": "#FFF4F3",
+      "100": "#FFE4E3",
+      "200": "#FFC8C6",
+      "300": "#FF9F9F",
+      "400": "#F96F74",
+      "500": "#E44351",
+      "600": "#CC1236",
+      "700": "#A40027",
+      "800": "#7E001B",
+      "900": "#580010"
+    },
+    "slate": {
+      "0": "#FFFFFF",
+      "50": "#F5F7F8",
+      "100": "#E8ECED",
+      "200": "#D4D8DA",
+      "300": "#B6BFC1",
+      "400": "#9BA3A6",
+      "500": "#7F888C",
+      "600": "#656F73",
+      "700": "#4F585D",
+      "800": "#34454C",
+      "900": "#242D30",
+      "950": "#111314"
+    },
+    "blue": {
+      "50": "#F0F8FF",
+      "100": "#DAEEFF",
+      "200": "#BFDCF3",
+      "300": "#9BC3E3",
+      "400": "#75A8CF",
+      "500": "#508DBA",
+      "600": "#2D73A4",
+      "700": "#005B8D",
+      "800": "#00456D",
+      "900": "#002E4B"
+    },
+    "amber": {
+      "50": "#FFF5E7",
+      "100": "#FFE8C4",
+      "200": "#FFCF82",
+      "300": "#FCB315",
+      "400": "#D39400",
+      "500": "#B07B00",
+      "600": "#906400",
+      "700": "#734F00",
+      "800": "#573B00",
+      "900": "#3B2700"
+    },
+    "teal": {
+      "100": "#CCF5F1",
+      "300": "#62C6BF",
+      "500": "#399791",
+      "700": "#11645F"
+    },
+    "yellow": {
+      "50": "#FFFBB1",
+      "100": "#FFF200"
+    },
+    "jasper": {
+      "500": "#EB5324"
+    }
+  },
+  "keyColors": {
+    "brand": "green.600",
+    "accent": "carmine.600",
+    "ink": "slate.950",
+    "highlight": "yellow.100",
+    "relief": "green.100"
+  },
+  "color": {
+    "nds-bg": {
+      "day": "slate.50",
+      "night": "slate.950",
+      "evening": "#17140F",
+      "bright": "slate.0",
+      "usage": "Page background behind every surface."
+    },
+    "nds-bg-subtle": {
+      "day": "slate.100",
+      "night": "#15191A",
+      "evening": "#1B1712",
+      "bright": "#F3F4F4",
+      "usage": "Alternating sections, table zebra rows, sidebar ground."
+    },
+    "nds-surface": {
+      "day": "slate.0",
+      "night": "#1A1F21",
+      "evening": "#221D17",
+      "bright": "slate.0",
+      "usage": "Cards, panels, inputs and sheets."
+    },
+    "nds-surface-raised": {
+      "day": "slate.0",
+      "night": "#222829",
+      "evening": "#2A241D",
+      "bright": "slate.0",
+      "usage": "Menus, popovers and dialogs that float above a surface."
+    },
+    "nds-surface-sunken": {
+      "day": "slate.100",
+      "night": "#0C0E0F",
+      "evening": "#120F0B",
+      "bright": "#F3F4F4",
+      "usage": "Wells, code blocks, track of sliders and progress bars."
+    },
+    "nds-surface-inverse": {
+      "day": "slate.950",
+      "night": "#ECEFF0",
+      "evening": "#F2E8D8",
+      "bright": "#000000",
+      "usage": "Tooltips and toasts: the one surface that flips."
+    },
+    "nds-scrim": {
+      "day": "rgba(17, 19, 20, 0.56)",
+      "night": "rgba(0, 0, 0, 0.66)",
+      "evening": "rgba(10, 8, 5, 0.68)",
+      "bright": "rgba(0, 0, 0, 0.74)",
+      "usage": "Overlay behind dialogs and sheets."
+    },
+    "nds-glass": {
+      "day": "rgba(255, 255, 255, 0.74)",
+      "night": "rgba(26, 31, 33, 0.78)",
+      "evening": "rgba(34, 29, 23, 0.80)",
+      "bright": "#FFFFFF",
+      "usage": "Translucent material for spatial windows, sticky bars and camera overlays. Opaque in Bright."
+    },
+    "nds-glass-rim": {
+      "day": "rgba(255, 255, 255, 0.90)",
+      "night": "rgba(236, 239, 240, 0.16)",
+      "evening": "rgba(242, 232, 216, 0.16)",
+      "bright": "#000000",
+      "usage": "1px rim light on glass edges."
+    },
+    "nds-border-subtle": {
+      "day": "slate.200",
+      "night": "#2C3438",
+      "evening": "#3A3128",
+      "bright": "#6B7276",
+      "usage": "Dividers, table rules and card hairlines. Decorative, never the only boundary of a control."
+    },
+    "nds-border": {
+      "day": "slate.500",
+      "night": "#6E787C",
+      "evening": "#857561",
+      "bright": "#000000",
+      "usage": "Boundary of inputs, checkboxes and other controls; holds 3:1 on bg and surface."
+    },
+    "nds-border-strong": {
+      "day": "slate.950",
+      "night": "slate.300",
+      "evening": "#D2C4AD",
+      "bright": "#000000",
+      "usage": "Ink frames: Ichimatsu's 2px panel border, secondary buttons, selected outlines."
+    },
+    "nds-panel-edge": {
+      "day": "slate.950",
+      "night": "#3A4448",
+      "evening": "#4A3F33",
+      "bright": "#000000",
+      "usage": "Edge of cards and panels drawn at border-panel width. Ichimatsu frames panels in ink by day; at night the frame steps back so text leads."
+    },
+    "nds-text": {
+      "day": "slate.950",
+      "night": "#ECEFF0",
+      "evening": "#F2E8D8",
+      "bright": "#000000",
+      "usage": "Body copy and headings on bg, bg-subtle, surface and surface-raised."
+    },
+    "nds-text-muted": {
+      "day": "slate.700",
+      "night": "slate.400",
+      "evening": "#BFB29E",
+      "bright": "#1A1A1A",
+      "usage": "Secondary copy, helper text, placeholders and captions on bg, bg-subtle, surface and surface-raised."
+    },
+    "nds-text-inverse": {
+      "day": "slate.50",
+      "night": "slate.950",
+      "evening": "#17140F",
+      "bright": "#FFFFFF",
+      "usage": "Text on surface-inverse (tooltips, toasts)."
+    },
+    "nds-text-disabled": {
+      "day": "slate.500",
+      "night": "#5E686C",
+      "evening": "#6F6252",
+      "bright": "#4F585D",
+      "usage": "Disabled labels on disabled-bg. Exempt from contrast minimums but kept readable."
+    },
+    "nds-link": {
+      "day": "green.700",
+      "night": "green.300",
+      "evening": "green.300",
+      "bright": "green.800",
+      "usage": "Inline links on bg and surface; always underlined."
+    },
+    "nds-primary": {
+      "day": "green.600",
+      "night": "green.400",
+      "evening": "green.300",
+      "bright": "green.800",
+      "usage": "Primary action fill, selected state, progress, the checker's green."
+    },
+    "nds-primary-hover": {
+      "day": "green.700",
+      "night": "green.300",
+      "evening": "green.200",
+      "bright": "green.900",
+      "usage": "Primary fill on hover."
+    },
+    "nds-primary-active": {
+      "day": "green.800",
+      "night": "green.200",
+      "evening": "green.100",
+      "bright": "#00240F",
+      "usage": "Primary fill while pressed."
+    },
+    "nds-on-primary": {
+      "day": "#FFFFFF",
+      "night": "slate.950",
+      "evening": "#17140F",
+      "bright": "#FFFFFF",
+      "usage": "Text and icons on primary, primary-hover and primary-active."
+    },
+    "nds-primary-subtle": {
+      "day": "green.100",
+      "night": "#0F2A1C",
+      "evening": "#1F2A1D",
+      "bright": "green.100",
+      "usage": "Selected rows, active nav item, tinted chips."
+    },
+    "nds-on-primary-subtle": {
+      "day": "green.800",
+      "night": "green.200",
+      "evening": "green.200",
+      "bright": "green.900",
+      "usage": "Text and icons on primary-subtle."
+    },
+    "nds-accent": {
+      "day": "carmine.600",
+      "night": "carmine.400",
+      "evening": "carmine.300",
+      "bright": "carmine.700",
+      "usage": "The red sun: one moment per screen. Notification dots, live markers, the logo sun, a hero highlight."
+    },
+    "nds-accent-hover": {
+      "day": "carmine.700",
+      "night": "carmine.300",
+      "evening": "carmine.200",
+      "bright": "carmine.800",
+      "usage": "Accent fill on hover."
+    },
+    "nds-on-accent": {
+      "day": "#FFFFFF",
+      "night": "slate.950",
+      "evening": "#17140F",
+      "bright": "#FFFFFF",
+      "usage": "Text and icons on accent and accent-hover."
+    },
+    "nds-accent-subtle": {
+      "day": "carmine.100",
+      "night": "#3A1216",
+      "evening": "#3A1A17",
+      "bright": "carmine.100",
+      "usage": "Tinted ground for accent badges and callouts."
+    },
+    "nds-on-accent-subtle": {
+      "day": "carmine.800",
+      "night": "carmine.200",
+      "evening": "carmine.200",
+      "bright": "carmine.900",
+      "usage": "Text on accent-subtle."
+    },
+    "nds-highlight": {
+      "day": "yellow.100",
+      "night": "yellow.100",
+      "evening": "amber.300",
+      "bright": "yellow.100",
+      "usage": "Marker highlight behind text, search hits, text selection."
+    },
+    "nds-on-highlight": {
+      "day": "slate.950",
+      "night": "slate.950",
+      "evening": "#17140F",
+      "bright": "#000000",
+      "usage": "Text on highlight."
+    },
+    "nds-focus": {
+      "day": "blue.700",
+      "night": "blue.300",
+      "evening": "amber.200",
+      "bright": "blue.800",
+      "usage": "Focus ring, drawn 2px outside the control (3px in Bright). Holds 3:1 on every ground."
+    },
+    "nds-success": {
+      "day": "green.600",
+      "night": "green.400",
+      "evening": "green.300",
+      "bright": "green.800",
+      "usage": "Success fill (badge, toast stripe). Pair with an icon and a word."
+    },
+    "nds-on-success": {
+      "day": "#FFFFFF",
+      "night": "slate.950",
+      "evening": "#17140F",
+      "bright": "#FFFFFF",
+      "usage": "Text on success."
+    },
+    "nds-success-subtle": {
+      "day": "green.100",
+      "night": "#0E2A1B",
+      "evening": "#1F2A1D",
+      "bright": "green.100",
+      "usage": "Success banner ground."
+    },
+    "nds-success-text": {
+      "day": "green.800",
+      "night": "green.300",
+      "evening": "green.200",
+      "bright": "green.900",
+      "usage": "Success text and icons on success-subtle, surface and bg."
+    },
+    "nds-warning": {
+      "day": "amber.300",
+      "night": "amber.300",
+      "evening": "amber.300",
+      "bright": "amber.300",
+      "usage": "Warning fill. Always carries dark on-warning text."
+    },
+    "nds-on-warning": {
+      "day": "slate.950",
+      "night": "slate.950",
+      "evening": "#17140F",
+      "bright": "#000000",
+      "usage": "Text on warning."
+    },
+    "nds-warning-subtle": {
+      "day": "#FFF1C7",
+      "night": "#2E2108",
+      "evening": "#33260F",
+      "bright": "#FFF1C7",
+      "usage": "Warning banner ground."
+    },
+    "nds-warning-text": {
+      "day": "#7A4F00",
+      "night": "amber.200",
+      "evening": "amber.200",
+      "bright": "amber.800",
+      "usage": "Warning text and icons on warning-subtle, surface and bg."
+    },
+    "nds-danger": {
+      "day": "carmine.700",
+      "night": "carmine.400",
+      "evening": "carmine.300",
+      "bright": "carmine.700",
+      "usage": "Destructive buttons and error fills. Deeper than the accent sun."
+    },
+    "nds-on-danger": {
+      "day": "#FFFFFF",
+      "night": "slate.950",
+      "evening": "#17140F",
+      "bright": "#FFFFFF",
+      "usage": "Text on danger."
+    },
+    "nds-danger-subtle": {
+      "day": "carmine.100",
+      "night": "#3A1216",
+      "evening": "#3A1A17",
+      "bright": "carmine.100",
+      "usage": "Error banner ground, invalid field tint."
+    },
+    "nds-danger-text": {
+      "day": "carmine.700",
+      "night": "carmine.300",
+      "evening": "carmine.200",
+      "bright": "carmine.800",
+      "usage": "Error messages and icons on danger-subtle, surface and bg."
+    },
+    "nds-info": {
+      "day": "blue.700",
+      "night": "blue.400",
+      "evening": "blue.300",
+      "bright": "blue.800",
+      "usage": "Informational fill."
+    },
+    "nds-on-info": {
+      "day": "#FFFFFF",
+      "night": "slate.950",
+      "evening": "#17140F",
+      "bright": "#FFFFFF",
+      "usage": "Text on info."
+    },
+    "nds-info-subtle": {
+      "day": "#E2EEF7",
+      "night": "#0D2433",
+      "evening": "#1E2328",
+      "bright": "blue.100",
+      "usage": "Info banner ground."
+    },
+    "nds-info-text": {
+      "day": "blue.700",
+      "night": "blue.300",
+      "evening": "#B9CFDD",
+      "bright": "blue.900",
+      "usage": "Info text and icons on info-subtle, surface and bg."
+    },
+    "nds-disabled-bg": {
+      "day": "slate.100",
+      "night": "#222829",
+      "evening": "#2A241D",
+      "bright": "slate.100",
+      "usage": "Fill of disabled controls."
+    },
+    "nds-chart-1": {
+      "day": "green.600",
+      "night": "#56AE6C",
+      "evening": "#56AE6C",
+      "bright": "green.600",
+      "usage": "Series 1, the theme green. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
+    },
+    "nds-chart-2": {
+      "day": "blue.700",
+      "night": "#5099D0",
+      "evening": "#5099D0",
+      "bright": "blue.700",
+      "usage": "Series 2, Helvetia blue."
+    },
+    "nds-chart-3": {
+      "day": "amber.500",
+      "night": "#CD9130",
+      "evening": "#CD9130",
+      "bright": "amber.500",
+      "usage": "Series 3, amber."
+    },
+    "nds-chart-4": {
+      "day": "#814893",
+      "night": "#AA6EBC",
+      "evening": "#AA6EBC",
+      "bright": "#814893",
+      "usage": "Series 4, plum."
+    },
+    "nds-chart-5": {
+      "day": "carmine.600",
+      "night": "#E45B67",
+      "evening": "#E45B67",
+      "bright": "carmine.600",
+      "usage": "Series 5, carmine. Also the one highlighted series in a focus chart."
+    },
+    "nds-chart-other": {
+      "day": "slate.500",
+      "night": "slate.500",
+      "evening": "#857561",
+      "bright": "slate.700",
+      "usage": "Other, totals, baselines and de-emphasised context. A grey, never a sixth series."
+    },
+    "nds-chart-grid": {
+      "day": "slate.200",
+      "night": "#2C3438",
+      "evening": "#3A3128",
+      "bright": "#9BA3A6",
+      "usage": "Gridlines. Axis labels use text-muted."
+    },
+    "nds-pattern-a": {
+      "day": "green.600",
+      "night": "green.700",
+      "evening": "#3E6B4B",
+      "bright": "green.800",
+      "usage": "Checker squares, light half. Never behind text."
+    },
+    "nds-pattern-b": {
+      "day": "slate.950",
+      "night": "#0A0C0D",
+      "evening": "#0E0C09",
+      "bright": "#000000",
+      "usage": "Checker squares, dark half."
+    },
+    "nds-logo-tile": {
+      "day": "slate.950",
+      "night": "#ECEFF0",
+      "evening": "#F2E8D8",
+      "bright": "#000000",
+      "usage": "Logo tile ground; flips to light on dark modes so the mark never sinks."
+    },
+    "nds-logo-check": {
+      "day": "green.600",
+      "night": "green.600",
+      "evening": "green.600",
+      "bright": "green.800",
+      "usage": "Logo checker quadrants."
+    },
+    "nds-logo-ink": {
+      "day": "#FFFFFF",
+      "night": "slate.950",
+      "evening": "#17140F",
+      "bright": "#FFFFFF",
+      "usage": "The N in the logo tile."
+    },
+    "nds-logo-sun": {
+      "day": "carmine.600",
+      "night": "carmine.600",
+      "evening": "carmine.600",
+      "bright": "carmine.700",
+      "usage": "The sun in the logo."
+    },
+    "nds-anchor": {
+      "day": "carmine.600",
+      "night": "carmine.400",
+      "evening": "carmine.300",
+      "bright": "carmine.700",
+      "usage": "World anchor dot and leader line of spatial labels."
+    }
+  },
+  "shadow": {
+    "nds-shadow-1": {
+      "day": "0 1px 2px rgba(17, 19, 20, 0.08), 0 1px 1px rgba(17, 19, 20, 0.04)",
+      "night": "0 1px 2px rgba(0, 0, 0, 0.5)",
+      "evening": "0 1px 2px rgba(0, 0, 0, 0.5)",
+      "bright": "none",
+      "usage": "Resting cards that need lift off bg."
+    },
+    "nds-shadow-2": {
+      "day": "0 4px 12px rgba(17, 19, 20, 0.10), 0 1px 3px rgba(17, 19, 20, 0.08)",
+      "night": "0 4px 12px rgba(0, 0, 0, 0.55)",
+      "evening": "0 4px 12px rgba(0, 0, 0, 0.55)",
+      "bright": "none",
+      "usage": "Menus, popovers, sticky bars."
+    },
+    "nds-shadow-3": {
+      "day": "0 12px 28px rgba(17, 19, 20, 0.14), 0 2px 6px rgba(17, 19, 20, 0.08)",
+      "night": "0 12px 28px rgba(0, 0, 0, 0.6)",
+      "evening": "0 12px 28px rgba(0, 0, 0, 0.6)",
+      "bright": "0 0 0 2px #000000",
+      "usage": "Dialogs and sheets."
+    },
+    "nds-shadow-4": {
+      "day": "0 24px 56px rgba(17, 19, 20, 0.20), 0 4px 12px rgba(17, 19, 20, 0.10)",
+      "night": "0 24px 56px rgba(0, 0, 0, 0.7)",
+      "evening": "0 24px 56px rgba(0, 0, 0, 0.7)",
+      "bright": "0 0 0 3px #000000",
+      "usage": "Spatial windows and full-screen takeovers."
+    },
+    "nds-shadow-frame": {
+      "day": "4px 4px 0 #111314",
+      "night": "4px 4px 0 #000000",
+      "evening": "4px 4px 0 #0E0C09",
+      "bright": "4px 4px 0 #000000",
+      "usage": "Ichimatsu's hard frame shadow for a featured card or the pressed-out state of a hero button."
+    }
+  },
+  "type": {
+    "families": {
+      "display": "\"Bricolage Grotesque\", \"Hanken Grotesk\", \"Mukta\", system-ui, sans-serif",
+      "sans": "\"Hanken Grotesk\", \"Mukta\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "deva": "\"Mukta\", \"Hanken Grotesk\", \"Noto Sans Devanagari\", sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", Menlo, monospace",
+      "kanji": "\"Shippori Mincho\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif"
+    },
+    "google": "family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:ital,wght@0,400..800;1,400..600&family=Mukta:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400..700&family=Shippori+Mincho:wght@600;800",
+    "displayStretch": "85%",
+    "groups": [
+      {
+        "name": "Display",
+        "family": "display",
+        "styles": [
+          {
+            "name": "nds-display-xl",
+            "fontSize": "72px",
+            "lineHeight": "72px",
+            "fontWeight": 800,
+            "letterSpacing": "-0.02em",
+            "sample": "A checkered field",
+            "usage": "Hero lines on marketing and title screens. One per view."
+          },
+          {
+            "name": "nds-display",
+            "fontSize": "56px",
+            "lineHeight": "60px",
+            "fontWeight": 800,
+            "letterSpacing": "-0.015em",
+            "sample": "One red sun",
+            "usage": "Section openers and big numbers."
+          },
+          {
+            "name": "nds-h1",
+            "fontSize": "40px",
+            "lineHeight": "48px",
+            "fontWeight": 800,
+            "letterSpacing": "-0.01em",
+            "sample": "Field survey, Kathmandu",
+            "usage": "Page title."
+          },
+          {
+            "name": "nds-h2",
+            "fontSize": "32px",
+            "lineHeight": "40px",
+            "fontWeight": 700,
+            "letterSpacing": "-0.005em",
+            "sample": "Anchors near you",
+            "usage": "Section title."
+          }
+        ]
+      },
+      {
+        "name": "Interface",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "nds-h3",
+            "fontSize": "24px",
+            "lineHeight": "32px",
+            "fontWeight": 700,
+            "sample": "Story beats",
+            "usage": "Card and dialog titles."
+          },
+          {
+            "name": "nds-h4",
+            "fontSize": "20px",
+            "lineHeight": "28px",
+            "fontWeight": 700,
+            "sample": "Settings",
+            "usage": "Group headings inside panels."
+          },
+          {
+            "name": "nds-body-lg",
+            "fontSize": "18px",
+            "lineHeight": "30px",
+            "fontWeight": 400,
+            "sample": "Walk to the old courtyard to unlock the next chapter.",
+            "usage": "Long-form reading and narrative text."
+          },
+          {
+            "name": "nds-body",
+            "fontSize": "16px",
+            "lineHeight": "26px",
+            "fontWeight": 400,
+            "sample": "Anchors appear when you are within 20 metres.",
+            "usage": "Default UI and body copy."
+          },
+          {
+            "name": "nds-body-sm",
+            "fontSize": "14px",
+            "lineHeight": "22px",
+            "fontWeight": 400,
+            "sample": "Last synced 2 minutes ago",
+            "usage": "Dense tables, helper text, metadata."
+          },
+          {
+            "name": "nds-label-lg",
+            "fontSize": "16px",
+            "lineHeight": "24px",
+            "fontWeight": 600,
+            "sample": "Start walk",
+            "usage": "Large buttons and tabs."
+          },
+          {
+            "name": "nds-label",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": 600,
+            "sample": "Save draft",
+            "usage": "Buttons, field labels, menu items."
+          },
+          {
+            "name": "nds-label-sm",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": 600,
+            "letterSpacing": "0.01em",
+            "sample": "Required",
+            "usage": "Badges, chips, compact controls."
+          }
+        ]
+      },
+      {
+        "name": "Mono",
+        "family": "mono",
+        "styles": [
+          {
+            "name": "nds-overline",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": 600,
+            "letterSpacing": "0.08em",
+            "sample": "CHAPTER 03",
+            "usage": "Eyebrows above titles, set in capitals."
+          },
+          {
+            "name": "nds-caption",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": 400,
+            "sample": "27.7172° N, 85.3240° E",
+            "usage": "Coordinates, timestamps, figure captions."
+          },
+          {
+            "name": "nds-code",
+            "fontSize": "14px",
+            "lineHeight": "22px",
+            "fontWeight": 400,
+            "sample": "--nds-primary",
+            "usage": "Inline code and token names."
+          }
+        ]
+      },
+      {
+        "name": "Devanagari",
+        "family": "deva",
+        "styles": [
+          {
+            "name": "nds-deva-h",
+            "fontSize": "32px",
+            "lineHeight": "48px",
+            "fontWeight": 700,
+            "sample": "नजिकका कथा बिन्दुहरू",
+            "usage": "Nepali headings. Taller line height for the headstroke and matras."
+          },
+          {
+            "name": "nds-deva-body",
+            "fontSize": "17px",
+            "lineHeight": "30px",
+            "fontWeight": 400,
+            "sample": "अर्को अध्याय खोल्न पुरानो चोकसम्म हिँड्नुहोस्।",
+            "usage": "Nepali body copy, one size up from Latin body."
+          }
+        ]
+      },
+      {
+        "name": "Kanji",
+        "family": "kanji",
+        "styles": [
+          {
+            "name": "nds-kanji",
+            "fontSize": "48px",
+            "lineHeight": "48px",
+            "fontWeight": 800,
+            "sample": "市松",
+            "usage": "The theme's name mark only. Never for running text."
+          }
+        ]
+      }
+    ]
+  },
+  "radius": [
+    [
+      "nds-radius-none",
+      "0",
+      "Tables, full-bleed media, the checker."
+    ],
+    [
+      "nds-radius-xs",
+      "2px",
+      "Checkbox, progress bar, keyboard keys."
+    ],
+    [
+      "nds-radius-sm",
+      "4px",
+      "Chips, badges, tags, tooltips."
+    ],
+    [
+      "nds-radius-md",
+      "8px",
+      "Buttons, inputs, menus."
+    ],
+    [
+      "nds-radius-lg",
+      "12px",
+      "Cards and panels."
+    ],
+    [
+      "nds-radius-xl",
+      "16px",
+      "Dialogs, sheets and spatial windows."
+    ],
+    [
+      "nds-radius-full",
+      "9999px",
+      "Avatars, switches, the sun."
+    ]
+  ],
+  "border": [
+    [
+      "nds-border-hairline",
+      "1px",
+      "Dividers and table rules (border-subtle)."
+    ],
+    [
+      "nds-border-control",
+      "2px",
+      "Inputs, checkboxes, radios and secondary buttons."
+    ],
+    [
+      "nds-border-panel",
+      "2px",
+      "Ichimatsu ink frame on cards and panels (border-strong)."
+    ],
+    [
+      "nds-focus-width",
+      "2px",
+      "Focus ring width; Bright mode uses 3px."
+    ],
+    [
+      "nds-focus-offset",
+      "2px",
+      "Gap between control edge and focus ring."
+    ]
+  ],
+  "duration": [
+    [
+      "nds-duration-instant",
+      "0ms",
+      "Reduced motion and state changes that must not animate."
+    ],
+    [
+      "nds-duration-fast",
+      "120ms",
+      "Hover, press, checkbox tick."
+    ],
+    [
+      "nds-duration-quick",
+      "200ms",
+      "Tooltips, menus opening, chips."
+    ],
+    [
+      "nds-duration-base",
+      "320ms",
+      "Nagare: Ichimatsu's signature flow for panels, tabs and sheets."
+    ],
+    [
+      "nds-duration-slow",
+      "480ms",
+      "Dialogs, page transitions."
+    ],
+    [
+      "nds-duration-scenic",
+      "720ms",
+      "Spatial window placement and anchor lock-on."
+    ]
+  ],
+  "easing": [
+    [
+      "nds-ease-standard",
+      "cubic-bezier(0.65, 0, 0.35, 1)",
+      "Nagare flow: smooth in and out, for elements that move on screen."
+    ],
+    [
+      "nds-ease-enter",
+      "cubic-bezier(0.16, 1, 0.3, 1)",
+      "Elements arriving: menus, toasts, sheets."
+    ],
+    [
+      "nds-ease-exit",
+      "cubic-bezier(0.7, 0, 0.84, 0)",
+      "Elements leaving the screen."
+    ],
+    [
+      "nds-ease-pulse",
+      "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "The single sun pulse on success. Overshoots once."
+    ]
+  ],
+  "haptic": [
+    [
+      "nds-haptic-select",
+      "6",
+      "Kata · selection tick: toggles, segmented controls, slider detents."
+    ],
+    [
+      "nds-haptic-tap",
+      "10",
+      "Kata · light tap on a primary press."
+    ],
+    [
+      "nds-haptic-confirm",
+      "18",
+      "Kata · one firm tap when an action commits."
+    ],
+    [
+      "nds-haptic-success",
+      "12 70 28",
+      "Kata · tap then a stronger beat: task complete (paired with the sun pulse)."
+    ],
+    [
+      "nds-haptic-warning",
+      "28 60 28",
+      "Kata · two even beats: needs attention."
+    ],
+    [
+      "nds-haptic-error",
+      "40 40 40 40 60",
+      "Kata · three heavy beats: failed or blocked."
+    ],
+    [
+      "nds-haptic-anchor",
+      "8 50 14 50 22",
+      "Kata · rising triple while a spatial anchor locks on."
+    ]
+  ],
+  "motionName": "流れ Nagare",
+  "motionMeaning": "flow, like water across stepping stones",
+  "hapticName": "型 Kata",
+  "hapticMeaning": "form: practised, exact movements",
+  "materialName": "Checker and paper",
+  "logo": {
+    "tileRx": 12,
+    "marks": "<path class=\"check\" d=\"M12 0H32V32H0V12A12 12 0 0 1 12 0Z\"/><path class=\"check\" d=\"M32 32H64V52A12 12 0 0 1 52 64H32Z\"/>",
+    "n": "<path class=\"ink\" d=\"M14 50V14h8.5L38 36.5V14h8.5v36H38L22.5 27.5V50z\"/>",
+    "sun": "<circle class=\"sun\" cx=\"54.5\" cy=\"10.5\" r=\"{sunR}\"/>",
+    "wordmarkFamily": "display",
+    "wordmarkWeight": 800,
+    "wordmarkStretch": "85%",
+    "wordmarkTracking": "0.02em",
+    "wordmark": {
+      "text": "NIRMAL",
+      "weight": 800,
+      "axes": "wdth,wght@75..100,800",
+      "tracking": 0.04
+    }
+  },
+  "pattern": {
+    "name": "Ichimatsu checker",
+    "tile": 40,
+    "svg": "<rect width=\"40\" height=\"40\" fill=\"{b}\"/><rect width=\"20\" height=\"20\" fill=\"{a}\"/><rect x=\"20\" y=\"20\" width=\"20\" height=\"20\" fill=\"{a}\"/>"
+  },
+  "iconStroke": {
+    "width": 2,
+    "linecap": "square",
+    "linejoin": "miter"
+  },
+  "components": {
+    "buttonRadius": "var(--nds-radius-md)",
+    "cardBorder": "var(--nds-border-panel) solid var(--nds-border-strong)",
+    "controlBorderWidth": "2px"
+  }
+}
