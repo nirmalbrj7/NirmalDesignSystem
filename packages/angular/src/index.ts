@@ -9,3 +9,4 @@ export * from './feedback.js';
 export * from './overlays.js';
 export * from './data.js';
 export * from './spatial.js';
+export * from './page.js';

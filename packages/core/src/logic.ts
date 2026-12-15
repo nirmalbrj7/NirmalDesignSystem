@@ -76,3 +76,21 @@ export function initials(name: string): string {
 
 export const toneIcon = (tone: string): string => ({ success: 'success', warning: 'warning', danger: 'error' } as Record<string, string>)[tone] || 'info';
 export const waypointIcon = (state?: string): string | null => ({ done: 'check', live: 'volume', locked: 'lock' } as Record<string, string>)[state || ''] || null;
+
+/** Steps through a set and wraps at both ends: wrapIndex(-1, 5) is 4. */
+export function wrapIndex(i: number, n: number): number { return n ? ((i % n) + n) % n : 0; }
+
+/** Copies text to the clipboard. Resolves false where the browser refuses. */
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); return true; }
+  } catch { /* fall through */ }
+  if (typeof document === 'undefined') return false;
+  const t = document.createElement('textarea');
+  t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+  document.body.appendChild(t); t.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { ok = false; }
+  t.remove();
+  return ok;
+}
