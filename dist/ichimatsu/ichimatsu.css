@@ -1748,10 +1748,203 @@ body { background-image: radial-gradient(1200px 600px at 0% 0%, color-mix(in srg
 .nds-spatial-window__bar { background: var(--ichi-dawn); }
 .nds-ornament__sep { background: var(--ichi-ember); }
 
+/* ======================================================================
+   漫 Manga, the comic page. Every panel is inked: thick outlines, hard
+   offset shadows, halftone dots, speed lines and flat pop fills from the
+   palette in place of white. Text on every pop fill holds 4.5:1 in its mode.
+   Bright sun drops the dots and fills, and keeps the ink.
+   ====================================================================== */
+:root, [data-theme] {
+  --manga-ink: var(--nds-border-strong);
+  --manga-drop: #111314;
+  --manga-line: 3px;
+  --manga-paper: #FFF8E7;
+  --manga-sun: #FFE680; --manga-sky: #CDE8FF; --manga-rose: #FFD6D8; --manga-mint: #C8F2D4; --manga-lilac: #EBD9F7; --manga-peach: #FFDDB8;
+  --manga-dot: color-mix(in srgb, #111314 13%, transparent);
+  --manga-dot-on-ramp: color-mix(in srgb, #000000 22%, transparent);
+  --manga-halftone: radial-gradient(circle, var(--manga-dot) 1.15px, transparent 1.6px);
+  --manga-halftone-ramp: radial-gradient(circle, var(--manga-dot-on-ramp) 1.2px, transparent 1.7px);
+  --manga-speed: repeating-conic-gradient(from 0deg at 50% 50%, color-mix(in srgb, var(--manga-ink) 9%, transparent) 0 1.6deg, transparent 1.6deg 7deg);
+  --manga-action: repeating-linear-gradient(-55deg, color-mix(in srgb, #FFFFFF 26%, transparent) 0 5px, transparent 5px 12px);
+  --manga-shadow-sm: 3px 3px 0 var(--manga-drop);
+  --manga-shadow: 5px 5px 0 var(--manga-drop);
+  --manga-shadow-lg: 8px 8px 0 var(--manga-drop);
+  --manga-burst: polygon(50% 0, 61% 18%, 82% 7%, 79% 30%, 100% 34%, 84% 50%, 100% 66%, 79% 70%, 82% 93%, 61% 82%, 50% 100%, 39% 82%, 18% 93%, 21% 70%, 0 66%, 16% 50%, 0 34%, 21% 30%, 18% 7%, 39% 18%);
+}
+[data-theme="night"], [data-theme="evening"] {
+  --manga-drop: #FCB315;
+  --manga-paper: #0E1113;
+  --manga-sun: #3D3108; --manga-sky: #0F2E48; --manga-rose: #4A1820; --manga-mint: #123A24; --manga-lilac: #34204A; --manga-peach: #43260F;
+  --manga-dot: color-mix(in srgb, #FFFFFF 9%, transparent);
+  --manga-dot-on-ramp: color-mix(in srgb, #FFFFFF 26%, transparent);
+  --manga-action: repeating-linear-gradient(-55deg, color-mix(in srgb, #111314 22%, transparent) 0 5px, transparent 5px 12px);
+}
+[data-theme="evening"] { --manga-paper: #1A1613; --manga-drop: #E0A030; }
+[data-theme="bright"] {
+  --manga-drop: #000000; --manga-paper: #FFFFFF;
+  --manga-sun: #FFFFFF; --manga-sky: #FFFFFF; --manga-rose: #FFFFFF; --manga-mint: #FFFFFF; --manga-lilac: #FFFFFF; --manga-peach: #FFFFFF;
+  --manga-halftone: none; --manga-halftone-ramp: none; --manga-speed: none; --manga-action: none;
+}
+
+/* The page is paper with a dot screen. */
+body { background-color: var(--manga-paper); background-image: var(--manga-halftone); background-size: 9px 9px; background-repeat: repeat; }
+
+/* Headings: heavy display type with an inked offset. */
+.nds-banner__title, .nds-toast__title, .nds-list__title { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.01em; }
+.nds-overline { font-weight: 800; letter-spacing: 0.12em; }
+
+/* Buttons: inked, chunky, they jump on hover and slam on press. */
+.nds-btn { border: var(--manga-line) solid var(--manga-ink); font-family: var(--font-display); font-weight: 800; letter-spacing: 0.02em; transition: transform var(--nds-duration-quick) var(--nds-ease-standard), box-shadow var(--nds-duration-quick) var(--nds-ease-standard), filter var(--nds-duration-quick); }
+.nds-btn--ghost { border-color: transparent; }
+.nds-btn--primary, .nds-btn--primary:hover, .nds-btn--primary:active {
+  background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, transparent 0 50%), var(--manga-halftone-ramp), var(--ichi-coat);
+  background-size: 8px 8px, 6px 6px, auto; background-repeat: repeat-y, repeat, no-repeat; background-position: left top, 0 0, 0 0;
+  box-shadow: var(--manga-shadow);
+}
+.nds-btn--sun, .nds-btn--sun:hover {
+  background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, var(--ichi-ember) 0 50%), var(--manga-halftone-ramp), var(--ichi-flame);
+  background-size: 8px 8px, 6px 6px, auto; background-repeat: repeat-y, repeat, no-repeat; background-position: left top, 0 0, 0 0;
+  box-shadow: var(--manga-shadow);
+}
+.nds-btn--danger, .nds-btn--danger:hover {
+  background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, transparent 0 50%), var(--manga-halftone-ramp), linear-gradient(135deg, var(--ichi-flame-a), var(--ichi-flame-b));
+  background-size: 8px 8px, 6px 6px, auto; background-repeat: repeat-y, repeat, no-repeat; background-position: left top, 0 0, 0 0;
+  box-shadow: var(--manga-shadow);
+}
+.nds-btn--secondary { background: var(--manga-sun); border: var(--manga-line) solid var(--manga-ink); color: var(--nds-text); box-shadow: var(--manga-shadow-sm); }
+.nds-btn--secondary:hover { background: var(--manga-sun) var(--manga-halftone) 0 0 / 6px 6px; }
+.nds-btn:not(:disabled):not([aria-disabled="true"]):hover { transform: translate(-2px, -2px); }
+.nds-btn--primary:not(:disabled):hover, .nds-btn--sun:not(:disabled):hover, .nds-btn--danger:not(:disabled):hover { box-shadow: 7px 7px 0 var(--manga-drop); }
+.nds-btn--primary:active:not(:disabled), .nds-btn--sun:active:not(:disabled), .nds-btn--danger:active:not(:disabled), .nds-btn--secondary:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--manga-drop); }
+.nds-btn:disabled, .nds-btn[aria-disabled="true"] { border-color: var(--nds-border-subtle); box-shadow: none; transform: none; }
+.nds-icon-btn--filled, .nds-icon-btn--outline { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow-sm); }
+.nds-icon-btn--filled { background-image: var(--manga-halftone-ramp), var(--ichi-water); background-size: 6px 6px, auto; }
+.nds-icon-btn--outline { background: var(--manga-sky); color: var(--nds-info-text); }
+.nds-icon-btn[aria-pressed="true"] { background: var(--manga-rose); border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow-sm); }
+.nds-link { font-weight: 700; background: linear-gradient(var(--manga-sun), var(--manga-sun)) left 88% / 100% 40% no-repeat, var(--ichi-dawn) left bottom / 100% 3px no-repeat; }
+.nds-link:hover { background-size: 100% 85%, 100% 3px; }
+
+/* Inputs: inked boxes on pop paper, a hard shadow on focus. */
+.nds-field__control, .nds-search, .nds-segmented, .nds-calendar, .nds-dropzone { border: var(--manga-line) solid var(--manga-ink); }
+.nds-field__control, .nds-search { background: var(--nds-surface); box-shadow: var(--manga-shadow-sm); }
+.nds-field__control:focus-within { border-color: var(--manga-ink); box-shadow: 5px 5px 0 var(--ichi-water-b), 0 0 0 3px var(--nds-focus); }
+.nds-field__control:has([aria-invalid="true"]) { background: var(--manga-rose); box-shadow: 5px 5px 0 var(--ichi-flame-b); }
+.nds-field__label { font-family: var(--font-display); font-weight: 800; }
+.nds-check input, .nds-radio input { border-width: var(--manga-line); border-color: var(--manga-ink); box-shadow: 2px 2px 0 var(--manga-drop); }
+.nds-switch input { border: var(--manga-line) solid var(--manga-ink); box-shadow: 2px 2px 0 var(--manga-drop); }
+.nds-segmented { background: var(--manga-sky); box-shadow: var(--manga-shadow-sm); }
+.nds-segmented > label:has(:checked), .nds-segmented > button[aria-checked="true"] { background: var(--manga-sun); color: var(--nds-text); box-shadow: inset 0 0 0 2px var(--manga-ink); }
+.nds-calendar { background: var(--manga-paper); box-shadow: var(--manga-shadow); }
+.nds-dropzone { background: var(--manga-sky) var(--manga-halftone) 0 0 / 7px 7px; border-style: dashed; }
+
+/* Chips and badges: inked tags, a starburst for counts. */
+.nds-chip { border: 2px solid var(--manga-ink); background: var(--manga-sky); color: var(--nds-text); box-shadow: 2px 2px 0 var(--manga-drop); font-weight: 700; }
+.nds-chip:nth-child(3n+2) { background: var(--manga-mint); color: var(--nds-text); border-color: var(--manga-ink); }
+.nds-chip:nth-child(3n) { background: var(--manga-lilac); color: var(--nds-text); border-color: var(--manga-ink); }
+.nds-chip[aria-pressed="true"] { background-image: var(--manga-halftone-ramp), var(--ichi-flame); background-size: 5px 5px, auto; border-color: var(--manga-ink); box-shadow: 3px 3px 0 var(--manga-drop); }
+.nds-badge:not(.nds-badge--count):not(.nds-badge--dot) { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; }
+.nds-badge--count { clip-path: var(--manga-burst); border-radius: 0; min-width: 28px; min-height: 28px; padding: 0 6px; box-shadow: none; font-weight: 900; transform: translate(38%, -34%); background-image: radial-gradient(circle, var(--ichi-flame-b) 55%, var(--ichi-flame-a) 56%); }
+.nds-badge--dot { clip-path: var(--manga-burst); border-radius: 0; background: var(--ichi-flame-b); }
+.nds-avatar { box-shadow: 0 0 0 2px var(--nds-surface), 0 0 0 5px var(--manga-ink), 3px 3px 0 5px var(--manga-drop); font-family: var(--font-display); font-weight: 900; }
+
+/* Cards: comic panels with pop fills and a dot screen in the corner. */
+.nds-card { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background-color: var(--manga-sky);
+  background-image: var(--ichi-dawn), radial-gradient(circle at 100% 0, transparent 0 0, var(--manga-sky) 75%), var(--manga-halftone);
+  background-size: 100% 6px, 100% 100%, 7px 7px; background-repeat: no-repeat, no-repeat, repeat; background-position: left bottom, 0 0, 0 0; }
+.nds-card:nth-child(3n+2) { background-color: var(--manga-sun); background-image: var(--ichi-dawn), radial-gradient(circle at 100% 0, transparent 0 0, var(--manga-sun) 75%), var(--manga-halftone); }
+.nds-card:nth-child(3n) { background-color: var(--manga-mint); background-image: var(--ichi-dawn), radial-gradient(circle at 100% 0, transparent 0 0, var(--manga-mint) 75%), var(--manga-halftone); }
+.nds-card--featured { background-color: var(--manga-sun); background-image: linear-gradient(var(--ichi-flame-b), var(--ichi-flame-b)), radial-gradient(circle at 100% 0, transparent 0 0, var(--manga-sun) 70%), var(--manga-halftone);
+  background-size: 100% 8px, 100% 100%, 7px 7px; background-repeat: no-repeat, no-repeat, repeat; background-position: left bottom, 0 0, 0 0; box-shadow: 8px 8px 0 var(--ichi-flame-a); }
+.nds-card__media { background-image: var(--manga-speed), var(--manga-halftone-ramp), var(--ichi-water); background-size: auto, 6px 6px, auto; border-bottom: var(--manga-line) solid var(--manga-ink); }
+.nds-card__footer { background: color-mix(in srgb, var(--nds-surface) 55%, transparent); border-top: 2px solid var(--manga-ink); }
+.nds-card--interactive:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ichi-water-b); }
+
+/* List, table, accordion, empty state: inked frames, pop rows. */
+.nds-list { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background: var(--manga-paper); }
+.nds-list__item + .nds-list__item { border-top: 2px solid var(--manga-ink); }
+.nds-list__action[aria-current="true"], .nds-list__action[aria-selected="true"] { background-image: var(--nds-checker), linear-gradient(var(--manga-sun), var(--manga-sun)); }
+.nds-list__action:hover { background: var(--manga-sky); }
+.nds-list__lead--num { border: 2px solid var(--manga-ink); box-shadow: 2px 2px 0 var(--manga-drop); font-family: var(--font-display); font-weight: 900; }
+.nds-table-wrap { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background: var(--manga-paper); }
+.nds-table thead th, .nds-table thead th[aria-sort] { background-image: var(--manga-halftone-ramp); background-size: 6px 6px; background-color: var(--ichi-coat-a); font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: var(--manga-line) solid var(--manga-ink); border-image: none; }
+.nds-table tbody tr:nth-child(even) { background: var(--manga-sky); }
+.nds-table tbody tr:nth-child(4n) { background: var(--manga-rose); }
+.nds-table tbody tr:hover { background: var(--manga-sun); }
+.nds-table td { border-color: color-mix(in srgb, var(--manga-ink) 40%, transparent); }
+.nds-accordion { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background: var(--manga-paper); }
+.nds-accordion__item + .nds-accordion__item { border-top: 2px solid var(--manga-ink); }
+.nds-accordion__item > summary { font-family: var(--font-display); font-weight: 800; }
+.nds-accordion__item[open] > summary { background: var(--manga-mint); box-shadow: inset 6px 0 0 var(--ichi-coat-b); }
+.nds-empty { background: var(--manga-speed), var(--manga-paper); border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); }
+
+/* Navigation: an inked header strip with speed lines, pop tabs. */
+.nds-navbar:not(.nds-navbar--glass) { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow);
+  background-image: var(--nds-checker), var(--manga-halftone-ramp), var(--ichi-coat); background-size: 6px 6px, 6px 6px, auto; background-repeat: repeat-x, repeat, no-repeat; }
+.nds-navbar__title, .nds-navbar__nav a { font-family: var(--font-display); font-weight: 800; }
+.nds-navbar--glass { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow-sm); background-color: var(--manga-paper); }
+.nds-sidebar { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background: var(--manga-mint) var(--manga-halftone) 0 0 / 8px 8px; }
+.nds-sidebar a { font-weight: 700; }
+.nds-sidebar a[aria-current="page"] { background-color: var(--manga-sun); border: 2px solid var(--manga-ink); box-shadow: 3px 3px 0 var(--manga-drop); }
+.nds-bottomnav { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background: var(--manga-paper); }
+.nds-bottomnav__primary .nds-icon { border: var(--manga-line) solid var(--manga-ink); }
+.nds-tabs__list [role="tab"] { font-family: var(--font-display); font-weight: 800; }
+.nds-tabs__list [role="tab"][aria-selected="true"] { background: var(--manga-sun); color: var(--nds-text); box-shadow: inset 0 0 0 2px var(--manga-ink); border-radius: 6px 6px 0 0; }
+.nds-breadcrumbs a { font-weight: 700; }
+.nds-pagination > a, .nds-pagination > span { border: 2px solid var(--manga-ink); background: var(--manga-paper); font-weight: 800; }
+.nds-pagination > a[aria-current="page"] { box-shadow: 3px 3px 0 var(--manga-drop); }
+.nds-stepper__dot { font-family: var(--font-display); font-weight: 900; }
+
+/* Feedback: shouted banners, speech-bubble toasts and tooltips, action-line loaders. */
+.nds-banner { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background-image: var(--manga-halftone); background-size: 7px 7px; }
+.nds-banner--info { background-color: var(--manga-sky); }
+.nds-banner--success { background-color: var(--manga-mint); }
+.nds-banner--warning { background-color: var(--manga-sun); }
+.nds-banner--danger { background-color: var(--manga-rose); }
+.nds-toast { position: relative; border: var(--manga-line) solid var(--manga-ink); border-radius: 22px; box-shadow: var(--manga-shadow); overflow: visible; }
+.nds-toast::after { content: ""; position: absolute; left: 28px; bottom: -15px; width: 22px; height: 15px; background: var(--manga-ink); clip-path: polygon(0 0, 100% 0, 18% 100%); }
+.nds-tooltip > [role="tooltip"] { border: 2px solid var(--manga-ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--manga-drop); font-weight: 700; }
+.nds-tooltip > [role="tooltip"]::after { content: ""; position: absolute; left: calc(50% - 7px); bottom: -10px; width: 14px; height: 10px; background: var(--manga-ink); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.nds-progress { border: var(--manga-line) solid var(--manga-ink); box-shadow: 3px 3px 0 var(--manga-drop); height: 18px; background: var(--manga-paper) var(--manga-halftone) 0 0 / 6px 6px; }
+.nds-progress::before { background: var(--manga-action), linear-gradient(90deg, var(--ichi-coat-b), var(--ichi-water-b) 55%, var(--ichi-flame-b) 85%, var(--ichi-ember)); background-size: 24px 100%, auto; animation: nds-manga-action 0.8s linear infinite; }
+.nds-progress--segmented { border: 0; box-shadow: none; background: none; height: auto; }
+@keyframes nds-manga-action { to { background-position: 24px 0, 0 0; } }
+.nds-spinner { filter: drop-shadow(2px 2px 0 var(--manga-drop)); }
+.nds-skeleton { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--manga-ink) 25%, transparent); }
+
+/* Overlays: inked panels that sit high off the page. */
+.nds-dialog, .nds-sheet, .nds-popover, .nds-menu__list { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow-lg); }
+.nds-dialog { background-image: var(--nds-checker), linear-gradient(180deg, var(--manga-sun), var(--manga-paper) 140px); }
+.nds-sheet { background-image: var(--nds-checker), linear-gradient(180deg, var(--manga-sky), var(--manga-paper) 120px); }
+.nds-popover { background-image: var(--nds-checker), linear-gradient(180deg, var(--manga-mint), var(--manga-paper) 90px); }
+.nds-menu__list { background: var(--manga-paper); }
+.nds-menu__list [role^="menuitem"]:hover, .nds-menu__list [role^="menuitem"]:focus-visible { background: var(--manga-sun); box-shadow: inset 4px 0 0 var(--manga-ink); }
+
+/* Data: chart panels on a dot screen, a stat that shouts. */
+.nds-chart { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow);
+  background-image: var(--ichi-dawn), linear-gradient(180deg, color-mix(in srgb, var(--manga-sky) 92%, transparent), color-mix(in srgb, var(--manga-paper) 94%, transparent) 70%), var(--manga-halftone);
+  background-size: 100% 6px, auto, 8px 8px; background-repeat: no-repeat, no-repeat, repeat; background-position: left bottom, 0 0, 0 0; }
+.nds-chart .bar { stroke: var(--manga-ink); stroke-width: 2; }
+.nds-chart .series-line { stroke-width: 3.5; }
+.nds-chart .marker { stroke: var(--manga-ink); stroke-width: 2; }
+.nds-stat { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background-color: var(--manga-mint);
+  background-image: var(--ichi-dawn), radial-gradient(circle at 100% 0, transparent 0, var(--manga-mint) 70%), var(--manga-halftone); background-size: 100% 6px, 100% 100%, 7px 7px; background-repeat: no-repeat, no-repeat, repeat; }
+.nds-stat__value { font-family: var(--font-display); font-weight: 900; }
+
+/* Spatial: inked labels and pins. */
+.nds-anchor-label__card, .nds-spatial-window, .nds-ornament { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); }
+.nds-waypoint__pin { border: 2px solid var(--manga-ink); box-shadow: 3px 3px 0 var(--manga-drop); }
+
+/* Bright sun keeps the ink and loses the extras. */
+[data-theme="bright"] .nds-progress::before { animation: none; }
+
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .nds-spinner, .nds-btn[aria-busy="true"]::before { animation-duration: 4s !important; }
   .nds-skeleton, .nds-waypoint.is-live .nds-waypoint__pin, .nds-progress--indeterminate::before { animation: none !important; }
   .nds-btn--primary:hover, .nds-btn--sun:hover, .nds-btn--danger:hover { filter: none; }
   .nds-progress--indeterminate::before { width: 100%; opacity: 0.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nds-progress::before { animation: none !important; }
+  .nds-btn:hover, .nds-card--interactive:hover { transform: none !important; }
 }
