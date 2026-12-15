@@ -1551,3 +1551,6 @@ body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-t
 .nds-chart__table summary::before { content: ""; width: 0; height: 0; border-block: 5px solid transparent; border-inline-start: 7px solid currentColor; transition: transform var(--nds-motion-fast, 120ms) ease; }
 .nds-chart__table[open] > summary::before { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { .nds-chart__table summary::before { transition: none; } }
+
+/* Access: a selected chip is one smooth flame wash, so its label never sits on a tiled pattern. */
+.nds-chip[aria-pressed="true"] { background-size: auto; background-repeat: no-repeat; }
