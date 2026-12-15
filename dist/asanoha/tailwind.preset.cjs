@@ -1,4 +1,4 @@
-// Nirmal Asanoha 0.2.0 Tailwind preset. Load tokens.css too; values are CSS variables so modes switch at runtime.
+// Nirmal Asanoha 0.3.0 Tailwind preset. Load tokens.css too; values are CSS variables so modes switch at runtime.
 module.exports = {
   "theme": {
     "extend": {

@@ -24,6 +24,9 @@ Compact choices and filters. Filter chips toggle (`aria-pressed`), input chips s
 
 ```css
 .nds-chip { display: inline-flex; align-items: center; gap: var(--nds-space-1); min-height: var(--nds-size-control-sm); padding: 0 var(--nds-space-3); border-radius: var(--nds-radius-sm); border: var(--nds-border-hairline) solid var(--nds-border); background: var(--nds-surface); color: var(--nds-text); font-size: 13px; line-height: 18px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color var(--nds-duration-fast), border-color var(--nds-duration-fast); }
+/* A 44px hit area round every chip that acts, and round the remove button. */
+button.nds-chip, .nds-chip--input > button { position: relative; }
+button.nds-chip::after, .nds-chip--input > button::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
 .nds-chip:hover { border-color: var(--nds-border-strong); }
 .nds-chip[aria-pressed="true"] { background: var(--nds-primary-subtle); color: var(--nds-on-primary-subtle); border-color: var(--nds-primary); }
 .nds-chip[aria-pressed="false"] > .nds-icon:first-child { display: none; }

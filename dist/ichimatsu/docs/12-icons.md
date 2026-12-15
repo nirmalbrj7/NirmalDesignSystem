@@ -1,6 +1,8 @@
 # Icons
 
-Icons are cut with square caps and mitred joins at a 2px stroke, the way the checker is cut. Drawn on a 24px grid with 2px padding. 136 icons ship in ten categories.
+Icons are cut, not drawn: square caps, mitred joins and a 2px stroke, with every curve broken into short straight facets the way a blade cuts cloth. Small dots become diamonds and round frames become octagons. Status icons sit inside a hexagonal guard, and the sun, pins and anchors carry one solid disc in the accent colour (`--nds-icon-accent`, which falls back to the icon's own colour on solid fills). Five motif icons belong to this theme: `sun-card` (a sun on a playing card), `blade`, `tsuba` (a hexagonal sword guard), `flame` and `water`. Drawn on a 24px grid with 2px padding.
+
+The motif layer, Ken (剣, the cut), carries the same idea into every component. Actions are cut on one corner and wear a narrow checker strip on the leading edge, with a hard ink offset that presses flat. Cards and dialogs end in a checker hem, and the featured card wears the sun. Checkboxes fill with a checker patch, radios become a red sun in a green ring, switches run on a checker track and slider thumbs are diamond guards. Progress is a drawn blade with a pointed tip, the spinner is a turning sun of rays around a red heart, and skeletons drift as a faint checker. Charts use mitred lines, diamond markers and blade-cut bars. Every motif is drawn from tokens, so it follows all four modes and passes the same contrast checks; animation stops under reduced motion. 141 icons ship in ten categories.
 
 ## Using icons
 
@@ -21,6 +23,7 @@ Icons are cut with square caps and mitred joins at a 2px stroke, the way the che
 - **Data** (8): `chart-bar`, `chart-line`, `chart-pie`, `table`, `database`, `trend-up`, `trend-down`, `activity`
 - **System** (15): `sun`, `moon`, `sunset`, `contrast`, `wifi`, `wifi-off`, `cloud`, `cloud-off`, `battery`, `bluetooth`, `smartphone`, `desktop`, `qr`, `language`, `accessibility`
 - **Research** (10): `book`, `story`, `notebook`, `lightbulb`, `flask`, `palette`, `type`, `ruler`, `checker`, `wave`
+- **Motifs** (5): `sun-card`, `blade`, `tsuba`, `flame`, `water`
 
 ## Drawing new icons
 

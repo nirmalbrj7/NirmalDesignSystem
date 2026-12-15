@@ -53,7 +53,7 @@ Bricolage Grotesque at 85 percent width sets display lines with a hand-cut, post
 The 2px ink frame is Ichimatsu's signature. Cards, lists, tables, menus and dialogs use `nds-border-panel` in `nds-panel-edge`, which is ink by day and a quiet slate at night. Controls use `nds-border-control` (2px) in `nds-border`, which holds 3:1 against every ground. Dividers inside panels use the 1px `nds-border-hairline` in `nds-border-subtle`.
 
 @@ radius
-Ichimatsu is mostly square with softened corners: 8px controls, 12px cards, 16px dialogs and spatial windows, 4px chips and badges. The checker and tables stay square. Only avatars, switches and the sun are fully round.
+Ichimatsu is mostly square with softened corners: 8px controls, 12px cards, 16px dialogs and spatial windows, 4px chips and badges. The checker and tables stay square. Only avatars, switches and the sun are fully round. The motif layer cuts corners asymmetrically (`--nds-kiri-xs` to `--nds-kiri-lg`): a sharp corner where the blade enters and a softer one where it leaves.
 
 @@ elevation
 Elevation is mostly drawn with frames, so shadows stay small and cool by day and deepen at night. One card per view may wear `nds-shadow-frame`, the hard 4px offset shadow that reads like a printed panel. Bright sun mode removes soft shadows entirely and replaces dialog and window shadows with solid ink rings.
@@ -68,7 +68,9 @@ Nagare (流れ, flow) moves like water across stepping stones: smooth in and out
 Kata (型, form) is a small vocabulary of practised taps. A selection tick for toggles and slider detents, a light tap for primary presses, one firm tap when something commits, a tap-then-beat for success, two even beats for warnings, three heavy beats for errors, and a rising triple while a spatial anchor locks on. The same meaning always uses the same pattern.
 
 @@ icons
-Icons are cut with square caps and mitred joins at a 2px stroke, the way the checker is cut. Drawn on a 24px grid with 2px padding.
+Icons are cut, not drawn: square caps, mitred joins and a 2px stroke, with every curve broken into short straight facets the way a blade cuts cloth. Small dots become diamonds and round frames become octagons. Status icons sit inside a hexagonal guard, and the sun, pins and anchors carry one solid disc in the accent colour (`--nds-icon-accent`, which falls back to the icon's own colour on solid fills). Five motif icons belong to this theme: `sun-card` (a sun on a playing card), `blade`, `tsuba` (a hexagonal sword guard), `flame` and `water`. Drawn on a 24px grid with 2px padding.
+
+The motif layer, Ken (剣, the cut), carries the same idea into every component. Actions are cut on one corner and wear a narrow checker strip on the leading edge, with a hard ink offset that presses flat. Cards and dialogs end in a checker hem, and the featured card wears the sun. Checkboxes fill with a checker patch, radios become a red sun in a green ring, switches run on a checker track and slider thumbs are diamond guards. Progress is a drawn blade with a pointed tip, the spinner is a turning sun of rays around a red heart, and skeletons drift as a faint checker. Charts use mitred lines, diamond markers and blade-cut bars. Every motif is drawn from tokens, so it follows all four modes and passes the same contrast checks; animation stops under reduced motion.
 
 @@ logo
 The mark is a rounded tile split into a 2 by 2 checker: two green quadrants, two ink quadrants. The N sits across it in white, and a small carmine sun sits in the top-right ink square. Below 24px the sun grows from 4.5 to 6 units so it survives as a dot. The wordmark is "NIRMAL" in Bricolage Grotesque ExtraBold at 85 percent width, tracked at 2 percent.

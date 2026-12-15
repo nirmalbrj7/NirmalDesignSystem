@@ -1,6 +1,6 @@
 **藤 Fuji**: Wisteria at night. Violet dusk, lavender light and one rose blossom, made for evening stories and headsets.
 
-Nirmal Fuji is one of four themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All four themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.2.0.
+Nirmal Fuji is one of four themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All four themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.3.0.
 
 ## Principles
 
@@ -47,7 +47,7 @@ Fuji speaks like a storyteller at dusk: quiet, warm, a little poetic, never vagu
 
 ## Iconography
 
-Icons are drawn with round caps and joins at a 1.75px stroke, soft like the blossoms. Drawn on a 24px grid with 2px padding, the same set as every Nirmal theme. 136 icons cover navigation, actions, status, content, media, places, spatial and MR (anchor, headset, hand, pinch, gaze, reticle states), data, system and research. Write `<i data-nds-icon="name"></i>` and the behaviour layer draws them inline in `currentColor`. Illicons (two-tone, 64px) mark features and small empty states; spot illustrations (checker, discs, the sun) mark welcome, empty, offline, error, success and onboarding. No emoji in the interface. No characters or faces in illustrations.
+Icons are drawn with round caps and joins at a 1.75px stroke, soft like the blossoms. Drawn on a 24px grid with 2px padding, the same set as every Nirmal theme. 141 icons cover navigation, actions, status, content, media, places, spatial and MR (anchor, headset, hand, pinch, gaze, reticle states), data, system and research. Write `<i data-nds-icon="name"></i>` and the behaviour layer draws them inline in `currentColor`. Illicons (two-tone, 64px) mark features and small empty states; spot illustrations (checker, discs, the sun) mark welcome, empty, offline, error, success and onboarding. No emoji in the interface. No characters or faces in illustrations.
 
 ## Logo
 

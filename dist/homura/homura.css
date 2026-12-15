@@ -1,4 +1,4 @@
-/*! Nirmal Homura 0.2.0: fonts, tokens, components and theme in one file. */
+/*! Nirmal Homura 0.3.0: fonts, tokens, components and theme in one file. */
 @import url("https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Work+Sans:ital,wght@0,400..800;1,400..600&family=Teko:wght@400..700&family=Mukta:wght@400;500;600;700&family=JetBrains+Mono:wght@400..700&display=swap");
 
 /* Nirmal Homura — generated from tokens.json */
@@ -494,7 +494,7 @@
 .nds-deva-body { font-family: var(--font-sans); font-size: 17px; line-height: 30px; font-weight: 400; }
 .nds-kanji { font-family: var(--font-kanji); font-size: 48px; line-height: 48px; font-weight: 400; }
 
-/*! Nirmal Design System 0.2.0 — components. Load after a theme's tokens.css. */
+/*! Nirmal Design System 0.3.0 — components. Load after a theme's tokens.css. */
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -569,6 +569,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nds-icon--sm { --nds-icon-size: var(--nds-icon-sm); }
 .nds-icon--lg { --nds-icon-size: var(--nds-icon-lg); }
 .nds-icon--xl { --nds-icon-size: var(--nds-icon-xl); }
+/* Solid accent pieces inside an icon (a theme's sun, say). Themes set --nds-icon-accent; it falls back to the icon's own colour. */
+.nds-icon .a { fill: var(--nds-icon-accent, currentColor); }
 i[data-nds-icon] { display: inline-flex; font-style: normal; }
 
 /* ---------- Material ---------- */
@@ -732,7 +734,7 @@ i[data-nds-icon] { display: inline-flex; font-style: normal; }
 /* Checkbox */
 .nds-fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--nds-space-2); }
 .nds-fieldset > legend { padding: 0; margin-bottom: var(--nds-space-2); }
-.nds-check, .nds-radio { display: inline-flex; align-items: flex-start; gap: var(--nds-space-3); min-height: 28px; font-size: 16px; line-height: 24px; cursor: pointer; color: var(--nds-text); }
+.nds-check, .nds-radio { display: inline-flex; align-items: flex-start; gap: var(--nds-space-3); min-height: 48px; padding-block: 10px; margin-block: -10px; font-size: 16px; line-height: 24px; cursor: pointer; color: var(--nds-text); }
 .nds-check input, .nds-radio input {
   appearance: none; -webkit-appearance: none; flex: none; margin: 2px 0 0; width: 20px; height: 20px;
   border: var(--nds-border-control) solid var(--nds-border); background: var(--nds-surface);
@@ -771,7 +773,7 @@ i[data-nds-icon] { display: inline-flex; font-style: normal; }
 .nds-switch input:disabled { background: var(--nds-disabled-bg); border-color: var(--nds-disabled-bg); }
 
 /* Slider */
-.nds-slider { --nds-fill: 50%; appearance: none; -webkit-appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; margin: 0; }
+.nds-slider { --nds-fill: 50%; appearance: none; -webkit-appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; margin: -8px 0; }
 .nds-slider::-webkit-slider-runnable-track { height: 6px; border-radius: var(--nds-radius-full); background: linear-gradient(to right, var(--nds-primary) var(--nds-fill), var(--nds-surface-sunken) var(--nds-fill)); box-shadow: inset 0 0 0 1px var(--nds-border-subtle); }
 .nds-slider::-moz-range-track { height: 6px; border-radius: var(--nds-radius-full); background: var(--nds-surface-sunken); }
 .nds-slider::-moz-range-progress { height: 6px; border-radius: var(--nds-radius-full); background: var(--nds-primary); }
@@ -802,7 +804,8 @@ i[data-nds-icon] { display: inline-flex; font-style: normal; }
 .nds-search input:focus { outline: none; }
 .nds-search input::-webkit-search-cancel-button { display: none; }
 .nds-search input::placeholder { color: var(--nds-text-muted); opacity: 1; }
-.nds-search__clear { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--nds-text-muted); cursor: pointer; }
+.nds-search__clear::after { content: ""; position: absolute; width: 44px; height: 44px; }
+.nds-search__clear { position: relative; display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--nds-text-muted); cursor: pointer; }
 .nds-search__clear:hover { background: color-mix(in srgb, var(--nds-text) 8%, transparent); color: var(--nds-text); }
 .nds-search:not(:has(input:not(:placeholder-shown))) .nds-search__clear { display: none; }
 .nds-kbd { font-family: var(--font-mono); font-size: 12px; line-height: 16px; padding: 2px 6px; border-radius: var(--nds-radius-xs); border: var(--nds-border-hairline) solid var(--nds-border); color: var(--nds-text-muted); background: var(--nds-bg-subtle); }
@@ -831,6 +834,9 @@ i[data-nds-icon] { display: inline-flex; font-style: normal; }
 
 /* Chip */
 .nds-chip { display: inline-flex; align-items: center; gap: var(--nds-space-1); min-height: var(--nds-size-control-sm); padding: 0 var(--nds-space-3); border-radius: var(--nds-radius-sm); border: var(--nds-border-hairline) solid var(--nds-border); background: var(--nds-surface); color: var(--nds-text); font-size: 13px; line-height: 18px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color var(--nds-duration-fast), border-color var(--nds-duration-fast); }
+/* A 44px hit area round every chip that acts, and round the remove button. */
+button.nds-chip, .nds-chip--input > button { position: relative; }
+button.nds-chip::after, .nds-chip--input > button::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
 .nds-chip:hover { border-color: var(--nds-border-strong); }
 .nds-chip[aria-pressed="true"] { background: var(--nds-primary-subtle); color: var(--nds-on-primary-subtle); border-color: var(--nds-primary); }
 .nds-chip[aria-pressed="false"] > .nds-icon:first-child { display: none; }
@@ -933,7 +939,7 @@ i[data-nds-icon] { display: inline-flex; font-style: normal; }
 .nds-navbar--glass { background: var(--nds-glass); -webkit-backdrop-filter: blur(var(--nds-blur-glass)) saturate(var(--nds-saturate-glass)); backdrop-filter: blur(var(--nds-blur-glass)) saturate(var(--nds-saturate-glass)); border-bottom: var(--nds-border-hairline) solid var(--nds-glass-rim); border-radius: var(--nds-radius-lg); }
 .nds-navbar__title { flex: 1; min-width: 0; font-weight: 700; font-size: 17px; line-height: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nds-navbar__nav { display: flex; gap: var(--nds-space-1); flex: 1; }
-.nds-navbar__nav a { position: relative; display: inline-flex; align-items: center; min-height: var(--nds-size-control-md); padding: 0 var(--nds-space-3); border-radius: var(--nds-radius-md); color: var(--nds-text-muted); font-weight: 600; font-size: 15px; text-decoration: none; }
+.nds-navbar__nav a { position: relative; display: inline-flex; align-items: center; min-height: var(--nds-size-touch); padding: 0 var(--nds-space-3); border-radius: var(--nds-radius-md); color: var(--nds-text-muted); font-weight: 600; font-size: 15px; text-decoration: none; }
 .nds-navbar__nav a:hover { color: var(--nds-text); background: color-mix(in srgb, var(--nds-text) 6%, transparent); }
 .nds-navbar__nav a[aria-current="page"] { color: var(--nds-text); }
 .nds-navbar__nav a[aria-current="page"]::after { content: ""; position: absolute; left: var(--nds-space-3); right: var(--nds-space-3); bottom: -12px; height: 3px; background: var(--nds-primary); }
@@ -981,7 +987,7 @@ i[data-nds-icon] { display: inline-flex; font-style: normal; }
 
 /* Pagination */
 .nds-pagination { display: flex; align-items: center; gap: var(--nds-space-1); font-variant-numeric: tabular-nums; }
-.nds-pagination > a:not(.nds-icon-btn), .nds-pagination > span { display: inline-grid; place-items: center; min-width: var(--nds-size-control-md); height: var(--nds-size-control-md); padding: 0 var(--nds-space-2); border-radius: var(--nds-radius-md); color: var(--nds-text); font-weight: 600; font-size: 14px; text-decoration: none; }
+.nds-pagination > a:not(.nds-icon-btn), .nds-pagination > span { display: inline-grid; place-items: center; min-width: var(--nds-size-touch); height: var(--nds-size-touch); padding: 0 var(--nds-space-2); border-radius: var(--nds-radius-md); color: var(--nds-text); font-weight: 600; font-size: 14px; text-decoration: none; }
 .nds-pagination > span { color: var(--nds-text-muted); }
 .nds-pagination > a:not(.nds-icon-btn):hover { background: color-mix(in srgb, var(--nds-text) 6%, transparent); }
 .nds-pagination > a[aria-current="page"] { background: var(--nds-primary); color: var(--nds-on-primary); }
@@ -1074,7 +1080,7 @@ i[data-nds-icon] { display: inline-flex; font-style: normal; }
 .nds-menu__list { position: absolute; top: calc(100% + 6px); left: 0; z-index: var(--nds-z-dropdown); min-width: 220px; padding: var(--nds-space-1); background: var(--nds-surface-raised); border: var(--nds-border-panel) solid var(--nds-panel-edge); border-radius: var(--nds-radius-md); box-shadow: var(--nds-shadow-2); animation: nds-scale-in var(--nds-duration-quick) var(--nds-ease-enter); transform-origin: top left; }
 .nds-menu__list[hidden] { display: none; }
 .nds-menu__list--static { position: static; animation: none; }
-.nds-menu__list [role^="menuitem"] { display: flex; align-items: center; gap: var(--nds-space-3); width: 100%; min-height: 40px; padding: 0 var(--nds-space-3); border: 0; border-radius: var(--nds-radius-sm); background: transparent; color: var(--nds-text); font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; }
+.nds-menu__list [role^="menuitem"] { display: flex; align-items: center; gap: var(--nds-space-3); width: 100%; min-height: 44px; padding: 0 var(--nds-space-3); border: 0; border-radius: var(--nds-radius-sm); background: transparent; color: var(--nds-text); font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; }
 .nds-menu__list [role^="menuitem"] .nds-icon { color: var(--nds-text-muted); }
 .nds-menu__list [role^="menuitem"] .nds-kbd { margin-left: auto; }
 .nds-menu__list [role^="menuitem"]:hover, .nds-menu__list [role^="menuitem"]:focus-visible { background: color-mix(in srgb, var(--nds-text) 7%, transparent); outline: none; }

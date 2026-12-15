@@ -1,3 +1,3 @@
-/*! Nirmal Fuji 0.2.0: theme registration. Load before nds.js. */
+/*! Nirmal Fuji 0.3.0: theme registration. Load before nds.js. */
 window.NDS = window.NDS || {};
 window.NDS.theme = {"id":"fuji","name":"Fuji","kanji":"藤","title":"Nirmal Fuji","tagline":"Wisteria at night. Violet dusk, lavender light and one rose blossom, made for evening stories and headsets.","defaultMode":"night","logo":{"tileRx":16,"tile":"","marks":"<circle class=\"check\" cx=\"54.5\" cy=\"8.5\" r=\"4\"/><circle class=\"check\" cx=\"54.5\" cy=\"18\" r=\"3.5\"/>","n":"<path class=\"ink\" d=\"M14 50V14h8.5L38 36.5V14h8.5v36H38L22.5 27.5V50z\"/>","sun":"<circle class=\"sun\" cx=\"54.5\" cy=\"28\" r=\"{sunR}\"/>"},"pattern":{"name":"Kasumi mist","tile":48,"w":48,"h":48,"svg":"<rect width=\"48\" height=\"48\" fill=\"{b}\"/><rect x=\"3\" y=\"9\" width=\"27\" height=\"7\" rx=\"3.5\" fill=\"{a}\"/><rect x=\"18\" y=\"33\" width=\"27\" height=\"7\" rx=\"3.5\" fill=\"{a}\"/>"}};

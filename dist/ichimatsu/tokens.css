@@ -1,10 +1,10 @@
 /* Nirmal Ichimatsu — generated from tokens.json */
 :root, [data-theme="day"] {
-  --nds-bg: var(--nds-slate-50);
-  --nds-bg-subtle: var(--nds-slate-100);
+  --nds-bg: #EEF6F0;
+  --nds-bg-subtle: #E2EFE6;
   --nds-surface: var(--nds-slate-0);
   --nds-surface-raised: var(--nds-slate-0);
-  --nds-surface-sunken: var(--nds-slate-100);
+  --nds-surface-sunken: #E6EEE9;
   --nds-surface-inverse: var(--nds-slate-950);
   --nds-scrim: rgba(17, 19, 20, 0.56);
   --nds-glass: rgba(255, 255, 255, 0.74);
@@ -49,10 +49,10 @@
   --nds-info-subtle: #E2EEF7;
   --nds-info-text: var(--nds-blue-700);
   --nds-disabled-bg: var(--nds-slate-100);
-  --nds-chart-1: var(--nds-green-600);
-  --nds-chart-2: var(--nds-blue-700);
+  --nds-chart-1: #005B8D;
+  --nds-chart-2: #0E6E78;
   --nds-chart-3: var(--nds-amber-500);
-  --nds-chart-4: #814893;
+  --nds-chart-4: #C2410C;
   --nds-chart-5: var(--nds-carmine-600);
   --nds-chart-other: var(--nds-slate-500);
   --nds-chart-grid: var(--nds-slate-200);
@@ -178,10 +178,10 @@
   --nds-info-subtle: #0D2433;
   --nds-info-text: var(--nds-blue-300);
   --nds-disabled-bg: #222829;
-  --nds-chart-1: #56AE6C;
-  --nds-chart-2: #5099D0;
+  --nds-chart-1: #8DB8DA;
+  --nds-chart-2: #62C6BF;
   --nds-chart-3: #CD9130;
-  --nds-chart-4: #AA6EBC;
+  --nds-chart-4: #F08A5D;
   --nds-chart-5: #E45B67;
   --nds-chart-other: var(--nds-slate-500);
   --nds-chart-grid: #2C3438;
@@ -248,10 +248,10 @@
   --nds-info-subtle: #1E2328;
   --nds-info-text: #B9CFDD;
   --nds-disabled-bg: #2A241D;
-  --nds-chart-1: #56AE6C;
-  --nds-chart-2: #5099D0;
+  --nds-chart-1: #8DB8DA;
+  --nds-chart-2: #62C6BF;
   --nds-chart-3: #CD9130;
-  --nds-chart-4: #AA6EBC;
+  --nds-chart-4: #F08A5D;
   --nds-chart-5: #E45B67;
   --nds-chart-other: #857561;
   --nds-chart-grid: #3A3128;
@@ -318,10 +318,10 @@
   --nds-info-subtle: var(--nds-blue-100);
   --nds-info-text: var(--nds-blue-900);
   --nds-disabled-bg: var(--nds-slate-100);
-  --nds-chart-1: var(--nds-green-600);
-  --nds-chart-2: var(--nds-blue-700);
+  --nds-chart-1: #005B8D;
+  --nds-chart-2: #0E6E78;
   --nds-chart-3: var(--nds-amber-500);
-  --nds-chart-4: #814893;
+  --nds-chart-4: #C2410C;
   --nds-chart-5: var(--nds-carmine-600);
   --nds-chart-other: var(--nds-slate-700);
   --nds-chart-grid: #9BA3A6;
