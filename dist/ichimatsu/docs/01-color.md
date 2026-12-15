@@ -23,11 +23,11 @@ Ichimatsu takes its palette from Sanzo Wada's plates 313 and 216: Diamine Green 
 ### Grounds and surfaces
 | Token | Day | Night | Evening | Bright sun | Use |
 | --- | --- | --- | --- | --- | --- |
-| `nds-bg` | `#F5F7F8` slate.50 | `#111314` slate.950 | `#17140F` | `#FFFFFF` slate.0 | Page background behind every surface. |
-| `nds-bg-subtle` | `#E8ECED` slate.100 | `#15191A` | `#1B1712` | `#F3F4F4` | Alternating sections, table zebra rows, sidebar ground. |
+| `nds-bg` | `#EEF6F0` | `#111314` slate.950 | `#17140F` | `#FFFFFF` slate.0 | Page background behind every surface. |
+| `nds-bg-subtle` | `#E2EFE6` | `#15191A` | `#1B1712` | `#F3F4F4` | Alternating sections, table zebra rows, sidebar ground. |
 | `nds-surface` | `#FFFFFF` slate.0 | `#1A1F21` | `#221D17` | `#FFFFFF` slate.0 | Cards, panels, inputs and sheets. |
 | `nds-surface-raised` | `#FFFFFF` slate.0 | `#222829` | `#2A241D` | `#FFFFFF` slate.0 | Menus, popovers and dialogs that float above a surface. |
-| `nds-surface-sunken` | `#E8ECED` slate.100 | `#0C0E0F` | `#120F0B` | `#F3F4F4` | Wells, code blocks, track of sliders and progress bars. |
+| `nds-surface-sunken` | `#E6EEE9` | `#0C0E0F` | `#120F0B` | `#F3F4F4` | Wells, code blocks, track of sliders and progress bars. |
 | `nds-surface-inverse` | `#111314` slate.950 | `#ECEFF0` | `#F2E8D8` | `#000000` | Tooltips and toasts: the one surface that flips. |
 | `nds-scrim` | `rgba(17, 19, 20, 0.56)` | `rgba(0, 0, 0, 0.66)` | `rgba(10, 8, 5, 0.68)` | `rgba(0, 0, 0, 0.74)` | Overlay behind dialogs and sheets. |
 | `nds-glass` | `rgba(255, 255, 255, 0.74)` | `rgba(26, 31, 33, 0.78)` | `rgba(34, 29, 23, 0.80)` | `#FFFFFF` | Translucent material for spatial windows, sticky bars and camera overlays. Opaque in Bright. |
@@ -116,7 +116,7 @@ Ten steps per hue in OKLCH, 50 lightest to 900 darkest, with the Wada key colour
 
 Every pair is tested by `npm test` (`scripts/check-contrast.mjs`) in every mode. Text needs 4.5:1 (7:1 in Bright sun); control borders, focus rings, chart marks and primary fills need 3:1.
 
-- **Day**: 57 pairs, 0 below target. Tightest: `nds-border` on `nds-bg` at 3.37:1 (needs 3).
+- **Day**: 57 pairs, 0 below target. Tightest: `nds-border` on `nds-bg` at 3.29:1 (needs 3).
 - **Night**: 57 pairs, 0 below target. Tightest: `nds-border` on `nds-surface` at 3.68:1 (needs 3).
 - **Evening**: 57 pairs, 0 below target. Tightest: `nds-border` on `nds-surface` at 3.75:1 (needs 3).
 - **Bright sun**: 57 pairs, 0 below target. Tightest: `nds-on-accent` on `nds-accent` at 8.05:1 (needs 7).

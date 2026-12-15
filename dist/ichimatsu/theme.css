@@ -352,9 +352,241 @@
 .nds-waypoint.is-live .nds-waypoint__pin { animation: nds-ken-ember 1.6s var(--nds-ease-standard) infinite; }
 .nds-waypoint.is-cluster .nds-waypoint__pin { border-radius: 30%; }
 
+/* ======================================================================
+   色 Iro, full colour. The coat, the flame and the water each get their own
+   painted ramp from the theme's Wada palette, and every component wears at
+   least one of them. Text on a ramp is checked against every stop of it
+   (white 4.5:1 or more by day, ink 5:1 or more by night and evening).
+   Bright sun keeps flat fills for the strongest contrast.
+   ====================================================================== */
+:root, [data-theme] {
+  /* coat: deep green to teal */
+  --ichi-coat-a: #004F29; --ichi-coat-b: #1A7444; --ichi-coat-c: #11645F;
+  /* flame: carmine to jasper, with an amber ember for marks only */
+  --ichi-flame-a: #A40027; --ichi-flame-b: #CC1236; --ichi-flame-c: #C2410C; --ichi-ember: #FCB315;
+  /* water: indigo to teal */
+  --ichi-water-a: #00456D; --ichi-water-b: #005B8D; --ichi-water-c: #0E6E78;
+  /* plum, the fifth chart colour, for variety in tags */
+  --ichi-plum: #814893; --ichi-plum-2: #5C3368;
+  --ichi-on-ramp: #FFFFFF;
+  /* soft grounds that carry body text */
+  --ichi-tint-coat: #E3F4E8; --ichi-tint-flame: #FFEDEB; --ichi-tint-water: #E6F2FB; --ichi-tint-ember: #FFF3DC; --ichi-tint-plum: #F5ECF8;
+  --ichi-coat: linear-gradient(135deg, var(--ichi-coat-a), var(--ichi-coat-b) 55%, var(--ichi-coat-c));
+  --ichi-flame: linear-gradient(135deg, var(--ichi-flame-a), var(--ichi-flame-b) 50%, var(--ichi-flame-c));
+  --ichi-water: linear-gradient(135deg, var(--ichi-water-a), var(--ichi-water-b) 55%, var(--ichi-water-c));
+  /* the dawn strip: all four colours in one band, for edges and hems */
+  --ichi-dawn: linear-gradient(90deg, var(--ichi-coat-b), var(--ichi-water-b) 33%, var(--ichi-flame-b) 66%, var(--ichi-ember));
+  --ichi-glow-flame: 0 6px 18px -6px color-mix(in srgb, var(--ichi-flame-b) 70%, transparent);
+  --ichi-glow-coat: 0 6px 18px -6px color-mix(in srgb, var(--ichi-coat-b) 70%, transparent);
+  --ichi-glow-water: 0 6px 18px -6px color-mix(in srgb, var(--ichi-water-b) 70%, transparent);
+  --nds-icon-stroke: 2.25;
+}
+[data-theme="night"], [data-theme="evening"] {
+  --ichi-coat-a: #50986B; --ichi-coat-b: #75B28A; --ichi-coat-c: #62C6BF;
+  --ichi-flame-a: #F96F74; --ichi-flame-b: #FF8A80; --ichi-flame-c: #F08A5D; --ichi-ember: #FCB315;
+  --ichi-water-a: #75A8CF; --ichi-water-b: #8DB8DA; --ichi-water-c: #62C6BF;
+  --ichi-plum: #AA6EBC; --ichi-plum-2: #C79AD4;
+  --ichi-on-ramp: #111314;
+  --ichi-tint-coat: #12271B; --ichi-tint-flame: #2E1416; --ichi-tint-water: #0F2231; --ichi-tint-ember: #2B210D; --ichi-tint-plum: #251A2B;
+}
+[data-theme="evening"] { --ichi-tint-coat: #1F2A1D; --ichi-tint-flame: #33191A; --ichi-tint-water: #1C2329; }
+[data-theme="bright"] {
+  --ichi-coat: var(--nds-primary); --ichi-flame: var(--nds-accent); --ichi-water: var(--nds-info);
+  --ichi-tint-coat: #FFFFFF; --ichi-tint-flame: #FFFFFF; --ichi-tint-water: #FFFFFF; --ichi-tint-ember: #FFFFFF; --ichi-tint-plum: #FFFFFF;
+  --ichi-glow-flame: none; --ichi-glow-coat: none; --ichi-glow-water: none;
+}
+
+/* Page ground: a faint wash of all three ramps. */
+body { background-image: radial-gradient(1200px 600px at 0% 0%, color-mix(in srgb, var(--ichi-coat-b) 9%, transparent), transparent 70%),
+  radial-gradient(900px 500px at 100% 20%, color-mix(in srgb, var(--ichi-water-b) 8%, transparent), transparent 70%),
+  radial-gradient(900px 600px at 60% 100%, color-mix(in srgb, var(--ichi-flame-b) 6%, transparent), transparent 70%); background-attachment: fixed; }
+[data-theme="bright"] body { background-image: none; }
+
+/* Icons: coloured where they stand alone; text icons keep the text colour. */
+.nds-icon .a { fill: var(--ichi-flame-b); }
+
+/* Buttons: painted ramps with the checker hem and a light sheen. */
+.nds-btn--primary, .nds-btn--primary:hover, .nds-btn--primary:active {
+  background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, transparent 0 50%), linear-gradient(180deg, color-mix(in srgb, #fff 16%, transparent), transparent 55%), var(--ichi-coat);
+  background-size: 8px 8px, auto, auto; background-repeat: repeat-y, no-repeat, no-repeat; background-position: left top, 0 0, 0 0;
+  color: var(--ichi-on-ramp); box-shadow: var(--nds-ink-shadow), var(--ichi-glow-coat);
+}
+.nds-btn--sun, .nds-btn--sun:hover, .nds-btn--danger, .nds-btn--danger:hover {
+  background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, var(--ichi-ember) 0 50%), linear-gradient(180deg, color-mix(in srgb, #fff 16%, transparent), transparent 55%), var(--ichi-flame);
+  background-size: 8px 8px, auto, auto; background-repeat: repeat-y, no-repeat, no-repeat; background-position: left top, 0 0, 0 0;
+  color: var(--ichi-on-ramp); box-shadow: var(--nds-ink-shadow), var(--ichi-glow-flame);
+}
+.nds-btn--danger, .nds-btn--danger:hover { background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, transparent 0 50%), linear-gradient(180deg, color-mix(in srgb, #fff 12%, transparent), transparent 55%), linear-gradient(135deg, var(--ichi-flame-a), var(--ichi-flame-b)); }
+.nds-btn--primary:hover, .nds-btn--sun:hover, .nds-btn--danger:hover { filter: saturate(1.15) brightness(1.06); }
+.nds-btn--secondary { color: var(--nds-on-primary-subtle); background: linear-gradient(var(--nds-surface), var(--nds-surface)) padding-box, var(--ichi-coat) border-box; border: 2px solid transparent; }
+.nds-btn--secondary:hover { background: linear-gradient(var(--ichi-tint-coat), var(--ichi-tint-coat)) padding-box, var(--ichi-coat) border-box; }
+.nds-btn--ghost { color: var(--nds-link); }
+.nds-btn--ghost:hover { background: var(--ichi-tint-coat); box-shadow: inset 0 -3px 0 var(--ichi-water-b); }
+.nds-btn:disabled, .nds-btn[aria-disabled="true"] { filter: none; color: var(--nds-text-disabled); background: var(--nds-disabled-bg); }
+[data-theme="bright"] .nds-btn--primary, [data-theme="bright"] .nds-btn--sun, [data-theme="bright"] .nds-btn--danger { color: var(--nds-on-primary); }
+
+/* IconButton: each kind has its colour. */
+.nds-icon-btn--filled { background: var(--ichi-water); color: var(--ichi-on-ramp); box-shadow: var(--nds-ink-shadow), var(--ichi-glow-water); }
+.nds-icon-btn--outline { color: var(--ichi-water-b); background: linear-gradient(var(--nds-surface), var(--nds-surface)) padding-box, var(--ichi-water) border-box; border-color: transparent; }
+.nds-icon-btn:not(.nds-icon-btn--filled):hover { background-color: var(--ichi-tint-water); color: var(--nds-info-text); }
+.nds-icon-btn[aria-pressed="true"] { background: var(--ichi-tint-flame); color: var(--nds-danger-text); box-shadow: inset 0 0 0 2px var(--ichi-flame-b); }
+
+/* Link: the underline is the dawn strip. */
+.nds-link { text-decoration: none; background: var(--ichi-dawn) left bottom / 100% 2px no-repeat; padding-bottom: 1px; }
+.nds-link:hover { background-size: 100% 4px; color: var(--nds-link); }
+
+/* Inputs: coloured labels and a water focus, flame for errors. */
+.nds-field__label { color: var(--nds-on-primary-subtle); }
+.nds-field__control { background: var(--nds-surface); border-color: color-mix(in srgb, var(--ichi-coat-b) 55%, var(--nds-border)); }
+.nds-field__control > .nds-icon:first-child { color: var(--ichi-water-b); }
+.nds-field__control:focus-within { border-color: var(--ichi-water-b); box-shadow: inset 0 -3px 0 var(--ichi-water-b), 0 0 0 4px color-mix(in srgb, var(--ichi-water-b) 18%, transparent); }
+.nds-field__control:has([aria-invalid="true"]) { border-color: var(--nds-danger-text); background: var(--ichi-tint-flame); box-shadow: inset 4px 0 0 var(--ichi-flame-b); }
+.nds-check input:checked { background-color: transparent; background-image: repeating-conic-gradient(color-mix(in srgb, var(--nds-pattern-b) 40%, transparent) 0 25%, transparent 0 50%), var(--ichi-coat); background-size: 8px 8px, auto; }
+.nds-check input:checked::before { background: var(--ichi-on-ramp); }
+.nds-check:nth-of-type(3n+2) input:checked { background-image: repeating-conic-gradient(color-mix(in srgb, var(--nds-pattern-b) 40%, transparent) 0 25%, transparent 0 50%), var(--ichi-water); }
+.nds-check:nth-of-type(3n) input:checked { background-image: repeating-conic-gradient(color-mix(in srgb, var(--nds-pattern-b) 40%, transparent) 0 25%, transparent 0 50%), var(--ichi-flame); }
+.nds-radio input:checked { border-color: var(--ichi-water-b); background: radial-gradient(circle, transparent 0 6px, var(--ichi-tint-water) 6.5px); }
+.nds-radio input::before { background: var(--ichi-flame); }
+.nds-switch input:checked { background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, transparent 0 50%), var(--ichi-coat); background-size: 10px 10px, auto; background-repeat: repeat-y, no-repeat; }
+.nds-switch input:checked::before { background: radial-gradient(circle, var(--ichi-flame-b) 0 3.5px, var(--ichi-ember) 4px 5px, #FFFFFF 5.5px); }
+.nds-slider::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--ichi-coat-b), var(--ichi-water-b) calc(var(--nds-fill) * 0.6), var(--ichi-flame-b) var(--nds-fill), var(--nds-surface-sunken) var(--nds-fill)); }
+.nds-slider::-moz-range-progress { background: linear-gradient(to right, var(--ichi-coat-b), var(--ichi-water-b), var(--ichi-flame-b)); }
+.nds-slider::-webkit-slider-thumb { background: radial-gradient(circle, var(--ichi-flame-b) 0 3px, var(--ichi-ember) 3.5px 5px, var(--nds-surface) 5.5px); box-shadow: 2px 2px 0 var(--ichi-water-b); }
+.nds-segmented { background: var(--ichi-tint-coat); }
+.nds-segmented > label:has(:checked), .nds-segmented > button[aria-checked="true"] { background: var(--nds-surface); color: var(--nds-on-primary-subtle); box-shadow: inset 0 -3px 0 var(--ichi-flame-b), inset 0 0 0 2px var(--ichi-coat-b); }
+.nds-search { background: var(--nds-surface); border-color: var(--ichi-water-b); }
+.nds-search > .nds-icon:first-child { color: var(--ichi-water-b); }
+.nds-calendar__head { background: var(--ichi-water); color: var(--ichi-on-ramp); margin: calc(var(--nds-space-3) * -1) calc(var(--nds-space-3) * -1) var(--nds-space-2); padding: var(--nds-space-3); border-radius: var(--nds-kiri-lg) var(--nds-kiri-lg) 0 0; }
+.nds-calendar__head .nds-icon-btn { color: var(--ichi-on-ramp); background: transparent; border-color: transparent; box-shadow: none; }
+.nds-calendar__day[aria-selected="true"] { background: var(--ichi-coat); color: var(--ichi-on-ramp); }
+.nds-calendar__day:hover:not([aria-selected="true"]) { background: var(--ichi-tint-water); }
+.nds-dropzone { background-image: linear-gradient(var(--ichi-tint-water), var(--ichi-tint-water)), var(--ichi-dawn); background-size: auto, auto; }
+.nds-dropzone .nds-icon { color: var(--ichi-water-b); }
+
+/* Chips and badges: every tone a colour of its own. */
+.nds-chip { border-color: color-mix(in srgb, var(--ichi-water-b) 45%, var(--nds-border)); background: var(--ichi-tint-water); color: var(--nds-info-text); }
+.nds-chip:nth-child(3n+2) { background: var(--ichi-tint-coat); color: var(--nds-success-text); border-color: color-mix(in srgb, var(--ichi-coat-b) 45%, var(--nds-border)); }
+.nds-chip:nth-child(3n) { background: var(--ichi-tint-plum); color: var(--nds-text); border-color: color-mix(in srgb, var(--ichi-plum) 45%, var(--nds-border)); }
+.nds-chip[aria-pressed="true"] { background: var(--ichi-flame); color: var(--ichi-on-ramp); border-color: transparent; box-shadow: var(--ichi-glow-flame); }
+.nds-badge:not(.nds-badge--count):not(.nds-badge--dot) { background: linear-gradient(135deg, var(--ichi-plum), var(--ichi-plum-2)); color: var(--ichi-on-ramp); border-color: transparent; }
+.nds-badge--primary:not(.nds-badge--count), .nds-badge--success:not(.nds-badge--count) { background: var(--ichi-coat); }
+.nds-badge--info:not(.nds-badge--count) { background: var(--ichi-water); }
+.nds-badge--warning:not(.nds-badge--count) { background: linear-gradient(135deg, var(--ichi-ember), #FFD36B); color: #111314; }
+.nds-badge--danger:not(.nds-badge--count), .nds-badge--sun:not(.nds-badge--count) { background: var(--ichi-flame); }
+[data-theme="bright"] .nds-badge:not(.nds-badge--count):not(.nds-badge--dot) { background: var(--nds-surface); color: var(--nds-text); border: 2px solid var(--nds-border-strong); }
+.nds-badge--count { background: var(--ichi-flame); color: var(--ichi-on-ramp); box-shadow: var(--ichi-glow-flame); }
+.nds-avatar { background: var(--ichi-coat); color: var(--ichi-on-ramp); box-shadow: 0 0 0 2px var(--nds-surface), 0 0 0 4px var(--ichi-ember); }
+.nds-avatar:nth-child(2n) { background: var(--ichi-water); }
+.nds-avatar--alt, .nds-avatar:nth-child(3n) { background: var(--ichi-flame); box-shadow: 0 0 0 2px var(--nds-surface), 0 0 0 4px var(--ichi-coat-b); }
+.nds-avatar img { background: none; }
+
+/* Cards: a painted head band, tinted bodies, the dawn strip as hem. */
+.nds-card { background-color: var(--nds-surface); background-image: var(--ichi-dawn); background-size: 100% 6px; background-repeat: no-repeat; background-position: left bottom; }
+.nds-card__media { background: var(--ichi-water); }
+.nds-card__media.nds-pattern, .nds-card__media .nds-pattern { background-color: transparent; }
+.nds-card .nds-overline { color: var(--nds-danger-text); }
+.nds-card--featured { background-image: linear-gradient(160deg, var(--ichi-tint-flame), var(--nds-surface) 55%), linear-gradient(var(--ichi-flame-b), var(--ichi-flame-b)); background-size: auto, 100% 8px; background-repeat: no-repeat; background-position: 0 0, left bottom; box-shadow: 5px 5px 0 var(--ichi-flame-a), var(--ichi-glow-flame); }
+.nds-card--featured::before { background: radial-gradient(circle, var(--ichi-ember) 0 2px, var(--ichi-flame-b) 2.5px); box-shadow: 0 0 0 3px var(--nds-surface), 0 0 0 5px var(--ichi-flame-b), 0 0 14px 4px color-mix(in srgb, var(--ichi-ember) 60%, transparent); }
+.nds-card__footer { background: var(--ichi-tint-coat); }
+.nds-card--interactive:hover { box-shadow: 5px 5px 0 var(--ichi-water-b), var(--ichi-glow-water); }
+
+/* List: numbered leads in turning colours, the current row painted. */
+.nds-list__lead--num { background: var(--ichi-tint-water); color: var(--nds-info-text); border-color: var(--ichi-water-b); box-shadow: 2px 2px 0 var(--ichi-water-b); }
+.nds-list__item:nth-child(3n+2) .nds-list__lead--num { background: var(--ichi-tint-ember); color: var(--nds-warning-text); border-color: var(--ichi-ember); box-shadow: 2px 2px 0 var(--ichi-ember); }
+.nds-list__item:nth-child(3n) .nds-list__lead--num { background: var(--ichi-tint-flame); color: var(--nds-danger-text); border-color: var(--ichi-flame-b); box-shadow: 2px 2px 0 var(--ichi-flame-b); }
+.nds-list__action[aria-current="true"], .nds-list__action[aria-selected="true"] { background-image: var(--nds-checker), linear-gradient(90deg, var(--ichi-tint-coat), color-mix(in srgb, var(--ichi-tint-water) 60%, var(--nds-surface))); background-size: 6px 6px, auto; background-repeat: repeat-y, no-repeat; }
+.nds-list__action[aria-current="true"] .nds-list__lead--num { background: var(--ichi-coat); color: var(--ichi-on-ramp); }
+.nds-list__trail .nds-icon, .nds-list__action > .nds-icon:last-child { color: var(--ichi-water-b); }
+.nds-table thead th { background: var(--ichi-coat); color: var(--ichi-on-ramp); }
+.nds-table thead th .nds-icon, .nds-table thead th button { color: inherit; }
+.nds-table tbody tr:nth-child(even) { background: var(--ichi-tint-water); }
+.nds-table tbody tr:hover { background: var(--ichi-tint-coat); }
+.nds-accordion__item > summary .nds-icon { color: var(--ichi-water-b); }
+.nds-accordion__item[open] > summary { background: linear-gradient(90deg, var(--ichi-tint-coat), transparent); box-shadow: inset 5px 0 0 var(--ichi-coat-b); }
+.nds-empty__art::before { background: radial-gradient(circle, var(--ichi-ember) 0 30%, var(--ichi-flame-b) 32%); box-shadow: 0 0 20px 6px color-mix(in srgb, var(--ichi-ember) 45%, transparent); }
+.nds-empty { background: radial-gradient(circle at 50% 30%, var(--ichi-tint-water), transparent 70%); }
+
+/* Navigation: a painted bar, coloured current states. */
+.nds-navbar:not(.nds-navbar--glass) { background-color: transparent; background-image: var(--nds-checker), var(--ichi-coat); background-size: 6px 6px, auto; background-repeat: repeat-x, no-repeat; background-position: left bottom, 0 0; color: var(--ichi-on-ramp); }
+.nds-navbar:not(.nds-navbar--glass) a, .nds-navbar:not(.nds-navbar--glass) .nds-icon-btn, .nds-navbar:not(.nds-navbar--glass) .nds-navbar__title { color: var(--ichi-on-ramp); }
+.nds-navbar:not(.nds-navbar--glass) .nds-icon-btn { background: transparent; border-color: color-mix(in srgb, var(--ichi-on-ramp) 50%, transparent); box-shadow: none; }
+.nds-navbar:not(.nds-navbar--glass) .nds-navbar__nav a:hover { background: color-mix(in srgb, var(--ichi-on-ramp) 14%, transparent); }
+.nds-navbar__nav a[aria-current="page"]::after { background: linear-gradient(90deg, var(--ichi-ember) calc(100% - 8px), var(--ichi-flame-b) 0); }
+.nds-sidebar { background: linear-gradient(180deg, var(--ichi-tint-coat), var(--ichi-tint-water)); }
+.nds-sidebar__group { color: var(--nds-on-primary-subtle); }
+.nds-sidebar__group::before { background: var(--ichi-flame-b); box-shadow: 0 0 0 2px var(--ichi-tint-flame); }
+.nds-sidebar a[aria-current="page"] { background-color: var(--nds-surface); color: var(--nds-on-primary-subtle); box-shadow: 2px 2px 0 var(--ichi-coat-b); }
+.nds-sidebar a .nds-icon { color: var(--ichi-water-b); }
+.nds-sidebar a[aria-current="page"] .nds-icon { color: var(--ichi-flame-b); }
+.nds-bottomnav { background: linear-gradient(var(--nds-surface), var(--nds-surface)) padding-box, var(--ichi-dawn) border-box; border-top: 4px solid transparent; }
+.nds-bottomnav a[aria-current="page"] { color: var(--nds-on-primary-subtle); }
+.nds-bottomnav a[aria-current="page"] .nds-icon { background: var(--ichi-tint-coat); color: var(--ichi-coat-b); box-shadow: inset 0 -3px 0 var(--ichi-coat-b); }
+.nds-bottomnav__primary .nds-icon { background: var(--ichi-flame); color: var(--ichi-on-ramp); box-shadow: 2px 2px 0 var(--nds-panel-edge), var(--ichi-glow-flame); }
+.nds-tabs__list { border-bottom-color: color-mix(in srgb, var(--ichi-water-b) 30%, var(--nds-border-subtle)); }
+.nds-tabs__list [role="tab"][aria-selected="true"] { color: var(--nds-on-primary-subtle); background: linear-gradient(180deg, transparent, var(--ichi-tint-coat)); }
+.nds-tabs__list [role="tab"]::after { background: linear-gradient(90deg, var(--ichi-coat-b), var(--ichi-water-b) calc(100% - 10px), var(--ichi-flame-b) 0); }
+.nds-breadcrumbs li + li::before { background: var(--ichi-flame-b); }
+.nds-breadcrumbs a { color: var(--nds-info-text); }
+.nds-pagination > a[aria-current="page"] { background-color: transparent; background-image: radial-gradient(circle at calc(100% - 6px) 6px, var(--ichi-ember) 0 2.5px, transparent 3px), var(--ichi-coat); color: var(--ichi-on-ramp); }
+.nds-pagination > a:not([aria-current]):not(.nds-icon-btn):hover { background: var(--ichi-tint-water); color: var(--nds-info-text); }
+.nds-stepper .is-done .nds-stepper__dot { background: var(--ichi-coat); color: var(--ichi-on-ramp); }
+.nds-stepper li.is-done + li::before { background: linear-gradient(90deg, var(--ichi-coat-b), var(--ichi-water-b)); }
+.nds-stepper [aria-current="step"] .nds-stepper__dot { background: var(--ichi-flame); color: var(--ichi-on-ramp); box-shadow: 0 0 14px 2px color-mix(in srgb, var(--ichi-flame-b) 45%, transparent); }
+.nds-stepper__dot { background: var(--ichi-tint-water); color: var(--nds-info-text); }
+
+/* Feedback: tones painted with their ramps. */
+.nds-banner { box-shadow: 3px 3px 0 color-mix(in srgb, currentColor 35%, transparent); }
+.nds-banner--info { background-color: var(--ichi-tint-water); }
+.nds-banner--success { background-color: var(--ichi-tint-coat); }
+.nds-banner--warning { background-color: var(--ichi-tint-ember); }
+.nds-banner--danger { background-color: var(--ichi-tint-flame); }
+.nds-toast { background-image: var(--nds-checker), linear-gradient(135deg, var(--nds-surface-inverse), color-mix(in srgb, var(--ichi-water-a) 35%, var(--nds-surface-inverse))); background-size: 6px 6px, auto; background-repeat: repeat-y, no-repeat; box-shadow: 3px 3px 0 var(--ichi-coat-b); }
+[data-theme="night"] .nds-toast, [data-theme="evening"] .nds-toast { background-image: var(--nds-checker), linear-gradient(135deg, var(--nds-surface-inverse), color-mix(in srgb, #FFFFFF 70%, var(--ichi-water-b))); }
+.nds-toast__sun { background: var(--ichi-flame); }
+.nds-progress::before { background: linear-gradient(to bottom, color-mix(in srgb, #FFFFFF 35%, transparent) 0 2px, transparent 2px), linear-gradient(90deg, var(--ichi-coat-b), var(--ichi-water-b) 55%, var(--ichi-flame-b) 85%, var(--ichi-ember)); }
+.nds-progress { background: var(--nds-checker-soft) 0 0 / 12px 12px, var(--ichi-tint-water); }
+.nds-spinner { background: radial-gradient(circle, var(--ichi-flame-b) 0 calc(var(--_s) * 0.16), transparent calc(var(--_s) * 0.16 + 0.5px)),
+  conic-gradient(var(--ichi-coat-b) 0 25%, var(--ichi-water-b) 0 50%, var(--ichi-flame-b) 0 75%, var(--ichi-ember) 0); }
+.nds-spinner { -webkit-mask: radial-gradient(circle, #000 0 calc(var(--_s) * 0.17), transparent calc(var(--_s) * 0.17 + 0.5px) calc(var(--_s) * 0.26), #000 calc(var(--_s) * 0.26 + 0.5px)), repeating-conic-gradient(#000 0 15deg, transparent 15deg 45deg);
+  -webkit-mask-composite: source-in; mask: radial-gradient(circle, #000 0 calc(var(--_s) * 0.17), transparent calc(var(--_s) * 0.17 + 0.5px) calc(var(--_s) * 0.26), #000 calc(var(--_s) * 0.26 + 0.5px)) intersect, repeating-conic-gradient(#000 0 15deg, transparent 15deg 45deg); }
+.nds-skeleton { background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, #FFFFFF 55%, transparent) 50%, transparent 70%) 0 0 / 200% 100%, linear-gradient(90deg, var(--ichi-tint-coat), var(--ichi-tint-water), var(--ichi-tint-flame)); animation: nds-iro-shimmer 1.6s linear infinite; }
+[data-theme="night"] .nds-skeleton, [data-theme="evening"] .nds-skeleton { background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, #FFFFFF 10%, transparent) 50%, transparent 70%) 0 0 / 200% 100%, linear-gradient(90deg, var(--ichi-tint-coat), var(--ichi-tint-water), var(--ichi-tint-flame)); }
+@keyframes nds-iro-shimmer { from { background-position: 150% 0, 0 0; } to { background-position: -50% 0, 0 0; } }
+.nds-tooltip > [role="tooltip"] { box-shadow: 2px 2px 0 var(--ichi-flame-b); }
+
+/* Overlays: painted heads. */
+.nds-dialog { background-image: var(--nds-checker), linear-gradient(180deg, var(--ichi-tint-coat), var(--nds-surface-raised) 140px); background-size: 10px 10px, auto; background-repeat: repeat-x, no-repeat; }
+.nds-dialog__head .nds-icon:first-child { color: var(--ichi-flame-b); }
+.nds-sheet { background-image: var(--nds-checker), linear-gradient(180deg, var(--ichi-tint-water), var(--nds-surface-raised) 120px); background-size: 8px 8px, auto; background-repeat: repeat-x, no-repeat; }
+.nds-menu__list [role^="menuitem"] .nds-icon { color: var(--ichi-water-b); }
+.nds-menu__list [role^="menuitem"]:hover, .nds-menu__list [role^="menuitem"]:focus-visible { background: var(--ichi-tint-coat); box-shadow: inset 3px 0 0 var(--ichi-coat-b); }
+.nds-menu__list .is-danger, .nds-menu__list .is-danger .nds-icon { color: var(--nds-danger-text); }
+.nds-menu__list .is-danger:hover { background: var(--ichi-tint-flame); }
+.nds-popover { background-image: var(--nds-checker), linear-gradient(180deg, var(--ichi-tint-water), var(--nds-surface-raised) 90px); background-size: 6px 6px, auto; background-repeat: repeat-x, no-repeat; }
+
+/* Data: tinted chart cards, painted keys, ramped stats. */
+.nds-chart { background-image: var(--ichi-dawn), linear-gradient(180deg, color-mix(in srgb, var(--ichi-tint-water) 70%, var(--nds-surface)), var(--nds-surface) 60%); background-size: 100% 6px, auto; background-repeat: no-repeat; background-position: left bottom, 0 0; }
+.nds-chart .grid line { stroke: color-mix(in srgb, var(--ichi-water-b) 25%, var(--nds-chart-grid)); }
+.nds-chart .series-area { stroke: none; }
+.nds-chart .marker { stroke: var(--nds-surface); stroke-width: 1.5; }
+.nds-stat { background-image: var(--ichi-dawn), linear-gradient(150deg, var(--ichi-tint-coat), var(--nds-surface) 70%); background-size: 100% 6px, auto; background-repeat: no-repeat; background-position: left bottom, 0 0; }
+.nds-stat__value { background: linear-gradient(135deg, var(--ichi-coat-a), var(--ichi-water-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nds-stat__value::after { background: var(--ichi-flame-b); }
+.nds-stat__spark path { stroke: var(--ichi-water-b); }
+[data-theme="bright"] .nds-stat__value { background: none; color: var(--nds-text); }
+
+/* Spatial: painted pins and labels. */
+.nds-waypoint__pin { background: var(--ichi-water); color: var(--ichi-on-ramp); }
+.nds-waypoint.is-done .nds-waypoint__pin { background: var(--ichi-coat); }
+.nds-waypoint.is-live .nds-waypoint__pin, .nds-waypoint.is-next .nds-waypoint__pin { background: var(--ichi-flame); box-shadow: 2px 2px 0 var(--nds-panel-edge), var(--ichi-glow-flame); }
+.nds-anchor-label__card { box-shadow: 3px 3px 0 var(--ichi-water-b); }
+.nds-spatial-window__bar { background: var(--ichi-dawn); }
+.nds-ornament__sep { background: var(--ichi-ember); }
+
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .nds-spinner, .nds-btn[aria-busy="true"]::before { animation-duration: 4s !important; }
   .nds-skeleton, .nds-waypoint.is-live .nds-waypoint__pin, .nds-progress--indeterminate::before { animation: none !important; }
+  .nds-btn--primary:hover, .nds-btn--sun:hover, .nds-btn--danger:hover { filter: none; }
   .nds-progress--indeterminate::before { width: 100%; opacity: 0.5; }
 }
