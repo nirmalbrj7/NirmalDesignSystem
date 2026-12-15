@@ -658,7 +658,7 @@
       "mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", Menlo, monospace",
       "kanji": "\"Zen Maru Gothic\", \"Hiragino Maru Gothic ProN\", \"Yu Gothic\", sans-serif"
     },
-    "google": "family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400..600&family=Baloo+2:wght@400..800&family=JetBrains+Mono:wght@400..700",
+    "google": "family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400..600&family=Baloo+2:wght@400..800&family=JetBrains+Mono:wght@400..700&family=Yuji+Syuku",
     "displayStretch": "100%",
     "groups": [
       {
@@ -1049,5 +1049,13 @@
     "motif": "a hexagon, the cell of the hemp-leaf star, with a bamboo bud",
     "panel": "a 2px ink outline and a hard 2px sticker shadow"
   },
-  "css": "/* Asanoha: ink outlines and sticker shadows. Pressing a sticker button collapses its shadow. */\n.nds-btn--primary, .nds-btn--sun, .nds-btn--secondary, .nds-btn--danger { border-color: var(--nds-border-strong); box-shadow: 0 3px 0 var(--nds-border-strong); }\n.nds-btn--primary:active:not(:disabled), .nds-btn--sun:active:not(:disabled), .nds-btn--secondary:active:not(:disabled), .nds-btn--danger:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 var(--nds-border-strong); }\n.nds-btn:disabled { box-shadow: none; }\n.nds-card, .nds-list, .nds-table-wrap { box-shadow: var(--nds-shadow-1); }\n.nds-chip, .nds-badge { border-radius: var(--nds-radius-full); }\n[data-theme=\"bright\"] .nds-btn--primary, [data-theme=\"bright\"] .nds-btn--sun, [data-theme=\"bright\"] .nds-btn--danger, [data-theme=\"bright\"] .nds-btn--secondary { box-shadow: none; }"
+  "css": "/* Asanoha: ink outlines and sticker shadows. Pressing a sticker button collapses its shadow. */\n.nds-btn--primary, .nds-btn--sun, .nds-btn--secondary, .nds-btn--danger { border-color: var(--nds-border-strong); box-shadow: 0 3px 0 var(--nds-border-strong); }\n.nds-btn--primary:active:not(:disabled), .nds-btn--sun:active:not(:disabled), .nds-btn--secondary:active:not(:disabled), .nds-btn--danger:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 var(--nds-border-strong); }\n.nds-btn:disabled { box-shadow: none; }\n.nds-card, .nds-list, .nds-table-wrap { box-shadow: var(--nds-shadow-1); }\n.nds-chip, .nds-badge { border-radius: var(--nds-radius-full); }\n[data-theme=\"bright\"] .nds-btn--primary, [data-theme=\"bright\"] .nds-btn--sun, [data-theme=\"bright\"] .nds-btn--danger, [data-theme=\"bright\"] .nds-btn--secondary { box-shadow: none; }",
+  "layer": "woodblock",
+  "chart": {
+    "marker": "diamond",
+    "bar": "round",
+    "fill": "gradient",
+    "area": true,
+    "rowColors": true
+  }
 }
