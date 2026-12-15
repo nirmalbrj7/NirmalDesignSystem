@@ -1,6 +1,6 @@
 **藤 Fuji**: Wisteria at night. Violet dusk, lavender light and one rose blossom, made for evening stories and headsets.
 
-Nirmal Fuji is one of four themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All four themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.3.0.
+Nirmal Fuji is one of four themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All four themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.4.0.
 
 ## Principles
 
@@ -47,7 +47,11 @@ Fuji speaks like a storyteller at dusk: quiet, warm, a little poetic, never vagu
 
 ## Iconography
 
-Icons are drawn with round caps and joins at a 1.75px stroke, soft like the blossoms. Drawn on a 24px grid with 2px padding, the same set as every Nirmal theme. 141 icons cover navigation, actions, status, content, media, places, spatial and MR (anchor, headset, hand, pinch, gaze, reticle states), data, system and research. Write `<i data-nds-icon="name"></i>` and the behaviour layer draws them inline in `currentColor`. Illicons (two-tone, 64px) mark features and small empty states; spot illustrations (checker, discs, the sun) mark welcome, empty, offline, error, success and onboarding. No emoji in the interface. No characters or faces in illustrations.
+Icons are drawn with round caps and joins at a 1.75px stroke, soft like the blossoms. Drawn on a 24px grid with 2px padding, the same set as every Nirmal theme.
+
+From 0.4.0 Fuji keeps the shared curves and redraws its own motifs as wisteria. The sun, status marks and pins carry one accent blossom (`--nds-icon-accent`), the star becomes a five-petal flower, the guard (`tsuba`) is a wheel of petals and the wave becomes hanging racemes.
+
+The woodblock layer, shared by all four themes, gives Fuji a night garden: racemes of wisteria hang over card media and the featured card, a moon with a ring of petals marks the featured card, and actions are pills with a diagonal violet and lilac hem. Progress is a rounded violet bar, the spinner a turning wheel of petals, and big headings use the brush face Yuji Mai. Patterns never sit under text, and every motif follows all four modes. 141 icons cover navigation, actions, status, content, media, places, spatial and MR (anchor, headset, hand, pinch, gaze, reticle states), data, system and research. Write `<i data-nds-icon="name"></i>` and the behaviour layer draws them inline in `currentColor`. Illicons (two-tone, 64px) mark features and small empty states; spot illustrations (checker, discs, the sun) mark welcome, empty, offline, error, success and onboarding. No emoji in the interface. No characters or faces in illustrations.
 
 ## Logo
 

@@ -1020,5 +1020,6 @@
     "fill": "gradient",
     "area": true,
     "rowColors": true
-  }
+  },
+  "layer": "woodblock"
 }

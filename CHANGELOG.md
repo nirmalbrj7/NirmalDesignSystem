@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0 (woodblock layer for every theme)
+
+The ink and woodblock treatment that Ichimatsu wore in 0.3.0 is now a shared layer, and Fuji, Asanoha and Homura each get their own art on top of it. All artwork is original and drawn from tokens.
+
+- **Shared layer**: `src/themes/_woodblock.css` holds the ink and woodblock treatment for every component. A theme opts in with `"layer": "woodblock"` and adds its own art in `src/themes/<id>.css`. Ichimatsu's output is unchanged.
+- **Fuji 藤**: a night garden of hanging wisteria, a moon with a ring of petals, pill actions with a diagonal violet and lilac hem, a rounded violet progress bar, a turning petal-wheel spinner, and the brush face Yuji Mai on big headings. Icons keep their curves, with blossom accents.
+- **Asanoha 麻の葉**: a bamboo grove under a pink hemp-leaf star, a hexagon star emblem, bevelled hexagon-cut actions and a diamond hem, and the brush face Yuji Syuku. Every icon is cut in hexagonal facets, with a hemp-leaf star and bamboo glyphs.
+- **Homura 炎**: a flame pillar in gold, orange and crimson, flame-wheel emblems, poster-sharp actions with a flame-tooth hem, a blade progress bar that burns from crimson to gold, and the brush face Yuji Boku. Every icon is cut sharp, with flame wheels and a gold core.
+- **Charts**: theme markers and bar ends (`chart.marker`, `chart.bar`) for all four themes.
+- **Access**: on every theme and mode, text never sits on a pattern, actions keep a 44px hit area, focus rings stay visible, badges and danger buttons pass contrast, motion stops under reduced motion and forced-colors mode falls back to plain system colours.
+- Contrast: all 228 pairs per theme still pass, plus 369 extra checks on the new art.
+
 ## 0.3.0 (Ichimatsu motif layer)
 
 Ichimatsu now commits to its motifs on every component: the checkered coat, a red sun on a playing card, a blade with a hexagonal guard, water and flame. All of it is original artwork drawn from tokens.

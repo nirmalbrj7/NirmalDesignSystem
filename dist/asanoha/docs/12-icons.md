@@ -1,6 +1,10 @@
 # Icons
 
-Icons are drawn with round caps and joins at a 2px stroke, the same weight as the ink outline. Drawn on a 24px grid with 2px padding, the same set as every Nirmal theme. 141 icons ship in ten categories.
+Icons are drawn with round caps and joins at a 2px stroke, the same weight as the ink outline. Drawn on a 24px grid with 2px padding, the same set as every Nirmal theme.
+
+From 0.4.0 Asanoha cuts every icon in straight hexagonal facets. Status marks sit in a hexagon, the star becomes the six-point hemp-leaf star, the guard (`tsuba`) holds one inside a hexagon, the wave becomes bamboo with its nodes and a leaf, and pins carry one accent leaf (`--nds-icon-accent`).
+
+The woodblock layer, shared by all four themes, gives Asanoha a bamboo grove under a large hemp-leaf star on card media, a hexagon star on the featured card, bevelled hexagon-cut actions and a diamond hem. Progress ends in a hexagon point, loaders turn the hemp-leaf star, and big headings use the brush face Yuji Syuku. Patterns never sit under text, and every motif follows all four modes. 141 icons ship in ten categories.
 
 ## Using icons
 
