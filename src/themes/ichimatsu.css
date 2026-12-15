@@ -382,7 +382,7 @@
 /* Page ground: a faint wash of all three ramps. */
 body { background-image: radial-gradient(1200px 600px at 0% 0%, color-mix(in srgb, var(--ichi-coat-b) 9%, transparent), transparent 70%),
   radial-gradient(900px 500px at 100% 20%, color-mix(in srgb, var(--ichi-water-b) 8%, transparent), transparent 70%),
-  radial-gradient(900px 600px at 60% 100%, color-mix(in srgb, var(--ichi-flame-b) 6%, transparent), transparent 70%); background-attachment: fixed; }
+  radial-gradient(900px 600px at 60% 100%, color-mix(in srgb, var(--ichi-flame-b) 6%, transparent), transparent 70%); background-repeat: no-repeat; }
 [data-theme="bright"] body { background-image: none; }
 
 /* Icons: coloured where they stand alone; text icons keep the text colour. */
