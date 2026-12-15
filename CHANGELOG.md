@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (React, Vue and Angular packages)
+
+- **Framework packages**: `packages/` adds `@nirmal/design-system-react`, `-vue` and `-angular` 0.5.0, each with all 65 components written natively, plus a shared `-core`. They load any of the four themes and work with server rendering.
+- **Checks**: 49 shared fixtures render the same classes, roles and ARIA in all three frameworks, with labelled controls, valid ARIA and resolvable id references.
+- **Fixes**: the playground's theme menu now shows the theme that is loaded, and calendar days use `aria-pressed` in a plain grid of buttons instead of an incomplete ARIA grid.
+
 ## 0.4.0 (woodblock layer for every theme)
 
 The ink and woodblock treatment that Ichimatsu wore in 0.3.0 is now a shared layer, and Fuji, Asanoha and Homura each get their own art on top of it. All artwork is original and drawn from tokens.
