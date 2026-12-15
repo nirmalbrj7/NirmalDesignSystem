@@ -142,7 +142,7 @@
   [data-pg-theme="ichimatsu"] .pg-nav .nds-overline { font-family: var(--sumi-brush); font-weight: 400; letter-spacing: 0.12em; border-radius: 2px 9px 2px 9px; box-shadow: 2px 2px 0 var(--manga-drop); }
   [data-pg-theme="ichimatsu"] .pg-nav a:hover { background: var(--manga-sun); border-radius: var(--sumi-r-sm); }
   [data-pg-theme="ichimatsu"] .pg-hero { border-width: 4px 5px 4px 3px; border-radius: 8px 18px 10px 22px / 18px 8px 22px 10px;
-    background: var(--sumi-wave-crest) left -10px bottom -6px / 54% auto no-repeat, var(--sumi-splatter) right 34% top -10px / 150px 150px no-repeat, var(--sumi-flame-swirl) right 18px bottom 14px / 70px 82px no-repeat, var(--sumi-card) var(--sumi-washi-tex) 0 0 / 260px 260px; }
+    background: var(--sumi-wave-crest) left -14px bottom -8px / 46% auto no-repeat, var(--sumi-splatter) right 34% top -10px / 150px 150px no-repeat, var(--sumi-flame-swirl) right 26px top 22px / 58px 68px no-repeat, var(--sumi-card) var(--sumi-washi-tex) 0 0 / 260px 260px; }
   [data-pg-theme="ichimatsu"] .pg-hero h1 { font-family: var(--sumi-brush); font-weight: 400; text-transform: none; letter-spacing: 0.01em; font-size: clamp(40px, 6vw, 72px); line-height: 1.05; color: var(--sumi-ink); text-shadow: 3px 3px 0 color-mix(in srgb, var(--sumi-scar) 70%, transparent); }
   [data-pg-theme="ichimatsu"] .pg-hero p { background: color-mix(in srgb, var(--sumi-card) 88%, transparent); border-width: 2px 3px 2px 2px; border-radius: var(--sumi-r-sm); border-left: 8px solid var(--ichi-coat-b); }
   [data-pg-theme="ichimatsu"] .pg-hero__kanji { font-family: var(--sumi-brush); background: var(--sumi-scar); border-radius: 3px; transform: rotate(-4deg); box-shadow: 2px 2px 0 var(--manga-drop); }
@@ -324,6 +324,9 @@
   readValues();
   themeSel.addEventListener('change', function () { setTheme(themeSel.value); });
   document.addEventListener('nds:modechange', function () { setTimeout(readValues, 30); });
+  function goToHash() { var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+  if (location.hash) setTimeout(goToHash, 400);
+  window.addEventListener('hashchange', goToHash);
   var hap = document.getElementById('pg-haptics');
   hap.checked = NDS.haptics.enabled;
   hap.addEventListener('change', function () { NDS.haptics.enabled = hap.checked; if (hap.checked) NDS.haptic('confirm'); });
