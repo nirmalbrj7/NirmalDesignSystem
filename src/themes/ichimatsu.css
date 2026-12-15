@@ -865,6 +865,8 @@ body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-t
   background-image: linear-gradient(112deg, transparent 40%, color-mix(in srgb, var(--sumi-cyan) 45%, transparent) 50%, transparent 58%), var(--sumi-checker-lg);
   background-size: 320% 100%, 14px 14px; background-repeat: no-repeat, repeat-y; background-position: 130% 0, left top; padding-inline-start: calc(var(--_px) + 8px); }
 .nds-btn:not(:disabled):not([aria-disabled="true"]):hover { transform: translate(-2px, -2px); background-position: -30% 0, left top, 0 0; }
+.nds-btn--primary:not(:disabled):hover, .nds-btn--secondary:not(:disabled):hover { box-shadow: var(--manga-shadow), -6px 0 14px -4px var(--sumi-cyan); }
+.nds-btn--sun:not(:disabled):hover, .nds-btn--danger:not(:disabled):hover { box-shadow: var(--manga-shadow), -6px 0 14px -4px var(--ichi-ember); }
 .nds-btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--manga-drop); }
 [data-theme="bright"] .nds-btn--primary, [data-theme="bright"] .nds-btn--sun, [data-theme="bright"] .nds-btn--danger, [data-theme="bright"] .nds-btn--secondary { background-image: none; }
 .nds-icon-btn--filled, .nds-icon-btn--outline { border-radius: 4px 14px 4px 14px; }
@@ -901,11 +903,11 @@ body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-t
   background-image: var(--sumi-hanafuda-sun), var(--sumi-washi-tex); background-size: 96px 96px, 260px 260px;
   background-repeat: no-repeat, repeat; background-position: right -22px top -22px, 0 0;
   box-shadow: inset 0 0 0 5px var(--sumi-card), inset 0 0 0 6.5px var(--sumi-scar), var(--manga-shadow); }
-.nds-card:has(.nds-card__media) { background-position: right -20px bottom 34px, 0 0; }
+.nds-card:has(.nds-card__media) { background-image: var(--sumi-washi-tex); background-size: 260px 260px; background-position: 0 0; }
 .nds-card--featured { background-color: var(--sumi-card); background-image: var(--sumi-hanafuda-sun), var(--sumi-washi-tex);
   background-size: 150px 150px, 260px 260px; background-position: right -30px top -40px, 0 0;
   box-shadow: inset 0 0 0 5px var(--sumi-card), inset 0 0 0 7px var(--sumi-scar), 7px 7px 0 var(--sumi-crimson); }
-.nds-card__media { background-image: var(--sumi-wave-crest), var(--sumi-waves-deep), var(--ichi-water); background-size: 70% auto, 40px 20px, auto; background-repeat: no-repeat, repeat, no-repeat; background-position: left bottom, 0 0, 0 0; }
+.nds-card__media { background-image: var(--sumi-hanafuda-sun), var(--sumi-wave-crest), var(--sumi-waves-deep), var(--ichi-water); background-size: 92px 92px, 70% auto, 40px 20px, auto; background-repeat: no-repeat; background-repeat: no-repeat, no-repeat, repeat, no-repeat; background-position: right 10px top 8px, left bottom, 0 0, 0 0; }
 .nds-card__footer { background: color-mix(in srgb, var(--sumi-card) 70%, transparent); border-top: 2px solid var(--manga-ink); }
 .nds-card--interactive:hover { box-shadow: inset 0 0 0 5px var(--sumi-card), inset 0 0 0 6.5px var(--sumi-scar), 8px 8px 0 var(--ichi-water-b); }
 [data-theme="bright"] .nds-card, [data-theme="bright"] .nds-card--featured { box-shadow: var(--manga-shadow); }
@@ -965,8 +967,8 @@ body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-t
 .nds-menu__list { background: var(--sumi-card); }
 
 /* Data: water and flame only, brush-weight lines. */
-.nds-chart { background-color: var(--sumi-card); background-image: linear-gradient(90deg, var(--ichi-water-b), var(--sumi-cyan) 45%, var(--ichi-flame-c) 75%, var(--ichi-ember)), var(--sumi-waves);
-  background-size: 100% 5px, 40px 20px; background-repeat: no-repeat, repeat; background-position: left bottom, 0 0; }
+.nds-chart { background-color: var(--sumi-card); background-image: linear-gradient(90deg, var(--ichi-water-b), var(--sumi-cyan) 45%, var(--ichi-flame-c) 75%, var(--ichi-ember)), linear-gradient(var(--sumi-card) 0 58%, transparent 92%), var(--sumi-waves);
+  background-size: 100% 5px, 100% 100%, 40px 20px; background-repeat: no-repeat, no-repeat, repeat; background-position: left bottom, 0 0, 0 0; }
 .nds-chart svg { background: color-mix(in srgb, var(--sumi-card) 82%, transparent); border-radius: 6px; }
 .nds-chart .series-line { stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .nds-chart .bar { stroke: var(--manga-ink); stroke-width: 1.5; }
