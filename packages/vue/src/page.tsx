@@ -215,10 +215,10 @@ export const CodeBlock = defineComponent({
       copied.value = true; clearTimeout(timer); timer = setTimeout(() => { copied.value = false; }, 2000);
     };
     return () => (
-      <div class="nds-code">
-        <div class="nds-code__head">
-          <span class="nds-code__label">{props.label}</span>
-          <button type="button" class={cx('nds-code__copy', copied.value && 'is-copied')} onClick={copy}>{iconNode(copied.value ? 'check' : 'copy', 'sm')}{copied.value ? props.copiedLabel : (props.copyLabel ?? `Copy ${props.label}`)}</button>
+      <div class="nds-codeblock">
+        <div class="nds-codeblock__head">
+          <span class="nds-codeblock__label">{props.label}</span>
+          <button type="button" class={cx('nds-codeblock__copy', copied.value && 'is-copied')} onClick={copy}>{iconNode(copied.value ? 'check' : 'copy', 'sm')}{copied.value ? props.copiedLabel : (props.copyLabel ?? `Copy ${props.label}`)}</button>
         </div>
         <pre tabindex={0}><code>{props.code}</code></pre>
         <span class="nds-visually-hidden" role="status">{copied.value ? props.copiedLabel : ''}</span>

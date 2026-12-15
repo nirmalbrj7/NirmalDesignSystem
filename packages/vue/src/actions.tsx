@@ -73,7 +73,7 @@ export const Link = defineComponent({
         body = [only.slice(0, i + 1), <span class="nds-nowrap">{only.slice(i + 1)}{iconEl}</span>];
       } else body = [kids, iconEl];
       return (
-        <a href={props.href} target={props.external ? '_blank' : undefined} rel={props.external ? 'noopener' : undefined} class={linkClass(props.standalone)}>
+        <a href={props.href} target={props.external ? '_blank' : undefined} rel={props.external ? 'noopener noreferrer' : undefined} class={linkClass(props.standalone)}>
           {body}{props.external && <span class="nds-visually-hidden"> (opens in a new tab)</span>}
         </a>
       );

@@ -55,13 +55,13 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(f
 export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   /** A link on its own line: bold, no underline until hover, usually with an arrow. */
   standalone?: boolean;
-  /** Opens in a new tab with rel="noopener" and the external icon. */
+  /** Opens in a new tab with rel="noopener noreferrer" and the external icon. */
   external?: boolean;
   icon?: IconLike;
 }
 /** Moves to another place. Name the destination, never "click here". */
 export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link({ standalone, external, icon, className, children, ...rest }, ref) {
-  const ext = external ? { target: '_blank', rel: 'noopener' } : {};
+  const ext = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
   const trailing = icon ?? (external ? 'external' : standalone ? 'arrow-right' : undefined);
   const iconEl = renderIcon(trailing, 'sm');
   let body: React.ReactNode = <>{children}{iconEl}</>;

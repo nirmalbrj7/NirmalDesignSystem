@@ -268,11 +268,11 @@ A video from another site that loads nothing until someone asks for it: a poster
 <!-- meta: group="Content" height=260 -->
 Code or a citation to copy: a label for what it is, a copy button, and the text in mono with its line breaks kept. Long lines scroll sideways rather than wrap.
 
-**Consumer provides**: `<div class="nds-code">` with `nds-code__head` (`nds-code__label` and a `button.nds-code__copy` named for what it copies, its label switching to "Copied" for a moment) and a `pre` with a `code` inside. Give the `pre` `tabindex="0"` so it can be scrolled from the keyboard.
+**Consumer provides**: `<div class="nds-code">` with `nds-codeblock__head` (`nds-codeblock__label` and a `button.nds-codeblock__copy` named for what it copies, its label switching to "Copied" for a moment) and a `pre` with a `code` inside. Give the `pre` `tabindex="0"` so it can be scrolled from the keyboard.
 
 ```html preview
-<div class="nds-code" style="max-width: 560px;">
-  <div class="nds-code__head"><span class="nds-code__label">BibTeX</span><button type="button" class="nds-code__copy"><i data-nds-icon="copy" class="nds-icon--sm"></i>Copy BibTeX</button></div>
+<div class="nds-codeblock" style="max-width: 560px;">
+  <div class="nds-codeblock__head"><span class="nds-codeblock__label">BibTeX</span><button type="button" class="nds-codeblock__copy"><i data-nds-icon="copy" class="nds-icon--sm"></i>Copy BibTeX</button></div>
   <pre tabindex="0"><code>@article{adhikari2024,
   title   = {Stories you can stand inside},
   year    = {2024}
@@ -281,14 +281,14 @@ Code or a citation to copy: a label for what it is, a copy button, and the text 
 ```
 
 ```css
-.nds-code { overflow: hidden; border: var(--nds-border-panel) solid var(--nds-panel-edge); border-radius: var(--nds-radius-lg); background: var(--nds-surface-sunken); }
-.nds-code__head { display: flex; align-items: center; justify-content: space-between; gap: var(--nds-space-2); min-height: 44px; padding: 0 var(--nds-space-2) 0 var(--nds-space-4); border-bottom: var(--nds-border-hairline) solid var(--nds-border); background: var(--nds-surface); }
-.nds-code__label { color: var(--nds-text-muted); font-size: 13px; line-height: 20px; font-weight: 700; }
-.nds-code__copy { display: inline-flex; align-items: center; gap: var(--nds-space-1); min-height: 36px; padding: 0 var(--nds-space-3); border: 0; border-radius: var(--nds-radius-md); background: transparent; color: var(--nds-link); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-.nds-code__copy:hover { background: color-mix(in srgb, var(--nds-text) 6%, transparent); }
-.nds-code__copy.is-copied { color: var(--nds-success-text); }
-.nds-code pre { margin: 0; padding: var(--nds-space-4); overflow-x: auto; color: var(--nds-text); font-size: 13px; line-height: 20px; tab-size: 2; }
-.nds-code pre:focus-visible { outline-offset: -3px; }
+.nds-codeblock { overflow: hidden; border: var(--nds-border-panel) solid var(--nds-panel-edge); border-radius: var(--nds-radius-lg); background: var(--nds-surface-sunken); }
+.nds-codeblock__head { display: flex; align-items: center; justify-content: space-between; gap: var(--nds-space-2); min-height: 44px; padding: 0 var(--nds-space-2) 0 var(--nds-space-4); border-bottom: var(--nds-border-hairline) solid var(--nds-border); background: var(--nds-surface); }
+.nds-codeblock__label { color: var(--nds-text-muted); font-size: 13px; line-height: 20px; font-weight: 700; }
+.nds-codeblock__copy { display: inline-flex; align-items: center; gap: var(--nds-space-1); min-height: 36px; padding: 0 var(--nds-space-3); border: 0; border-radius: var(--nds-radius-md); background: transparent; color: var(--nds-link); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.nds-codeblock__copy:hover { background: color-mix(in srgb, var(--nds-text) 6%, transparent); }
+.nds-codeblock__copy.is-copied { color: var(--nds-success-text); }
+.nds-codeblock pre { margin: 0; padding: var(--nds-space-4); overflow-x: auto; color: var(--nds-text); font-size: 13px; line-height: 20px; tab-size: 2; }
+.nds-codeblock pre:focus-visible { outline-offset: -3px; }
 ```
 
 ## Kbd
