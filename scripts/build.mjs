@@ -254,7 +254,7 @@ function buildTheme(id) {
 
   /* ---- Design System artifact tree ---- */
   // the artifact copy records where it came from (repository, branch and commit)
-  const git = (args) => { try { return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim(); } catch { return ''; } };
+  const git = (args) => { try { return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
   const sha = git(['rev-parse', '--short', 'HEAD']);
   const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']);
   const artTokens = { ...dsTokens, meta: {
