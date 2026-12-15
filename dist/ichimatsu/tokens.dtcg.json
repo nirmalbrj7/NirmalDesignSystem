@@ -258,12 +258,12 @@
     "day": {
       "bg": {
         "$type": "color",
-        "$value": "{primitive.slate.50}",
+        "$value": "#EEF6F0",
         "$description": "Page background behind every surface."
       },
       "bg-subtle": {
         "$type": "color",
-        "$value": "{primitive.slate.100}",
+        "$value": "#E2EFE6",
         "$description": "Alternating sections, table zebra rows, sidebar ground."
       },
       "surface": {
@@ -278,7 +278,7 @@
       },
       "surface-sunken": {
         "$type": "color",
-        "$value": "{primitive.slate.100}",
+        "$value": "#E6EEE9",
         "$description": "Wells, code blocks, track of sliders and progress bars."
       },
       "surface-inverse": {

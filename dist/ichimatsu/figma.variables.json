@@ -436,9 +436,7 @@
           "type": "COLOR",
           "description": "Page background behind every surface.",
           "values": {
-            "Day": {
-              "alias": "Primitives/slate/50"
-            },
+            "Day": "#EEF6F0",
             "Night": {
               "alias": "Primitives/slate/950"
             },
@@ -453,9 +451,7 @@
           "type": "COLOR",
           "description": "Alternating sections, table zebra rows, sidebar ground.",
           "values": {
-            "Day": {
-              "alias": "Primitives/slate/100"
-            },
+            "Day": "#E2EFE6",
             "Night": "#15191A",
             "Evening": "#1B1712",
             "Bright sun": "#F3F4F4"
@@ -496,9 +492,7 @@
           "type": "COLOR",
           "description": "Wells, code blocks, track of sliders and progress bars.",
           "values": {
-            "Day": {
-              "alias": "Primitives/slate/100"
-            },
+            "Day": "#E6EEE9",
             "Night": "#0C0E0F",
             "Evening": "#120F0B",
             "Bright sun": "#F3F4F4"

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="day">
+<html lang="en" data-theme="day" data-pg-theme="ichimatsu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -57,6 +57,28 @@
   .pg-card-head .nds-caption { color: var(--nds-text-muted); }
   .pg-card .nds-preview { padding: var(--nds-space-6) var(--nds-space-5); }
   .pg-foot { margin-top: var(--nds-space-16); padding-top: var(--nds-space-6); border-top: var(--nds-border-hairline) solid var(--nds-border-subtle); color: var(--nds-text-muted); }
+  /* Ichimatsu gallery chrome: painted card heads, a coloured icon field and a livelier hero. */
+  [data-pg-theme="ichimatsu"] .pg-bar { background-image: linear-gradient(90deg, var(--ichi-tint-coat), var(--nds-surface) 40%, var(--ichi-tint-water)); border-bottom: 0; box-shadow: inset 0 -4px 0 transparent; background-size: auto; position: sticky; }
+  [data-pg-theme="ichimatsu"] .pg-bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px; background: var(--ichi-dawn); }
+  [data-pg-theme="ichimatsu"] .pg-card { background: color-mix(in srgb, var(--nds-surface) 70%, transparent); }
+  [data-pg-theme="ichimatsu"] .pg-card-head { background: linear-gradient(90deg, var(--ichi-tint-coat), var(--nds-surface) 70%); box-shadow: inset 6px 0 0 var(--ichi-coat-b); }
+  [data-pg-theme="ichimatsu"] .pg-card:nth-of-type(4n+2) .pg-card-head { background: linear-gradient(90deg, var(--ichi-tint-water), var(--nds-surface) 70%); box-shadow: inset 6px 0 0 var(--ichi-water-b); }
+  [data-pg-theme="ichimatsu"] .pg-card:nth-of-type(4n+3) .pg-card-head { background: linear-gradient(90deg, var(--ichi-tint-flame), var(--nds-surface) 70%); box-shadow: inset 6px 0 0 var(--ichi-flame-b); }
+  [data-pg-theme="ichimatsu"] .pg-card:nth-of-type(4n) .pg-card-head { background: linear-gradient(90deg, var(--ichi-tint-ember), var(--nds-surface) 70%); box-shadow: inset 6px 0 0 var(--ichi-ember); }
+  [data-pg-theme="ichimatsu"] .pg-card-head .nds-caption { color: var(--nds-text-muted); font-weight: 600; }
+  [data-pg-theme="ichimatsu"] .pg-hero { background: radial-gradient(500px 260px at 15% 0%, var(--ichi-tint-coat), transparent 70%), radial-gradient(420px 260px at 85% 100%, var(--ichi-tint-flame), transparent 70%), var(--nds-surface); }
+  [data-pg-theme="ichimatsu"] .pg-hero__sun { background: radial-gradient(circle at 35% 35%, var(--ichi-ember), var(--ichi-flame-b) 45%, var(--ichi-flame-a)); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ichi-ember) 35%, transparent), 0 0 40px 10px color-mix(in srgb, var(--ichi-flame-b) 45%, transparent); }
+  [data-pg-theme="ichimatsu"] .pg-hero__slab { background: var(--ichi-water); clip-path: polygon(0 30%, 12% 10%, 25% 30%, 38% 10%, 50% 30%, 62% 10%, 75% 30%, 88% 10%, 100% 30%, 100% 100%, 0 100%); height: 72px; }
+  [data-pg-theme="ichimatsu"] .pg-nav a:hover { background: var(--ichi-tint-water); color: var(--nds-info-text); }
+  [data-pg-theme="ichimatsu"] .pg-nav .nds-overline { color: var(--nds-on-primary-subtle); }
+  [data-pg-theme="ichimatsu"] .pg-icons figure { background: var(--ichi-tint-coat); border-color: color-mix(in srgb, var(--ichi-coat-b) 35%, transparent); color: var(--ichi-coat-a); }
+  [data-pg-theme="ichimatsu"] .pg-icons figure:nth-child(4n+2) { background: var(--ichi-tint-water); border-color: color-mix(in srgb, var(--ichi-water-b) 35%, transparent); color: var(--ichi-water-b); }
+  [data-pg-theme="ichimatsu"] .pg-icons figure:nth-child(4n+3) { background: var(--ichi-tint-flame); border-color: color-mix(in srgb, var(--ichi-flame-b) 35%, transparent); color: var(--ichi-flame-a); }
+  [data-pg-theme="ichimatsu"] .pg-icons figure:nth-child(4n) { background: var(--ichi-tint-plum); border-color: color-mix(in srgb, var(--ichi-plum) 35%, transparent); color: var(--ichi-plum); }
+  [data-pg-theme="ichimatsu"] .pg-icons figure .nds-icon { width: 28px; height: 28px; }
+  [data-pg-theme="ichimatsu"] .pg-icons figure:hover { transform: translateY(-2px); box-shadow: 3px 3px 0 currentColor; }
+  [data-pg-theme="ichimatsu"] .pg-swatch { box-shadow: 3px 3px 0 var(--nds-panel-edge); }
+  [data-theme="bright"][data-pg-theme="ichimatsu"] .pg-icons figure { background: var(--nds-surface); color: var(--nds-text); }
   @media (max-width: 900px) {
     .pg-layout { grid-template-columns: 1fr; }
     .pg-nav { display: none; }
@@ -751,6 +773,7 @@
     if (link.getAttribute('href') === 'themes/' + id + '.css') return;
     link.onload = function () { readValues(); };
     link.setAttribute('href', 'themes/' + id + '.css');
+    document.documentElement.setAttribute('data-pg-theme', id);
     var s = document.createElement('script');
     s.src = 'themes/' + id + '.js';
     s.onload = function () { NDS.refresh(); themeText(); setTimeout(readValues, 150); };

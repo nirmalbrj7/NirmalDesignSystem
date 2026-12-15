@@ -1,10 +1,10 @@
 /* Nirmal Ichimatsu — generated from tokens.json */
 :root, [data-theme="day"] {
-  --nds-bg: var(--nds-slate-50);
-  --nds-bg-subtle: var(--nds-slate-100);
+  --nds-bg: #EEF6F0;
+  --nds-bg-subtle: #E2EFE6;
   --nds-surface: var(--nds-slate-0);
   --nds-surface-raised: var(--nds-slate-0);
-  --nds-surface-sunken: var(--nds-slate-100);
+  --nds-surface-sunken: #E6EEE9;
   --nds-surface-inverse: var(--nds-slate-950);
   --nds-scrim: rgba(17, 19, 20, 0.56);
   --nds-glass: rgba(255, 255, 255, 0.74);
