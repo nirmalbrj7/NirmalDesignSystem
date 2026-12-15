@@ -170,6 +170,15 @@
   [data-pg-theme="ichimatsu"] .pg-icons figure:nth-last-child(-n+7) figcaption { font-family: var(--sumi-brush); font-size: 15px; font-weight: 400; }
   [data-pg-theme="ichimatsu"] .pg-art figure { background: var(--sumi-card) var(--sumi-washi-tex) 0 0 / 260px 260px; border-radius: var(--sumi-r-sm); }
   [data-pg-theme="ichimatsu"] .pg-swatch { border-radius: var(--sumi-r-sm); }
+  /* night and evening: crimson stays a deep burgundy fill and flame turns to ember gold, so nothing reads pink */
+  :is([data-theme="night"],[data-theme="evening"])[data-pg-theme="ichimatsu"] .pg-nav p.nds-overline:nth-of-type(4n+3),
+  :is([data-theme="night"],[data-theme="evening"])[data-pg-theme="ichimatsu"] .pg-card:nth-of-type(4n+3) .pg-card-head { background: var(--sumi-checker-lg) left bottom / 16px 16px repeat-x, linear-gradient(90deg, #E8902A, #F2B33D); color: #111314; }
+  :is([data-theme="night"],[data-theme="evening"])[data-pg-theme="ichimatsu"] .pg-nav p.nds-overline:nth-of-type(4n+3) { background: linear-gradient(90deg, #E8902A, #F2B33D); }
+  :is([data-theme="night"],[data-theme="evening"])[data-pg-theme="ichimatsu"] .pg-nav p.nds-overline:nth-of-type(4n),
+  :is([data-theme="night"],[data-theme="evening"])[data-pg-theme="ichimatsu"] .pg-card:nth-of-type(4n) .pg-card-head { background: var(--sumi-checker-lg) left bottom / 16px 16px repeat-x, linear-gradient(90deg, #8E1B2C, #6A1220); color: #F4EAD5; }
+  :is([data-theme="night"],[data-theme="evening"])[data-pg-theme="ichimatsu"] .pg-nav p.nds-overline:nth-of-type(4n) { background: linear-gradient(90deg, #8E1B2C, #6A1220); }
+  :is([data-theme="night"],[data-theme="evening"])[data-pg-theme="ichimatsu"] .pg-card:nth-of-type(4n) .pg-card-head h2 { color: #F4EAD5; }
+  :is([data-theme="night"],[data-theme="evening"])[data-pg-theme="ichimatsu"] .pg-card:nth-of-type(4n+3) .pg-card-head h2 { color: #111314; }
   [data-theme="bright"][data-pg-theme="ichimatsu"] .pg-card, [data-theme="bright"][data-pg-theme="ichimatsu"] .pg-hero { background: var(--nds-surface); }
   [data-theme="bright"][data-pg-theme="ichimatsu"] .pg-icons figure:nth-last-child(-n+7) { background: var(--nds-surface); }
   [data-theme="bright"][data-pg-theme="ichimatsu"] .pg-card-head, [data-theme="bright"][data-pg-theme="ichimatsu"] .pg-card:nth-of-type(n) .pg-card-head { background: var(--nds-primary); padding-bottom: var(--nds-space-3); }
