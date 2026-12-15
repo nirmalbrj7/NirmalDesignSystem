@@ -117,17 +117,24 @@ function buildTheme(id) {
   css += `:root {\n${[...statics, ...fams].join('\n')}\n}\n`;
   for (const g of T.type.groups) for (const s of g.styles) {
     const fam = s.family || g.family;
-    css += `.${s.name} { font-family: var(--font-${fam}); font-size: ${s.fontSize}; line-height: ${s.lineHeight}; font-weight: ${s.fontWeight};${s.letterSpacing ? ` letter-spacing: ${s.letterSpacing};` : ''}${s.fontStyle ? ` font-style: ${s.fontStyle};` : ''} }\n`;
+    css += `.${s.name} { font-family: var(--font-${fam}); font-size: ${s.fontSize}; line-height: ${s.lineHeight}; font-weight: ${s.fontWeight};${s.letterSpacing ? ` letter-spacing: ${s.letterSpacing};` : ''}${s.fontStyle ? ` font-style: ${s.fontStyle};` : ''}${s.textTransform ? ` text-transform: ${s.textTransform};` : ''} }\n`;
   }
   write(`${out}/tokens.css`, css);
   write(`${out}/tokens.json`, tokensJson);
 
   /* ---- theme.css: the few structural choices tokens cannot carry ---- */
   const fontsCss = `@import url("https://fonts.googleapis.com/css2?${T.type.google}&display=swap");\n`;
+  const L0 = T.logo;
+  const P0 = T.pattern;
+  const patternTile = (m) => P0.svg.replace(/\{a\}/g, toHex(val[m]['nds-pattern-a'])).replace(/\{b\}/g, toHex(val[m]['nds-pattern-b']));
+  const patternUri = (m) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${P0.w || P0.tile} ${P0.h || P0.tile}" width="${P0.w || P0.tile}" height="${P0.h || P0.tile}">${patternTile(m)}</svg>`)}")`;
   const themeCss = `/* ${T.title} — theme layer. Load after nds.css. */\n` +
     `.nds-display-xl, .nds-display, .nds-h1, .nds-h2 { font-stretch: ${T.type.displayStretch || '100%'}; }\n` +
+    `:root {\n  --nds-logo-word-weight: ${L0.wordmarkWeight || 800};\n  --nds-logo-word-style: ${L0.wordmarkStyle || 'normal'};\n  --nds-logo-word-stretch: ${L0.wordmarkStretch || '100%'};\n  --nds-logo-word-tracking: ${L0.wordmarkTracking || '0'};\n  --nds-logo-word-transform: ${L0.wordmarkTransform || 'none'};\n  --nds-pattern-tile: ${P0.w || P0.tile}px;\n}\n` +
+    MODES.map((m, i) => `${i === 0 ? ':root, ' : ''}[data-theme="${m}"] { --nds-pattern-image: ${patternUri(m)}; }`).join('\n') + '\n' +
+    `/* ${P0.name}: the theme's pattern, painted per mode. */\n.nds-pattern { background-image: var(--nds-pattern-image); background-size: var(--nds-pattern-size, var(--nds-pattern-tile)) auto; }\n` +
     (T.css || '') + '\n';
-  const themeJs = `/*! ${T.title} ${VERSION}: theme registration. Load before nds.js. */\nwindow.NDS = window.NDS || {};\nwindow.NDS.theme = ${JSON.stringify({ id: T.id, name: T.name, kanji: T.kanji, title: T.title, tagline: T.tagline, logo: { tileRx: T.logo.tileRx, marks: T.logo.marks, n: T.logo.n, sun: T.logo.sun } })};\n`;
+  const themeJs = `/*! ${T.title} ${VERSION}: theme registration. Load before nds.js. */\nwindow.NDS = window.NDS || {};\nwindow.NDS.theme = ${JSON.stringify({ id: T.id, name: T.name, kanji: T.kanji, title: T.title, tagline: T.tagline, defaultMode: T.defaultMode || 'day', logo: { tileRx: T.logo.tileRx, tile: T.logo.tile || '', marks: T.logo.marks, n: T.logo.n, sun: T.logo.sun }, pattern: { name: T.pattern.name, tile: T.pattern.tile, w: T.pattern.w || T.pattern.tile, h: T.pattern.h || T.pattern.tile, svg: T.pattern.svg } })};\n`;
   write(`${out}/theme.js`, themeJs);
   write(`${out}/${id}.js`, themeJs + ndsJs);
   write(`${out}/fonts.css`, fontsCss);
@@ -193,16 +200,23 @@ function buildTheme(id) {
   /* ---- assets ---- */
   const dayHex = (n) => toHex(val.day[n].startsWith('rgba') ? '#000000' : val.day[n]);
   const PH = { p: 'nds-primary', p2: 'nds-primary-subtle', a: 'nds-accent', a2: 'nds-accent-subtle', k: 'nds-text', m: 'nds-text-muted', s: 'nds-surface', b: 'nds-bg', h: 'nds-highlight', e: 'nds-border-subtle', pa: 'nds-pattern-a', pb: 'nds-pattern-b', i: 'nds-info', w: 'nds-warning', t: 'nds-logo-tile', c: 'nds-logo-check', n: 'nds-logo-ink', u: 'nds-logo-sun' };
+  const floors = (tpl) => {
+    const P = T.pattern; let defs = '', n = 0;
+    const body = tpl.replace(/\{F:([\d.,]+)\}/g, (_, args) => {
+      const [x, y, w, h, s] = args.split(',').map(Number), tw = P.w || P.tile, th = P.h || P.tile, k = (2 * s) / tw, pid = `floor${++n}`;
+      defs += `<pattern id="${pid}" patternUnits="userSpaceOnUse" x="${x}" y="${y}" width="${+(tw * k).toFixed(3)}" height="${+(th * k).toFixed(3)}"><g transform="scale(${+k.toFixed(5)})">${P.svg.replace(/\{a\}/g, '{pa}').replace(/\{b\}/g, '{pb}')}</g></pattern>`;
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${pid})"/>`;
+    });
+    return (defs ? `<defs>${defs}</defs>` : '') + body;
+  };
   const fill = (tpl, mode) => tpl.replace(/\{(p2|a2|pa|pb|[pakmsbheiwtcnu])\}/g, (_, k) => (mode === 'var' ? `var(--${PH[k]})` : toHex(val[mode][PH[k]])));
   const assets = { Logos: {}, Icons: {}, Illicons: {}, Illustrations: {}, Patterns: {} };
 
   // logos
   const L = T.logo;
-  const markInner = (sunR) => `<rect class="tile" width="64" height="64" rx="${L.tileRx}"/>${L.marks}${L.n}${L.sun.replace('{sunR}', sunR)}`;
-  const markSvg = (mode, size = 64, sunR = 4.5) => {
-    const c = (k) => toHex(val[mode][PH[k]]);
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}" role="img" aria-label="Nirmal"><style>.tile{fill:${c('t')}}.check{fill:${c('c')}}.ink{fill:${c('n')}}.sun{fill:${c('u')}}</style>${markInner(sunR)}</svg>\n`;
-  };
+  const markInner = (sunR) => `${L.tile || `<rect class="tile" width="64" height="64" rx="${L.tileRx}"/>`}${L.marks}${L.n}${L.sun.replace('{sunR}', sunR)}`;
+  const markStyle = (m) => `<style>.tile{fill:${toHex(val[m]['nds-logo-tile'])}}.check{fill:${toHex(val[m]['nds-logo-check'])}}.rim{fill:none;stroke:${toHex(val[m]['nds-logo-check'])}}.ink{fill:${toHex(val[m]['nds-logo-ink'])}}.sun{fill:${toHex(val[m]['nds-logo-sun'])}}</style>`;
+  const markSvg = (mode, size = 64, sunR = 4.5) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}" role="img" aria-label="Nirmal">${markStyle(mode)}${markInner(sunR)}</svg>\n`;
   const wordmark = readWordmark(id);
   assets.Logos['mark-day.svg'] = markSvg('day');
   assets.Logos['mark-night.svg'] = markSvg('night');
@@ -212,12 +226,12 @@ function buildTheme(id) {
     for (const m of ['day', 'night']) {
       const ink = toHex(val[m]['nds-text']);
       const w = 64 + 20 + wordmark.width * (40 / wordmark.unitsHeight);
-      assets.Logos[`lockup-${m}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w.toFixed(1)} 64" height="64" role="img" aria-label="Nirmal"><style>.tile{fill:${toHex(val[m]['nds-logo-tile'])}}.check{fill:${toHex(val[m]['nds-logo-check'])}}.ink{fill:${toHex(val[m]['nds-logo-ink'])}}.sun{fill:${toHex(val[m]['nds-logo-sun'])}}</style>${markInner(4.5)}<g transform="translate(84 12) scale(${(40 / wordmark.unitsHeight).toFixed(5)})" fill="${ink}">${wordmark.paths}</g></svg>\n`;
+      assets.Logos[`lockup-${m}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w.toFixed(1)} 64" height="64" role="img" aria-label="Nirmal">${markStyle(m)}${markInner(4.5)}<g transform="translate(84 12) scale(${(40 / wordmark.unitsHeight).toFixed(5)})" fill="${ink}">${wordmark.paths}</g></svg>\n`;
       assets.Logos[`wordmark-${m}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${wordmark.width} ${wordmark.unitsHeight}" height="40" role="img" aria-label="Nirmal"><g fill="${ink}">${wordmark.paths}</g></svg>\n`;
     }
   }
   // app icon: mark on padded ground
-  assets.Logos['app-icon.svg'] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><rect width="1024" height="1024" fill="${toHex(val.day['nds-logo-tile'])}"/><g transform="translate(192 192) scale(10)"><style>.tile{fill:${toHex(val.day['nds-logo-tile'])}}.check{fill:${toHex(val.day['nds-logo-check'])}}.ink{fill:${toHex(val.day['nds-logo-ink'])}}.sun{fill:${toHex(val.day['nds-logo-sun'])}}</style>${markInner(4.5)}</g></svg>\n`;
+  assets.Logos['app-icon.svg'] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><rect width="1024" height="1024" fill="${toHex(val.day[L.appGround || 'nds-logo-tile'])}"/><g transform="translate(192 192) scale(10)">${markStyle('day')}${markInner(4.5)}</g></svg>\n`;
 
   // icons (ink in files; currentColor in dist)
   for (const name of Object.keys(icons)) {
@@ -227,15 +241,16 @@ function buildTheme(id) {
   write(`${out}/icons/sprite.svg`, `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n${Object.keys(icons).map((n) => `<symbol id="nds-${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${ic.width}" stroke-linecap="${ic.linecap}" stroke-linejoin="${ic.linejoin}">${icons[n]}</symbol>`).join('\n')}\n</svg>\n`);
   for (const [name, def] of Object.entries(illicons)) assets.Illicons[`${name}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="${esc(def.label)}">${fill(def.svg, 'day')}</svg>\n`;
   for (const [name, def] of Object.entries(illustrations)) {
-    assets.Illustrations[`${name}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="${esc(def.label)}">${fill(def.svg, 'day')}</svg>\n`;
-    assets.Illustrations[`${name}-night.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="${esc(def.label)}">${fill(def.svg, 'night')}</svg>\n`;
+    assets.Illustrations[`${name}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="${esc(def.label)}">${fill(floors(def.svg), 'day')}</svg>\n`;
+    assets.Illustrations[`${name}-night.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="${esc(def.label)}">${fill(floors(def.svg), 'night')}</svg>\n`;
   }
   // patterns: the theme's own plus shared traditional tiles
   const P = T.pattern;
   for (const m of ['day', 'night']) {
     const a = toHex(val[m]['nds-pattern-a']), b = toHex(val[m]['nds-pattern-b']);
-    assets.Patterns[`${id}-tile-${m}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${P.tile} ${P.tile}" width="${P.tile}" height="${P.tile}">${P.svg.replace(/\{a\}/g, a).replace(/\{b\}/g, b)}</svg>\n`;
-    assets.Patterns[`${id}-band-${m}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 ${P.tile}" width="480" height="${P.tile}"><defs><pattern id="t" width="${P.tile}" height="${P.tile}" patternUnits="userSpaceOnUse">${P.svg.replace(/\{a\}/g, a).replace(/\{b\}/g, b)}</pattern></defs><rect width="480" height="${P.tile}" fill="url(#t)"/></svg>\n`;
+    const pw = P.w || P.tile, ph = P.h || P.tile;
+    assets.Patterns[`${id}-tile-${m}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pw} ${ph}" width="${pw}" height="${ph}">${P.svg.replace(/\{a\}/g, a).replace(/\{b\}/g, b)}</svg>\n`;
+    assets.Patterns[`${id}-band-${m}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 ${ph}" width="480" height="${ph}"><defs><pattern id="t" width="${pw}" height="${ph}" patternUnits="userSpaceOnUse">${P.svg.replace(/\{a\}/g, a).replace(/\{b\}/g, b)}</pattern></defs><rect width="480" height="${ph}" fill="url(#t)"/></svg>\n`;
   }
   const trad = readJSON('src/patterns/patterns.json');
   for (const [name, def] of Object.entries(trad)) assets.Patterns[`${name}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${def.w} ${def.h}" width="${def.w}" height="${def.h}">${fill(def.svg, 'day')}</svg>\n`;
@@ -276,12 +291,12 @@ function buildTheme(id) {
   write(`${art}/components/index.d.ts`, read('src/js/nds.d.ts'));
   for (const c of components) {
     write(`${art}/components/${c.name}/README.md`, `# ${c.name}\n\n${c.readme}\n`);
-    write(`${art}/components/${c.name}/preview.html`, previewDoc(c));
+    write(`${art}/components/${c.name}/preview.html`, previewDoc(c, id));
   }
   write(`${art}/components/Cover/preview.html`, `<!-- @dsCard height=${prose.coverHeight || 300} -->\n${prose.cover}\n`);
   const groupReadme = {
     Logos: gens.logoAssetNote(), Icons: gens.iconAssetNote(), Illicons: 'Two-tone illustrative icons on a 64px grid, coloured from the Day palette (primary, accent, ink, subtle tints). For other modes render them inline from `NDS.illicon(name)`, which paints with live tokens.\n',
-    Illustrations: 'Spot illustrations at 320 by 240, built from checker, discs and ink lines. Each comes in a Day file and a `-night` file. Inline versions follow every mode through `NDS.illustration(name)`.\n',
+    Illustrations: `Spot illustrations at 320 by 240, built from ${T.words.illustration}. Each comes in a Day file and a \`-night\` file. Inline versions follow every mode through \`NDS.illustration(name)\`.\n`,
     Patterns: `The ${P.name} tile (Day and Night) plus shared traditional Japanese tiles. Patterns are decoration: never place text on them, keep them under 30 percent of a view.\n`,
   };
   const uploads = [];
@@ -293,9 +308,9 @@ function buildTheme(id) {
 }
 
 /* ---------- preview document ---------- */
-function previewDoc(c) {
+function previewDoc(c, themeId) {
   const g = c.meta.group ? ` group="${c.meta.group}"` : '';
-  const height = measured[c.name] || c.meta.height || 200;
+  const height = (measured[themeId] || {})[c.name] || c.meta.height || 200;
   const sub = c.meta.subtitle ? ` subtitle="${c.meta.subtitle}"` : '';
   return `<!-- @dsCard${g} height=${height}${sub} -->\n<div class="nds-preview" data-preview="${c.name}">\n${c.preview}\n</div>\n<script>window.NDS && NDS.init(document.currentScript.previousElementSibling);</script>\n`;
 }
@@ -337,6 +352,9 @@ function makeGens(T, R, val, check, primList, fams, assets) {
   const show = (n, m) => { const v = T.color[n][m]; return R.isRef(v) ? `${sw(R.resolve(v))} ${v}` : sw(v); };
   const famTable = (list) => table(['Token', 'Value', 'Use'], list.map(([n, v, u]) => [`\`${n}\``, `\`${v}\``, u]));
   return {
+    defaultModeNote: () => (T.defaultMode === 'night'
+      ? `- **Night** is ${T.name}'s home mode: the palette was drawn for it first. Start a new install in Night (\`NDS.mode.set('night')\`) unless the person has already chosen, and keep Day for daylight and print.`
+      : '- **Day** is the default.'),
     modesTable: () => table(['Mode', 'Name', 'When', 'Automatic switch'], F.modes.map((m) => [`\`${m.id}\``, `${m.name} · ${m.native}`, m.when, m.auto])),
     colorTable: (_, prefix) => table(['Token', ...modeHead, 'Use'], Object.keys(T.color).filter((n) => !prefix || prefix.split(',').some((p) => n.startsWith(p))).map((n) => [`\`${n}\``, ...MODES.map((m) => show(n, m)), T.color[n].usage])),
     primitivesTable: () => table(['Ramp', ...['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'].map(String)], Object.entries(T.primitives).filter(([, s]) => Object.keys(s).length >= 8).map(([r, s]) => [r, ...['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'].map((k) => (s[k] ? sw(s[k]) : ''))])),
@@ -367,7 +385,7 @@ function makeGens(T, R, val, check, primList, fams, assets) {
     componentList: () => GROUP_ORDER.map((g) => { const items = components.filter((c) => c.meta.group === g); return items.length ? `- **${g}**: ${items.map((c) => c.name).join(', ')}` : ''; }).filter(Boolean).join('\n'),
     componentCount: () => String(components.length),
     chartTable: () => table(['Series', ...modeHead], [1, 2, 3, 4, 5].map((i) => [`\`nds-chart-${i}\``, ...MODES.map((m) => show(`nds-chart-${i}`, m))])),
-    logoAssetNote: () => `The Nirmal mark for ${T.name}: a ${T.logo.tileRx}px-radius tile with the theme's motif and the N. \`mark-day.svg\` sits on light grounds, \`mark-night.svg\` on dark ones, \`mark-bright.svg\` in sunlight. \`lockup-*\` adds the outlined wordmark; \`favicon.svg\` enlarges the sun for 16px; \`app-icon.svg\` is the 1024px store icon. Never recolour, outline, rotate or place the mark on the pattern.\n`,
+    logoAssetNote: () => `The Nirmal mark for ${T.name}: a ${T.logo.tileRx}px-radius tile with the theme's motif and the N. \`mark-day.svg\` sits on light grounds, \`mark-night.svg\` on dark ones, \`mark-bright.svg\` in sunlight. \`lockup-*\` adds the outlined wordmark; \`favicon.svg\` enlarges the accent mark for 16px; \`app-icon.svg\` is the 1024px store icon. Never recolour, outline, rotate or place the mark on the pattern.\n`,
     iconAssetNote: () => `${Object.keys(icons).length} line icons on a 24px grid, ${T.iconStroke.width}px stroke, ${T.iconStroke.linecap} caps. These files are drawn in ink \`${toHex(val.day['nds-text'])}\` for Day grounds. In code use \`<i data-nds-icon="name"></i>\` or the sprite in \`dist/${T.id}/icons/sprite.svg\`; both inherit \`currentColor\`.\n`,
     assetCounts: () => Object.entries(assets).map(([g, f]) => `${g} ${Object.keys(f).length}`).join(', '),
   };

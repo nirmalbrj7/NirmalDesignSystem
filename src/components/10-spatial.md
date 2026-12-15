@@ -87,9 +87,9 @@ A short label pinned to a place or object in the world, joined to its anchor by 
 
 ## Reticle
 <!-- meta: group="Spatial" height=200 -->
-The gaze or pointer cursor in a headset or AR view. A ring that tightens over a target, fills during a dwell selection, and turns to the sun when an anchor locks.
+The gaze or pointer cursor in a headset or AR view. A ring that tightens over a target, fills during a dwell selection, and turns to the accent when an anchor locks.
 
-**States**: idle (small ring), hover (ring grows around the target), dwell (an arc fills over 800ms; use only where hands are busy), confirmed (one sun pulse plus `nds-haptic-confirm`), blocked (ring breaks into a dashed line).
+**States**: idle (small ring), hover (ring grows around the target), dwell (an arc fills over 800ms; use only where hands are busy), confirmed (one accent pulse plus `nds-haptic-confirm`), blocked (ring breaks into a dashed line).
 
 ```html preview
 <div class="nds-row" style="--nds-gap: 40px; justify-content: center; padding: 16px;">
@@ -116,7 +116,7 @@ The gaze or pointer cursor in a headset or AR view. A ring that tightens over a 
 <!-- meta: group="Spatial" height=260 -->
 A story point on the map and in AR: a numbered pin whose state shows whether the chapter is done, next, locked or live. The same component draws on 2D maps and as a world-anchored marker.
 
-**States**: done (filled primary with a check), next (the sun ring, one at a time), locked (outlined with a lock), live (accent fill, used while audio plays), cluster (a count of nearby points).
+**States**: done (filled primary with a check), next (the accent ring, one at a time), locked (outlined with a lock), live (accent fill, used while audio plays), cluster (a count of nearby points).
 
 ```html preview
 <div class="nds-row" style="--nds-gap: 32px; align-items: flex-end; padding: 8px 4px;">

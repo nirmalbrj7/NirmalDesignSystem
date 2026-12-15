@@ -7,7 +7,7 @@ The material is a printed textile: flat colour, crisp edges, the checker. Glass 
 | Material | Tokens | Use | Never |
 | --- | --- | --- | --- |
 | Paper | `nds-bg`, `nds-surface` | Every page and panel | Gradients, noise, textures behind text |
-| Ink frame | `nds-panel-edge`, `nds-border-panel` | Cards, lists, tables, dialogs | Double frames, frames inside frames |
+| Panel edge (a 2px ink frame) | `nds-panel-edge`, `nds-border-panel` | Cards, lists, tables, dialogs | Double frames, frames inside frames |
 | Pattern (Ichimatsu checker) | `nds-pattern-a`, `nds-pattern-b`, `.nds-pattern` | Bands, headers, title screens, card strips | Behind text, over 30 percent of a view, animated loops |
 | Glass | `nds-glass`, `nds-glass-rim`, `nds-blur-glass` | Spatial windows, ornaments, camera overlays, sticky bars | Static pages over flat colour, Bright sun |
 | Scrim | `nds-scrim`, `nds-blur-scrim` | Behind dialogs and sheets | As decoration |

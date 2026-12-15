@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Outlines the "NIRMAL" wordmark for each theme from its display face, so logo
+// Outlines the Nirmal wordmark for each theme from its display face, so logo
 // files never depend on an installed font.
 //   node scripts/outline-wordmark.mjs            every theme
 //   node scripts/outline-wordmark.mjs ichimatsu  one theme
@@ -23,8 +23,9 @@ for (const id of ids) {
   const tracking = W.tracking ?? 0.02; // em
 
   // Ask for the requested weight; the API answers with one face per named width it has.
-  const axes = W.axes || `wght@${weight}`;
-  const cssUrl = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family).replace(/%20/g, '+')}:${axes}&text=${encodeURIComponent(text)}`;
+  // A static single-weight family (an empty axes string) is asked for by name alone.
+  const axes = W.axes ?? `wght@${weight}`;
+  const cssUrl = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(family).replace(/%20/g, '+')}${axes ? ':' + axes : ''}&text=${encodeURIComponent(text)}`;
   const css = await (await fetch(cssUrl, { headers: { 'User-Agent': 'Mozilla/4.0' } })).text();
   const faces = [...css.matchAll(/@font-face\s*{([^}]*)}/g)].map((m) => ({
     stretch: STRETCH[(m[1].match(/font-stretch:\s*([\w-]+)/) || [])[1] || 'normal'] ?? 100,
@@ -36,25 +37,17 @@ for (const id of ids) {
   const font = opentype.parse(buf);
 
   const upm = font.unitsPerEm;
-  const cap = font.tables.os2.sCapHeight || font.charToGlyph('H').getBoundingBox().y2;
   const glyphs = font.stringToGlyphs(text);
-  let x = 0;
-  const parts = [];
-  glyphs.forEach((g, i) => {
-    parts.push(g.getPath(x, cap, upm).toPathData(1));
-    x += g.advanceWidth + (glyphs[i + 1] ? font.getKerningValue(g, glyphs[i + 1]) : 0) + (glyphs[i + 1] ? tracking * upm : 0);
-  });
-  // tight horizontal bounds
+  const advance = (g, i) => g.advanceWidth + (glyphs[i + 1] ? font.getKerningValue(g, glyphs[i + 1]) + tracking * upm : 0);
+  // lay the glyphs on a baseline at y = 0, then move the ink box to the origin, so
+  // lowercase ascenders and capitals alike sit inside the viewBox
   const all = new opentype.Path();
-  x = 0;
-  glyphs.forEach((g, i) => {
-    all.extend(g.getPath(x, cap, upm));
-    x += g.advanceWidth + (glyphs[i + 1] ? font.getKerningValue(g, glyphs[i + 1]) + tracking * upm : 0);
-  });
+  const parts = [];
+  let x = 0;
+  glyphs.forEach((g, i) => { const p = g.getPath(x, 0, upm); all.extend(p); parts.push(p.toPathData(1)); x += advance(g, i); });
   const bb = all.getBoundingBox();
-  const dx = -bb.x1;
-  const paths = `<path transform="translate(${dx.toFixed(1)} 0)" d="${parts.join('')}"/>`;
-  const out = { text, family, weight, stretch: face.stretch, source: 'Google Fonts, SIL Open Font License', paths, width: Math.round(bb.x2 - bb.x1), unitsHeight: Math.round(cap) };
+  const paths = `<path transform="translate(${(-bb.x1).toFixed(1)} ${(-bb.y1).toFixed(1)})" d="${parts.join('')}"/>`;
+  const out = { text, family, weight, stretch: face.stretch, source: 'Google Fonts, SIL Open Font License', paths, width: Math.round(bb.x2 - bb.x1), unitsHeight: Math.round(bb.y2 - bb.y1) };
   write(`src/logos/${id}.wordmark.json`, JSON.stringify(out, null, 2) + '\n');
   console.log(`${id}: ${family} ${weight} at ${face.stretch}% → ${out.width}×${out.unitsHeight}`);
 }

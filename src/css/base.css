@@ -82,7 +82,7 @@ i[data-nds-icon] { display: inline-flex; font-style: normal; }
   backdrop-filter: blur(var(--nds-blur-glass)) saturate(var(--nds-saturate-glass));
   box-shadow: inset 0 0 0 1px var(--nds-glass-rim);
 }
-/* The theme pattern. Ichimatsu draws its checker with a conic gradient so it follows every mode. Never put text on it. */
+/* The theme pattern. This checker is the fallback; each theme layer paints its own tile per mode through --nds-pattern-image. Never put text on it. */
 .nds-pattern {
   background-color: var(--nds-pattern-b);
   background-image: repeating-conic-gradient(var(--nds-pattern-a) 0 25%, var(--nds-pattern-b) 0 50%);

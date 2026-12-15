@@ -2,11 +2,11 @@
 
 ## Button
 <!-- meta: group="Actions" height=300 -->
-Starts an action. One primary button per view; the sun button is reserved for the single moment that matters most (start the walk, place the anchor).
+Starts an action. One primary button per view; the accent button (`--sun`) is reserved for the single moment that matters most (start the walk, place the anchor).
 
 **Variants**
-- `nds-btn--primary`: the main action. Green fill.
-- `nds-btn--secondary`: an ink-framed alternative, the Ichimatsu panel border.
+- `nds-btn--primary`: the main action, in the primary fill.
+- `nds-btn--secondary`: a framed alternative, drawn in `nds-border-strong`.
 - `nds-btn--ghost`: low emphasis, toolbars, "Cancel".
 - `nds-btn--sun`: the accent fill. At most one per screen, never next to a primary.
 - `nds-btn--danger`: destroys data. Always confirm, and name the object: "Delete story".

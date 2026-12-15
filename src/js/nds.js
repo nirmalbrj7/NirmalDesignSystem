@@ -37,6 +37,19 @@
   /* ---------- token-painted art: logo, illicons, illustrations ---------- */
   var PH = { p: 'primary', p2: 'primary-subtle', a: 'accent', a2: 'accent-subtle', k: 'text', m: 'text-muted', s: 'surface', b: 'bg', h: 'highlight', e: 'border-subtle', pa: 'pattern-a', pb: 'pattern-b', i: 'info', w: 'warning' };
   function paint(tpl) { return tpl.replace(/\{(p2|a2|pa|pb|[pakmsbheiw])\}/g, function (_, k) { return 'var(--nds-' + PH[k] + ')'; }); }
+  // {F:x,y,w,h,s}: a floor of the theme's pattern, scaled so one tile spans two cells of s.
+  var floorSeq = 0;
+  function floors(tpl) {
+    var P = (NDS.theme || {}).pattern, defs = '';
+    var body = tpl.replace(/\{F:([\d.,]+)\}/g, function (_, args) {
+      var a = args.split(',').map(Number), box = 'x="' + a[0] + '" y="' + a[1] + '" width="' + a[2] + '" height="' + a[3] + '"';
+      if (!P || !P.svg) return '<rect ' + box + ' fill="{pb}"/>';
+      var tw = P.w || P.tile, th = P.h || P.tile, k = 2 * a[4] / tw, id = 'nds-floor-' + (++floorSeq);
+      defs += '<pattern id="' + id + '" patternUnits="userSpaceOnUse" x="' + a[0] + '" y="' + a[1] + '" width="' + +(tw * k).toFixed(3) + '" height="' + +(th * k).toFixed(3) + '"><g transform="scale(' + +k.toFixed(5) + ')">' + P.svg.replace(/\{a\}/g, '{pa}').replace(/\{b\}/g, '{pb}') + '</g></pattern>';
+      return '<rect ' + box + ' fill="url(#' + id + ')"/>';
+    });
+    return (defs ? '<defs>' + defs + '</defs>' : '') + body;
+  }
   function renderArt(scope) {
     var theme = NDS.theme || {};
     $all('[data-nds-logo]', scope).forEach(function (el) {
@@ -47,7 +60,7 @@
       el.style.setProperty('--nds-logo-size', size + 'px');
       if (!el.hasAttribute('role')) el.setAttribute('role', 'img');
       if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', 'Nirmal');
-      el.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="tile" width="64" height="64" rx="' + theme.logo.tileRx + '"/>' + theme.logo.marks + theme.logo.n + theme.logo.sun.replace('{sunR}', sunR) + '</svg>' + (el.hasAttribute('data-lockup') ? '<span class="nds-logo__word" aria-hidden="true">Nirmal</span>' : '');
+      el.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true">' + (theme.logo.tile || '<rect class="tile" width="64" height="64" rx="' + theme.logo.tileRx + '"/>') + theme.logo.marks + theme.logo.n + theme.logo.sun.replace('{sunR}', sunR) + '</svg>' + (el.hasAttribute('data-lockup') ? '<span class="nds-logo__word" aria-hidden="true">Nirmal</span>' : '');
     });
     $all('[data-nds-illicon]', scope).forEach(function (el) {
       var def = ILLICONS[el.getAttribute('data-nds-illicon')];
@@ -57,7 +70,7 @@
     $all('[data-nds-illustration]', scope).forEach(function (el) {
       var def = ILLUSTRATIONS[el.getAttribute('data-nds-illustration')];
       if (!def || !once(el, 'illustration')) return;
-      el.innerHTML = '<svg viewBox="0 0 320 240" role="img" aria-label="' + esc(el.getAttribute('aria-label') || def.label) + '">' + paint(def.svg) + '</svg>';
+      el.innerHTML = '<svg viewBox="0 0 320 240" role="img" aria-label="' + esc(el.getAttribute('aria-label') || def.label) + '">' + paint(floors(def.svg)) + '</svg>';
     });
   }
 
@@ -467,10 +480,11 @@
   NDS.toast = toast;
   NDS.chart = chart;
   NDS.illicon = function (name) { var d = ILLICONS[name]; return d ? '<svg viewBox="0 0 64 64" role="img" aria-label="' + esc(d.label) + '">' + paint(d.svg) + '</svg>' : ''; };
-  NDS.illustration = function (name) { var d = ILLUSTRATIONS[name]; return d ? '<svg viewBox="0 0 320 240" role="img" aria-label="' + esc(d.label) + '">' + paint(d.svg) + '</svg>' : ''; };
+  NDS.illustration = function (name) { var d = ILLUSTRATIONS[name]; return d ? '<svg viewBox="0 0 320 240" role="img" aria-label="' + esc(d.label) + '">' + paint(floors(d.svg)) + '</svg>' : ''; };
   NDS.refresh = function (scope) {
     scope = scope || doc;
     $all('[data-nds-logo]', scope).forEach(function (el) { el.__ndslogo = false; });
+    $all('[data-nds-illustration]', scope).forEach(function (el) { el.__ndsillustration = false; });
     renderArt(scope);
   };
   NDS.pulse = function (el) { el.classList.remove('nds-animate-pulse'); void el.offsetWidth; el.classList.add('nds-animate-pulse'); };

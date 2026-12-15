@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Measures each component preview in the built playground at the Design System card width
-// and writes src/components/heights.json, which the build uses for each card's @dsCard height.
+// for every theme and writes src/components/heights.json ({theme: {component: px}}), which the build
+// uses for each card's @dsCard height.
 //   node scripts/build.mjs && node scripts/measure-previews.cjs
 const path = require('node:path');
 const fs = require('node:fs');
@@ -9,8 +10,11 @@ const ROOT = path.resolve(__dirname, '..');
 const WIDTH = 640; // the preview column of a Design System component card
 (async () => {
   const browser = await chromium.launch();
+  const themes = fs.readdirSync(path.join(ROOT, 'src/themes')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
+  const all = {};
+  for (const theme of themes) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
-  await page.goto('file://' + path.join(ROOT, 'site/index.html') + '?mode=day');
+  await page.goto('file://' + path.join(ROOT, 'site/index.html') + '?mode=day&theme=' + theme);
   await page.waitForTimeout(2500);
   const heights = await page.evaluate((w) => {
     const out = {};
@@ -26,7 +30,10 @@ const WIDTH = 640; // the preview column of a Design System component card
     });
     return out;
   }, WIDTH);
+  await page.close();
+  all[theme] = heights;
+  console.log(theme + ': ' + Object.entries(heights).map(([k, v]) => `${k} ${v}`).join(', '));
+  }
   await browser.close();
-  fs.writeFileSync(path.join(ROOT, 'src/components/heights.json'), JSON.stringify(heights, null, 2) + '\n');
-  console.log(Object.entries(heights).map(([k, v]) => `${k} ${v}`).join(', '));
+  fs.writeFileSync(path.join(ROOT, 'src/components/heights.json'), JSON.stringify(all, null, 2) + '\n');
 })();

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nirmal Design System 0.1.0</title>
+<title>Nirmal Design System 0.2.0</title>
 <meta name="claude:search" content="A live playground for the Nirmal Design System: colour, type, icons, illustrations and fifty working components shown side by side. Switch theme and mode (day, evening, night, bright sun) from the top bar and every card redraws. A component gallery and style guide in the manner of a design system documentation site.">
 <meta name="description" content="Nirmal Design System: four themes from Sanzo Wada's colour plates, four modes from dawn to direct sun, one component library.">
-<link rel="stylesheet" id="pg-theme" href="themes/ichimatsu.css">
 <link rel="stylesheet" href="nds.css">
+<link rel="stylesheet" id="pg-theme" href="themes/ichimatsu.css">
 <script src="themes/ichimatsu.js" id="pg-theme-js"></script>
 <script>window.NDS.manual = true;</script>
 <script src="nds.js"></script>
@@ -69,11 +69,11 @@
 <header class="pg-bar">
   <div class="pg-bar__title">
     <span data-nds-logo data-size="36" data-lockup aria-label="Nirmal"></span>
-    <small>Design System 0.1.0</small>
+    <small>Design System 0.2.0</small>
   </div>
   <div class="nds-field__control nds-field__control--select" style="width: 200px;">
     <i data-nds-icon="palette"></i>
-    <select class="nds-field__select" id="pg-theme-select" aria-label="Theme"><option value="ichimatsu">Ichimatsu 市松</option></select>
+    <select class="nds-field__select" id="pg-theme-select" aria-label="Theme"><option value="asanoha">Asanoha 麻の葉</option><option value="fuji">Fuji 藤</option><option value="homura">Homura 炎</option><option value="ichimatsu">Ichimatsu 市松</option></select>
     <i data-nds-icon="chevron-down"></i>
   </div>
   <div class="nds-segmented" role="radiogroup" aria-label="Display mode" data-nds-mode-switch>
@@ -160,7 +160,7 @@
   <span data-nds-logo data-size="24" aria-label="Nirmal"></span>
   <span data-nds-logo data-size="16" aria-label="Nirmal"></span>
 </div>
-<p class="nds-body-sm nds-text-muted">The tile flips light in Night and Evening. Switch modes to see it.</p>
+<p class="nds-body-sm nds-text-muted">The tile changes in Night and Evening so it never sinks into the ground. Switch modes to see it.</p>
 </div></section>
 <section class="pg-card" id="c-Pattern"><header class="pg-card-head"><h2 class="nds-label-lg">Pattern</h2><span class="nds-caption">Brand</span></header><div class="nds-preview" data-preview="Pattern">
 <div class="nds-pattern" style="height: 40px; border-radius: var(--nds-radius-sm);"></div>
@@ -719,7 +719,7 @@
 </div></section>
 
     <footer class="pg-foot nds-body-sm">
-      Nirmal Design System 0.1.0. Colours after Sanzo Wada, <em>A Dictionary of Color Combinations</em>. Fonts under the SIL Open Font License.
+      Nirmal Design System 0.2.0. Colours after Sanzo Wada, <em>A Dictionary of Color Combinations</em>. Fonts under the SIL Open Font License.
     </footer>
   </main>
 </div>
@@ -744,11 +744,12 @@
     document.getElementById('pg-kanji').textContent = t.kanji || '';
     document.getElementById('pg-name').textContent = t.title || 'Nirmal';
     document.getElementById('pg-tagline').textContent = t.tagline || '';
-    document.title = (t.title || 'Nirmal') + ' · Nirmal Design System 0.1.0';
+    document.title = (t.title || 'Nirmal') + ' · Nirmal Design System 0.2.0';
   }
   function setTheme(id) {
     var link = document.getElementById('pg-theme');
     if (link.getAttribute('href') === 'themes/' + id + '.css') return;
+    link.onload = function () { readValues(); };
     link.setAttribute('href', 'themes/' + id + '.css');
     var s = document.createElement('script');
     s.src = 'themes/' + id + '.js';
@@ -764,7 +765,8 @@
   NDS.init(document);
   var ill = document.getElementById('pg-illicons'), illu = document.getElementById('pg-illustrations');
   (NDS.illiconNames || []).forEach(function (n) { ill.insertAdjacentHTML('beforeend', '<figure><span class="pg-art__illicon">' + NDS.illicon(n) + '</span><figcaption>' + n + '</figcaption></figure>'); });
-  (NDS.illustrationNames || []).forEach(function (n) { illu.insertAdjacentHTML('beforeend', '<figure><span>' + NDS.illustration(n) + '</span><figcaption>' + n + '</figcaption></figure>'); });
+  (NDS.illustrationNames || []).forEach(function (n) { illu.insertAdjacentHTML('beforeend', '<figure><span data-nds-illustration="' + n + '"></span><figcaption>' + n + '</figcaption></figure>'); });
+  NDS.refresh(illu);
 
   var startMode = params.get('mode');
   if (startMode) NDS.mode.set(startMode); else NDS.mode.restore();

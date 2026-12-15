@@ -23,7 +23,7 @@ Name: **{{theme.motionName}}**, {{theme.motionMeaning}}.
 | Dialog in | scale and fade, scrim fades | `nds-duration-base`, enter |
 | Anything out | fade and sink 8px | `nds-duration-quick`, exit |
 | Toast | rise in, wait 5s, sink out | base, then quick |
-| Success | one sun pulse on the toast or the item | `nds-duration-slow`, pulse |
+| Success | one accent pulse on the toast or the item | `nds-duration-slow`, pulse |
 | Anchor locking | expanding ring around the anchor dot, repeating until locked | 1.2s, enter |
 | Spatial window placed | scale from 0.96 at its final position | `nds-duration-scenic`, enter |
 

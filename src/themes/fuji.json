@@ -1,0 +1,1051 @@
+{
+  "id": "fuji",
+  "name": "Fuji",
+  "kanji": "藤",
+  "reading": "fuji",
+  "meaning": "wisteria",
+  "title": "Nirmal Fuji",
+  "tagline": "Wisteria at night. Violet dusk, lavender light and one rose blossom, made for evening stories and headsets.",
+  "personality": [
+    "calm",
+    "poetic",
+    "protective",
+    "quiet"
+  ],
+  "inspiration": "Wisteria is planted at shrines and gates across Japan, and in a recent anime its blossoms keep night-time demons away. The palette follows a butterfly-wing coat that fades from lavender to rose. The colours come from Sanzo Wada's plates. Only the plant, the fade of colour and the mood are borrowed.",
+  "wada": [
+    {
+      "plate": 331,
+      "colors": [
+        [
+          "Dull Violet Black",
+          "#1E0E3F"
+        ],
+        [
+          "Violet",
+          "#4F4086"
+        ],
+        [
+          "Light Mauve",
+          "#9A72AA"
+        ],
+        [
+          "Indian Lake",
+          "#C53C69"
+        ]
+      ]
+    },
+    {
+      "plate": 307,
+      "colors": [
+        [
+          "Grayish Lavender A",
+          "#B5B1D8"
+        ],
+        [
+          "Aconite Violet",
+          "#A36AA5"
+        ],
+        [
+          "Cotinga Purple",
+          "#501345"
+        ],
+        [
+          "Carmine",
+          "#CC1236"
+        ]
+      ]
+    }
+  ],
+  "primitives": {
+    "violet": {
+      "50": "#F6F5FF",
+      "100": "#EBE8FF",
+      "200": "#D7D3F4",
+      "300": "#B5B1D8",
+      "400": "#A199D0",
+      "500": "#867CBB",
+      "600": "#6D61A5",
+      "700": "#4F4086",
+      "800": "#423376",
+      "900": "#2D1F56"
+    },
+    "mauve": {
+      "50": "#FCF3FF",
+      "100": "#F4E5FA",
+      "200": "#E4CEED",
+      "300": "#CFB1DB",
+      "400": "#B692C5",
+      "500": "#9A72AA",
+      "600": "#825C91",
+      "700": "#694776",
+      "800": "#50345C",
+      "900": "#372040"
+    },
+    "rose": {
+      "50": "#FFF3F6",
+      "100": "#FFE3E8",
+      "200": "#FFC6D2",
+      "300": "#FD9DB4",
+      "400": "#EC7695",
+      "500": "#D55179",
+      "600": "#C53C69",
+      "700": "#9A1C4B",
+      "800": "#7A0637",
+      "900": "#550024"
+    },
+    "mist": {
+      "0": "#FFFFFF",
+      "50": "#F7F6F9",
+      "100": "#EBEAEE",
+      "200": "#D7D7DC",
+      "300": "#BEBDC4",
+      "400": "#A1A0AA",
+      "500": "#86858F",
+      "600": "#6D6C77",
+      "700": "#575561",
+      "800": "#413F4B",
+      "900": "#2B2A33",
+      "950": "#1E0E3F"
+    },
+    "peacock": {
+      "50": "#E5FCFD",
+      "100": "#D2F3F5",
+      "200": "#B0E2E6",
+      "300": "#84CCD1",
+      "400": "#52B2B9",
+      "500": "#00939B",
+      "600": "#007C83",
+      "700": "#006369",
+      "800": "#004B4F",
+      "900": "#003236"
+    },
+    "cobalt": {
+      "50": "#EAFCEF",
+      "100": "#D6F4DF",
+      "200": "#B5E5C5",
+      "300": "#96D1AA",
+      "400": "#79B18C",
+      "500": "#619473",
+      "600": "#4C795C",
+      "700": "#396148",
+      "800": "#284A34",
+      "900": "#173221"
+    },
+    "cream": {
+      "50": "#FFF5E9",
+      "100": "#FFE7C9",
+      "200": "#FDBF68",
+      "300": "#EEB15B",
+      "400": "#CE9543",
+      "500": "#AE7B2D",
+      "600": "#90631B",
+      "700": "#754D09",
+      "800": "#5A3900",
+      "900": "#3D2600"
+    },
+    "vermilion": {
+      "50": "#FFF4F2",
+      "100": "#FFE4DE",
+      "200": "#FFC9BD",
+      "300": "#FFA28E",
+      "400": "#F3785F",
+      "500": "#D2452B",
+      "600": "#BE351C",
+      "700": "#9E1F05",
+      "800": "#7A1300",
+      "900": "#550900"
+    },
+    "aconite": {
+      "500": "#A36AA5"
+    },
+    "cotinga": {
+      "700": "#501345"
+    }
+  },
+  "keyColors": {
+    "brand": "violet.700",
+    "accent": "rose.600",
+    "ink": "mist.950",
+    "highlight": "cream.200",
+    "relief": "violet.100"
+  },
+  "color": {
+    "nds-bg": {
+      "day": "mist.50",
+      "night": "mist.950",
+      "evening": "#1C1218",
+      "bright": "mist.0",
+      "usage": "Page background behind every surface."
+    },
+    "nds-bg-subtle": {
+      "day": "mist.100",
+      "night": "#24154A",
+      "evening": "#22171E",
+      "bright": "#F3F3F5",
+      "usage": "Alternating sections, table zebra rows, sidebar ground."
+    },
+    "nds-surface": {
+      "day": "mist.0",
+      "night": "#2B1D50",
+      "evening": "#281A22",
+      "bright": "mist.0",
+      "usage": "Cards, panels, inputs and sheets."
+    },
+    "nds-surface-raised": {
+      "day": "mist.0",
+      "night": "#35275E",
+      "evening": "#31212A",
+      "bright": "mist.0",
+      "usage": "Menus, popovers and dialogs that float above a surface."
+    },
+    "nds-surface-sunken": {
+      "day": "mist.100",
+      "night": "#170A33",
+      "evening": "#150D12",
+      "bright": "#F3F3F5",
+      "usage": "Wells, code blocks, track of sliders and progress bars."
+    },
+    "nds-surface-inverse": {
+      "day": "mist.950",
+      "night": "#F1EEFA",
+      "evening": "#F4E6EA",
+      "bright": "#000000",
+      "usage": "Tooltips and toasts: the one surface that flips."
+    },
+    "nds-scrim": {
+      "day": "rgba(30, 14, 63, 0.56)",
+      "night": "rgba(8, 3, 22, 0.70)",
+      "evening": "rgba(12, 6, 10, 0.70)",
+      "bright": "rgba(0, 0, 0, 0.74)",
+      "usage": "Overlay behind dialogs and sheets."
+    },
+    "nds-glass": {
+      "day": "rgba(255, 255, 255, 0.70)",
+      "night": "rgba(43, 29, 80, 0.70)",
+      "evening": "rgba(40, 26, 34, 0.74)",
+      "bright": "#FFFFFF",
+      "usage": "Translucent material for spatial windows, sticky bars and camera overlays. Opaque in Bright."
+    },
+    "nds-glass-rim": {
+      "day": "rgba(255, 255, 255, 0.90)",
+      "night": "rgba(215, 211, 244, 0.22)",
+      "evening": "rgba(244, 230, 234, 0.18)",
+      "bright": "#000000",
+      "usage": "1px rim light on glass edges."
+    },
+    "nds-border-subtle": {
+      "day": "mist.200",
+      "night": "#3D2F66",
+      "evening": "#3C2A34",
+      "bright": "#6D6C77",
+      "usage": "Dividers, table rules and card hairlines. Decorative, never the only boundary of a control."
+    },
+    "nds-border": {
+      "day": "mist.500",
+      "night": "#8178B2",
+      "evening": "#9A7F8B",
+      "bright": "#000000",
+      "usage": "Boundary of inputs, checkboxes and other controls; holds 3:1 on bg and surface."
+    },
+    "nds-border-strong": {
+      "day": "mist.950",
+      "night": "violet.200",
+      "evening": "#E2CCD5",
+      "bright": "#000000",
+      "usage": "Ink frames: Ichimatsu's 2px panel border, secondary buttons, selected outlines."
+    },
+    "nds-panel-edge": {
+      "day": "mist.200",
+      "night": "#45376F",
+      "evening": "#47323D",
+      "bright": "#000000",
+      "usage": "Fuji's rim: a 1px edge on cards, lists, menus and dialogs. Quiet by day; a lavender line at night."
+    },
+    "nds-text": {
+      "day": "mist.950",
+      "night": "#F1EEFA",
+      "evening": "#F4E6EA",
+      "bright": "#000000",
+      "usage": "Body copy and headings on bg, bg-subtle, surface and surface-raised."
+    },
+    "nds-text-muted": {
+      "day": "mist.700",
+      "night": "#BDB7E4",
+      "evening": "#C7AEB8",
+      "bright": "#1A1A1A",
+      "usage": "Secondary copy, helper text, placeholders and captions on bg, bg-subtle, surface and surface-raised."
+    },
+    "nds-text-inverse": {
+      "day": "mist.50",
+      "night": "mist.950",
+      "evening": "#1C1218",
+      "bright": "#FFFFFF",
+      "usage": "Text on surface-inverse (tooltips, toasts)."
+    },
+    "nds-text-disabled": {
+      "day": "mist.500",
+      "night": "#6F6597",
+      "evening": "#7A6370",
+      "bright": "#575561",
+      "usage": "Disabled labels on disabled-bg. Exempt from contrast minimums but kept readable."
+    },
+    "nds-link": {
+      "day": "violet.700",
+      "night": "violet.300",
+      "evening": "mauve.300",
+      "bright": "violet.900",
+      "usage": "Inline links on bg and surface; always underlined."
+    },
+    "nds-primary": {
+      "day": "violet.700",
+      "night": "violet.300",
+      "evening": "mauve.300",
+      "bright": "violet.900",
+      "usage": "Primary action fill, selected state, progress, the checker's green."
+    },
+    "nds-primary-hover": {
+      "day": "violet.800",
+      "night": "violet.200",
+      "evening": "mauve.200",
+      "bright": "#1E1240",
+      "usage": "Primary fill on hover."
+    },
+    "nds-primary-active": {
+      "day": "violet.900",
+      "night": "violet.100",
+      "evening": "mauve.100",
+      "bright": "#120A2A",
+      "usage": "Primary fill while pressed."
+    },
+    "nds-on-primary": {
+      "day": "#FFFFFF",
+      "night": "mist.950",
+      "evening": "#1C1218",
+      "bright": "#FFFFFF",
+      "usage": "Text and icons on primary, primary-hover and primary-active."
+    },
+    "nds-primary-subtle": {
+      "day": "violet.100",
+      "night": "#3D2F66",
+      "evening": "#3A2A3F",
+      "bright": "violet.100",
+      "usage": "Selected rows, active nav item, tinted chips."
+    },
+    "nds-on-primary-subtle": {
+      "day": "violet.800",
+      "night": "violet.200",
+      "evening": "mauve.200",
+      "bright": "violet.900",
+      "usage": "Text and icons on primary-subtle."
+    },
+    "nds-accent": {
+      "day": "rose.600",
+      "night": "rose.300",
+      "evening": "rose.300",
+      "bright": "rose.700",
+      "usage": "The red sun: one moment per screen. Notification dots, live markers, the logo sun, a hero highlight."
+    },
+    "nds-accent-hover": {
+      "day": "rose.700",
+      "night": "rose.200",
+      "evening": "rose.200",
+      "bright": "rose.800",
+      "usage": "Accent fill on hover."
+    },
+    "nds-on-accent": {
+      "day": "#FFFFFF",
+      "night": "mist.950",
+      "evening": "#1C1218",
+      "bright": "#FFFFFF",
+      "usage": "Text and icons on accent and accent-hover."
+    },
+    "nds-accent-subtle": {
+      "day": "rose.100",
+      "night": "#4A1E45",
+      "evening": "#45202E",
+      "bright": "rose.100",
+      "usage": "Tinted ground for accent badges and callouts."
+    },
+    "nds-on-accent-subtle": {
+      "day": "rose.800",
+      "night": "rose.200",
+      "evening": "rose.200",
+      "bright": "rose.900",
+      "usage": "Text on accent-subtle."
+    },
+    "nds-highlight": {
+      "day": "cream.200",
+      "night": "cream.200",
+      "evening": "cream.200",
+      "bright": "cream.200",
+      "usage": "Marker highlight behind text, search hits, text selection."
+    },
+    "nds-on-highlight": {
+      "day": "mist.950",
+      "night": "mist.950",
+      "evening": "#1C1218",
+      "bright": "#000000",
+      "usage": "Text on highlight."
+    },
+    "nds-focus": {
+      "day": "peacock.700",
+      "night": "peacock.300",
+      "evening": "cream.200",
+      "bright": "peacock.800",
+      "usage": "Focus ring, drawn 2px outside the control (3px in Bright). Holds 3:1 on every ground."
+    },
+    "nds-success": {
+      "day": "cobalt.700",
+      "night": "cobalt.300",
+      "evening": "cobalt.300",
+      "bright": "cobalt.800",
+      "usage": "Success fill (badge, toast stripe). Pair with an icon and a word."
+    },
+    "nds-on-success": {
+      "day": "#FFFFFF",
+      "night": "mist.950",
+      "evening": "#1C1218",
+      "bright": "#FFFFFF",
+      "usage": "Text on success."
+    },
+    "nds-success-subtle": {
+      "day": "cobalt.100",
+      "night": "#1B3240",
+      "evening": "#1F2A24",
+      "bright": "cobalt.100",
+      "usage": "Success banner ground."
+    },
+    "nds-success-text": {
+      "day": "cobalt.800",
+      "night": "cobalt.300",
+      "evening": "cobalt.200",
+      "bright": "cobalt.900",
+      "usage": "Success text and icons on success-subtle, surface and bg."
+    },
+    "nds-warning": {
+      "day": "cream.200",
+      "night": "cream.200",
+      "evening": "cream.200",
+      "bright": "cream.200",
+      "usage": "Warning fill. Always carries dark on-warning text."
+    },
+    "nds-on-warning": {
+      "day": "mist.950",
+      "night": "mist.950",
+      "evening": "#1C1218",
+      "bright": "#000000",
+      "usage": "Text on warning."
+    },
+    "nds-warning-subtle": {
+      "day": "#FFF1DC",
+      "night": "#3A2A3A",
+      "evening": "#38281F",
+      "bright": "#FFF1DC",
+      "usage": "Warning banner ground."
+    },
+    "nds-warning-text": {
+      "day": "cream.700",
+      "night": "cream.200",
+      "evening": "cream.200",
+      "bright": "cream.800",
+      "usage": "Warning text and icons on warning-subtle, surface and bg."
+    },
+    "nds-danger": {
+      "day": "vermilion.700",
+      "night": "vermilion.300",
+      "evening": "vermilion.300",
+      "bright": "vermilion.700",
+      "usage": "Destructive buttons and error fills. Deeper than the accent sun."
+    },
+    "nds-on-danger": {
+      "day": "#FFFFFF",
+      "night": "mist.950",
+      "evening": "#1C1218",
+      "bright": "#FFFFFF",
+      "usage": "Text on danger."
+    },
+    "nds-danger-subtle": {
+      "day": "vermilion.100",
+      "night": "#47203A",
+      "evening": "#45201F",
+      "bright": "vermilion.100",
+      "usage": "Error banner ground, invalid field tint."
+    },
+    "nds-danger-text": {
+      "day": "vermilion.700",
+      "night": "vermilion.300",
+      "evening": "vermilion.200",
+      "bright": "vermilion.800",
+      "usage": "Error messages and icons on danger-subtle, surface and bg."
+    },
+    "nds-info": {
+      "day": "peacock.700",
+      "night": "peacock.300",
+      "evening": "peacock.300",
+      "bright": "peacock.800",
+      "usage": "Informational fill."
+    },
+    "nds-on-info": {
+      "day": "#FFFFFF",
+      "night": "mist.950",
+      "evening": "#1C1218",
+      "bright": "#FFFFFF",
+      "usage": "Text on info."
+    },
+    "nds-info-subtle": {
+      "day": "peacock.100",
+      "night": "#173A52",
+      "evening": "#1D2A2E",
+      "bright": "peacock.100",
+      "usage": "Info banner ground."
+    },
+    "nds-info-text": {
+      "day": "peacock.700",
+      "night": "peacock.300",
+      "evening": "peacock.200",
+      "bright": "peacock.900",
+      "usage": "Info text and icons on info-subtle, surface and bg."
+    },
+    "nds-disabled-bg": {
+      "day": "mist.100",
+      "night": "#35275E",
+      "evening": "#31212A",
+      "bright": "mist.100",
+      "usage": "Fill of disabled controls."
+    },
+    "nds-chart-1": {
+      "day": "#6C5DAB",
+      "night": "#998ADD",
+      "evening": "#998ADD",
+      "bright": "#6C5DAB",
+      "usage": "Series 1, the theme green. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
+    },
+    "nds-chart-2": {
+      "day": "#C63D6A",
+      "night": "#E26D8C",
+      "evening": "#E26D8C",
+      "bright": "#C63D6A",
+      "usage": "Series 2, Helvetia blue."
+    },
+    "nds-chart-3": {
+      "day": "#009CA4",
+      "night": "#00A8B1",
+      "evening": "#00A8B1",
+      "bright": "#009CA4",
+      "usage": "Series 3, amber."
+    },
+    "nds-chart-4": {
+      "day": "#B57D03",
+      "night": "#C68B2F",
+      "evening": "#C68B2F",
+      "bright": "#B57D03",
+      "usage": "Series 4, plum."
+    },
+    "nds-chart-5": {
+      "day": "#449E67",
+      "night": "#53AE77",
+      "evening": "#53AE77",
+      "bright": "#449E67",
+      "usage": "Series 5, carmine. Also the one highlighted series in a focus chart."
+    },
+    "nds-chart-other": {
+      "day": "mist.500",
+      "night": "#8178B2",
+      "evening": "#9A7F8B",
+      "bright": "mist.700",
+      "usage": "Other, totals, baselines and de-emphasised context. A grey, never a sixth series."
+    },
+    "nds-chart-grid": {
+      "day": "mist.200",
+      "night": "#3D2F66",
+      "evening": "#3C2A34",
+      "bright": "mist.400",
+      "usage": "Gridlines. Axis labels use text-muted."
+    },
+    "nds-pattern-a": {
+      "day": "mauve.300",
+      "night": "violet.700",
+      "evening": "mauve.700",
+      "bright": "violet.900",
+      "usage": "Kasumi mist bands, the foreground of the pattern."
+    },
+    "nds-pattern-b": {
+      "day": "violet.800",
+      "night": "#170A33",
+      "evening": "#150D12",
+      "bright": "#000000",
+      "usage": "Kasumi pattern ground."
+    },
+    "nds-logo-tile": {
+      "day": "#2B1D50",
+      "night": "violet.200",
+      "evening": "mauve.100",
+      "bright": "#000000",
+      "usage": "Logo tile ground; flips to light on dark modes so the mark never sinks."
+    },
+    "nds-logo-check": {
+      "day": "mauve.400",
+      "night": "mauve.600",
+      "evening": "mauve.600",
+      "bright": "violet.300",
+      "usage": "The two wisteria blossoms in the mark."
+    },
+    "nds-logo-ink": {
+      "day": "violet.200",
+      "night": "mist.950",
+      "evening": "#1C1218",
+      "bright": "#FFFFFF",
+      "usage": "The N in the logo tile."
+    },
+    "nds-logo-sun": {
+      "day": "rose.400",
+      "night": "rose.600",
+      "evening": "rose.600",
+      "bright": "rose.300",
+      "usage": "The rose tip of the wisteria cluster."
+    },
+    "nds-anchor": {
+      "day": "rose.600",
+      "night": "rose.300",
+      "evening": "rose.300",
+      "bright": "rose.700",
+      "usage": "World anchor dot and leader line of spatial labels."
+    }
+  },
+  "shadow": {
+    "nds-shadow-1": {
+      "day": "0 1px 3px rgba(30, 14, 63, 0.08), 0 1px 1px rgba(30, 14, 63, 0.04)",
+      "night": "0 1px 3px rgba(5, 0, 20, 0.5)",
+      "evening": "0 1px 3px rgba(0, 0, 0, 0.5)",
+      "bright": "none",
+      "usage": "Resting cards that need lift off bg."
+    },
+    "nds-shadow-2": {
+      "day": "0 6px 16px rgba(30, 14, 63, 0.10), 0 2px 4px rgba(30, 14, 63, 0.06)",
+      "night": "0 8px 20px rgba(5, 0, 20, 0.55)",
+      "evening": "0 8px 20px rgba(0, 0, 0, 0.55)",
+      "bright": "none",
+      "usage": "Menus, popovers, sticky bars."
+    },
+    "nds-shadow-3": {
+      "day": "0 16px 36px rgba(30, 14, 63, 0.14), 0 4px 10px rgba(30, 14, 63, 0.08)",
+      "night": "0 18px 40px rgba(5, 0, 20, 0.6)",
+      "evening": "0 18px 40px rgba(0, 0, 0, 0.6)",
+      "bright": "0 0 0 2px #000000",
+      "usage": "Dialogs and sheets."
+    },
+    "nds-shadow-4": {
+      "day": "0 28px 64px rgba(30, 14, 63, 0.20), 0 6px 16px rgba(30, 14, 63, 0.10)",
+      "night": "0 28px 64px rgba(5, 0, 20, 0.7), 0 0 0 1px rgba(215, 211, 244, 0.10)",
+      "evening": "0 28px 64px rgba(0, 0, 0, 0.7)",
+      "bright": "0 0 0 3px #000000",
+      "usage": "Spatial windows and full-screen takeovers."
+    },
+    "nds-shadow-frame": {
+      "day": "0 0 0 1px #B5B1D8, 0 12px 32px rgba(79, 64, 134, 0.22)",
+      "night": "0 0 0 1px #A199D0, 0 0 28px rgba(181, 177, 216, 0.22)",
+      "evening": "0 0 0 1px #CFB1DB, 0 0 28px rgba(207, 177, 219, 0.18)",
+      "bright": "0 0 0 3px #000000",
+      "usage": "Fuji's halo: a lavender ring with a soft glow for the featured card or a gazed window."
+    }
+  },
+  "type": {
+    "families": {
+      "display": "\"Cormorant\", \"Shippori Mincho\", Georgia, serif",
+      "sans": "\"Albert Sans\", \"Mukta\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "deva": "\"Martel\", \"Mukta\", \"Noto Serif Devanagari\", serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", Menlo, monospace",
+      "kanji": "\"Shippori Mincho\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif"
+    },
+    "google": "family=Cormorant:ital,wght@0,500..700;1,500..700&family=Albert+Sans:ital,wght@0,400..800;1,400..600&family=Martel:wght@400;600;700;800&family=Mukta:wght@400;500;600;700&family=JetBrains+Mono:wght@400..700&family=Shippori+Mincho:wght@600;800",
+    "displayStretch": "100%",
+    "groups": [
+      {
+        "name": "Display",
+        "family": "display",
+        "styles": [
+          {
+            "name": "nds-display-xl",
+            "fontSize": "76px",
+            "lineHeight": "76px",
+            "fontWeight": 600,
+            "letterSpacing": "-0.01em",
+            "sample": "Stories that bloom",
+            "usage": "Hero lines on marketing and title screens. One per view."
+          },
+          {
+            "name": "nds-display",
+            "fontSize": "60px",
+            "lineHeight": "64px",
+            "fontWeight": 600,
+            "letterSpacing": "-0.005em",
+            "sample": "At night",
+            "usage": "Section openers and big numbers."
+          },
+          {
+            "name": "nds-h1",
+            "fontSize": "48px",
+            "lineHeight": "52px",
+            "fontWeight": 600,
+            "sample": "Wisteria hill",
+            "usage": "Page title."
+          },
+          {
+            "name": "nds-h2",
+            "fontSize": "36px",
+            "lineHeight": "42px",
+            "fontWeight": 600,
+            "fontStyle": "italic",
+            "sample": "The lanterns came back",
+            "usage": "Section title, set in italic."
+          }
+        ]
+      },
+      {
+        "name": "Interface",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "nds-h3",
+            "fontSize": "22px",
+            "lineHeight": "30px",
+            "fontWeight": 700,
+            "sample": "Story beats",
+            "usage": "Card and dialog titles."
+          },
+          {
+            "name": "nds-h4",
+            "fontSize": "18px",
+            "lineHeight": "26px",
+            "fontWeight": 700,
+            "sample": "Settings",
+            "usage": "Group headings inside panels."
+          },
+          {
+            "name": "nds-body-lg",
+            "fontSize": "18px",
+            "lineHeight": "30px",
+            "fontWeight": 400,
+            "sample": "Look up at the trellis to hear the next voice.",
+            "usage": "Long-form reading and narrative text."
+          },
+          {
+            "name": "nds-body",
+            "fontSize": "17px",
+            "lineHeight": "28px",
+            "fontWeight": 400,
+            "sample": "Anchors appear when you are within 20 metres.",
+            "usage": "Default UI and body copy. One size up for night reading and headsets."
+          },
+          {
+            "name": "nds-body-sm",
+            "fontSize": "14px",
+            "lineHeight": "22px",
+            "fontWeight": 400,
+            "sample": "Night walk · 12 min",
+            "usage": "Dense tables, helper text, metadata."
+          },
+          {
+            "name": "nds-label-lg",
+            "fontSize": "16px",
+            "lineHeight": "24px",
+            "fontWeight": 600,
+            "sample": "Enter story",
+            "usage": "Large buttons and tabs."
+          },
+          {
+            "name": "nds-label",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": 600,
+            "sample": "Preview",
+            "usage": "Buttons, field labels, menu items."
+          },
+          {
+            "name": "nds-label-sm",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": 600,
+            "letterSpacing": "0.01em",
+            "sample": "Live",
+            "usage": "Badges, chips, compact controls."
+          }
+        ]
+      },
+      {
+        "name": "Mono",
+        "family": "mono",
+        "styles": [
+          {
+            "name": "nds-overline",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": 600,
+            "letterSpacing": "0.12em",
+            "sample": "CHAPTER 03",
+            "usage": "Eyebrows above titles, set in capitals."
+          },
+          {
+            "name": "nds-caption",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": 400,
+            "sample": "27.7172° N, 85.3240° E",
+            "usage": "Coordinates, timestamps, figure captions."
+          },
+          {
+            "name": "nds-code",
+            "fontSize": "14px",
+            "lineHeight": "22px",
+            "fontWeight": 400,
+            "sample": "--nds-primary",
+            "usage": "Inline code and token names."
+          }
+        ]
+      },
+      {
+        "name": "Devanagari",
+        "family": "deva",
+        "styles": [
+          {
+            "name": "nds-deva-h",
+            "fontSize": "32px",
+            "lineHeight": "48px",
+            "fontWeight": 700,
+            "sample": "रातमा फुल्ने कथाहरू",
+            "usage": "Nepali headings in Martel. Taller line height for the headstroke and matras."
+          },
+          {
+            "name": "nds-deva-body",
+            "fontSize": "17px",
+            "lineHeight": "30px",
+            "fontWeight": 400,
+            "sample": "अर्को अध्याय खोल्न पुरानो चोकसम्म हिँड्नुहोस्।",
+            "usage": "Nepali body copy."
+          }
+        ]
+      },
+      {
+        "name": "Kanji",
+        "family": "kanji",
+        "styles": [
+          {
+            "name": "nds-kanji",
+            "fontSize": "48px",
+            "lineHeight": "48px",
+            "fontWeight": 800,
+            "sample": "藤",
+            "usage": "The theme's name mark only. Never for running text."
+          }
+        ]
+      }
+    ]
+  },
+  "radius": [
+    [
+      "nds-radius-none",
+      "0",
+      "Full-bleed media and the pattern."
+    ],
+    [
+      "nds-radius-xs",
+      "4px",
+      "Checkbox, progress bar, keyboard keys."
+    ],
+    [
+      "nds-radius-sm",
+      "8px",
+      "Badges, tags, tooltips."
+    ],
+    [
+      "nds-radius-md",
+      "16px",
+      "Inputs and menus. Buttons, chips and segmented controls are pills in Fuji."
+    ],
+    [
+      "nds-radius-lg",
+      "24px",
+      "Cards and panels."
+    ],
+    [
+      "nds-radius-xl",
+      "32px",
+      "Dialogs, sheets and spatial windows."
+    ],
+    [
+      "nds-radius-full",
+      "9999px",
+      "Buttons, chips, avatars, switches, the blossom."
+    ]
+  ],
+  "border": [
+    [
+      "nds-border-hairline",
+      "1px",
+      "Dividers and table rules (border-subtle)."
+    ],
+    [
+      "nds-border-control",
+      "2px",
+      "Inputs, checkboxes, radios and secondary buttons."
+    ],
+    [
+      "nds-border-panel",
+      "1px",
+      "Fuji's rim on cards and panels (panel-edge)."
+    ],
+    [
+      "nds-focus-width",
+      "2px",
+      "Focus ring width; Bright mode uses 3px."
+    ],
+    [
+      "nds-focus-offset",
+      "3px",
+      "Gap between control edge and focus ring."
+    ]
+  ],
+  "duration": [
+    [
+      "nds-duration-instant",
+      "0ms",
+      "Reduced motion and state changes that must not animate."
+    ],
+    [
+      "nds-duration-fast",
+      "120ms",
+      "Hover, press, checkbox tick."
+    ],
+    [
+      "nds-duration-quick",
+      "220ms",
+      "Tooltips, menus opening, chips."
+    ],
+    [
+      "nds-duration-base",
+      "400ms",
+      "Kasumi: Fuji's signature mist, a fade with an 8px drift for panels, tabs and sheets."
+    ],
+    [
+      "nds-duration-slow",
+      "560ms",
+      "Dialogs, page transitions."
+    ],
+    [
+      "nds-duration-scenic",
+      "800ms",
+      "Spatial window placement and anchor lock-on."
+    ]
+  ],
+  "easing": [
+    [
+      "nds-ease-standard",
+      "cubic-bezier(0.33, 0, 0.2, 1)",
+      "Kasumi mist: an unhurried ease-out for elements that move on screen."
+    ],
+    [
+      "nds-ease-enter",
+      "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "Elements arriving: menus, toasts, sheets drift in."
+    ],
+    [
+      "nds-ease-exit",
+      "cubic-bezier(0.4, 0, 1, 1)",
+      "Elements leaving the screen."
+    ],
+    [
+      "nds-ease-pulse",
+      "cubic-bezier(0.3, 1.3, 0.6, 1)",
+      "The single blossom pulse on success. A soft overshoot, once."
+    ]
+  ],
+  "haptic": [
+    [
+      "nds-haptic-select",
+      "4",
+      "Chō · the lightest touch: toggles, segmented controls, slider detents."
+    ],
+    [
+      "nds-haptic-tap",
+      "6",
+      "Chō · light tap on a primary press."
+    ],
+    [
+      "nds-haptic-confirm",
+      "8 40 8",
+      "Chō · two soft flutters when an action commits."
+    ],
+    [
+      "nds-haptic-success",
+      "6 50 6 50 12",
+      "Chō · three flutters rising: task complete (paired with the blossom pulse)."
+    ],
+    [
+      "nds-haptic-warning",
+      "14 80 14",
+      "Chō · two even beats: needs attention."
+    ],
+    [
+      "nds-haptic-error",
+      "22 60 22 60 22",
+      "Chō · three firm beats: failed or blocked. Still never a long buzz."
+    ],
+    [
+      "nds-haptic-anchor",
+      "4 40 6 40 8 40 10",
+      "Chō · a fluttering rise while a spatial anchor locks on."
+    ]
+  ],
+  "motionName": "霞 Kasumi",
+  "motionMeaning": "mist: things arrive the way mist lifts from a hill",
+  "hapticName": "蝶 Chō",
+  "hapticMeaning": "butterfly: soft flutters, never a hard buzz",
+  "materialName": "Kasumi glass",
+  "logo": {
+    "tileRx": 16,
+    "marks": "<circle class=\"check\" cx=\"54.5\" cy=\"8.5\" r=\"4\"/><circle class=\"check\" cx=\"54.5\" cy=\"18\" r=\"3.5\"/>",
+    "n": "<path class=\"ink\" d=\"M14 50V14h8.5L38 36.5V14h8.5v36H38L22.5 27.5V50z\"/>",
+    "sun": "<circle class=\"sun\" cx=\"54.5\" cy=\"28\" r=\"{sunR}\"/>",
+    "wordmarkFamily": "display",
+    "wordmarkWeight": 600,
+    "wordmarkStretch": "100%",
+    "wordmarkTracking": "0.01em",
+    "wordmarkStyle": "italic",
+    "wordmarkTransform": "none",
+    "wordmark": {
+      "text": "Nirmal",
+      "weight": 600,
+      "axes": "ital,wght@1,600",
+      "italic": true,
+      "tracking": 0.01
+    }
+  },
+  "pattern": {
+    "name": "Kasumi mist",
+    "tile": 48,
+    "svg": "<rect width=\"48\" height=\"48\" fill=\"{b}\"/><rect x=\"3\" y=\"9\" width=\"27\" height=\"7\" rx=\"3.5\" fill=\"{a}\"/><rect x=\"18\" y=\"33\" width=\"27\" height=\"7\" rx=\"3.5\" fill=\"{a}\"/>"
+  },
+  "iconStroke": {
+    "width": 1.75,
+    "linecap": "round",
+    "linejoin": "round"
+  },
+  "components": {
+    "buttonRadius": "var(--nds-radius-md)",
+    "cardBorder": "var(--nds-border-panel) solid var(--nds-border-strong)",
+    "controlBorderWidth": "2px"
+  },
+  "defaultMode": "night",
+  "words": {
+    "accent": "the blossom",
+    "statusHues": "Success is cobalt green, danger a vermilion kept well away from the rose accent, warning cream yellow and info peacock blue.",
+    "primitiveExample": "nds-violet-700",
+    "sequential": "the violet ramp from `nds-violet-100` to `nds-violet-800`; for a second sequential map at once, the peacock ramp",
+    "diverging": "peacock (`nds-peacock-700` … `nds-peacock-200`) through a neutral grey midpoint (`nds-mist-200`) to rose (`nds-rose-200` … `nds-rose-700`)",
+    "illustration": "mist bands, discs, the blossom and fine lines",
+    "motif": "a hanging wisteria cluster",
+    "panel": "a 1px rim and a soft shadow"
+  },
+  "css": "/* Fuji: pills for actions and choices, glass-soft panels. */\n.nds-btn, .nds-icon-btn, .nds-chip, .nds-segmented, .nds-segmented > label, .nds-segmented > button { border-radius: var(--nds-radius-full); }\n.nds-h2 { font-style: italic; }\n.nds-card, .nds-list, .nds-table-wrap, .nds-accordion { box-shadow: var(--nds-shadow-1); }\n[data-theme=\"bright\"] .nds-h2 { font-family: var(--font-sans); font-style: normal; font-weight: 700; }\n[data-theme=\"bright\"] .nds-display-xl, [data-theme=\"bright\"] .nds-display, [data-theme=\"bright\"] .nds-h1 { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; }"
+}

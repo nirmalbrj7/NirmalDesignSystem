@@ -9,7 +9,7 @@ Ichimatsu takes its palette from Sanzo Wada's plates 313 and 216: Diamine Green 
 - Use `nds-primary` for the main action, selection and progress. Put text on it in `nds-on-primary`, never literal white: in Night and Evening the primary lightens and takes dark text.
 - Ration `nds-accent`, the sun: one per screen. It is never a status colour and never a second primary.
 - Status always pairs a colour with an icon and a word. Use `-subtle` grounds with `-text` foregrounds for banners and badges; solids (`nds-success`, `nds-danger`) only for small fills with their `nds-on-` text.
-- Success and danger in this theme are a green and a red. Never let colour carry the meaning alone: the icon and the word do.
+- Success and danger in this theme are a green and a red; danger uses a deeper carmine than the accent, so destructive actions never look like celebration. Never let colour carry the meaning alone: the icon and the word do.
 - Focus is always `nds-focus`, a separate hue from primary so the ring is visible on primary buttons.
 - Code against semantic tokens. Primitives (`nds-green-600`) exist for charts, illustrations and new semantic tokens, not for components.
 

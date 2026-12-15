@@ -2,15 +2,15 @@
 
 ## Logo
 <!-- meta: group="Brand" height=200 -->
-The Nirmal mark: a rounded tile holding the theme's motif, the N, and one red sun. It is drawn inline from tokens, so it flips to a light tile in Night and Evening and never sinks into the ground.
+The Nirmal mark: a tile holding the theme's motif, the N, and one accent mark (Ichimatsu's red sun, Fuji's wisteria, Asanoha's bamboo bud, Homura's flame). It is drawn inline from tokens, so it changes tile colour in Night and Evening where it would otherwise sink into the ground.
 
 **Use**
-- Put it in the app bar (32px), favicon (16 to 32px, the sun enlarges automatically below 24px) and title screens (64px and up).
-- Lockup: mark plus the wordmark "NIRMAL" in the display face at 85 percent width. Keep a clear space of half the mark's width on every side.
+- Put it in the app bar (32px), favicon (16 to 32px, the accent mark enlarges automatically below 24px) and title screens (64px and up).
+- Lockup: mark plus the wordmark "Nirmal" in the theme's display face, cased and weighted as the theme's logo says. Keep a clear space of half the mark's width on every side.
 
 **Consumer provides**: an element `<span data-nds-logo></span>` with an optional `data-size` in px and `data-lockup` to add the wordmark. For `<img>` use the files in the Logos asset group.
 
-**Don't**: recolour the tile, rotate it, set it on the checker pattern, or add effects.
+**Don't**: recolour the tile, rotate it, set it on the theme's pattern, or add effects.
 
 ```html preview
 <div class="nds-row" style="--nds-gap: 32px; align-items: center;">
@@ -19,7 +19,7 @@ The Nirmal mark: a rounded tile holding the theme's motif, the N, and one red su
   <span data-nds-logo data-size="24" aria-label="Nirmal"></span>
   <span data-nds-logo data-size="16" aria-label="Nirmal"></span>
 </div>
-<p class="nds-body-sm nds-text-muted">The tile flips light in Night and Evening. Switch modes to see it.</p>
+<p class="nds-body-sm nds-text-muted">The tile changes in Night and Evening so it never sinks into the ground. Switch modes to see it.</p>
 ```
 
 ```css
@@ -28,18 +28,19 @@ The Nirmal mark: a rounded tile holding the theme's motif, the N, and one red su
 .nds-logo .tile { fill: var(--nds-logo-tile); }
 .nds-logo .check { fill: var(--nds-logo-check); }
 .nds-logo .ink { fill: var(--nds-logo-ink); }
+.nds-logo .rim { fill: none; stroke: var(--nds-logo-check); }
 .nds-logo .sun { fill: var(--nds-logo-sun); }
-.nds-logo__word { font-family: var(--font-display); font-weight: 800; font-stretch: 85%; letter-spacing: 0.02em; font-size: calc(var(--nds-logo-size, 40px) * 0.62); line-height: 1; text-transform: uppercase; }
+.nds-logo__word { font-family: var(--font-display); font-weight: var(--nds-logo-word-weight, 800); font-style: var(--nds-logo-word-style, normal); font-stretch: var(--nds-logo-word-stretch, 85%); letter-spacing: var(--nds-logo-word-tracking, 0.02em); font-size: calc(var(--nds-logo-size, 40px) * 0.62); line-height: 1; text-transform: var(--nds-logo-word-transform, uppercase); }
 ```
 
 ## Pattern
 <!-- meta: group="Brand" height=220 -->
-The theme's material: in Ichimatsu, the checker. Use it as a band, a header strip or a framed block. It is decoration, never a ground for text.
+The theme's material: Ichimatsu's checker, Fuji's mist bands, Asanoha's hemp-leaf star, Homura's flame hem. Use it as a band, a header strip or a framed block. It is decoration, never a ground for text.
 
 **Use**
 - Bands of one or two rows of squares above a hero, on a title screen, or as the closing strip of a card.
 - Keep pattern under 30 percent of any view. One patterned element per screen.
-- `--nds-pattern-size` sets the square pair size (default 40px; use 14px for card strips, 80px for posters).
+- `--nds-pattern-size` sets the width of one tile (the theme's default, about 40px; use 14 to 20px for card strips, 80px for posters).
 
 **Consumer provides**: an element with class `nds-pattern` and a height.
 
