@@ -1,5 +1,5 @@
 {
-  "$description": "Nirmal Ichimatsu 0.3.0. Semantic colours are grouped per mode.",
+  "$description": "Nirmal Ichimatsu 0.4.0. Semantic colours are grouped per mode.",
   "primitive": {
     "green": {
       "50": {

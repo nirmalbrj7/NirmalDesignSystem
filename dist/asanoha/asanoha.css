@@ -1,4 +1,4 @@
-/*! Nirmal Asanoha 0.3.0: fonts, tokens, components and theme in one file. */
+/*! Nirmal Asanoha 0.4.0: fonts, tokens, components and theme in one file. */
 @import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400..600&family=Baloo+2:wght@400..800&family=JetBrains+Mono:wght@400..700&family=Yuji+Syuku&display=swap");
 
 /* Nirmal Asanoha — generated from tokens.json */
@@ -503,7 +503,7 @@
 .nds-deva-body { font-family: var(--font-deva); font-size: 17px; line-height: 30px; font-weight: 400; }
 .nds-kanji { font-family: var(--font-kanji); font-size: 48px; line-height: 48px; font-weight: 900; }
 
-/*! Nirmal Design System 0.3.0 — components. Load after a theme's tokens.css. */
+/*! Nirmal Design System 0.4.0 — components. Load after a theme's tokens.css. */
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

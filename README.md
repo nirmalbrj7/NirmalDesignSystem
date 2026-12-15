@@ -11,7 +11,7 @@ The system is one component library with four themes. Each product picks one the
 | **Asanoha** | 麻の葉 | Sakura and bamboo. Soft pink, bamboo green and a warm ember, for products that look after people. Plates 242 and 276. | Zen Maru Gothic, Nunito Sans | Day |
 | **Homura** | 炎 | Flame on ivory paper. Fire red, sumi ink and gold, set like a poster, for launches and talks. Plates 190 and 298. | Dela Gothic One, Work Sans | Day |
 
-All four themes are complete in 0.2.0. Each has its own colours, type, corner radius, borders, shadows, motion, haptics, icon stroke, logo motif, pattern and illustration floor, on the same 50 components and the same token names. A product switches theme by loading a different stylesheet. From 0.3.0 a theme can also carry a motif layer and its own icon drawings; Ichimatsu is the first, with blade-cut icons and a checker-and-sun treatment on every component.
+All four themes are complete in 0.2.0. Each has its own colours, type, corner radius, borders, shadows, motion, haptics, icon stroke, logo motif, pattern and illustration floor, on the same 50 components and the same token names. A product switches theme by loading a different stylesheet. From 0.3.0 a theme can also carry a motif layer and its own icon drawings; Ichimatsu is the first, with blade-cut icons and a checker-and-sun treatment on every component. From 0.4.0 that treatment is a shared woodblock layer, and Fuji, Asanoha and Homura carry their own art and icon drawings on it: wisteria, hemp-leaf and bamboo, and flame.
 
 Theme colours come from Sanzo Wada's *A Dictionary of Color Combinations*. The themes take only colour, traditional Japanese patterns and mood from their inspirations: no characters, logos or quotations.
 

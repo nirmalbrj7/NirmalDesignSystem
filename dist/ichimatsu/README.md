@@ -1,6 +1,6 @@
 **市松 Ichimatsu**: A checkered field, one red sun. Calm green work surfaces with one red accent that marks the moment that matters.
 
-Nirmal Ichimatsu is one of four themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All four themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.3.0.
+Nirmal Ichimatsu is one of four themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All four themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.4.0.
 
 ## Principles
 
