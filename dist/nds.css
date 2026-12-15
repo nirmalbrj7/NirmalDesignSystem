@@ -1,4 +1,4 @@
-/*! Nirmal Design System 0.3.0 — components. Load after a theme's tokens.css. */
+/*! Nirmal Design System 0.4.0 — components. Load after a theme's tokens.css. */
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
