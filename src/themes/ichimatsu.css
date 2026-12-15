@@ -760,6 +760,8 @@ body { background-color: var(--manga-paper); background-image: var(--manga-halft
 /* Bright sun keeps the ink and loses the extras. */
 [data-theme="bright"] .nds-progress::before { animation: none; }
 
+.nds-link--standalone { align-self: flex-start; width: fit-content; }
+
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .nds-spinner, .nds-btn[aria-busy="true"]::before { animation-duration: 4s !important; }
