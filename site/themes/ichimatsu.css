@@ -1309,7 +1309,7 @@ body { background-color: var(--manga-paper); background-image: var(--manga-halft
   --sumi-wave-crest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 200' width='360' height='200'%3E %3Cpath fill='%231E7F84' d='M150 200c20-30 60-52 100-50 34 2 60 20 74 42 6-14 4-30-8-40 22 6 40 26 44 48Z'/%3E %3Cpath fill='%231E5A80' d='M0 200V148C30 108 70 70 120 52 170 34 230 40 258 74c18 22 12 52-12 56-20 3-32-12-24-26 6-10 20-10 24 0 4-20-14-38-40-40-46-2-84 36-102 86-6 18-8 36-6 48Z'/%3E %3Cg fill='none' stroke='%23F1E6CF' stroke-linecap='round'%3E %3Cpath stroke-width='5' d='M24 140C60 96 106 66 150 56c46-10 88 0 104 24'/%3E %3Cpath stroke-width='2.5' stroke-opacity='.7' d='M20 176c26-40 64-74 104-90M44 192c20-34 48-60 80-74M70 200c12-24 30-44 52-56'/%3E %3Cpath stroke-width='3' d='M232 112c-4-8 2-16 10-14'/%3E%3C/g%3E %3Cg fill='%23F1E6CF'%3E%3Cpath d='M150 56l6-14 4 12 8-12 2 14 9-10-1 13 10-6-4 12Z'/%3E%3Cpath d='M206 52l6-12 3 11 8-9 0 12 8-6-3 11Z'/%3E %3Ccircle cx='262' cy='30' r='3'/%3E%3Ccircle cx='276' cy='44' r='2'/%3E%3Ccircle cx='248' cy='20' r='2'/%3E%3Ccircle cx='290' cy='60' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
   --sumi-splatter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160' width='160' height='160'%3E%3Cg fill='%23F1E6CF' fill-opacity='0.1'%3E %3Cpath d='M118 22c10-4 22 2 24 12s-6 18-14 22c-6 3-4 10-12 10-10 0-14-10-10-18 3-6-2-10 0-16 2-5 6-8 12-10Z'/%3E %3Ccircle cx='92' cy='18' r='4'/%3E%3Ccircle cx='150' cy='60' r='3'/%3E%3Ccircle cx='104' cy='74' r='5'/%3E%3Ccircle cx='84' cy='44' r='2.5'/%3E %3Ccircle cx='138' cy='86' r='2'/%3E%3Ccircle cx='70' cy='24' r='1.6'/%3E%3Ccircle cx='124' cy='96' r='1.6'/%3E %3Cpath d='M96 56c-14 6-30 18-44 34-2 3 1 5 3 3 14-14 30-26 43-33Z'/%3E%3C/g%3E%3C/svg%3E");
   --sumi-hanafuda-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120'%3E %3Cg fill='%23E8475A' fill-opacity='0.3'%3E%3Cpath transform='rotate(0 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(22.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(45 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(67.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(90 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(112.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(135 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(157.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(180 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(202.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(225 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(247.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(270 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(292.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(315 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(337.5 60 60)' d='M60 60L57 2h6Z'/%3E%3C/g%3E%3Ccircle cx='60' cy='60' r='27' fill='%23E8475A'/%3E %3Ccircle cx='60' cy='60' r='31' fill='none' stroke='%23E8475A' stroke-opacity='.5' stroke-width='1.5'/%3E%3C/svg%3E");
-  --sumi-tsuba: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E %3Crect x='5' y='5' width='54' height='54' rx='15' fill='%232A231D' stroke='%23FCB315' stroke-width='3.5'/%3E %3Crect x='12.5' y='12.5' width='39' height='39' rx='10' fill='none' stroke='%23FCB315' stroke-opacity='.55' stroke-width='1.6'/%3E %3Cg fill='%2375B28A'%3E%3Crect x='9' y='9' width='6' height='6' rx='1'/%3E%3Crect x='49' y='49' width='6' height='6' rx='1'/%3E%3C/g%3E %3Cg fill='%23FCB315'%3E%3Crect x='49' y='9' width='6' height='6' rx='1'/%3E%3Crect x='9' y='49' width='6' height='6' rx='1'/%3E%3C/g%3E %3Cpath fill='%23E8475A' d='M32 18c4.5 0 5.5 7 5.5 14S36.5 46 32 46s-5.5-7-5.5-14S27.5 18 32 18Z'/%3E %3Cpath fill='%2314110E' d='M18 26c-3 2-4 4-4 6s1 4 4 6c-1-4-1-8 0-12ZM46 26c3 2 4 4 4 6s-1 4-4 6c1-4 1-8 0-12Z'/%3E%3C/svg%3E");
+  --sumi-tsuba: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E %3Crect x='5' y='5' width='54' height='54' rx='15' fill='%232A231D' stroke='%23FCB315' stroke-width='3.5'/%3E %3Crect x='12.5' y='12.5' width='39' height='39' rx='10' fill='none' stroke='%23FCB315' stroke-opacity='.55' stroke-width='1.6'/%3E %3Cg fill='%2375B28A'%3E%3Crect x='9' y='9' width='6' height='6' rx='1'/%3E%3Crect x='49' y='49' width='6' height='6' rx='1'/%3E%3C/g%3E %3Cg fill='%23FCB315'%3E%3Crect x='49' y='9' width='6' height='6' rx='1'/%3E%3Crect x='9' y='49' width='6' height='6' rx='1'/%3E%3C/g%3E %3Cpath fill='%23EF5350' d='M32 18c4.5 0 5.5 7 5.5 14S36.5 46 32 46s-5.5-7-5.5-14S27.5 18 32 18Z'/%3E %3Cpath fill='%2314110E' d='M18 26c-3 2-4 4-4 6s1 4 4 6c-1-4-1-8 0-12ZM46 26c3 2 4 4 4 6s-1 4-4 6c1-4 1-8 0-12Z'/%3E%3C/svg%3E");
   --manga-drop: #FCB315; --manga-ink: #F1E6CF;
   --manga-sun: #33280C; --manga-sky: #0F2733; --manga-rose: #3A1519; --manga-mint: #12301F; --manga-lilac: #231D16; --manga-peach: #3A220F;
   --ichi-plum: #EF5350; --ichi-plum-2: #F6B3AE; --ichi-tint-plum: #2E1517;
@@ -1328,8 +1328,8 @@ body { background-color: var(--manga-paper); background-image: var(--manga-halft
 body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-tex); background-size: 260px 260px; }
 
 /* Brush headings. */
-.nds-display-xl, .nds-display, .nds-h1, .nds-h2, .nds-h3, .nds-stat__value, .nds-dialog h2, .nds-sheet h2, .nds-empty h3 { font-family: var(--sumi-brush); font-weight: 400; font-stretch: normal; letter-spacing: 0.01em; }
-.nds-banner__title, .nds-toast__title, .nds-list__title, .nds-accordion__item > summary { font-family: var(--sumi-brush); font-weight: 400; letter-spacing: 0.02em; }
+/* Brush only at 32px and up; titles, labels and body stay in the readable faces. */
+.nds-display-xl, .nds-display, .nds-h1, .nds-h2 { font-family: var(--sumi-brush); font-weight: 400; font-stretch: normal; letter-spacing: 0.01em; }
 
 /* Brush outlines: uneven weight, uneven corners. */
 .nds-card, .nds-list, .nds-table-wrap, .nds-accordion, .nds-banner, .nds-toast, .nds-dialog, .nds-sheet, .nds-popover, .nds-menu__list,
@@ -1375,7 +1375,8 @@ body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-t
 .nds-field__control:focus-within { box-shadow: 4px 4px 0 var(--ichi-water-b), 0 0 0 3px var(--nds-focus); }
 .nds-segmented { background: var(--sumi-card); }
 .nds-segmented > label:has(:checked), .nds-segmented > button[aria-checked="true"] { background: var(--sumi-checker-lg) left / 10px 10px repeat-y, var(--manga-sun); padding-inline-start: 14px; }
-.nds-dropzone { background: var(--sumi-waves); background-size: 40px 20px; border-style: dashed; }
+/* Waves only in a frame round the drop zone, so its text sits on plain paper. */
+.nds-dropzone { background: linear-gradient(var(--sumi-card), var(--sumi-card)) center / calc(100% - 24px) calc(100% - 24px) no-repeat, var(--sumi-waves) 0 0 / 40px 20px; border-style: dashed; }
 .nds-calendar { background: var(--sumi-card); }
 
 /* Chips: brush tags in the coat, water and flame washes. */
@@ -1395,12 +1396,12 @@ body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-t
 /* Cards: hanafuda. An off-white card, a thin red line inside the ink frame,
    and a red sun with rays in the corner. The featured card holds the full sun. */
 .nds-card, .nds-card:nth-child(3n+2), .nds-card:nth-child(3n) { background-color: var(--sumi-card);
-  background-image: var(--sumi-hanafuda-sun), var(--sumi-washi-tex); background-size: 96px 96px, 260px 260px;
+  background-image: var(--sumi-sun-faint), var(--sumi-washi-tex); background-size: 96px 96px, 260px 260px;
   background-repeat: no-repeat, repeat; background-position: right -22px top -22px, 0 0;
   box-shadow: inset 0 0 0 5px var(--sumi-card), inset 0 0 0 6.5px var(--sumi-scar), var(--manga-shadow); }
 .nds-card:has(.nds-card__media) { background-image: var(--sumi-washi-tex); background-size: 260px 260px; background-position: 0 0; }
-.nds-card--featured { background-color: var(--sumi-card); background-image: var(--sumi-hanafuda-sun), var(--sumi-washi-tex);
-  background-size: 150px 150px, 260px 260px; background-position: right -30px top -40px, 0 0;
+.nds-card--featured { background-color: var(--sumi-card); background-image: var(--sumi-sun-feat), var(--sumi-washi-tex);
+  background-size: 150px 150px, 260px 260px; background-position: right -50px top -50px, 0 0;
   box-shadow: inset 0 0 0 5px var(--sumi-card), inset 0 0 0 7px var(--sumi-scar), 7px 7px 0 var(--sumi-crimson); }
 .nds-card__media { background-image: var(--sumi-hanafuda-sun), var(--sumi-wave-crest), var(--sumi-waves-deep), var(--ichi-water); background-size: 92px 92px, 70% auto, 40px 20px, auto; background-repeat: no-repeat; background-repeat: no-repeat, no-repeat, repeat, no-repeat; background-position: right 10px top 8px, left bottom, 0 0, 0 0; }
 .nds-card__footer { background: color-mix(in srgb, var(--sumi-card) 70%, transparent); border-top: 2px solid var(--manga-ink); }
@@ -1411,7 +1412,7 @@ body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-t
 /* Lists, tables, accordions: washi frames, a checker hem on the selected row. */
 .nds-list, .nds-table-wrap, .nds-accordion, .nds-empty { background-color: var(--sumi-card); background-image: var(--sumi-washi-tex); }
 .nds-list__action[aria-current="true"], .nds-list__action[aria-selected="true"] { background-image: var(--sumi-checker-lg), linear-gradient(var(--manga-sun), var(--manga-sun)); background-size: 12px 12px, auto; background-repeat: repeat-y, no-repeat; }
-.nds-table thead th, .nds-table thead th[aria-sort] { background-color: var(--ichi-coat-a); background-image: none; font-family: var(--sumi-brush); font-weight: 400; }
+.nds-table thead th, .nds-table thead th[aria-sort] { background-color: var(--ichi-coat-a); background-image: none; }
 .nds-table tbody tr:nth-child(4n) { background: var(--manga-rose); }
 .nds-accordion__item[open] > summary { background: var(--manga-mint); box-shadow: inset 8px 0 0 var(--ichi-coat-b); }
 .nds-empty { background-image: var(--sumi-wave-crest), var(--sumi-washi-tex); background-size: 240px auto, 260px 260px; background-repeat: no-repeat, repeat; background-position: right bottom, 0 0; }
@@ -1428,8 +1429,9 @@ body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-t
 .nds-banner--info::after { background: var(--ichi-water-b); }
 .nds-banner--success::after { background: var(--ichi-coat-b); }
 .nds-banner--warning::after { background: var(--ichi-flame-c); }
-.nds-banner--info { background-image: var(--sumi-waves); background-size: 40px 20px; }
-.nds-banner--danger, .nds-banner--warning { background-image: var(--sumi-flame-swirl), var(--sumi-washi-tex); background-size: 60px 70px, 260px 260px; background-repeat: no-repeat, repeat; background-position: right 50px bottom -18px, 0 0; }
+/* Pattern stays in the right-hand gutter, never under the words. */
+.nds-banner--info { background-image: linear-gradient(90deg, var(--nds-info-subtle) calc(100% - 52px), transparent calc(100% - 52px)), var(--sumi-waves); background-size: auto, 40px 20px; }
+.nds-banner--danger, .nds-banner--warning { background-image: var(--sumi-flame-swirl), var(--sumi-washi-tex); background-size: 46px 54px, 260px 260px; background-repeat: no-repeat, repeat; background-position: right 2px bottom -16px, 0 0; }
 .nds-toast { border-radius: var(--sumi-r); padding-inline-start: 26px; background-image: var(--sumi-checker-lg); background-size: 14px 14px; background-repeat: repeat-y; background-position: left top; }
 .nds-toast::after { content: none; }
 .nds-tooltip > [role="tooltip"] { border-radius: var(--sumi-r-sm); }
@@ -1486,4 +1488,56 @@ body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-t
   .nds-btn:hover, .nds-btn:active { background-position: 130% 0, left top, 0 0 !important; }
   .nds-spinner { animation-duration: 6s !important; }
   .nds-skeleton { background-position: 0 0, 0 0 !important; }
+}
+
+/* ======================================================================
+   Access pass. Night and evening read red, not pink or coral. No text
+   sits on a pattern. Brush lettering is kept to big headings. Every
+   control keeps a 44px hit area and shows its state with more than
+   colour, and Windows high contrast still shows loaders and status dots.
+   ====================================================================== */
+:root, [data-theme] {
+  --sumi-sun-faint: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27 width=%27120%27 height=%27120%27%3E%3Cg fill=%27%23C8102E%27 fill-opacity=%270.14%27%3E%3Cpath transform=%27rotate(0 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(22.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(45 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(67.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(90 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(112.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(135 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(157.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(180 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(202.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(225 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(247.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(270 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(292.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(315 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(337.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3C/g%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2727%27 fill=%27%23C8102E%27 fill-opacity=%270.2%27/%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2731%27 fill=%27none%27 stroke=%27%23C8102E%27 stroke-opacity=%270.3%27 stroke-width=%271.5%27/%3E%3C/svg%3E");
+  --sumi-sun-feat: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27 width=%27120%27 height=%27120%27%3E%3Cg fill=%27%23C8102E%27 fill-opacity=%270.16%27%3E%3Cpath transform=%27rotate(0 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(22.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(45 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(67.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(90 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(112.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(135 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(157.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(180 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(202.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(225 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(247.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(270 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(292.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(315 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(337.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3C/g%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2727%27 fill=%27%23C8102E%27 fill-opacity=%271%27/%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2731%27 fill=%27none%27 stroke=%27%23C8102E%27 stroke-opacity=%270.5%27 stroke-width=%271.5%27/%3E%3C/svg%3E");
+}
+[data-theme="night"], [data-theme="evening"] {
+  --sumi-crimson-2: #F0622E; --sumi-scar: #EF5350; --sumi-sun: #EF5350;
+  --sumi-hanafuda-sun: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27 width=%27120%27 height=%27120%27%3E%3Cg fill=%27%23EF5350%27 fill-opacity=%270.3%27%3E%3Cpath transform=%27rotate(0 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(22.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(45 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(67.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(90 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(112.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(135 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(157.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(180 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(202.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(225 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(247.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(270 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(292.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(315 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(337.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3C/g%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2727%27 fill=%27%23EF5350%27 fill-opacity=%271%27/%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2731%27 fill=%27none%27 stroke=%27%23EF5350%27 stroke-opacity=%270.5%27 stroke-width=%271.5%27/%3E%3C/svg%3E");
+  --sumi-sun-faint: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27 width=%27120%27 height=%27120%27%3E%3Cg fill=%27%23EF5350%27 fill-opacity=%270.14%27%3E%3Cpath transform=%27rotate(0 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(22.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(45 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(67.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(90 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(112.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(135 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(157.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(180 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(202.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(225 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(247.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(270 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(292.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(315 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(337.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3C/g%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2727%27 fill=%27%23EF5350%27 fill-opacity=%270.2%27/%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2731%27 fill=%27none%27 stroke=%27%23EF5350%27 stroke-opacity=%270.3%27 stroke-width=%271.5%27/%3E%3C/svg%3E");
+  --sumi-sun-feat: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27 width=%27120%27 height=%27120%27%3E%3Cg fill=%27%23EF5350%27 fill-opacity=%270.16%27%3E%3Cpath transform=%27rotate(0 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(22.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(45 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(67.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(90 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(112.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(135 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(157.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(180 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(202.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(225 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(247.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(270 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(292.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(315 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(337.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3C/g%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2727%27 fill=%27%23EF5350%27 fill-opacity=%271%27/%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2731%27 fill=%27none%27 stroke=%27%23EF5350%27 stroke-opacity=%270.5%27 stroke-width=%271.5%27/%3E%3C/svg%3E");
+  --ichi-flame-a: #EF5350; --ichi-flame-b: #F0622E; --ichi-flame-c: #F59E3B;
+  --nds-accent: #EF5350; --nds-accent-hover: #F46A5E; --nds-anchor: #EF5350;
+  --nds-danger: #EF5350; --nds-danger-text: #F46A5E;
+  --ichi-plum-2: #F0622E;
+}
+[data-theme="bright"] { --sumi-sun-faint: none; --sumi-sun-feat: none; }
+
+/* Readable faces for titles and figures. */
+.nds-h3, .nds-stat__value, .nds-dialog h2, .nds-sheet h2, .nds-empty h3,
+.nds-banner__title, .nds-toast__title, .nds-list__title, .nds-accordion__item > summary,
+.nds-table thead th, .nds-table thead th[aria-sort] { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.01em; }
+
+/* The featured card keeps its full sun; the words stop short of it. */
+.nds-card--featured > .nds-card__body:first-child { padding-inline-end: 64px; }
+
+/* Words never sit on the checker hem of a filled button. */
+.nds-btn--primary, .nds-btn--sun, .nds-btn--danger { padding-inline-start: max(var(--_px), 22px); }
+
+/* The empty state's wave stays below its words. */
+.nds-empty { background-size: 180px auto, 260px 260px; padding-bottom: calc(var(--nds-space-8) + 72px); }
+
+/* The current page in the sidebar is marked by a scar bar as well as colour. */
+.nds-sidebar a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--sumi-scar); font-weight: 700; }
+
+/* Focus rings stay clear of the brush frames on every ground. */
+:focus-visible { outline-offset: 3px; }
+.nds-card:focus-within:has(.nds-card__link:focus-visible) { outline: var(--nds-focus-width) solid var(--nds-focus); outline-offset: 3px; }
+
+/* Windows high contrast: keep loaders, the progress fill and status dots. */
+@media (forced-colors: active) {
+  .nds-spinner, .nds-spinner--sm, .nds-spinner--lg { background: none; border: 3px solid CanvasText; border-top-color: Highlight; border-radius: 50%; filter: none; }
+  .nds-progress { border: 1px solid CanvasText; }
+  .nds-progress::before { forced-color-adjust: none; background: Highlight; filter: none; clip-path: none; }
+  .nds-badge--dot, .nds-badge--count { forced-color-adjust: none; background: CanvasText; color: Canvas; }
+  .nds-banner::after, .nds-badge::before { forced-color-adjust: none; background: CanvasText; }
 }

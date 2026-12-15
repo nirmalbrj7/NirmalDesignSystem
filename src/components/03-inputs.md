@@ -133,7 +133,7 @@ Turns an option on or off inside a form that is submitted, or selects several it
 ```css
 .nds-fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--nds-space-2); }
 .nds-fieldset > legend { padding: 0; margin-bottom: var(--nds-space-2); }
-.nds-check, .nds-radio { display: inline-flex; align-items: flex-start; gap: var(--nds-space-3); min-height: 28px; font-size: 16px; line-height: 24px; cursor: pointer; color: var(--nds-text); }
+.nds-check, .nds-radio { display: inline-flex; align-items: flex-start; gap: var(--nds-space-3); min-height: 48px; padding-block: 10px; margin-block: -10px; font-size: 16px; line-height: 24px; cursor: pointer; color: var(--nds-text); }
 .nds-check input, .nds-radio input {
   appearance: none; -webkit-appearance: none; flex: none; margin: 2px 0 0; width: 20px; height: 20px;
   border: var(--nds-border-control) solid var(--nds-border); background: var(--nds-surface);
@@ -222,7 +222,7 @@ Picks a value from a continuous or stepped range where the exact number matters 
 ```
 
 ```css
-.nds-slider { --nds-fill: 50%; appearance: none; -webkit-appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; margin: 0; }
+.nds-slider { --nds-fill: 50%; appearance: none; -webkit-appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; margin: -8px 0; }
 .nds-slider::-webkit-slider-runnable-track { height: 6px; border-radius: var(--nds-radius-full); background: linear-gradient(to right, var(--nds-primary) var(--nds-fill), var(--nds-surface-sunken) var(--nds-fill)); box-shadow: inset 0 0 0 1px var(--nds-border-subtle); }
 .nds-slider::-moz-range-track { height: 6px; border-radius: var(--nds-radius-full); background: var(--nds-surface-sunken); }
 .nds-slider::-moz-range-progress { height: 6px; border-radius: var(--nds-radius-full); background: var(--nds-primary); }
@@ -289,7 +289,8 @@ Finds stories, places and people. A field with a search icon, a clear button onc
 .nds-search input:focus { outline: none; }
 .nds-search input::-webkit-search-cancel-button { display: none; }
 .nds-search input::placeholder { color: var(--nds-text-muted); opacity: 1; }
-.nds-search__clear { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--nds-text-muted); cursor: pointer; }
+.nds-search__clear::after { content: ""; position: absolute; width: 44px; height: 44px; }
+.nds-search__clear { position: relative; display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--nds-text-muted); cursor: pointer; }
 .nds-search__clear:hover { background: color-mix(in srgb, var(--nds-text) 8%, transparent); color: var(--nds-text); }
 .nds-search:not(:has(input:not(:placeholder-shown))) .nds-search__clear { display: none; }
 .nds-kbd { font-family: var(--font-mono); font-size: 12px; line-height: 16px; padding: 2px 6px; border-radius: var(--nds-radius-xs); border: var(--nds-border-hairline) solid var(--nds-border); color: var(--nds-text-muted); background: var(--nds-bg-subtle); }
