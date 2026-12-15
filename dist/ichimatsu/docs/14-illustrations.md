@@ -12,19 +12,19 @@ Spot illustrations are geometric scenes built from the theme's own parts: checke
 
 | Name | Use |
 | --- | --- |
-| `empty-stories` | No stories yet: an open book waiting on the checker floor |
+| `empty-stories` | No stories yet: an open book waiting on the patterned floor |
 | `no-results` | Nothing matched: a lens over an empty map |
 | `offline` | Offline: the cloud is cut, your work is kept on the device |
 | `anchor-lost` | Could not place the anchor: the ground could not be read |
-| `success` | Done: the sun rises over the checker |
+| `success` | Done: the sun rises over the pattern |
 | `walk-onboarding` | Hold your phone up and walk to the pin to open the next chapter |
 | `spatial-onboarding` | Look around: windows float in your room and follow your gaze |
 | `location-permission` | Allow location so stories can appear where they happened |
-| `welcome` | Welcome: mountains, checker field and the red sun |
+| `welcome` | Welcome: mountains, a patterned field and the sun |
 
 ## Rules
 
 - One illustration per view, above the title of an empty state, permission request or onboarding step.
 - Illustrations explain; the words still carry the message. The alt text says what the picture shows in one sentence.
 - Keep the composition on a 320 by 240 frame with the ground colour from `{b}`, so it sits flush on `nds-bg`.
-- New illustrations reuse the vocabulary: checker strips, the sun as the single warm point, ink outlines at 3px, tints from `primary-subtle`. No gradients, no drop shadows, no people's faces, no copyrighted characters.
+- New illustrations reuse the vocabulary: pattern strips, the sun as the single accent point, ink outlines at 3px, tints from `primary-subtle`. No gradients, no drop shadows, no people's faces, no copyrighted characters.

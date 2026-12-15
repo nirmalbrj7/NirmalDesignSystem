@@ -1,0 +1,2090 @@
+{
+  "$description": "Nirmal Homura 0.2.0. Semantic colours are grouped per mode.",
+  "primitive": {
+    "red": {
+      "50": {
+        "$type": "color",
+        "$value": "#FFF4F1"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#FFE5DD"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#FFC9BA"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#FFA289"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#FF6E47"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#F15A30"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#BF3606"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#9A2800"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#761C00"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#521000"
+      }
+    },
+    "ember": {
+      "50": {
+        "$type": "color",
+        "$value": "#FFF4F0"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#FFE5DA"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#FFCAB3"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#FEA47B"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#EC804B"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#D96629"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#B14802"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#8E3800"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#6D2900"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#4B1A00"
+      }
+    },
+    "washi": {
+      "0": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#FBF6ED"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#F2EADA"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#EBD3A2"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#C8BDA6"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#AAA08F"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#8F8572"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#756C5B"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#5D5647"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#464034"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#302B20"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#111314"
+      }
+    },
+    "gold": {
+      "50": {
+        "$type": "color",
+        "$value": "#FFF5E7"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#FFE8C4"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#FFCF82"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#FCB315"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#D39400"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#B07B00"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#906400"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#734F00"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#573B00"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#3B2700"
+      }
+    },
+    "green": {
+      "50": {
+        "$type": "color",
+        "$value": "#EBFCF0"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#DBF2E1"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#BFE2C9"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#9CCBAB"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#75B28A"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#50986B"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#1A7444"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#08683A"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#004F29"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#00351A"
+      }
+    },
+    "blue": {
+      "50": {
+        "$type": "color",
+        "$value": "#F0F8FF"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#DAEEFF"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#BFDCF3"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#9BC3E3"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#75A8CF"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#508DBA"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#2D73A4"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#005B8D"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#00456D"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#002E4B"
+      }
+    },
+    "crimson": {
+      "50": {
+        "$type": "color",
+        "$value": "#FFF4F3"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#FFE4E2"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#FFC8C5"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#FCA19F"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#EB7B7B"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#D6555A"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#BF303D"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#B0172E"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#7E001A"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#58000F"
+      }
+    },
+    "lemon": {
+      "100": {
+        "$type": "color",
+        "$value": "#F8ED43"
+      }
+    },
+    "naples": {
+      "100": {
+        "$type": "color",
+        "$value": "#FBE6A0"
+      }
+    },
+    "sienna": {
+      "500": {
+        "$type": "color",
+        "$value": "#BB7125"
+      }
+    }
+  },
+  "mode": {
+    "day": {
+      "bg": {
+        "$type": "color",
+        "$value": "{primitive.washi.50}",
+        "$description": "Page background behind every surface."
+      },
+      "bg-subtle": {
+        "$type": "color",
+        "$value": "{primitive.washi.100}",
+        "$description": "Alternating sections, table zebra rows, sidebar ground."
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#FFFDF8",
+        "$description": "Cards, panels, inputs and sheets."
+      },
+      "surface-raised": {
+        "$type": "color",
+        "$value": "#FFFDF8",
+        "$description": "Menus, popovers and dialogs that float above a surface."
+      },
+      "surface-sunken": {
+        "$type": "color",
+        "$value": "{primitive.washi.100}",
+        "$description": "Wells, code blocks, track of sliders and progress bars."
+      },
+      "surface-inverse": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Tooltips and toasts: the one surface that flips."
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "rgba(17, 19, 20, 0.60)",
+        "$description": "Overlay behind dialogs and sheets."
+      },
+      "glass": {
+        "$type": "color",
+        "$value": "rgba(255, 253, 248, 0.80)",
+        "$description": "Translucent material for spatial windows, sticky bars and camera overlays. Opaque in Bright."
+      },
+      "glass-rim": {
+        "$type": "color",
+        "$value": "rgba(255, 255, 255, 0.90)",
+        "$description": "1px rim light on glass edges."
+      },
+      "border-subtle": {
+        "$type": "color",
+        "$value": "#E3D7BF",
+        "$description": "Dividers, table rules and card hairlines. Decorative, never the only boundary of a control."
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{primitive.washi.500}",
+        "$description": "Boundary of inputs, checkboxes and other controls; holds 3:1 on bg and surface."
+      },
+      "border-strong": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Ink frames: Ichimatsu's 2px panel border, secondary buttons, selected outlines."
+      },
+      "panel-edge": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Homura's 3px print border on cards, lists, menus and dialogs. Sumi ink by day; a warm grey at night."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Body copy and headings on bg, bg-subtle, surface and surface-raised."
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "{primitive.washi.700}",
+        "$description": "Secondary copy, helper text, placeholders and captions on bg, bg-subtle, surface and surface-raised."
+      },
+      "text-inverse": {
+        "$type": "color",
+        "$value": "{primitive.washi.50}",
+        "$description": "Text on surface-inverse (tooltips, toasts)."
+      },
+      "text-disabled": {
+        "$type": "color",
+        "$value": "{primitive.washi.500}",
+        "$description": "Disabled labels on disabled-bg. Exempt from contrast minimums but kept readable."
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{primitive.red.700}",
+        "$description": "Inline links on bg and surface; always underlined."
+      },
+      "primary": {
+        "$type": "color",
+        "$value": "{primitive.red.500}",
+        "$description": "Primary action fill, selected state, progress, the checker's green."
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{primitive.red.400}",
+        "$description": "Primary fill on hover."
+      },
+      "primary-active": {
+        "$type": "color",
+        "$value": "{primitive.red.300}",
+        "$description": "Primary fill while pressed."
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Text and icons on primary, primary-hover and primary-active."
+      },
+      "primary-subtle": {
+        "$type": "color",
+        "$value": "{primitive.red.100}",
+        "$description": "Selected rows, active nav item, tinted chips."
+      },
+      "on-primary-subtle": {
+        "$type": "color",
+        "$value": "{primitive.red.800}",
+        "$description": "Text and icons on primary-subtle."
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{primitive.gold.500}",
+        "$description": "Gold, the rationed accent: one per screen. Lemon Yellow at night."
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{primitive.gold.400}",
+        "$description": "Accent fill on hover."
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Text and icons on accent and accent-hover."
+      },
+      "accent-subtle": {
+        "$type": "color",
+        "$value": "#FFF1C7",
+        "$description": "Tinted ground for accent badges and callouts."
+      },
+      "on-accent-subtle": {
+        "$type": "color",
+        "$value": "{primitive.gold.800}",
+        "$description": "Text on accent-subtle."
+      },
+      "highlight": {
+        "$type": "color",
+        "$value": "{primitive.lemon.100}",
+        "$description": "Marker highlight behind text, search hits, text selection."
+      },
+      "on-highlight": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Text on highlight."
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{primitive.blue.700}",
+        "$description": "Focus ring, drawn 2px outside the control (3px in Bright). Holds 3:1 on every ground."
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{primitive.green.700}",
+        "$description": "Success fill (badge, toast stripe). Pair with an icon and a word."
+      },
+      "on-success": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Text on success."
+      },
+      "success-subtle": {
+        "$type": "color",
+        "$value": "{primitive.green.100}",
+        "$description": "Success banner ground."
+      },
+      "success-text": {
+        "$type": "color",
+        "$value": "{primitive.green.800}",
+        "$description": "Success text and icons on success-subtle, surface and bg."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{primitive.gold.300}",
+        "$description": "Warning fill. Always carries dark on-warning text."
+      },
+      "on-warning": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Text on warning."
+      },
+      "warning-subtle": {
+        "$type": "color",
+        "$value": "#FFF1C7",
+        "$description": "Warning banner ground."
+      },
+      "warning-text": {
+        "$type": "color",
+        "$value": "#7A4F00",
+        "$description": "Warning text and icons on warning-subtle, surface and bg."
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{primitive.crimson.700}",
+        "$description": "Destructive buttons and error fills. Deeper than the accent sun."
+      },
+      "on-danger": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Text on danger."
+      },
+      "danger-subtle": {
+        "$type": "color",
+        "$value": "{primitive.crimson.100}",
+        "$description": "Error banner ground, invalid field tint."
+      },
+      "danger-text": {
+        "$type": "color",
+        "$value": "{primitive.crimson.700}",
+        "$description": "Error messages and icons on danger-subtle, surface and bg."
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{primitive.blue.700}",
+        "$description": "Informational fill."
+      },
+      "on-info": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Text on info."
+      },
+      "info-subtle": {
+        "$type": "color",
+        "$value": "#E2EEF7",
+        "$description": "Info banner ground."
+      },
+      "info-text": {
+        "$type": "color",
+        "$value": "{primitive.blue.700}",
+        "$description": "Info text and icons on info-subtle, surface and bg."
+      },
+      "disabled-bg": {
+        "$type": "color",
+        "$value": "{primitive.washi.100}",
+        "$description": "Fill of disabled controls."
+      },
+      "chart-1": {
+        "$type": "color",
+        "$value": "#EB542A",
+        "$description": "Series 1, the theme green. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
+      },
+      "chart-2": {
+        "$type": "color",
+        "$value": "#467EC2",
+        "$description": "Series 2, Helvetia blue."
+      },
+      "chart-3": {
+        "$type": "color",
+        "$value": "#964060",
+        "$description": "Series 3, amber."
+      },
+      "chart-4": {
+        "$type": "color",
+        "$value": "#B88300",
+        "$description": "Series 4, plum."
+      },
+      "chart-5": {
+        "$type": "color",
+        "$value": "#008B76",
+        "$description": "Series 5, carmine. Also the one highlighted series in a focus chart."
+      },
+      "chart-other": {
+        "$type": "color",
+        "$value": "{primitive.washi.500}",
+        "$description": "Other, totals, baselines and de-emphasised context. A grey, never a sixth series."
+      },
+      "chart-grid": {
+        "$type": "color",
+        "$value": "#E3D7BF",
+        "$description": "Gridlines. Axis labels use text-muted."
+      },
+      "pattern-a": {
+        "$type": "color",
+        "$value": "{primitive.red.500}",
+        "$description": "Flame tongues, the foreground of the flame hem."
+      },
+      "pattern-b": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Flame hem ground."
+      },
+      "logo-tile": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Logo tile ground; flips to light on dark modes so the mark never sinks."
+      },
+      "logo-check": {
+        "$type": "color",
+        "$value": "{primitive.red.500}",
+        "$description": "The flame in the mark."
+      },
+      "logo-ink": {
+        "$type": "color",
+        "$value": "{primitive.washi.50}",
+        "$description": "The N in the logo tile."
+      },
+      "logo-sun": {
+        "$type": "color",
+        "$value": "{primitive.lemon.100}",
+        "$description": "The lemon heart of the flame."
+      },
+      "anchor": {
+        "$type": "color",
+        "$value": "{primitive.red.500}",
+        "$description": "World anchor dot and leader line of spatial labels."
+      }
+    },
+    "night": {
+      "bg": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Page background behind every surface."
+      },
+      "bg-subtle": {
+        "$type": "color",
+        "$value": "#171614",
+        "$description": "Alternating sections, table zebra rows, sidebar ground."
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#1C1A17",
+        "$description": "Cards, panels, inputs and sheets."
+      },
+      "surface-raised": {
+        "$type": "color",
+        "$value": "#25221E",
+        "$description": "Menus, popovers and dialogs that float above a surface."
+      },
+      "surface-sunken": {
+        "$type": "color",
+        "$value": "#0B0C0D",
+        "$description": "Wells, code blocks, track of sliders and progress bars."
+      },
+      "surface-inverse": {
+        "$type": "color",
+        "$value": "#F4EBDD",
+        "$description": "Tooltips and toasts: the one surface that flips."
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "rgba(0, 0, 0, 0.70)",
+        "$description": "Overlay behind dialogs and sheets."
+      },
+      "glass": {
+        "$type": "color",
+        "$value": "rgba(28, 26, 23, 0.82)",
+        "$description": "Translucent material for spatial windows, sticky bars and camera overlays. Opaque in Bright."
+      },
+      "glass-rim": {
+        "$type": "color",
+        "$value": "rgba(244, 235, 221, 0.16)",
+        "$description": "1px rim light on glass edges."
+      },
+      "border-subtle": {
+        "$type": "color",
+        "$value": "#2E2B26",
+        "$description": "Dividers, table rules and card hairlines. Decorative, never the only boundary of a control."
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#7C7466",
+        "$description": "Boundary of inputs, checkboxes and other controls; holds 3:1 on bg and surface."
+      },
+      "border-strong": {
+        "$type": "color",
+        "$value": "#E3D7BF",
+        "$description": "Ink frames: Ichimatsu's 2px panel border, secondary buttons, selected outlines."
+      },
+      "panel-edge": {
+        "$type": "color",
+        "$value": "#4A453D",
+        "$description": "Homura's 3px print border on cards, lists, menus and dialogs. Sumi ink by day; a warm grey at night."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#F4EBDD",
+        "$description": "Body copy and headings on bg, bg-subtle, surface and surface-raised."
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "#B9AD98",
+        "$description": "Secondary copy, helper text, placeholders and captions on bg, bg-subtle, surface and surface-raised."
+      },
+      "text-inverse": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Text on surface-inverse (tooltips, toasts)."
+      },
+      "text-disabled": {
+        "$type": "color",
+        "$value": "#69635A",
+        "$description": "Disabled labels on disabled-bg. Exempt from contrast minimums but kept readable."
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{primitive.red.300}",
+        "$description": "Inline links on bg and surface; always underlined."
+      },
+      "primary": {
+        "$type": "color",
+        "$value": "{primitive.red.400}",
+        "$description": "Primary action fill, selected state, progress, the checker's green."
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{primitive.red.300}",
+        "$description": "Primary fill on hover."
+      },
+      "primary-active": {
+        "$type": "color",
+        "$value": "{primitive.red.200}",
+        "$description": "Primary fill while pressed."
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Text and icons on primary, primary-hover and primary-active."
+      },
+      "primary-subtle": {
+        "$type": "color",
+        "$value": "#3A1A10",
+        "$description": "Selected rows, active nav item, tinted chips."
+      },
+      "on-primary-subtle": {
+        "$type": "color",
+        "$value": "{primitive.red.200}",
+        "$description": "Text and icons on primary-subtle."
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{primitive.lemon.100}",
+        "$description": "Gold, the rationed accent: one per screen. Lemon Yellow at night."
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{primitive.naples.100}",
+        "$description": "Accent fill on hover."
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Text and icons on accent and accent-hover."
+      },
+      "accent-subtle": {
+        "$type": "color",
+        "$value": "#2E2A0E",
+        "$description": "Tinted ground for accent badges and callouts."
+      },
+      "on-accent-subtle": {
+        "$type": "color",
+        "$value": "{primitive.naples.100}",
+        "$description": "Text on accent-subtle."
+      },
+      "highlight": {
+        "$type": "color",
+        "$value": "{primitive.lemon.100}",
+        "$description": "Marker highlight behind text, search hits, text selection."
+      },
+      "on-highlight": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Text on highlight."
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{primitive.blue.300}",
+        "$description": "Focus ring, drawn 2px outside the control (3px in Bright). Holds 3:1 on every ground."
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{primitive.green.400}",
+        "$description": "Success fill (badge, toast stripe). Pair with an icon and a word."
+      },
+      "on-success": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Text on success."
+      },
+      "success-subtle": {
+        "$type": "color",
+        "$value": "#13261B",
+        "$description": "Success banner ground."
+      },
+      "success-text": {
+        "$type": "color",
+        "$value": "{primitive.green.300}",
+        "$description": "Success text and icons on success-subtle, surface and bg."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{primitive.gold.300}",
+        "$description": "Warning fill. Always carries dark on-warning text."
+      },
+      "on-warning": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Text on warning."
+      },
+      "warning-subtle": {
+        "$type": "color",
+        "$value": "#2E2108",
+        "$description": "Warning banner ground."
+      },
+      "warning-text": {
+        "$type": "color",
+        "$value": "{primitive.gold.200}",
+        "$description": "Warning text and icons on warning-subtle, surface and bg."
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{primitive.crimson.300}",
+        "$description": "Destructive buttons and error fills. Deeper than the accent sun."
+      },
+      "on-danger": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Text on danger."
+      },
+      "danger-subtle": {
+        "$type": "color",
+        "$value": "#3A1418",
+        "$description": "Error banner ground, invalid field tint."
+      },
+      "danger-text": {
+        "$type": "color",
+        "$value": "{primitive.crimson.300}",
+        "$description": "Error messages and icons on danger-subtle, surface and bg."
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{primitive.blue.400}",
+        "$description": "Informational fill."
+      },
+      "on-info": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "Text on info."
+      },
+      "info-subtle": {
+        "$type": "color",
+        "$value": "#0D2433",
+        "$description": "Info banner ground."
+      },
+      "info-text": {
+        "$type": "color",
+        "$value": "{primitive.blue.300}",
+        "$description": "Info text and icons on info-subtle, surface and bg."
+      },
+      "disabled-bg": {
+        "$type": "color",
+        "$value": "#25221E",
+        "$description": "Fill of disabled controls."
+      },
+      "chart-1": {
+        "$type": "color",
+        "$value": "#F4643D",
+        "$description": "Series 1, the theme green. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
+      },
+      "chart-2": {
+        "$type": "color",
+        "$value": "#629BE1",
+        "$description": "Series 2, Helvetia blue."
+      },
+      "chart-3": {
+        "$type": "color",
+        "$value": "#BA6182",
+        "$description": "Series 3, amber."
+      },
+      "chart-4": {
+        "$type": "color",
+        "$value": "#C78C00",
+        "$description": "Series 4, plum."
+      },
+      "chart-5": {
+        "$type": "color",
+        "$value": "#16B09B",
+        "$description": "Series 5, carmine. Also the one highlighted series in a focus chart."
+      },
+      "chart-other": {
+        "$type": "color",
+        "$value": "#7C7466",
+        "$description": "Other, totals, baselines and de-emphasised context. A grey, never a sixth series."
+      },
+      "chart-grid": {
+        "$type": "color",
+        "$value": "#2E2B26",
+        "$description": "Gridlines. Axis labels use text-muted."
+      },
+      "pattern-a": {
+        "$type": "color",
+        "$value": "{primitive.red.600}",
+        "$description": "Flame tongues, the foreground of the flame hem."
+      },
+      "pattern-b": {
+        "$type": "color",
+        "$value": "#0A0B0C",
+        "$description": "Flame hem ground."
+      },
+      "logo-tile": {
+        "$type": "color",
+        "$value": "#F4EBDD",
+        "$description": "Logo tile ground; flips to light on dark modes so the mark never sinks."
+      },
+      "logo-check": {
+        "$type": "color",
+        "$value": "{primitive.red.500}",
+        "$description": "The flame in the mark."
+      },
+      "logo-ink": {
+        "$type": "color",
+        "$value": "{primitive.washi.950}",
+        "$description": "The N in the logo tile."
+      },
+      "logo-sun": {
+        "$type": "color",
+        "$value": "{primitive.gold.300}",
+        "$description": "The lemon heart of the flame."
+      },
+      "anchor": {
+        "$type": "color",
+        "$value": "{primitive.red.400}",
+        "$description": "World anchor dot and leader line of spatial labels."
+      }
+    },
+    "evening": {
+      "bg": {
+        "$type": "color",
+        "$value": "#1B130D",
+        "$description": "Page background behind every surface."
+      },
+      "bg-subtle": {
+        "$type": "color",
+        "$value": "#21170F",
+        "$description": "Alternating sections, table zebra rows, sidebar ground."
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#271B12",
+        "$description": "Cards, panels, inputs and sheets."
+      },
+      "surface-raised": {
+        "$type": "color",
+        "$value": "#2F2217",
+        "$description": "Menus, popovers and dialogs that float above a surface."
+      },
+      "surface-sunken": {
+        "$type": "color",
+        "$value": "#140E09",
+        "$description": "Wells, code blocks, track of sliders and progress bars."
+      },
+      "surface-inverse": {
+        "$type": "color",
+        "$value": "#F6E6D0",
+        "$description": "Tooltips and toasts: the one surface that flips."
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "rgba(10, 6, 3, 0.70)",
+        "$description": "Overlay behind dialogs and sheets."
+      },
+      "glass": {
+        "$type": "color",
+        "$value": "rgba(39, 27, 18, 0.82)",
+        "$description": "Translucent material for spatial windows, sticky bars and camera overlays. Opaque in Bright."
+      },
+      "glass-rim": {
+        "$type": "color",
+        "$value": "rgba(246, 230, 208, 0.16)",
+        "$description": "1px rim light on glass edges."
+      },
+      "border-subtle": {
+        "$type": "color",
+        "$value": "#3B2C1F",
+        "$description": "Dividers, table rules and card hairlines. Decorative, never the only boundary of a control."
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#8E7860",
+        "$description": "Boundary of inputs, checkboxes and other controls; holds 3:1 on bg and surface."
+      },
+      "border-strong": {
+        "$type": "color",
+        "$value": "#E2CDB0",
+        "$description": "Ink frames: Ichimatsu's 2px panel border, secondary buttons, selected outlines."
+      },
+      "panel-edge": {
+        "$type": "color",
+        "$value": "#53402D",
+        "$description": "Homura's 3px print border on cards, lists, menus and dialogs. Sumi ink by day; a warm grey at night."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#F6E6D0",
+        "$description": "Body copy and headings on bg, bg-subtle, surface and surface-raised."
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "#C8B096",
+        "$description": "Secondary copy, helper text, placeholders and captions on bg, bg-subtle, surface and surface-raised."
+      },
+      "text-inverse": {
+        "$type": "color",
+        "$value": "#1B130D",
+        "$description": "Text on surface-inverse (tooltips, toasts)."
+      },
+      "text-disabled": {
+        "$type": "color",
+        "$value": "#776552",
+        "$description": "Disabled labels on disabled-bg. Exempt from contrast minimums but kept readable."
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{primitive.red.300}",
+        "$description": "Inline links on bg and surface; always underlined."
+      },
+      "primary": {
+        "$type": "color",
+        "$value": "{primitive.red.300}",
+        "$description": "Primary action fill, selected state, progress, the checker's green."
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{primitive.red.200}",
+        "$description": "Primary fill on hover."
+      },
+      "primary-active": {
+        "$type": "color",
+        "$value": "{primitive.red.100}",
+        "$description": "Primary fill while pressed."
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": "#1B130D",
+        "$description": "Text and icons on primary, primary-hover and primary-active."
+      },
+      "primary-subtle": {
+        "$type": "color",
+        "$value": "#3B1E12",
+        "$description": "Selected rows, active nav item, tinted chips."
+      },
+      "on-primary-subtle": {
+        "$type": "color",
+        "$value": "{primitive.red.200}",
+        "$description": "Text and icons on primary-subtle."
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{primitive.gold.300}",
+        "$description": "Gold, the rationed accent: one per screen. Lemon Yellow at night."
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{primitive.gold.200}",
+        "$description": "Accent fill on hover."
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "#1B130D",
+        "$description": "Text and icons on accent and accent-hover."
+      },
+      "accent-subtle": {
+        "$type": "color",
+        "$value": "#33260F",
+        "$description": "Tinted ground for accent badges and callouts."
+      },
+      "on-accent-subtle": {
+        "$type": "color",
+        "$value": "{primitive.gold.200}",
+        "$description": "Text on accent-subtle."
+      },
+      "highlight": {
+        "$type": "color",
+        "$value": "{primitive.gold.300}",
+        "$description": "Marker highlight behind text, search hits, text selection."
+      },
+      "on-highlight": {
+        "$type": "color",
+        "$value": "#1B130D",
+        "$description": "Text on highlight."
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{primitive.blue.200}",
+        "$description": "Focus ring, drawn 2px outside the control (3px in Bright). Holds 3:1 on every ground."
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{primitive.green.300}",
+        "$description": "Success fill (badge, toast stripe). Pair with an icon and a word."
+      },
+      "on-success": {
+        "$type": "color",
+        "$value": "#1B130D",
+        "$description": "Text on success."
+      },
+      "success-subtle": {
+        "$type": "color",
+        "$value": "#1F2A1D",
+        "$description": "Success banner ground."
+      },
+      "success-text": {
+        "$type": "color",
+        "$value": "{primitive.green.200}",
+        "$description": "Success text and icons on success-subtle, surface and bg."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{primitive.gold.300}",
+        "$description": "Warning fill. Always carries dark on-warning text."
+      },
+      "on-warning": {
+        "$type": "color",
+        "$value": "#1B130D",
+        "$description": "Text on warning."
+      },
+      "warning-subtle": {
+        "$type": "color",
+        "$value": "#33260F",
+        "$description": "Warning banner ground."
+      },
+      "warning-text": {
+        "$type": "color",
+        "$value": "{primitive.gold.200}",
+        "$description": "Warning text and icons on warning-subtle, surface and bg."
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{primitive.crimson.300}",
+        "$description": "Destructive buttons and error fills. Deeper than the accent sun."
+      },
+      "on-danger": {
+        "$type": "color",
+        "$value": "#1B130D",
+        "$description": "Text on danger."
+      },
+      "danger-subtle": {
+        "$type": "color",
+        "$value": "#3A1A17",
+        "$description": "Error banner ground, invalid field tint."
+      },
+      "danger-text": {
+        "$type": "color",
+        "$value": "{primitive.crimson.200}",
+        "$description": "Error messages and icons on danger-subtle, surface and bg."
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{primitive.blue.300}",
+        "$description": "Informational fill."
+      },
+      "on-info": {
+        "$type": "color",
+        "$value": "#1B130D",
+        "$description": "Text on info."
+      },
+      "info-subtle": {
+        "$type": "color",
+        "$value": "#1E2328",
+        "$description": "Info banner ground."
+      },
+      "info-text": {
+        "$type": "color",
+        "$value": "#B9CFDD",
+        "$description": "Info text and icons on info-subtle, surface and bg."
+      },
+      "disabled-bg": {
+        "$type": "color",
+        "$value": "#2F2217",
+        "$description": "Fill of disabled controls."
+      },
+      "chart-1": {
+        "$type": "color",
+        "$value": "#F4643D",
+        "$description": "Series 1, the theme green. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
+      },
+      "chart-2": {
+        "$type": "color",
+        "$value": "#629BE1",
+        "$description": "Series 2, Helvetia blue."
+      },
+      "chart-3": {
+        "$type": "color",
+        "$value": "#BA6182",
+        "$description": "Series 3, amber."
+      },
+      "chart-4": {
+        "$type": "color",
+        "$value": "#C78C00",
+        "$description": "Series 4, plum."
+      },
+      "chart-5": {
+        "$type": "color",
+        "$value": "#16B09B",
+        "$description": "Series 5, carmine. Also the one highlighted series in a focus chart."
+      },
+      "chart-other": {
+        "$type": "color",
+        "$value": "#8E7860",
+        "$description": "Other, totals, baselines and de-emphasised context. A grey, never a sixth series."
+      },
+      "chart-grid": {
+        "$type": "color",
+        "$value": "#3B2C1F",
+        "$description": "Gridlines. Axis labels use text-muted."
+      },
+      "pattern-a": {
+        "$type": "color",
+        "$value": "{primitive.ember.600}",
+        "$description": "Flame tongues, the foreground of the flame hem."
+      },
+      "pattern-b": {
+        "$type": "color",
+        "$value": "#0E0A06",
+        "$description": "Flame hem ground."
+      },
+      "logo-tile": {
+        "$type": "color",
+        "$value": "#F6E6D0",
+        "$description": "Logo tile ground; flips to light on dark modes so the mark never sinks."
+      },
+      "logo-check": {
+        "$type": "color",
+        "$value": "{primitive.red.500}",
+        "$description": "The flame in the mark."
+      },
+      "logo-ink": {
+        "$type": "color",
+        "$value": "#1B130D",
+        "$description": "The N in the logo tile."
+      },
+      "logo-sun": {
+        "$type": "color",
+        "$value": "{primitive.gold.300}",
+        "$description": "The lemon heart of the flame."
+      },
+      "anchor": {
+        "$type": "color",
+        "$value": "{primitive.red.300}",
+        "$description": "World anchor dot and leader line of spatial labels."
+      }
+    },
+    "bright": {
+      "bg": {
+        "$type": "color",
+        "$value": "{primitive.washi.0}",
+        "$description": "Page background behind every surface."
+      },
+      "bg-subtle": {
+        "$type": "color",
+        "$value": "#F5F3EF",
+        "$description": "Alternating sections, table zebra rows, sidebar ground."
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{primitive.washi.0}",
+        "$description": "Cards, panels, inputs and sheets."
+      },
+      "surface-raised": {
+        "$type": "color",
+        "$value": "{primitive.washi.0}",
+        "$description": "Menus, popovers and dialogs that float above a surface."
+      },
+      "surface-sunken": {
+        "$type": "color",
+        "$value": "#F5F3EF",
+        "$description": "Wells, code blocks, track of sliders and progress bars."
+      },
+      "surface-inverse": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "Tooltips and toasts: the one surface that flips."
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "rgba(0, 0, 0, 0.74)",
+        "$description": "Overlay behind dialogs and sheets."
+      },
+      "glass": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Translucent material for spatial windows, sticky bars and camera overlays. Opaque in Bright."
+      },
+      "glass-rim": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "1px rim light on glass edges."
+      },
+      "border-subtle": {
+        "$type": "color",
+        "$value": "#756C5B",
+        "$description": "Dividers, table rules and card hairlines. Decorative, never the only boundary of a control."
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "Boundary of inputs, checkboxes and other controls; holds 3:1 on bg and surface."
+      },
+      "border-strong": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "Ink frames: Ichimatsu's 2px panel border, secondary buttons, selected outlines."
+      },
+      "panel-edge": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "Homura's 3px print border on cards, lists, menus and dialogs. Sumi ink by day; a warm grey at night."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "Body copy and headings on bg, bg-subtle, surface and surface-raised."
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "#1A1A1A",
+        "$description": "Secondary copy, helper text, placeholders and captions on bg, bg-subtle, surface and surface-raised."
+      },
+      "text-inverse": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Text on surface-inverse (tooltips, toasts)."
+      },
+      "text-disabled": {
+        "$type": "color",
+        "$value": "#5D5647",
+        "$description": "Disabled labels on disabled-bg. Exempt from contrast minimums but kept readable."
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{primitive.red.800}",
+        "$description": "Inline links on bg and surface; always underlined."
+      },
+      "primary": {
+        "$type": "color",
+        "$value": "{primitive.red.700}",
+        "$description": "Primary action fill, selected state, progress, the checker's green."
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{primitive.red.800}",
+        "$description": "Primary fill on hover."
+      },
+      "primary-active": {
+        "$type": "color",
+        "$value": "{primitive.red.900}",
+        "$description": "Primary fill while pressed."
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Text and icons on primary, primary-hover and primary-active."
+      },
+      "primary-subtle": {
+        "$type": "color",
+        "$value": "{primitive.red.100}",
+        "$description": "Selected rows, active nav item, tinted chips."
+      },
+      "on-primary-subtle": {
+        "$type": "color",
+        "$value": "{primitive.red.900}",
+        "$description": "Text and icons on primary-subtle."
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{primitive.gold.700}",
+        "$description": "Gold, the rationed accent: one per screen. Lemon Yellow at night."
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{primitive.gold.800}",
+        "$description": "Accent fill on hover."
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Text and icons on accent and accent-hover."
+      },
+      "accent-subtle": {
+        "$type": "color",
+        "$value": "#FFF1C7",
+        "$description": "Tinted ground for accent badges and callouts."
+      },
+      "on-accent-subtle": {
+        "$type": "color",
+        "$value": "{primitive.gold.900}",
+        "$description": "Text on accent-subtle."
+      },
+      "highlight": {
+        "$type": "color",
+        "$value": "{primitive.lemon.100}",
+        "$description": "Marker highlight behind text, search hits, text selection."
+      },
+      "on-highlight": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "Text on highlight."
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{primitive.blue.800}",
+        "$description": "Focus ring, drawn 2px outside the control (3px in Bright). Holds 3:1 on every ground."
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{primitive.green.800}",
+        "$description": "Success fill (badge, toast stripe). Pair with an icon and a word."
+      },
+      "on-success": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Text on success."
+      },
+      "success-subtle": {
+        "$type": "color",
+        "$value": "{primitive.green.100}",
+        "$description": "Success banner ground."
+      },
+      "success-text": {
+        "$type": "color",
+        "$value": "{primitive.green.900}",
+        "$description": "Success text and icons on success-subtle, surface and bg."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{primitive.gold.300}",
+        "$description": "Warning fill. Always carries dark on-warning text."
+      },
+      "on-warning": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "Text on warning."
+      },
+      "warning-subtle": {
+        "$type": "color",
+        "$value": "#FFF1C7",
+        "$description": "Warning banner ground."
+      },
+      "warning-text": {
+        "$type": "color",
+        "$value": "{primitive.gold.800}",
+        "$description": "Warning text and icons on warning-subtle, surface and bg."
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{primitive.crimson.800}",
+        "$description": "Destructive buttons and error fills. Deeper than the accent sun."
+      },
+      "on-danger": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Text on danger."
+      },
+      "danger-subtle": {
+        "$type": "color",
+        "$value": "{primitive.crimson.100}",
+        "$description": "Error banner ground, invalid field tint."
+      },
+      "danger-text": {
+        "$type": "color",
+        "$value": "{primitive.crimson.800}",
+        "$description": "Error messages and icons on danger-subtle, surface and bg."
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{primitive.blue.800}",
+        "$description": "Informational fill."
+      },
+      "on-info": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "Text on info."
+      },
+      "info-subtle": {
+        "$type": "color",
+        "$value": "{primitive.blue.100}",
+        "$description": "Info banner ground."
+      },
+      "info-text": {
+        "$type": "color",
+        "$value": "{primitive.blue.900}",
+        "$description": "Info text and icons on info-subtle, surface and bg."
+      },
+      "disabled-bg": {
+        "$type": "color",
+        "$value": "{primitive.washi.100}",
+        "$description": "Fill of disabled controls."
+      },
+      "chart-1": {
+        "$type": "color",
+        "$value": "#EB542A",
+        "$description": "Series 1, the theme green. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
+      },
+      "chart-2": {
+        "$type": "color",
+        "$value": "#467EC2",
+        "$description": "Series 2, Helvetia blue."
+      },
+      "chart-3": {
+        "$type": "color",
+        "$value": "#964060",
+        "$description": "Series 3, amber."
+      },
+      "chart-4": {
+        "$type": "color",
+        "$value": "#B88300",
+        "$description": "Series 4, plum."
+      },
+      "chart-5": {
+        "$type": "color",
+        "$value": "#008B76",
+        "$description": "Series 5, carmine. Also the one highlighted series in a focus chart."
+      },
+      "chart-other": {
+        "$type": "color",
+        "$value": "{primitive.washi.700}",
+        "$description": "Other, totals, baselines and de-emphasised context. A grey, never a sixth series."
+      },
+      "chart-grid": {
+        "$type": "color",
+        "$value": "{primitive.washi.400}",
+        "$description": "Gridlines. Axis labels use text-muted."
+      },
+      "pattern-a": {
+        "$type": "color",
+        "$value": "{primitive.red.700}",
+        "$description": "Flame tongues, the foreground of the flame hem."
+      },
+      "pattern-b": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "Flame hem ground."
+      },
+      "logo-tile": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "Logo tile ground; flips to light on dark modes so the mark never sinks."
+      },
+      "logo-check": {
+        "$type": "color",
+        "$value": "{primitive.red.400}",
+        "$description": "The flame in the mark."
+      },
+      "logo-ink": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "The N in the logo tile."
+      },
+      "logo-sun": {
+        "$type": "color",
+        "$value": "{primitive.lemon.100}",
+        "$description": "The lemon heart of the flame."
+      },
+      "anchor": {
+        "$type": "color",
+        "$value": "{primitive.red.700}",
+        "$description": "World anchor dot and leader line of spatial labels."
+      }
+    }
+  },
+  "space": {
+    "0": {
+      "$type": "dimension",
+      "$value": "0px",
+      "$description": "Flush joins."
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "Gap between an icon and its label in compact controls."
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "Gap inside controls, between chips, list item rows."
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$description": "Input horizontal padding, gap between form label and field."
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Card padding (compact), gap between related fields, mobile page margin."
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Button horizontal padding at md and lg."
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Card padding, gap between cards, dialog padding."
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$description": "Gap between form groups, tablet page margin."
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "Desktop page margin."
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Gap between page sections."
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$description": "Large section breaks."
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": "80px",
+      "$description": "Hero padding."
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "96px",
+      "$description": "Marketing section rhythm."
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "128px",
+      "$description": "Title screens and spatial window margins."
+    },
+    "0-5": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$description": "Icon to badge nudge, hairline insets."
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": "0px",
+      "$description": "Most surfaces: Homura is cut like print."
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "0px",
+      "$description": "Checkbox, progress bar, keyboard keys."
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$description": "Chips, badges, tags, tooltips."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "Buttons, inputs, menus."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "Cards and panels."
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "Dialogs, sheets and spatial windows."
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "9999px",
+      "$description": "Avatars, switches and status dots only."
+    }
+  },
+  "font": {
+    "display": {
+      "$type": "fontFamily",
+      "$value": [
+        "Dela Gothic One",
+        "Work Sans",
+        "Teko",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "Work Sans",
+        "Mukta",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "sans-serif"
+      ]
+    },
+    "deva": {
+      "$type": "fontFamily",
+      "$value": [
+        "Teko",
+        "Mukta",
+        "Noto Sans Devanagari",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "JetBrains Mono",
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "monospace"
+      ]
+    },
+    "kanji": {
+      "$type": "fontFamily",
+      "$value": [
+        "Dela Gothic One",
+        "Hiragino Sans",
+        "Yu Gothic",
+        "sans-serif"
+      ]
+    }
+  },
+  "typography": {
+    "display-xl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "80px",
+        "lineHeight": "80px",
+        "fontWeight": 400,
+        "letterSpacing": "-0.01em"
+      },
+      "$description": "Hero lines on marketing and title screens. One per view."
+    },
+    "display": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "60px",
+        "lineHeight": "64px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "Section openers and big numbers."
+    },
+    "h1": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "46px",
+        "lineHeight": "52px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "Page title."
+    },
+    "h2": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "32px",
+        "lineHeight": "40px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "Section title."
+    },
+    "h3": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "22px",
+        "lineHeight": "30px",
+        "fontWeight": 800,
+        "letterSpacing": "0em"
+      },
+      "$description": "Card and dialog titles."
+    },
+    "h4": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "20px",
+        "lineHeight": "28px",
+        "fontWeight": 800,
+        "letterSpacing": "0em"
+      },
+      "$description": "Group headings inside panels."
+    },
+    "body-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "18px",
+        "lineHeight": "30px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "Long-form reading and narrative text."
+    },
+    "body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "16px",
+        "lineHeight": "26px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "Default UI and body copy."
+    },
+    "body-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "14px",
+        "lineHeight": "22px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "Dense tables, helper text, metadata."
+    },
+    "label-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 800,
+        "letterSpacing": "0.04em"
+      },
+      "$description": "Large buttons and tabs, set in capitals."
+    },
+    "label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 800,
+        "letterSpacing": "0.05em"
+      },
+      "$description": "Buttons, field labels, menu items, set in capitals."
+    },
+    "label-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "12px",
+        "lineHeight": "16px",
+        "fontWeight": 800,
+        "letterSpacing": "0.06em"
+      },
+      "$description": "Badges, chips, compact controls, set in capitals."
+    },
+    "overline": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontSize": "12px",
+        "lineHeight": "16px",
+        "fontWeight": 600,
+        "letterSpacing": "0.12em"
+      },
+      "$description": "Eyebrows above titles, set in capitals."
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontSize": "12px",
+        "lineHeight": "16px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "Coordinates, timestamps, figure captions."
+    },
+    "code": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontSize": "14px",
+        "lineHeight": "22px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "Inline code and token names."
+    },
+    "deva-h": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.deva}",
+        "fontSize": "36px",
+        "lineHeight": "44px",
+        "fontWeight": 600,
+        "letterSpacing": "0em"
+      },
+      "$description": "Nepali headings in Teko, condensed like the poster face."
+    },
+    "deva-body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "17px",
+        "lineHeight": "30px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "Nepali body copy in Mukta, through the sans stack."
+    },
+    "kanji": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.kanji}",
+        "fontSize": "48px",
+        "lineHeight": "48px",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "$description": "The theme's name mark only. Never for running text."
+    }
+  },
+  "shadow": {
+    "1": {
+      "$type": "shadow",
+      "$value": {
+        "day": "0 2px 0 rgba(17, 19, 20, 0.16)",
+        "night": "0 2px 0 rgba(0, 0, 0, 0.6)",
+        "evening": "0 2px 0 rgba(0, 0, 0, 0.6)",
+        "bright": "none"
+      },
+      "$description": "Resting cards that need lift off bg."
+    },
+    "2": {
+      "$type": "shadow",
+      "$value": {
+        "day": "4px 4px 0 #111314",
+        "night": "4px 4px 0 #000000",
+        "evening": "4px 4px 0 #0E0A06",
+        "bright": "none"
+      },
+      "$description": "Menus, popovers, sticky bars: a printed offset."
+    },
+    "3": {
+      "$type": "shadow",
+      "$value": {
+        "day": "6px 6px 0 #111314",
+        "night": "6px 6px 0 #000000",
+        "evening": "6px 6px 0 #0E0A06",
+        "bright": "0 0 0 2px #000000"
+      },
+      "$description": "Dialogs and sheets."
+    },
+    "4": {
+      "$type": "shadow",
+      "$value": {
+        "day": "8px 8px 0 #111314",
+        "night": "8px 8px 0 #000000",
+        "evening": "8px 8px 0 #0E0A06",
+        "bright": "0 0 0 3px #000000"
+      },
+      "$description": "Spatial windows and full-screen takeovers."
+    },
+    "frame": {
+      "$type": "shadow",
+      "$value": {
+        "day": "6px 6px 0 #F15A30",
+        "night": "6px 6px 0 #BF3606",
+        "evening": "6px 6px 0 #B14802",
+        "bright": "4px 4px 0 #000000"
+      },
+      "$description": "Homura's red print offset for the one featured card or a hero button."
+    }
+  },
+  "duration": {
+    "instant": {
+      "$type": "duration",
+      "$value": "0ms",
+      "$description": "Reduced motion and state changes that must not animate."
+    },
+    "fast": {
+      "$type": "duration",
+      "$value": "100ms",
+      "$description": "Hover, press, checkbox tick."
+    },
+    "quick": {
+      "$type": "duration",
+      "$value": "160ms",
+      "$description": "Moeru: the ignite rise for menus, tooltips and chips."
+    },
+    "base": {
+      "$type": "duration",
+      "$value": "240ms",
+      "$description": "Panels, tabs and sheets."
+    },
+    "slow": {
+      "$type": "duration",
+      "$value": "360ms",
+      "$description": "Dialogs, page transitions."
+    },
+    "scenic": {
+      "$type": "duration",
+      "$value": "560ms",
+      "$description": "Spatial window placement and anchor lock-on."
+    }
+  },
+  "easing": {
+    "standard": {
+      "$type": "cubicBezier",
+      "$value": [
+        null,
+        0.6,
+        0,
+        0.2,
+        1
+      ],
+      "$description": "Decisive in and out for elements that move on screen."
+    },
+    "enter": {
+      "$type": "cubicBezier",
+      "$value": [
+        null,
+        0.2,
+        1.4,
+        0.4,
+        1
+      ],
+      "$description": "Moeru ignite: elements rise fast and overshoot."
+    },
+    "exit": {
+      "$type": "cubicBezier",
+      "$value": [
+        null,
+        0.7,
+        0,
+        1,
+        0.5
+      ],
+      "$description": "Elements leaving the screen."
+    },
+    "pulse": {
+      "$type": "cubicBezier",
+      "$value": [
+        null,
+        0.25,
+        1.8,
+        0.5,
+        1
+      ],
+      "$description": "The single flicker on success. One bright overshoot."
+    }
+  }
+}

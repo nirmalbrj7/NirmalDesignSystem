@@ -24,8 +24,8 @@ Series take colours in this fixed order and keep them when filters change. A six
 
 ## Sequential and diverging
 
-- **Sequential**: one hue, light to dark. Use the green ramp from `nds-green-100` to `nds-green-800`; for a second sequential map at once, the blue ramp.
-- **Diverging**: blue (`nds-blue-700` … `nds-blue-200`) through a neutral grey midpoint (`nds-slate-200`) to carmine (`nds-carmine-200` … `nds-carmine-700`). Never put a hue at the midpoint.
+- **Sequential**: one hue, light to dark. Use {{theme.words.sequential}}.
+- **Diverging**: {{theme.words.diverging}}. Never put a hue at the midpoint.
 - **Status** colours (success, warning, danger) never stand in for series.
 
 ## Marks and anatomy

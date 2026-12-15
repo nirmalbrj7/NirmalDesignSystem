@@ -37,7 +37,7 @@ Compact choices and filters. Filter chips toggle (`aria-pressed`), input chips s
 <!-- meta: group="Selection" height=190 -->
 A short status or count attached to something else. Status badges always pair colour with a word, so they read in greyscale and for people with colour-vision differences.
 
-**Tones**: neutral, `--success`, `--warning`, `--danger`, `--info`, `--primary`, and `--sun` for "Live" or "New" (one per screen). Add `--solid` for strong emphasis. The dot badge (`nds-badge--dot`) marks unread items on icons.
+**Tones**: neutral, `--success`, `--warning`, `--danger`, `--info`, `--primary`, and `--sun` (the accent) for "Live" or "New" (one per screen). Add `--solid` for strong emphasis. The dot badge (`nds-badge--dot`) marks unread items on icons.
 
 ```html preview
 <div class="nds-row">

@@ -6,9 +6,9 @@ Every Nirmal product works in four lighting modes. The same components and the s
 
 ## Choosing a mode
 
-- **Day** is the default.
+{{gen:defaultModeNote}}
 - **Night** follows the system dark preference and suits headsets and dark rooms. Surfaces lift by lightness, accents lighten and take dark text.
-- **Evening** is for dusk and bedtime use: warm grounds, cream text, little blue light, an amber focus ring. Offer it with "follow time of day".
+- **Evening** is for dusk and bedtime use: warm grounds, cream text, little blue light. Offer it with "follow time of day".
 - **Bright sun** is the high-contrast mode for outdoors and low vision: text 7:1 or more, black borders around every surface and control, no soft shadows, no glass. It is selected automatically when the system asks for more contrast, or by the ambient light sensor above 10,000 lux where available.
 
 ## Auto mode

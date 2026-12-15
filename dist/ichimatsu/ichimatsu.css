@@ -1,4 +1,4 @@
-/*! Nirmal Ichimatsu 0.1.0: fonts, tokens, components and theme in one file. */
+/*! Nirmal Ichimatsu 0.2.0: fonts, tokens, components and theme in one file. */
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:ital,wght@0,400..800;1,400..600&family=Mukta:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400..700&family=Shippori+Mincho:wght@600;800&display=swap");
 
 /* Nirmal Ichimatsu — generated from tokens.json */
@@ -478,7 +478,7 @@
 .nds-deva-body { font-family: var(--font-deva); font-size: 17px; line-height: 30px; font-weight: 400; }
 .nds-kanji { font-family: var(--font-kanji); font-size: 48px; line-height: 48px; font-weight: 800; }
 
-/*! Nirmal Design System 0.1.0 — components. Load after a theme's tokens.css. */
+/*! Nirmal Design System 0.2.0 — components. Load after a theme's tokens.css. */
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -563,7 +563,7 @@ i[data-nds-icon] { display: inline-flex; font-style: normal; }
   backdrop-filter: blur(var(--nds-blur-glass)) saturate(var(--nds-saturate-glass));
   box-shadow: inset 0 0 0 1px var(--nds-glass-rim);
 }
-/* The theme pattern. Ichimatsu draws its checker with a conic gradient so it follows every mode. Never put text on it. */
+/* The theme pattern. This checker is the fallback; each theme layer paints its own tile per mode through --nds-pattern-image. Never put text on it. */
 .nds-pattern {
   background-color: var(--nds-pattern-b);
   background-image: repeating-conic-gradient(var(--nds-pattern-a) 0 25%, var(--nds-pattern-b) 0 50%);
@@ -604,8 +604,9 @@ i[data-nds-icon] { display: inline-flex; font-style: normal; }
 .nds-logo .tile { fill: var(--nds-logo-tile); }
 .nds-logo .check { fill: var(--nds-logo-check); }
 .nds-logo .ink { fill: var(--nds-logo-ink); }
+.nds-logo .rim { fill: none; stroke: var(--nds-logo-check); }
 .nds-logo .sun { fill: var(--nds-logo-sun); }
-.nds-logo__word { font-family: var(--font-display); font-weight: 800; font-stretch: 85%; letter-spacing: 0.02em; font-size: calc(var(--nds-logo-size, 40px) * 0.62); line-height: 1; text-transform: uppercase; }
+.nds-logo__word { font-family: var(--font-display); font-weight: var(--nds-logo-word-weight, 800); font-style: var(--nds-logo-word-style, normal); font-stretch: var(--nds-logo-word-stretch, 85%); letter-spacing: var(--nds-logo-word-tracking, 0.02em); font-size: calc(var(--nds-logo-size, 40px) * 0.62); line-height: 1; text-transform: var(--nds-logo-word-transform, uppercase); }
 
 /* Button */
 .nds-btn { width: fit-content;
@@ -1157,4 +1158,18 @@ i[data-nds-icon] { display: inline-flex; font-style: normal; }
 
 /* Nirmal Ichimatsu — theme layer. Load after nds.css. */
 .nds-display-xl, .nds-display, .nds-h1, .nds-h2 { font-stretch: 85%; }
+:root {
+  --nds-logo-word-weight: 800;
+  --nds-logo-word-style: normal;
+  --nds-logo-word-stretch: 85%;
+  --nds-logo-word-tracking: 0.02em;
+  --nds-logo-word-transform: uppercase;
+  --nds-pattern-tile: 40px;
+}
+:root, [data-theme="day"] { --nds-pattern-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20fill%3D%22%23111314%22%2F%3E%3Crect%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%231A7444%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%231A7444%22%2F%3E%3C%2Fsvg%3E"); }
+[data-theme="night"] { --nds-pattern-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20fill%3D%22%230A0C0D%22%2F%3E%3Crect%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%2308683A%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%2308683A%22%2F%3E%3C%2Fsvg%3E"); }
+[data-theme="evening"] { --nds-pattern-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20fill%3D%22%230E0C09%22%2F%3E%3Crect%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%233E6B4B%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%233E6B4B%22%2F%3E%3C%2Fsvg%3E"); }
+[data-theme="bright"] { --nds-pattern-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20fill%3D%22%23000000%22%2F%3E%3Crect%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23004F29%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23004F29%22%2F%3E%3C%2Fsvg%3E"); }
+/* Ichimatsu checker: the theme's pattern, painted per mode. */
+.nds-pattern { background-image: var(--nds-pattern-image); background-size: var(--nds-pattern-size, var(--nds-pattern-tile)) auto; }
 

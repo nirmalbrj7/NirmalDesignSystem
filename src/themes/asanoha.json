@@ -1,0 +1,1053 @@
+{
+  "id": "asanoha",
+  "name": "Asanoha",
+  "kanji": "麻の葉",
+  "reading": "asanoha",
+  "meaning": "hemp leaf",
+  "title": "Nirmal Asanoha",
+  "tagline": "Sakura and bamboo. Soft pink, bamboo green and a warm ember, for products that look after people.",
+  "personality": [
+    "tender",
+    "playful",
+    "protective",
+    "honest"
+  ],
+  "inspiration": "Asanoha, the hemp-leaf star, is a traditional pattern for children's clothes because hemp grows fast and strong. A gentle, fierce-hearted sister in a recent anime wears it in pink beside bamboo. The colours come from Sanzo Wada's plates. Only the pattern, the plant and the mood are borrowed.",
+  "wada": [
+    {
+      "plate": 242,
+      "colors": [
+        [
+          "Eosine Pink",
+          "#F37F94"
+        ],
+        [
+          "Diamine Green",
+          "#1A7444"
+        ],
+        [
+          "Burnt Sienna",
+          "#AE5224"
+        ],
+        [
+          "Black",
+          "#111314"
+        ]
+      ]
+    },
+    {
+      "plate": 276,
+      "colors": [
+        [
+          "Eosine Pink",
+          "#F37F94"
+        ],
+        [
+          "Seashell Pink",
+          "#FDD4BD"
+        ],
+        [
+          "Yellow Green",
+          "#AFD472"
+        ],
+        [
+          "Black",
+          "#111314"
+        ]
+      ]
+    }
+  ],
+  "primitives": {
+    "pink": {
+      "50": "#FFF4F5",
+      "100": "#FFE3E6",
+      "200": "#FFC6CE",
+      "300": "#FF9DAD",
+      "400": "#F37F94",
+      "500": "#DC6681",
+      "600": "#A8495D",
+      "700": "#8A3648",
+      "800": "#6C2535",
+      "900": "#4D1422"
+    },
+    "bamboo": {
+      "50": "#EBFCF0",
+      "100": "#DBF2E1",
+      "200": "#BFE2C9",
+      "300": "#9CCBAB",
+      "400": "#75B28A",
+      "500": "#50986B",
+      "600": "#1A7444",
+      "700": "#08683A",
+      "800": "#004F29",
+      "900": "#00351A"
+    },
+    "sienna": {
+      "50": "#FFF4F0",
+      "100": "#FFE5DA",
+      "200": "#FCCBB6",
+      "300": "#EDAC90",
+      "400": "#DA8B67",
+      "500": "#C46B41",
+      "600": "#AE5224",
+      "700": "#8D3908",
+      "800": "#6D2900",
+      "900": "#4C1900"
+    },
+    "warm": {
+      "0": "#FFFFFF",
+      "50": "#F8F6F5",
+      "100": "#EDEAE9",
+      "200": "#DAD6D5",
+      "300": "#C2BCBA",
+      "400": "#A7A09D",
+      "500": "#8C8481",
+      "600": "#736C69",
+      "700": "#5C5552",
+      "800": "#45403D",
+      "900": "#2F2A29",
+      "950": "#111314"
+    },
+    "leaf": {
+      "50": "#EFFDDE",
+      "100": "#DFF5C1",
+      "200": "#C5E594",
+      "300": "#AFD472",
+      "400": "#8EB053",
+      "500": "#74933D",
+      "600": "#5D782B",
+      "700": "#49601B",
+      "800": "#35490C",
+      "900": "#223100"
+    },
+    "blue": {
+      "50": "#F1F7FF",
+      "100": "#DEEDFF",
+      "200": "#C4DAF5",
+      "300": "#A3C0E5",
+      "400": "#80A4D1",
+      "500": "#5A82B3",
+      "600": "#496F9E",
+      "700": "#365882",
+      "800": "#254266",
+      "900": "#142C48"
+    },
+    "amber": {
+      "50": "#FFF5E7",
+      "100": "#FFE8C4",
+      "200": "#FFCF82",
+      "300": "#FCB315",
+      "400": "#D39400",
+      "500": "#B07B00",
+      "600": "#906400",
+      "700": "#734F00",
+      "800": "#573B00",
+      "900": "#3B2700"
+    },
+    "crimson": {
+      "50": "#FFF4F3",
+      "100": "#FFE4E2",
+      "200": "#FFC8C5",
+      "300": "#FCA19F",
+      "400": "#EB7B7B",
+      "500": "#D6555A",
+      "600": "#BF303D",
+      "700": "#B0172E",
+      "800": "#7E001A",
+      "900": "#58000F"
+    },
+    "seashell": {
+      "100": "#FDD4BD"
+    },
+    "cinnamon": {
+      "200": "#FCC79B"
+    }
+  },
+  "keyColors": {
+    "brand": "pink.400",
+    "accent": "sienna.600",
+    "ink": "warm.950",
+    "highlight": "leaf.300",
+    "relief": "seashell.100"
+  },
+  "color": {
+    "nds-bg": {
+      "day": "#FFF8F4",
+      "night": "#141012",
+      "evening": "#1A1310",
+      "bright": "warm.0",
+      "usage": "Page background behind every surface."
+    },
+    "nds-bg-subtle": {
+      "day": "#FBEFE9",
+      "night": "#1A1517",
+      "evening": "#201814",
+      "bright": "#F5F3F2",
+      "usage": "Alternating sections, table zebra rows, sidebar ground."
+    },
+    "nds-surface": {
+      "day": "warm.0",
+      "night": "#1F191B",
+      "evening": "#261C17",
+      "bright": "warm.0",
+      "usage": "Cards, panels, inputs and sheets."
+    },
+    "nds-surface-raised": {
+      "day": "warm.0",
+      "night": "#282123",
+      "evening": "#2E231D",
+      "bright": "warm.0",
+      "usage": "Menus, popovers and dialogs that float above a surface."
+    },
+    "nds-surface-sunken": {
+      "day": "#F7ECE6",
+      "night": "#0E0B0C",
+      "evening": "#140E0B",
+      "bright": "#F5F3F2",
+      "usage": "Wells, code blocks, track of sliders and progress bars."
+    },
+    "nds-surface-inverse": {
+      "day": "warm.950",
+      "night": "#F5ECEE",
+      "evening": "#F7E7DA",
+      "bright": "#000000",
+      "usage": "Tooltips and toasts: the one surface that flips."
+    },
+    "nds-scrim": {
+      "day": "rgba(17, 19, 20, 0.52)",
+      "night": "rgba(0, 0, 0, 0.66)",
+      "evening": "rgba(10, 6, 4, 0.68)",
+      "bright": "rgba(0, 0, 0, 0.74)",
+      "usage": "Overlay behind dialogs and sheets."
+    },
+    "nds-glass": {
+      "day": "rgba(255, 255, 255, 0.76)",
+      "night": "rgba(31, 25, 27, 0.80)",
+      "evening": "rgba(38, 28, 23, 0.80)",
+      "bright": "#FFFFFF",
+      "usage": "Translucent material for spatial windows, sticky bars and camera overlays. Opaque in Bright."
+    },
+    "nds-glass-rim": {
+      "day": "rgba(255, 255, 255, 0.92)",
+      "night": "rgba(245, 236, 238, 0.16)",
+      "evening": "rgba(247, 231, 218, 0.16)",
+      "bright": "#000000",
+      "usage": "1px rim light on glass edges."
+    },
+    "nds-border-subtle": {
+      "day": "#EBDDD6",
+      "night": "#33292C",
+      "evening": "#3A2D25",
+      "bright": "#736C69",
+      "usage": "Dividers, table rules and card hairlines. Decorative, never the only boundary of a control."
+    },
+    "nds-border": {
+      "day": "warm.500",
+      "night": "#7F7477",
+      "evening": "#8F7A6A",
+      "bright": "#000000",
+      "usage": "Boundary of inputs, checkboxes and other controls; holds 3:1 on bg and surface."
+    },
+    "nds-border-strong": {
+      "day": "warm.950",
+      "night": "warm.300",
+      "evening": "#D9C4B3",
+      "bright": "#000000",
+      "usage": "Ink frames: Ichimatsu's 2px panel border, secondary buttons, selected outlines."
+    },
+    "nds-panel-edge": {
+      "day": "warm.950",
+      "night": "#4A3E42",
+      "evening": "#4E3E33",
+      "bright": "#000000",
+      "usage": "Asanoha's ink outline on cards, lists, menus and dialogs. Ink by day; it steps back to a warm grey at night."
+    },
+    "nds-text": {
+      "day": "warm.950",
+      "night": "#F5ECEE",
+      "evening": "#F7E7DA",
+      "bright": "#000000",
+      "usage": "Body copy and headings on bg, bg-subtle, surface and surface-raised."
+    },
+    "nds-text-muted": {
+      "day": "warm.700",
+      "night": "#B8ADB0",
+      "evening": "#C9B3A2",
+      "bright": "#1A1A1A",
+      "usage": "Secondary copy, helper text, placeholders and captions on bg, bg-subtle, surface and surface-raised."
+    },
+    "nds-text-inverse": {
+      "day": "#FFF8F4",
+      "night": "#141012",
+      "evening": "#1A1310",
+      "bright": "#FFFFFF",
+      "usage": "Text on surface-inverse (tooltips, toasts)."
+    },
+    "nds-text-disabled": {
+      "day": "warm.500",
+      "night": "#6A5F62",
+      "evening": "#766455",
+      "bright": "#5C5552",
+      "usage": "Disabled labels on disabled-bg. Exempt from contrast minimums but kept readable."
+    },
+    "nds-link": {
+      "day": "pink.700",
+      "night": "pink.300",
+      "evening": "pink.300",
+      "bright": "pink.800",
+      "usage": "Inline links on bg and surface; always underlined."
+    },
+    "nds-primary": {
+      "day": "pink.500",
+      "night": "pink.400",
+      "evening": "pink.300",
+      "bright": "pink.700",
+      "usage": "Primary action fill, selected state, progress, the checker's green."
+    },
+    "nds-primary-hover": {
+      "day": "pink.400",
+      "night": "pink.300",
+      "evening": "pink.200",
+      "bright": "pink.800",
+      "usage": "Primary fill on hover."
+    },
+    "nds-primary-active": {
+      "day": "pink.300",
+      "night": "pink.200",
+      "evening": "pink.100",
+      "bright": "pink.900",
+      "usage": "Primary fill while pressed."
+    },
+    "nds-on-primary": {
+      "day": "warm.950",
+      "night": "warm.950",
+      "evening": "#1A1310",
+      "bright": "#FFFFFF",
+      "usage": "Text and icons on primary, primary-hover and primary-active."
+    },
+    "nds-primary-subtle": {
+      "day": "pink.100",
+      "night": "#3B1F27",
+      "evening": "#3A2324",
+      "bright": "pink.100",
+      "usage": "Selected rows, active nav item, tinted chips."
+    },
+    "nds-on-primary-subtle": {
+      "day": "pink.800",
+      "night": "pink.200",
+      "evening": "pink.200",
+      "bright": "pink.900",
+      "usage": "Text and icons on primary-subtle."
+    },
+    "nds-accent": {
+      "day": "sienna.600",
+      "night": "sienna.400",
+      "evening": "sienna.400",
+      "bright": "sienna.700",
+      "usage": "The red sun: one moment per screen. Notification dots, live markers, the logo sun, a hero highlight."
+    },
+    "nds-accent-hover": {
+      "day": "sienna.700",
+      "night": "sienna.300",
+      "evening": "sienna.300",
+      "bright": "sienna.800",
+      "usage": "Accent fill on hover."
+    },
+    "nds-on-accent": {
+      "day": "#FFFFFF",
+      "night": "warm.950",
+      "evening": "#1A1310",
+      "bright": "#FFFFFF",
+      "usage": "Text and icons on accent and accent-hover."
+    },
+    "nds-accent-subtle": {
+      "day": "sienna.100",
+      "night": "#3A2117",
+      "evening": "#3D2417",
+      "bright": "sienna.100",
+      "usage": "Tinted ground for accent badges and callouts."
+    },
+    "nds-on-accent-subtle": {
+      "day": "sienna.800",
+      "night": "sienna.200",
+      "evening": "sienna.200",
+      "bright": "sienna.900",
+      "usage": "Text on accent-subtle."
+    },
+    "nds-highlight": {
+      "day": "leaf.300",
+      "night": "leaf.300",
+      "evening": "cinnamon.200",
+      "bright": "leaf.300",
+      "usage": "Marker highlight behind text, search hits, text selection."
+    },
+    "nds-on-highlight": {
+      "day": "warm.950",
+      "night": "warm.950",
+      "evening": "#1A1310",
+      "bright": "#000000",
+      "usage": "Text on highlight."
+    },
+    "nds-focus": {
+      "day": "blue.700",
+      "night": "blue.300",
+      "evening": "leaf.300",
+      "bright": "blue.800",
+      "usage": "Focus ring, drawn 2px outside the control (3px in Bright). Holds 3:1 on every ground."
+    },
+    "nds-success": {
+      "day": "bamboo.600",
+      "night": "bamboo.400",
+      "evening": "bamboo.300",
+      "bright": "bamboo.800",
+      "usage": "Success fill (badge, toast stripe). Pair with an icon and a word."
+    },
+    "nds-on-success": {
+      "day": "#FFFFFF",
+      "night": "warm.950",
+      "evening": "#1A1310",
+      "bright": "#FFFFFF",
+      "usage": "Text on success."
+    },
+    "nds-success-subtle": {
+      "day": "bamboo.100",
+      "night": "#14271C",
+      "evening": "#1F2A1D",
+      "bright": "bamboo.100",
+      "usage": "Success banner ground."
+    },
+    "nds-success-text": {
+      "day": "bamboo.800",
+      "night": "bamboo.300",
+      "evening": "bamboo.200",
+      "bright": "bamboo.900",
+      "usage": "Success text and icons on success-subtle, surface and bg."
+    },
+    "nds-warning": {
+      "day": "amber.300",
+      "night": "amber.300",
+      "evening": "amber.300",
+      "bright": "amber.300",
+      "usage": "Warning fill. Always carries dark on-warning text."
+    },
+    "nds-on-warning": {
+      "day": "warm.950",
+      "night": "warm.950",
+      "evening": "#1A1310",
+      "bright": "#000000",
+      "usage": "Text on warning."
+    },
+    "nds-warning-subtle": {
+      "day": "#FFF1C7",
+      "night": "#2E2108",
+      "evening": "#33260F",
+      "bright": "#FFF1C7",
+      "usage": "Warning banner ground."
+    },
+    "nds-warning-text": {
+      "day": "#7A4F00",
+      "night": "amber.200",
+      "evening": "amber.200",
+      "bright": "amber.800",
+      "usage": "Warning text and icons on warning-subtle, surface and bg."
+    },
+    "nds-danger": {
+      "day": "crimson.700",
+      "night": "crimson.400",
+      "evening": "crimson.300",
+      "bright": "crimson.800",
+      "usage": "Destructive buttons and error fills. Deeper than the accent sun."
+    },
+    "nds-on-danger": {
+      "day": "#FFFFFF",
+      "night": "warm.950",
+      "evening": "#1A1310",
+      "bright": "#FFFFFF",
+      "usage": "Text on danger."
+    },
+    "nds-danger-subtle": {
+      "day": "crimson.100",
+      "night": "#3A1418",
+      "evening": "#3A1A17",
+      "bright": "crimson.100",
+      "usage": "Error banner ground, invalid field tint."
+    },
+    "nds-danger-text": {
+      "day": "crimson.700",
+      "night": "crimson.300",
+      "evening": "crimson.200",
+      "bright": "crimson.800",
+      "usage": "Error messages and icons on danger-subtle, surface and bg."
+    },
+    "nds-info": {
+      "day": "blue.700",
+      "night": "blue.400",
+      "evening": "blue.300",
+      "bright": "blue.800",
+      "usage": "Informational fill."
+    },
+    "nds-on-info": {
+      "day": "#FFFFFF",
+      "night": "warm.950",
+      "evening": "#1A1310",
+      "bright": "#FFFFFF",
+      "usage": "Text on info."
+    },
+    "nds-info-subtle": {
+      "day": "blue.100",
+      "night": "#16222F",
+      "evening": "#1E2328",
+      "bright": "blue.100",
+      "usage": "Info banner ground."
+    },
+    "nds-info-text": {
+      "day": "blue.700",
+      "night": "blue.300",
+      "evening": "#B9CFDD",
+      "bright": "blue.900",
+      "usage": "Info text and icons on info-subtle, surface and bg."
+    },
+    "nds-disabled-bg": {
+      "day": "warm.100",
+      "night": "#282123",
+      "evening": "#2E231D",
+      "bright": "warm.100",
+      "usage": "Fill of disabled controls."
+    },
+    "nds-chart-1": {
+      "day": "#C85D72",
+      "night": "#E16F84",
+      "evening": "#E16F84",
+      "bright": "#C85D72",
+      "usage": "Series 1, the theme green. Validated set: day and bright on #FFFFFF, night on #1A1F21, evening on #221D17."
+    },
+    "nds-chart-2": {
+      "day": "#467EC2",
+      "night": "#629BE1",
+      "evening": "#629BE1",
+      "bright": "#467EC2",
+      "usage": "Series 2, Helvetia blue."
+    },
+    "nds-chart-3": {
+      "day": "#0A7542",
+      "night": "#44A069",
+      "evening": "#44A069",
+      "bright": "#0A7542",
+      "usage": "Series 3, amber."
+    },
+    "nds-chart-4": {
+      "day": "#AE7900",
+      "night": "#BD821A",
+      "evening": "#BD821A",
+      "bright": "#AE7900",
+      "usage": "Series 4, plum."
+    },
+    "nds-chart-5": {
+      "day": "#85345C",
+      "night": "#CB739C",
+      "evening": "#CB739C",
+      "bright": "#85345C",
+      "usage": "Series 5, carmine. Also the one highlighted series in a focus chart."
+    },
+    "nds-chart-other": {
+      "day": "warm.500",
+      "night": "#7F7477",
+      "evening": "#8F7A6A",
+      "bright": "warm.700",
+      "usage": "Other, totals, baselines and de-emphasised context. A grey, never a sixth series."
+    },
+    "nds-chart-grid": {
+      "day": "#EBDDD6",
+      "night": "#33292C",
+      "evening": "#3A2D25",
+      "bright": "warm.400",
+      "usage": "Gridlines. Axis labels use text-muted."
+    },
+    "nds-pattern-a": {
+      "day": "pink.600",
+      "night": "pink.400",
+      "evening": "sienna.400",
+      "bright": "#000000",
+      "usage": "Hemp-leaf lines, the foreground of the pattern."
+    },
+    "nds-pattern-b": {
+      "day": "pink.200",
+      "night": "#2A1A1F",
+      "evening": "#2A1D16",
+      "bright": "#FFFFFF",
+      "usage": "Hemp-leaf pattern ground."
+    },
+    "nds-logo-tile": {
+      "day": "pink.400",
+      "night": "pink.400",
+      "evening": "pink.300",
+      "bright": "#000000",
+      "usage": "The pink hexagon of the mark."
+    },
+    "nds-logo-check": {
+      "day": "warm.950",
+      "night": "pink.400",
+      "evening": "pink.300",
+      "bright": "#000000",
+      "usage": "The hexagon's outline: ink on light grounds, the tile colour (no outline) on dark ones."
+    },
+    "nds-logo-ink": {
+      "day": "warm.950",
+      "night": "warm.950",
+      "evening": "#1A1310",
+      "bright": "#FFFFFF",
+      "usage": "The N in the logo tile."
+    },
+    "nds-logo-sun": {
+      "day": "bamboo.600",
+      "night": "leaf.300",
+      "evening": "leaf.300",
+      "bright": "bamboo.700",
+      "usage": "The bamboo bud beside the hexagon."
+    },
+    "nds-anchor": {
+      "day": "sienna.600",
+      "night": "sienna.400",
+      "evening": "sienna.400",
+      "bright": "sienna.700",
+      "usage": "World anchor dot and leader line of spatial labels."
+    }
+  },
+  "shadow": {
+    "nds-shadow-1": {
+      "day": "0 2px 0 #111314",
+      "night": "0 2px 0 #000000",
+      "evening": "0 2px 0 #0B0705",
+      "bright": "none",
+      "usage": "Sticker lift for resting cards: a hard 2px ink shadow."
+    },
+    "nds-shadow-2": {
+      "day": "0 4px 0 #111314",
+      "night": "0 4px 0 #000000",
+      "evening": "0 4px 0 #0B0705",
+      "bright": "none",
+      "usage": "Menus, popovers, sticky bars and hovered cards."
+    },
+    "nds-shadow-3": {
+      "day": "0 6px 0 #111314, 0 16px 32px rgba(17, 19, 20, 0.12)",
+      "night": "0 6px 0 #000000, 0 16px 32px rgba(0, 0, 0, 0.5)",
+      "evening": "0 6px 0 #0B0705, 0 16px 32px rgba(0, 0, 0, 0.5)",
+      "bright": "0 0 0 2px #000000",
+      "usage": "Dialogs and sheets."
+    },
+    "nds-shadow-4": {
+      "day": "0 8px 0 #111314, 0 24px 48px rgba(17, 19, 20, 0.16)",
+      "night": "0 8px 0 #000000, 0 24px 48px rgba(0, 0, 0, 0.6)",
+      "evening": "0 8px 0 #0B0705, 0 24px 48px rgba(0, 0, 0, 0.6)",
+      "bright": "0 0 0 3px #000000",
+      "usage": "Spatial windows and full-screen takeovers."
+    },
+    "nds-shadow-frame": {
+      "day": "5px 5px 0 #F37F94",
+      "night": "5px 5px 0 #A8495D",
+      "evening": "5px 5px 0 #AE5224",
+      "bright": "4px 4px 0 #000000",
+      "usage": "Asanoha's pink sticker shadow for the one featured card or the pressed-out state of a hero button."
+    }
+  },
+  "type": {
+    "families": {
+      "display": "\"Zen Maru Gothic\", \"Nunito Sans\", \"Baloo 2\", system-ui, sans-serif",
+      "sans": "\"Nunito Sans\", \"Baloo 2\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "deva": "\"Baloo 2\", \"Nunito Sans\", \"Noto Sans Devanagari\", sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", Menlo, monospace",
+      "kanji": "\"Zen Maru Gothic\", \"Hiragino Maru Gothic ProN\", \"Yu Gothic\", sans-serif"
+    },
+    "google": "family=Zen+Maru+Gothic:wght@500;700;900&family=Nunito+Sans:ital,opsz,wght@0,6..12,400..800;1,6..12,400..600&family=Baloo+2:wght@400..800&family=JetBrains+Mono:wght@400..700",
+    "displayStretch": "100%",
+    "groups": [
+      {
+        "name": "Display",
+        "family": "display",
+        "styles": [
+          {
+            "name": "nds-display-xl",
+            "fontSize": "68px",
+            "lineHeight": "72px",
+            "fontWeight": 900,
+            "letterSpacing": "-0.01em",
+            "sample": "Small stories",
+            "usage": "Hero lines on marketing and title screens. One per view."
+          },
+          {
+            "name": "nds-display",
+            "fontSize": "56px",
+            "lineHeight": "60px",
+            "fontWeight": 900,
+            "letterSpacing": "-0.01em",
+            "sample": "Carried gently",
+            "usage": "Section openers and big numbers."
+          },
+          {
+            "name": "nds-h1",
+            "fontSize": "44px",
+            "lineHeight": "52px",
+            "fontWeight": 900,
+            "sample": "Grandmother's courtyard",
+            "usage": "Page title."
+          },
+          {
+            "name": "nds-h2",
+            "fontSize": "32px",
+            "lineHeight": "40px",
+            "fontWeight": 700,
+            "sample": "Family stories",
+            "usage": "Section title."
+          }
+        ]
+      },
+      {
+        "name": "Interface",
+        "family": "sans",
+        "styles": [
+          {
+            "name": "nds-h3",
+            "fontSize": "22px",
+            "lineHeight": "30px",
+            "fontWeight": 800,
+            "sample": "Memory box",
+            "usage": "Card and dialog titles."
+          },
+          {
+            "name": "nds-h4",
+            "fontSize": "20px",
+            "lineHeight": "28px",
+            "fontWeight": 800,
+            "sample": "Who can see this",
+            "usage": "Group headings inside panels."
+          },
+          {
+            "name": "nds-body-lg",
+            "fontSize": "18px",
+            "lineHeight": "30px",
+            "fontWeight": 400,
+            "sample": "Only family members can see this story.",
+            "usage": "Long-form reading and narrative text."
+          },
+          {
+            "name": "nds-body",
+            "fontSize": "16px",
+            "lineHeight": "26px",
+            "fontWeight": 400,
+            "sample": "Add a voice so the little ones can listen.",
+            "usage": "Default UI and body copy."
+          },
+          {
+            "name": "nds-body-sm",
+            "fontSize": "14px",
+            "lineHeight": "22px",
+            "fontWeight": 400,
+            "sample": "Family story · 8 min",
+            "usage": "Dense tables, helper text, metadata."
+          },
+          {
+            "name": "nds-label-lg",
+            "fontSize": "16px",
+            "lineHeight": "24px",
+            "fontWeight": 700,
+            "sample": "Start story",
+            "usage": "Large buttons and tabs."
+          },
+          {
+            "name": "nds-label",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "fontWeight": 700,
+            "sample": "Save",
+            "usage": "Buttons, field labels, menu items."
+          },
+          {
+            "name": "nds-label-sm",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": 700,
+            "letterSpacing": "0.01em",
+            "sample": "New",
+            "usage": "Badges, chips, compact controls."
+          }
+        ]
+      },
+      {
+        "name": "Mono",
+        "family": "mono",
+        "styles": [
+          {
+            "name": "nds-overline",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": 600,
+            "letterSpacing": "0.08em",
+            "sample": "FAMILY · BHAKTAPUR",
+            "usage": "Eyebrows above titles, set in capitals."
+          },
+          {
+            "name": "nds-caption",
+            "fontSize": "12px",
+            "lineHeight": "16px",
+            "fontWeight": 400,
+            "sample": "27.7172° N, 85.3240° E",
+            "usage": "Coordinates, timestamps, figure captions."
+          },
+          {
+            "name": "nds-code",
+            "fontSize": "14px",
+            "lineHeight": "22px",
+            "fontWeight": 400,
+            "sample": "--nds-primary",
+            "usage": "Inline code and token names."
+          }
+        ]
+      },
+      {
+        "name": "Devanagari",
+        "family": "deva",
+        "styles": [
+          {
+            "name": "nds-deva-h",
+            "fontSize": "32px",
+            "lineHeight": "48px",
+            "fontWeight": 700,
+            "sample": "मायाले बोकिएका साना कथाहरू",
+            "usage": "Nepali headings in Baloo 2, round to match Zen Maru Gothic."
+          },
+          {
+            "name": "nds-deva-body",
+            "fontSize": "17px",
+            "lineHeight": "30px",
+            "fontWeight": 400,
+            "sample": "अर्को अध्याय खोल्न पुरानो चोकसम्म हिँड्नुहोस्।",
+            "usage": "Nepali body copy, one size up from Latin body."
+          }
+        ]
+      },
+      {
+        "name": "Kanji",
+        "family": "kanji",
+        "styles": [
+          {
+            "name": "nds-kanji",
+            "fontSize": "48px",
+            "lineHeight": "48px",
+            "fontWeight": 900,
+            "sample": "麻の葉",
+            "usage": "The theme's name mark only. Never for running text."
+          }
+        ]
+      }
+    ]
+  },
+  "radius": [
+    [
+      "nds-radius-none",
+      "0",
+      "Full-bleed media and the pattern."
+    ],
+    [
+      "nds-radius-xs",
+      "3px",
+      "Checkbox, progress bar, keyboard keys."
+    ],
+    [
+      "nds-radius-sm",
+      "6px",
+      "Chips, badges, tags, tooltips."
+    ],
+    [
+      "nds-radius-md",
+      "12px",
+      "Buttons, inputs, menus."
+    ],
+    [
+      "nds-radius-lg",
+      "20px",
+      "Cards and panels."
+    ],
+    [
+      "nds-radius-xl",
+      "28px",
+      "Dialogs, sheets and spatial windows."
+    ],
+    [
+      "nds-radius-full",
+      "9999px",
+      "Avatars, switches, the bud."
+    ]
+  ],
+  "border": [
+    [
+      "nds-border-hairline",
+      "1px",
+      "Dividers and table rules (border-subtle)."
+    ],
+    [
+      "nds-border-control",
+      "2px",
+      "Inputs, checkboxes, radios and buttons."
+    ],
+    [
+      "nds-border-panel",
+      "2px",
+      "Asanoha's ink outline on cards and panels (panel-edge)."
+    ],
+    [
+      "nds-focus-width",
+      "2px",
+      "Focus ring width; Bright mode uses 3px."
+    ],
+    [
+      "nds-focus-offset",
+      "2px",
+      "Gap between control edge and focus ring."
+    ]
+  ],
+  "duration": [
+    [
+      "nds-duration-instant",
+      "0ms",
+      "Reduced motion and state changes that must not animate."
+    ],
+    [
+      "nds-duration-fast",
+      "120ms",
+      "Hover, press, checkbox tick."
+    ],
+    [
+      "nds-duration-quick",
+      "240ms",
+      "Hana: the bloom. Menus, chips, tooltips grow from 96 percent."
+    ],
+    [
+      "nds-duration-base",
+      "300ms",
+      "Panels, tabs and sheets."
+    ],
+    [
+      "nds-duration-slow",
+      "420ms",
+      "Dialogs, page transitions."
+    ],
+    [
+      "nds-duration-scenic",
+      "640ms",
+      "Spatial window placement and anchor lock-on."
+    ]
+  ],
+  "easing": [
+    [
+      "nds-ease-standard",
+      "cubic-bezier(0.4, 0, 0.2, 1)",
+      "Gentle in and out for elements that move on screen."
+    ],
+    [
+      "nds-ease-enter",
+      "cubic-bezier(0.3, 1.25, 0.6, 1)",
+      "Hana bloom: elements arrive with a small, kind overshoot."
+    ],
+    [
+      "nds-ease-exit",
+      "cubic-bezier(0.5, 0, 0.75, 0)",
+      "Elements leaving the screen."
+    ],
+    [
+      "nds-ease-pulse",
+      "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "The single bud pulse on success. Overshoots once."
+    ]
+  ],
+  "haptic": [
+    [
+      "nds-haptic-select",
+      "6",
+      "Kodō · selection tick: toggles, segmented controls, slider detents."
+    ],
+    [
+      "nds-haptic-tap",
+      "10",
+      "Kodō · light tap on a primary press."
+    ],
+    [
+      "nds-haptic-confirm",
+      "14 90 10",
+      "Kodō · the heartbeat, a soft double tap: saved and kept safe."
+    ],
+    [
+      "nds-haptic-success",
+      "10 80 16 140 10",
+      "Kodō · a heartbeat and an echo: task complete (paired with the bud pulse)."
+    ],
+    [
+      "nds-haptic-warning",
+      "24 70 24",
+      "Kodō · two even beats: needs attention."
+    ],
+    [
+      "nds-haptic-error",
+      "36 50 36 50 36",
+      "Kodō · three heavy beats: failed or blocked."
+    ],
+    [
+      "nds-haptic-anchor",
+      "8 60 12 60 16",
+      "Kodō · a quickening pulse while a spatial anchor locks on."
+    ]
+  ],
+  "motionName": "花 Hana",
+  "motionMeaning": "bloom: things grow into place the way a bud opens",
+  "hapticName": "鼓動 Kodō",
+  "hapticMeaning": "heartbeat: a soft double tap that says kept safe",
+  "materialName": "Hemp leaf and paper",
+  "logo": {
+    "tileRx": 0,
+    "tile": "<path class=\"tile\" d=\"M32 4.5 56.5 18.5V45.5L32 59.5 7.5 45.5V18.5Z\"/>",
+    "marks": "<path class=\"rim\" stroke-width=\"3\" stroke-linejoin=\"round\" d=\"M32 4.5 56.5 18.5V45.5L32 59.5 7.5 45.5V18.5Z\"/>",
+    "appGround": "nds-primary-subtle",
+    "n": "<path class=\"ink\" d=\"M17 47V17h7.5L39 36.5V17h7.5v30H39L24.5 27.5V47z\"/>",
+    "sun": "<circle class=\"sun\" cx=\"56\" cy=\"8\" r=\"{sunR}\"/>",
+    "wordmarkFamily": "display",
+    "wordmarkWeight": 900,
+    "wordmarkStretch": "100%",
+    "wordmarkTracking": "0.01em",
+    "wordmarkStyle": "normal",
+    "wordmarkTransform": "lowercase",
+    "wordmark": {
+      "text": "nirmal",
+      "weight": 900,
+      "axes": "wght@900",
+      "tracking": 0.01
+    }
+  },
+  "pattern": {
+    "name": "Asanoha hemp leaf",
+    "tile": 48,
+    "w": 48,
+    "h": 83.138,
+    "svg": "<g transform=\"scale(2)\"><rect width=\"24\" height=\"41.569\" fill=\"{b}\"/><path d=\"M0 0L24 0M-12 20.785L36 20.785M0 41.569L24 41.569M0 0L12 20.785M24 0L12 20.785M0 0L-12 20.785M24 0L36 20.785M12 20.785L0 41.569M12 20.785L24 41.569M-12 20.785L0 41.569M36 20.785L24 41.569M12 6.928L0 0M12 6.928L24 0M12 6.928L12 20.785M0 13.857L0 0M0 13.857L12 20.785M0 13.857L-12 20.785M24 13.857L24 0M24 13.857L36 20.785M24 13.857L12 20.785M12 34.641L12 20.785M12 34.641L0 41.569M12 34.641L24 41.569M0 27.713L12 20.785M0 27.713L-12 20.785M0 27.713L0 41.569M24 27.713L12 20.785M24 27.713L36 20.785M24 27.713L24 41.569\" fill=\"none\" stroke=\"{a}\" stroke-width=\"1.2\"/></g>"
+  },
+  "iconStroke": {
+    "width": 2,
+    "linecap": "round",
+    "linejoin": "round"
+  },
+  "components": {
+    "buttonRadius": "var(--nds-radius-md)",
+    "cardBorder": "var(--nds-border-panel) solid var(--nds-border-strong)",
+    "controlBorderWidth": "2px"
+  },
+  "defaultMode": "day",
+  "words": {
+    "accent": "the ember",
+    "statusHues": "Success is bamboo green, danger a deep crimson that sits well below the pink primary in lightness, warning amber and info blue.",
+    "primitiveExample": "nds-pink-500",
+    "sequential": "the bamboo ramp from `nds-bamboo-100` to `nds-bamboo-800`; for a second sequential map at once, the blue ramp",
+    "diverging": "blue (`nds-blue-700` … `nds-blue-200`) through a neutral grey midpoint (`nds-warm-200`) to pink (`nds-pink-200` … `nds-pink-700`)",
+    "illustration": "hemp-leaf blocks, discs, the bud and ink lines",
+    "motif": "a hexagon, the cell of the hemp-leaf star, with a bamboo bud",
+    "panel": "a 2px ink outline and a hard 2px sticker shadow"
+  },
+  "css": "/* Asanoha: ink outlines and sticker shadows. Pressing a sticker button collapses its shadow. */\n.nds-btn--primary, .nds-btn--sun, .nds-btn--secondary, .nds-btn--danger { border-color: var(--nds-border-strong); box-shadow: 0 3px 0 var(--nds-border-strong); }\n.nds-btn--primary:active:not(:disabled), .nds-btn--sun:active:not(:disabled), .nds-btn--secondary:active:not(:disabled), .nds-btn--danger:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 var(--nds-border-strong); }\n.nds-btn:disabled { box-shadow: none; }\n.nds-card, .nds-list, .nds-table-wrap { box-shadow: var(--nds-shadow-1); }\n.nds-chip, .nds-badge { border-radius: var(--nds-radius-full); }\n[data-theme=\"bright\"] .nds-btn--primary, [data-theme=\"bright\"] .nds-btn--sun, [data-theme=\"bright\"] .nds-btn--danger, [data-theme=\"bright\"] .nds-btn--secondary { box-shadow: none; }"
+}

@@ -1,4 +1,4 @@
-/*! Nirmal Design System 0.1.0 — components. Load after a theme's tokens.css. */
+/*! Nirmal Design System 0.2.0 — components. Load after a theme's tokens.css. */
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -83,7 +83,7 @@ i[data-nds-icon] { display: inline-flex; font-style: normal; }
   backdrop-filter: blur(var(--nds-blur-glass)) saturate(var(--nds-saturate-glass));
   box-shadow: inset 0 0 0 1px var(--nds-glass-rim);
 }
-/* The theme pattern. Ichimatsu draws its checker with a conic gradient so it follows every mode. Never put text on it. */
+/* The theme pattern. This checker is the fallback; each theme layer paints its own tile per mode through --nds-pattern-image. Never put text on it. */
 .nds-pattern {
   background-color: var(--nds-pattern-b);
   background-image: repeating-conic-gradient(var(--nds-pattern-a) 0 25%, var(--nds-pattern-b) 0 50%);
@@ -124,8 +124,9 @@ i[data-nds-icon] { display: inline-flex; font-style: normal; }
 .nds-logo .tile { fill: var(--nds-logo-tile); }
 .nds-logo .check { fill: var(--nds-logo-check); }
 .nds-logo .ink { fill: var(--nds-logo-ink); }
+.nds-logo .rim { fill: none; stroke: var(--nds-logo-check); }
 .nds-logo .sun { fill: var(--nds-logo-sun); }
-.nds-logo__word { font-family: var(--font-display); font-weight: 800; font-stretch: 85%; letter-spacing: 0.02em; font-size: calc(var(--nds-logo-size, 40px) * 0.62); line-height: 1; text-transform: uppercase; }
+.nds-logo__word { font-family: var(--font-display); font-weight: var(--nds-logo-word-weight, 800); font-style: var(--nds-logo-word-style, normal); font-stretch: var(--nds-logo-word-stretch, 85%); letter-spacing: var(--nds-logo-word-tracking, 0.02em); font-size: calc(var(--nds-logo-size, 40px) * 0.62); line-height: 1; text-transform: var(--nds-logo-word-transform, uppercase); }
 
 /* Button */
 .nds-btn { width: fit-content;

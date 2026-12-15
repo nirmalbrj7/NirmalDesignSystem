@@ -984,7 +984,9 @@
       "weight": 800,
       "axes": "wdth,wght@75..100,800",
       "tracking": 0.04
-    }
+    },
+    "wordmarkStyle": "normal",
+    "wordmarkTransform": "uppercase"
   },
   "pattern": {
     "name": "Ichimatsu checker",
@@ -1000,5 +1002,16 @@
     "buttonRadius": "var(--nds-radius-md)",
     "cardBorder": "var(--nds-border-panel) solid var(--nds-border-strong)",
     "controlBorderWidth": "2px"
+  },
+  "defaultMode": "day",
+  "words": {
+    "accent": "the sun",
+    "statusHues": "Success and danger in this theme are a green and a red; danger uses a deeper carmine than the accent, so destructive actions never look like celebration.",
+    "primitiveExample": "nds-green-600",
+    "sequential": "the green ramp from `nds-green-100` to `nds-green-800`; for a second sequential map at once, the blue ramp",
+    "diverging": "blue (`nds-blue-700` … `nds-blue-200`) through a neutral grey midpoint (`nds-slate-200`) to carmine (`nds-carmine-200` … `nds-carmine-700`)",
+    "illustration": "checker blocks, discs, the sun and ink lines",
+    "motif": "a 2 by 2 checker with a red sun",
+    "panel": "a 2px ink frame"
   }
 }

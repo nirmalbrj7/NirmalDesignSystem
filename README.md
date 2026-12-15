@@ -4,12 +4,14 @@ The shared design language for Nirmal's products: locative stories, mixed realit
 
 The system is one component library with four themes. Each product picks one theme. Every theme works in four modes, from morning light to direct sun.
 
-| Theme | Kanji | Idea | Status |
-|---|---|---|---|
-| **Ichimatsu** | 市松 | A checkered field, one red sun. Green and carmine on calm neutrals. | Complete (0.1.0) |
-| Fuji | 藤 | Wisteria night: deep violet with lantern gold. | In progress |
-| Asanoha | 麻の葉 | Sakura and bamboo: soft pink with bamboo green, for products that look after people. | In progress |
-| Homura | 炎 | Flame: ember red and gold on ink. | In progress |
+| Theme | Kanji | Idea | Type | Home mode |
+|---|---|---|---|---|
+| **Ichimatsu** | 市松 | A checkered field, one red sun. Calm green work surfaces with one red accent. Wada plates 313 and 216. | Bricolage Grotesque, Hanken Grotesk | Day |
+| **Fuji** | 藤 | Wisteria at night. Violet dusk, lavender light and one rose blossom, for evening stories and headsets. Plates 331 and 307. | Cormorant, Albert Sans | Night |
+| **Asanoha** | 麻の葉 | Sakura and bamboo. Soft pink, bamboo green and a warm ember, for products that look after people. Plates 242 and 276. | Zen Maru Gothic, Nunito Sans | Day |
+| **Homura** | 炎 | Flame on ivory paper. Fire red, sumi ink and gold, set like a poster, for launches and talks. Plates 190 and 298. | Dela Gothic One, Work Sans | Day |
+
+All four themes are complete in 0.2.0. Each has its own colours, type, corner radius, borders, shadows, motion, haptics, icon stroke, logo motif, pattern and illustration floor, on the same 50 components and the same token names. A product switches theme by loading a different stylesheet.
 
 Theme colours come from Sanzo Wada's *A Dictionary of Color Combinations*. The themes take only colour, traditional Japanese patterns and mood from their inspirations: no characters, logos or quotations.
 
@@ -27,13 +29,13 @@ Set `data-theme="day|night|evening|bright"` on `<html>`, or call `NDS.mode.set('
 ## Use it
 
 ```html
-<link rel="stylesheet" href="dist/ichimatsu/ichimatsu.css">
-<script src="dist/ichimatsu/ichimatsu.js" defer></script>
+<link rel="stylesheet" href="dist/fuji/fuji.css">
+<script src="dist/fuji/fuji.js" defer></script>
 
 <button class="nds-btn nds-btn--primary"><i data-nds-icon="walk"></i>Start walk</button>
 ```
 
-`ichimatsu.css` holds the fonts, tokens, components and theme layer. `ichimatsu.js` registers the theme and loads the behaviour layer (`window.NDS`): icons, logos, keyboard patterns, modes, haptics, toasts and charts.
+Swap `fuji` for `ichimatsu`, `asanoha` or `homura`. `<theme>.css` holds the fonts, tokens, components and theme layer. `<theme>.js` registers the theme and loads the behaviour layer (`window.NDS`): icons, logos, keyboard patterns, modes, haptics, toasts and charts.
 
 For finer control, load the parts separately: `fonts.css`, `tokens.css`, `../nds.css` and `theme.css`, then `theme.js` and `../nds.js`.
 

@@ -6,8 +6,8 @@
 <title>Nirmal Design System __VERSION__</title>
 <meta name="claude:search" content="A live playground for the Nirmal Design System: colour, type, icons, illustrations and fifty working components shown side by side. Switch theme and mode (day, evening, night, bright sun) from the top bar and every card redraws. A component gallery and style guide in the manner of a design system documentation site.">
 <meta name="description" content="Nirmal Design System: four themes from Sanzo Wada's colour plates, four modes from dawn to direct sun, one component library.">
-<link rel="stylesheet" id="pg-theme" href="themes/ichimatsu.css">
 <link rel="stylesheet" href="nds.css">
+<link rel="stylesheet" id="pg-theme" href="themes/ichimatsu.css">
 <script src="themes/ichimatsu.js" id="pg-theme-js"></script>
 <script>window.NDS.manual = true;</script>
 <script src="nds.js"></script>
@@ -186,6 +186,7 @@
   function setTheme(id) {
     var link = document.getElementById('pg-theme');
     if (link.getAttribute('href') === 'themes/' + id + '.css') return;
+    link.onload = function () { readValues(); };
     link.setAttribute('href', 'themes/' + id + '.css');
     var s = document.createElement('script');
     s.src = 'themes/' + id + '.js';
@@ -201,7 +202,8 @@
   NDS.init(document);
   var ill = document.getElementById('pg-illicons'), illu = document.getElementById('pg-illustrations');
   (NDS.illiconNames || []).forEach(function (n) { ill.insertAdjacentHTML('beforeend', '<figure><span class="pg-art__illicon">' + NDS.illicon(n) + '</span><figcaption>' + n + '</figcaption></figure>'); });
-  (NDS.illustrationNames || []).forEach(function (n) { illu.insertAdjacentHTML('beforeend', '<figure><span>' + NDS.illustration(n) + '</span><figcaption>' + n + '</figcaption></figure>'); });
+  (NDS.illustrationNames || []).forEach(function (n) { illu.insertAdjacentHTML('beforeend', '<figure><span data-nds-illustration="' + n + '"></span><figcaption>' + n + '</figcaption></figure>'); });
+  NDS.refresh(illu);
 
   var startMode = params.get('mode');
   if (startMode) NDS.mode.set(startMode); else NDS.mode.restore();

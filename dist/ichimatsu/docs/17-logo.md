@@ -15,8 +15,8 @@ The Logos asset group and `dist/ichimatsu/logos/` hold: `mark-day.svg`, `mark-ni
 
 ## Do not
 
-- Recolour the tile, the motif, the N or the sun.
+- Recolour the tile, the motif, the N or the accent mark.
 - Put the mark on the pattern, on busy photos, or inside another shape.
 - Stretch, rotate, outline, add shadows or effects.
 - Rebuild the wordmark in another font.
-- Use the old navy tile mark beside this one. The four themes share the N and the sun; the motif in the tile tells them apart.
+- Use the old navy tile mark beside this one. The four themes share the N; the tile, its motif and the accent mark tell them apart. In Ichimatsu the motif is a 2 by 2 checker with a red sun.

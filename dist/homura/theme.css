@@ -1,0 +1,22 @@
+/* Nirmal Homura — theme layer. Load after nds.css. */
+.nds-display-xl, .nds-display, .nds-h1, .nds-h2 { font-stretch: 100%; }
+:root {
+  --nds-logo-word-weight: 400;
+  --nds-logo-word-style: normal;
+  --nds-logo-word-stretch: 100%;
+  --nds-logo-word-tracking: 0.04em;
+  --nds-logo-word-transform: uppercase;
+  --nds-pattern-tile: 40px;
+}
+:root, [data-theme="day"] { --nds-pattern-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20fill%3D%22%23111314%22%2F%3E%3Cpath%20d%3D%22M0%2040C3%2033%201%2027%205%2019%207%2026%2011%2028%2012%2033%2014%2026%2017%2020%2020%209%2023%2020%2026%2026%2028%2033%2029%2028%2033%2026%2035%2019%2039%2027%2037%2033%2040%2040Z%22%20fill%3D%22%23F15A30%22%2F%3E%3C%2Fsvg%3E"); }
+[data-theme="night"] { --nds-pattern-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20fill%3D%22%230A0B0C%22%2F%3E%3Cpath%20d%3D%22M0%2040C3%2033%201%2027%205%2019%207%2026%2011%2028%2012%2033%2014%2026%2017%2020%2020%209%2023%2020%2026%2026%2028%2033%2029%2028%2033%2026%2035%2019%2039%2027%2037%2033%2040%2040Z%22%20fill%3D%22%23BF3606%22%2F%3E%3C%2Fsvg%3E"); }
+[data-theme="evening"] { --nds-pattern-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20fill%3D%22%230E0A06%22%2F%3E%3Cpath%20d%3D%22M0%2040C3%2033%201%2027%205%2019%207%2026%2011%2028%2012%2033%2014%2026%2017%2020%2020%209%2023%2020%2026%2026%2028%2033%2029%2028%2033%2026%2035%2019%2039%2027%2037%2033%2040%2040Z%22%20fill%3D%22%23B14802%22%2F%3E%3C%2Fsvg%3E"); }
+[data-theme="bright"] { --nds-pattern-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%20width%3D%2240%22%20height%3D%2240%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20fill%3D%22%23000000%22%2F%3E%3Cpath%20d%3D%22M0%2040C3%2033%201%2027%205%2019%207%2026%2011%2028%2012%2033%2014%2026%2017%2020%2020%209%2023%2020%2026%2026%2028%2033%2029%2028%2033%2026%2035%2019%2039%2027%2037%2033%2040%2040Z%22%20fill%3D%22%239A2800%22%2F%3E%3C%2Fsvg%3E"); }
+/* Homura flame hem: the theme's pattern, painted per mode. */
+.nds-pattern { background-image: var(--nds-pattern-image); background-size: var(--nds-pattern-size, var(--nds-pattern-tile)) auto; }
+/* Homura: poster type, ink borders on solid buttons, labels in capitals. */
+.nds-btn { text-transform: uppercase; letter-spacing: 0.06em; font-weight: 800; }
+.nds-btn--primary, .nds-btn--sun, .nds-btn--danger { border-color: var(--nds-border-strong); }
+.nds-badge, .nds-tabs__tab, .nds-segmented > label, .nds-segmented > button { text-transform: uppercase; letter-spacing: 0.05em; }
+.nds-hem { position: relative; }
+.nds-hem::after { content: ""; position: absolute; inset: auto 0 0 0; height: var(--nds-pattern-size, 24px); background-color: transparent; background-image: var(--nds-pattern-image); background-size: auto 100%; background-repeat: repeat-x; pointer-events: none; }

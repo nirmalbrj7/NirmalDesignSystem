@@ -15,8 +15,8 @@ The Logos asset group and `dist/{{theme.id}}/logos/` hold: `mark-day.svg`, `mark
 
 ## Do not
 
-- Recolour the tile, the motif, the N or the sun.
+- Recolour the tile, the motif, the N or the accent mark.
 - Put the mark on the pattern, on busy photos, or inside another shape.
 - Stretch, rotate, outline, add shadows or effects.
 - Rebuild the wordmark in another font.
-- Use the old navy tile mark beside this one. The four themes share the N and the sun; the motif in the tile tells them apart.
+- Use the old navy tile mark beside this one. The four themes share the N; the tile, its motif and the accent mark tell them apart. In {{theme.name}} the motif is {{theme.words.motif}}.

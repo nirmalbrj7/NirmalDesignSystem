@@ -2,7 +2,7 @@
 
 ## Card
 <!-- meta: group="Content" height=430 -->
-A framed group of content about one thing: a story, a place, a dataset. In Ichimatsu cards wear the 2px ink frame by day; at night the frame steps back so the text leads.
+A framed group of content about one thing: a story, a place, a dataset. Cards wear the theme's panel edge (Ichimatsu's 2px ink frame, Fuji's 1px rim, Asanoha's ink outline, Homura's 3px print border); at night the edge steps back so the text leads.
 
 **Variants**: default, `nds-card--interactive` (the whole card is one link: put the link on the title and stretch it), `nds-card--featured` (the hard frame shadow, one per view), `nds-card--flat` (no frame, for nesting inside panels). Media sits at the top edge without padding; a pattern strip may close the card.
 

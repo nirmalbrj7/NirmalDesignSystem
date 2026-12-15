@@ -33,7 +33,7 @@ A message about the whole page or a section that stays until the situation chang
 <!-- meta: group="Feedback" height=260 -->
 A brief confirmation that appears, waits about five seconds, and leaves. Use for results of the person's own actions. Never for errors that need a decision (use a dialog or banner).
 
-**Behaviour**: stacks bottom-centre on phones, bottom-right on wide screens; pauses while hovered or focused; one action at most ("Undo"); announced politely through a live region; success toasts end with the sun pulse and `nds-haptic-success`.
+**Behaviour**: stacks bottom-centre on phones, bottom-right on wide screens; pauses while hovered or focused; one action at most ("Undo"); announced politely through a live region; success toasts end with the accent pulse and `nds-haptic-success`.
 
 **Consumer provides**: call `NDS.toast({ title, body, tone, action })`, or a button with `data-nds-toast='{"title":"Saved"}'`.
 

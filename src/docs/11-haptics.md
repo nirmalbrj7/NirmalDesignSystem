@@ -29,4 +29,4 @@ Values are vibration patterns in milliseconds (on, off, on…), ready for the We
 - Fire on the moment of commitment (release, not press-down) except for selection ticks.
 - Never more than one pattern per second, and never on scroll or continuous gestures except slider detents.
 - Respect the setting: `NDS.haptics.enabled = false` turns them off, and the system's own vibration settings win.
-- Pair success haptics with the sun pulse, warnings and errors with a banner or message.
+- Pair success haptics with the accent pulse, warnings and errors with a banner or message.
