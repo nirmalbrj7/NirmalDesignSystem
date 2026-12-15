@@ -2228,3 +2228,8 @@ body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-t
   .nds-badge--dot, .nds-badge--count { forced-color-adjust: none; background: CanvasText; color: Canvas; }
   .nds-banner::after, .nds-badge::before { forced-color-adjust: none; background: CanvasText; }
 }
+
+/* Access: the chart's "Show data table" control and its table sit on a plain plate, never on the wave texture, and the control is a 44px target. */
+.nds-chart__table summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; margin-inline-start: -10px; background: var(--sumi-card); border-radius: 8px; }
+.nds-chart__table table { background: var(--sumi-card); }
+[data-theme="bright"] .nds-chart__table summary, [data-theme="bright"] .nds-chart__table table { background: var(--nds-surface); }
