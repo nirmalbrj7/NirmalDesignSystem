@@ -48,7 +48,7 @@ Asanoha speaks like a kind older sister: warm, plain and protective. It reassure
 
 ## Iconography
 
-Icons are drawn with round caps and joins at a 2px stroke, the same weight as the ink outline. Drawn on a 24px grid with 2px padding, the same set as every Nirmal theme. 136 icons cover navigation, actions, status, content, media, places, spatial and MR (anchor, headset, hand, pinch, gaze, reticle states), data, system and research. Write `<i data-nds-icon="name"></i>` and the behaviour layer draws them inline in `currentColor`. Illicons (two-tone, 64px) mark features and small empty states; spot illustrations (checker, discs, the sun) mark welcome, empty, offline, error, success and onboarding. No emoji in the interface. No characters or faces in illustrations.
+Icons are drawn with round caps and joins at a 2px stroke, the same weight as the ink outline. Drawn on a 24px grid with 2px padding, the same set as every Nirmal theme. 141 icons cover navigation, actions, status, content, media, places, spatial and MR (anchor, headset, hand, pinch, gaze, reticle states), data, system and research. Write `<i data-nds-icon="name"></i>` and the behaviour layer draws them inline in `currentColor`. Illicons (two-tone, 64px) mark features and small empty states; spot illustrations (checker, discs, the sun) mark welcome, empty, offline, error, success and onboarding. No emoji in the interface. No characters or faces in illustrations.
 
 ## Logo
 

@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import { ROOT, read, readJSON, write, rmrf, makeResolver, parseComponents, parseBlocks, render, contrast, toHex, esc, table } from './lib.mjs';
 import { checkTheme } from './check-contrast.mjs';
 import { icons, iconCategories } from '../src/icons/icons.mjs';
@@ -42,8 +43,17 @@ if (/<\/script|<!--/i.test(ndsJs)) throw new Error('nds.js must not contain </sc
 write('dist/nds.js', ndsJs);
 
 /* ---------- icons, shared ---------- */
-const iconSvg = (name, { stroke = 'currentColor', width = 2, cap = 'round', join = 'round', size = 24 } = {}) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="${cap}" stroke-linejoin="${join}">${icons[name]}</svg>\n`;
+const iconSvg = (name, { stroke = 'currentColor', width = 2, cap = 'round', join = 'round', size = 24, set = icons } = {}) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="${cap}" stroke-linejoin="${join}">${set[name]}</svg>\n`;
+
+// A theme may redraw the shared icons (src/themes/<id>.icons.mjs, default export name → svg body)
+// and add a CSS layer of its own (src/themes/<id>.css) on top of the json's short `css`.
+const themeIcons = {};
+for (const id of themeIds) {
+  const f = path.join(ROOT, `src/themes/${id}.icons.mjs`);
+  if (fs.existsSync(f)) themeIcons[id] = (await import(pathToFileURL(f).href)).default;
+}
+const themeLayer = (id) => (fs.existsSync(path.join(ROOT, `src/themes/${id}.css`)) ? read(`src/themes/${id}.css`) : '');
 
 const report = [];
 for (const id of themeIds) buildTheme(id);
@@ -133,8 +143,8 @@ function buildTheme(id) {
     `:root {\n  --nds-logo-word-weight: ${L0.wordmarkWeight || 800};\n  --nds-logo-word-style: ${L0.wordmarkStyle || 'normal'};\n  --nds-logo-word-stretch: ${L0.wordmarkStretch || '100%'};\n  --nds-logo-word-tracking: ${L0.wordmarkTracking || '0'};\n  --nds-logo-word-transform: ${L0.wordmarkTransform || 'none'};\n  --nds-pattern-tile: ${P0.w || P0.tile}px;\n}\n` +
     MODES.map((m, i) => `${i === 0 ? ':root, ' : ''}[data-theme="${m}"] { --nds-pattern-image: ${patternUri(m)}; }`).join('\n') + '\n' +
     `/* ${P0.name}: the theme's pattern, painted per mode. */\n.nds-pattern { background-image: var(--nds-pattern-image); background-size: var(--nds-pattern-size, var(--nds-pattern-tile)) auto; }\n` +
-    (T.css || '') + '\n';
-  const themeJs = `/*! ${T.title} ${VERSION}: theme registration. Load before nds.js. */\nwindow.NDS = window.NDS || {};\nwindow.NDS.theme = ${JSON.stringify({ id: T.id, name: T.name, kanji: T.kanji, title: T.title, tagline: T.tagline, defaultMode: T.defaultMode || 'day', logo: { tileRx: T.logo.tileRx, tile: T.logo.tile || '', marks: T.logo.marks, n: T.logo.n, sun: T.logo.sun }, pattern: { name: T.pattern.name, tile: T.pattern.tile, w: T.pattern.w || T.pattern.tile, h: T.pattern.h || T.pattern.tile, svg: T.pattern.svg } })};\n`;
+    (T.css || '') + '\n' + themeLayer(id);
+  const themeJs = `/*! ${T.title} ${VERSION}: theme registration. Load before nds.js. */\nwindow.NDS = window.NDS || {};\nwindow.NDS.theme = ${JSON.stringify({ id: T.id, name: T.name, kanji: T.kanji, title: T.title, tagline: T.tagline, defaultMode: T.defaultMode || 'day', logo: { tileRx: T.logo.tileRx, tile: T.logo.tile || '', marks: T.logo.marks, n: T.logo.n, sun: T.logo.sun }, pattern: { name: T.pattern.name, tile: T.pattern.tile, w: T.pattern.w || T.pattern.tile, h: T.pattern.h || T.pattern.tile, svg: T.pattern.svg }, chart: T.chart, icons: themeIcons[id] })};\n`;
   write(`${out}/theme.js`, themeJs);
   write(`${out}/${id}.js`, themeJs + ndsJs);
   write(`${out}/fonts.css`, fontsCss);
@@ -234,11 +244,12 @@ function buildTheme(id) {
   assets.Logos['app-icon.svg'] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><rect width="1024" height="1024" fill="${toHex(val.day[L.appGround || 'nds-logo-tile'])}"/><g transform="translate(192 192) scale(10)">${markStyle('day')}${markInner(4.5)}</g></svg>\n`;
 
   // icons (ink in files; currentColor in dist)
+  const TI = { ...icons, ...(themeIcons[id] || {}) };
   for (const name of Object.keys(icons)) {
-    assets.Icons[`${name}.svg`] = iconSvg(name, { stroke: toHex(val.day['nds-text']), width: ic.width, cap: ic.linecap, join: ic.linejoin });
-    write(`${out}/icons/${name}.svg`, iconSvg(name, { width: ic.width, cap: ic.linecap, join: ic.linejoin }));
+    assets.Icons[`${name}.svg`] = iconSvg(name, { stroke: toHex(val.day['nds-text']), width: ic.width, cap: ic.linecap, join: ic.linejoin, set: TI }).replace(/class="a" fill="currentColor"/g, `class="a" fill="${toHex(val.day['nds-accent'])}"`);
+    write(`${out}/icons/${name}.svg`, iconSvg(name, { width: ic.width, cap: ic.linecap, join: ic.linejoin, set: TI }));
   }
-  write(`${out}/icons/sprite.svg`, `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n${Object.keys(icons).map((n) => `<symbol id="nds-${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${ic.width}" stroke-linecap="${ic.linecap}" stroke-linejoin="${ic.linejoin}">${icons[n]}</symbol>`).join('\n')}\n</svg>\n`);
+  write(`${out}/icons/sprite.svg`, `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n${Object.keys(icons).map((n) => `<symbol id="nds-${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${ic.width}" stroke-linecap="${ic.linecap}" stroke-linejoin="${ic.linejoin}">${TI[n]}</symbol>`).join('\n')}\n</svg>\n`);
   for (const [name, def] of Object.entries(illicons)) assets.Illicons[`${name}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="${esc(def.label)}">${fill(def.svg, 'day')}</svg>\n`;
   for (const [name, def] of Object.entries(illustrations)) {
     assets.Illustrations[`${name}.svg`] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="${esc(def.label)}">${fill(floors(def.svg), 'day')}</svg>\n`;

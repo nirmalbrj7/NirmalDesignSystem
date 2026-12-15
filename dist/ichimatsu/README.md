@@ -47,7 +47,7 @@ Ichimatsu speaks like a good field guide: calm, direct, encouraging. It tells pe
 
 ## Iconography
 
-Icons are cut with square caps and mitred joins at a 2px stroke, the way the checker is cut. Drawn on a 24px grid with 2px padding. 136 icons cover navigation, actions, status, content, media, places, spatial and MR (anchor, headset, hand, pinch, gaze, reticle states), data, system and research. Write `<i data-nds-icon="name"></i>` and the behaviour layer draws them inline in `currentColor`. Illicons (two-tone, 64px) mark features and small empty states; spot illustrations (checker, discs, the sun) mark welcome, empty, offline, error, success and onboarding. No emoji in the interface. No characters or faces in illustrations.
+Icons are cut with square caps and mitred joins at a 2px stroke, the way the checker is cut. Drawn on a 24px grid with 2px padding. 141 icons cover navigation, actions, status, content, media, places, spatial and MR (anchor, headset, hand, pinch, gaze, reticle states), data, system and research. Write `<i data-nds-icon="name"></i>` and the behaviour layer draws them inline in `currentColor`. Illicons (two-tone, 64px) mark features and small empty states; spot illustrations (checker, discs, the sun) mark welcome, empty, offline, error, success and onboarding. No emoji in the interface. No characters or faces in illustrations.
 
 ## Logo
 

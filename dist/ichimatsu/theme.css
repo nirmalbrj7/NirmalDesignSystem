@@ -15,3 +15,345 @@
 /* Ichimatsu checker: the theme's pattern, painted per mode. */
 .nds-pattern { background-image: var(--nds-pattern-image); background-size: var(--nds-pattern-size, var(--nds-pattern-tile)) auto; }
 
+/* ======================================================================
+   Ichimatsu motif layer: 剣 Ken, the cut.
+   A checkered coat, a red sun worn on a hanafuda-style card, a blade with a
+   hexagonal guard, water that flows and flame that rises. Every motif here is
+   drawn from scratch with tokens, so it follows the four modes and keeps the
+   contrast the tests check. Motion stops under prefers-reduced-motion.
+   ====================================================================== */
+:root, [data-theme] {
+  /* the coat: green and ink checks, as one painted strip */
+  --nds-checker: repeating-conic-gradient(var(--nds-pattern-a) 0 25%, var(--nds-pattern-b) 0 50%);
+  --nds-checker-soft: repeating-conic-gradient(color-mix(in srgb, var(--nds-primary) 14%, transparent) 0 25%, transparent 0 50%);
+  /* kiri, the cut corner: sharp where the blade enters, soft where it leaves */
+  --nds-kiri-xs: 1px 4px;
+  --nds-kiri-sm: 2px 8px;
+  --nds-kiri-md: 3px 12px;
+  --nds-kiri-lg: 4px 18px;
+  /* the sun on solid icons */
+  --nds-icon-accent: var(--nds-accent);
+  /* hard ink shadow, the woodblock offset */
+  --nds-ink-shadow: 3px 3px 0 var(--nds-panel-edge);
+}
+[data-theme="bright"] { --nds-checker-soft: none; }
+
+/* On solid fills the sun takes the fill's own ink, so nothing clashes. */
+.nds-btn, .nds-icon-btn--filled, .nds-chip[aria-pressed="true"], .nds-badge, .nds-banner, .nds-toast,
+.nds-bottomnav__primary, .nds-pagination > [aria-current], .nds-calendar__day[aria-selected="true"],
+.nds-waypoint.is-done, .nds-waypoint.is-live, .nds-stepper .is-done { --nds-icon-accent: currentColor; }
+
+@keyframes nds-ken-slash { from { transform: translateX(-110%) skewX(-24deg); } to { transform: translateX(260%) skewX(-24deg); } }
+@keyframes nds-ken-sun { to { transform: rotate(360deg); } }
+@keyframes nds-ken-checker { from { background-position: 0 0; } to { background-position: 32px 0; } }
+@keyframes nds-ken-ember { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.75; } }
+@keyframes nds-ken-ripple { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.1); opacity: 0; } }
+
+/* ---------- Brand: Logo, Pattern, ModeSwitch, Icon ---------- */
+.nds-logo svg { filter: drop-shadow(2px 2px 0 var(--nds-panel-edge)); }
+[data-theme="night"] .nds-logo svg, [data-theme="evening"] .nds-logo svg { filter: none; }
+.nds-pattern { box-shadow: inset 0 0 0 var(--nds-border-panel) var(--nds-panel-edge); }
+.nds-segmented { border-radius: var(--nds-kiri-md); }
+.nds-segmented > label, .nds-segmented > button { border-radius: var(--nds-kiri-sm); }
+.nds-segmented > label:has(:checked), .nds-segmented > button[aria-checked="true"] {
+  box-shadow: inset 0 calc(var(--nds-border-control) * -1 - 1px) 0 var(--nds-primary), inset 0 0 0 var(--nds-border-control) var(--nds-panel-edge);
+}
+
+/* ---------- Actions ---------- */
+/* Button: cut corners, the coat's checks down the left edge, a woodblock offset that the press strikes out. */
+.nds-btn { border-radius: var(--nds-kiri-md); }
+.nds-btn--primary, .nds-btn--sun, .nds-btn--danger { box-shadow: var(--nds-ink-shadow); padding-left: calc(var(--_px) + 6px); }
+.nds-btn--primary, .nds-btn--primary:hover, .nds-btn--primary:active,
+.nds-btn--danger, .nds-btn--danger:hover { background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, transparent 0 50%); }
+.nds-btn--sun, .nds-btn--sun:hover { background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, color-mix(in srgb, var(--nds-accent) 60%, var(--nds-pattern-b)) 0 50%); }
+.nds-btn--primary, .nds-btn--primary:hover, .nds-btn--primary:active, .nds-btn--danger, .nds-btn--danger:hover, .nds-btn--sun, .nds-btn--sun:hover { background-repeat: repeat-y; background-size: 8px 8px; background-position: left top; }
+.nds-btn--primary:active:not(:disabled), .nds-btn--sun:active:not(:disabled), .nds-btn--danger:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--nds-panel-edge); }
+.nds-btn--secondary { border-color: var(--nds-panel-edge); }
+.nds-btn--secondary:hover { background-image: var(--nds-checker-soft); background-size: 8px 8px; background-repeat: repeat-y; }
+.nds-btn--ghost { position: relative; }
+.nds-btn--ghost:hover { background: transparent; box-shadow: inset 0 -2px 0 var(--nds-primary); }
+.nds-btn:disabled, .nds-btn[aria-disabled="true"] { background-image: none; box-shadow: none; padding-left: var(--_px); }
+/* Busy: a turning sun of eight rays in place of the ring. */
+.nds-btn[aria-busy="true"]::before {
+  width: 20px; height: 20px; border: 0; border-radius: 50%;
+  background: radial-gradient(circle, var(--_spin, currentColor) 0 3px, transparent 3.5px), repeating-conic-gradient(var(--_spin, currentColor) 0 14deg, transparent 14deg 45deg);
+  -webkit-mask: radial-gradient(circle, #000 0 3.5px, transparent 4px 5.5px, #000 6px); mask: radial-gradient(circle, #000 0 3.5px, transparent 4px 5.5px, #000 6px);
+  animation: nds-ken-sun 1.2s steps(8) infinite;
+}
+[data-theme="bright"] .nds-btn--primary, [data-theme="bright"] .nds-btn--sun, [data-theme="bright"] .nds-btn--danger { box-shadow: 0 0 0 2px var(--nds-border-strong), var(--nds-ink-shadow); }
+
+/* IconButton: cut tile; filled ones carry the offset; pressed ones a sun dot. */
+.nds-icon-btn { border-radius: var(--nds-kiri-md); }
+.nds-icon-btn--outline { border-color: var(--nds-panel-edge); }
+.nds-icon-btn--filled { box-shadow: var(--nds-ink-shadow); }
+.nds-icon-btn--filled:active { transform: translate(3px, 3px); box-shadow: none; }
+.nds-icon-btn[aria-pressed="true"] { box-shadow: inset 0 0 0 var(--nds-border-control) var(--nds-primary); }
+.nds-icon-btn[aria-pressed="true"]::before { content: ""; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--nds-accent); }
+
+/* Link: a brush underline that thickens into a blade on hover. */
+.nds-link { text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, var(--nds-link) 45%, transparent); }
+.nds-link:hover { text-decoration-color: var(--nds-link); text-decoration-thickness: 3px; }
+.nds-link--standalone .nds-icon { transition: transform var(--nds-duration-fast) var(--nds-ease-standard); }
+.nds-link--standalone:hover .nds-icon { transform: translateX(3px); }
+
+/* ---------- Inputs ---------- */
+/* TextField, TextArea, Select: cut fields; focus draws a green blade along the bottom. */
+.nds-field__label { letter-spacing: 0.01em; }
+.nds-field__control { border-radius: var(--nds-kiri-sm); }
+.nds-field__control:focus-within { box-shadow: inset 0 -3px 0 var(--nds-primary); }
+.nds-field__control:has([aria-invalid="true"]) { box-shadow: inset 4px 0 0 var(--nds-danger-text); }
+.nds-field__error .nds-icon { color: var(--nds-danger-text); }
+.nds-field__control--select > .nds-icon:last-child { color: var(--nds-primary); }
+
+/* Checkbox: a checked box becomes a patch of the coat, ink and green, with a white cut tick. */
+.nds-check input { border-radius: var(--nds-kiri-xs); border-color: var(--nds-border-strong); }
+.nds-check input:checked {
+  background: var(--nds-primary); border-color: var(--nds-panel-edge);
+  background-image: repeating-conic-gradient(color-mix(in srgb, var(--nds-pattern-b) 55%, transparent) 0 25%, transparent 0 50%); background-size: 8px 8px;
+}
+.nds-check input::before { width: 13px; height: 13px; clip-path: polygon(10% 50%, 0 62%, 38% 100%, 100% 18%, 88% 6%, 38% 74%); }
+.nds-check input:indeterminate { background-image: none; }
+.nds-check input:indeterminate::before { clip-path: polygon(0 40%, 86% 40%, 100% 50%, 86% 60%, 0 60%); }
+
+/* Radio: the chosen option shows the red sun inside a green ring. */
+.nds-radio input { border-color: var(--nds-border-strong); }
+.nds-radio input:checked { background: var(--nds-surface); border-color: var(--nds-primary); border-width: 3px; }
+.nds-radio input::before { width: 8px; height: 8px; background: var(--nds-accent); box-shadow: 0 0 0 1px var(--nds-surface); }
+
+/* Switch: a checked track wears the coat; the knob is a sun that rises when on. */
+.nds-switch input { border-radius: var(--nds-kiri-md); border-color: var(--nds-border-strong); }
+.nds-switch input::before { border-radius: 2px 6px; }
+.nds-switch input:checked {
+  background-color: var(--nds-primary); border-color: var(--nds-panel-edge);
+  background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, transparent 0 50%); background-size: 10px 10px; background-repeat: repeat-y;
+}
+.nds-switch input:checked::before { border-radius: 50%; background: radial-gradient(circle, var(--nds-accent) 0 3.5px, var(--nds-on-primary) 4px); }
+
+/* Slider: the track is a sheathed blade, the thumb a hexagonal guard. */
+.nds-slider::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 0 3px 3px 0;
+  background: linear-gradient(to right, var(--nds-primary) var(--nds-fill), var(--nds-surface-sunken) var(--nds-fill));
+  box-shadow: inset 0 0 0 1px var(--nds-border-subtle), inset 0 1px 0 color-mix(in srgb, var(--nds-on-primary) 35%, transparent);
+}
+.nds-slider::-moz-range-track { border-radius: 0 3px 3px 0; }
+.nds-slider::-moz-range-progress { border-radius: 0; }
+.nds-slider::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -8px; border-radius: 4px; transform: rotate(45deg); background: radial-gradient(circle, var(--nds-accent) 0 3px, var(--nds-surface) 3.5px); border: 3px solid var(--nds-panel-edge); box-shadow: 2px 2px 0 var(--nds-primary); }
+.nds-slider::-moz-range-thumb { border-radius: 3px; transform: rotate(45deg); background: radial-gradient(circle, var(--nds-accent) 0 3px, var(--nds-surface) 3.5px); border: 3px solid var(--nds-panel-edge); }
+
+/* Search: a cut field instead of a pill. */
+.nds-search { border-radius: var(--nds-kiri-md); }
+.nds-search:focus-within { box-shadow: inset 0 -3px 0 var(--nds-primary); }
+.nds-search > .nds-icon:first-child { color: var(--nds-primary); }
+.nds-kbd { border-radius: var(--nds-kiri-xs); border-width: 1px 1px 2px; border-color: var(--nds-border-strong); }
+
+/* DatePicker: today wears a small sun, the chosen day the green coat. */
+.nds-calendar { border-radius: var(--nds-kiri-lg); box-shadow: var(--nds-ink-shadow); }
+.nds-calendar__head { border-bottom: var(--nds-border-hairline) solid var(--nds-border-subtle); padding-bottom: var(--nds-space-2); }
+.nds-calendar__day { border-radius: var(--nds-kiri-sm); }
+.nds-calendar__day[aria-current="date"] { background-image: radial-gradient(circle at 50% calc(100% - 6px), var(--nds-accent) 0 2.5px, transparent 3px); }
+.nds-calendar__day[aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--nds-pattern-b); }
+
+/* FileUpload: the drop area is framed by the coat; dragging over lights it green. */
+.nds-dropzone { border: 0; border-radius: var(--nds-kiri-lg); padding: calc(var(--nds-space-6) + 4px);
+  background-image: linear-gradient(var(--nds-surface), var(--nds-surface)), var(--nds-checker);
+  background-origin: border-box; background-clip: padding-box, border-box; background-size: auto, 8px 8px;
+  border: 4px solid transparent;
+}
+.nds-dropzone:hover, .nds-dropzone.is-dragover { background-image: linear-gradient(var(--nds-primary-subtle), var(--nds-primary-subtle)), var(--nds-checker); }
+.nds-filelist { border-radius: var(--nds-kiri-md); border-color: var(--nds-panel-edge); border-width: var(--nds-border-panel); }
+
+/* ---------- Selection ---------- */
+/* Chip: cut tag; a selected chip gets a red sun edge. */
+.nds-chip { border-radius: var(--nds-kiri-sm); }
+.nds-chip[aria-pressed="true"] { box-shadow: inset 3px 0 0 var(--nds-accent); }
+.nds-chip--input { border-color: var(--nds-border-strong); }
+
+/* Badge: a little banner with a swallowtail; counts are suns, dots are suns with a ray ring. */
+.nds-badge:not(.nds-badge--count):not(.nds-badge--dot) { border-radius: 2px 0 0 2px; padding-right: 12px; clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 50%, 100% 100%, 0 100%); }
+.nds-badge--count { background: var(--nds-accent); color: var(--nds-on-accent); border-color: transparent; }
+.nds-badge--dot { box-shadow: 0 0 0 2px var(--nds-bg), 0 0 0 3px var(--nds-accent); }
+
+/* Avatar: a sun-ring frame, green for people, red for the alternate. */
+.nds-avatar { box-shadow: 0 0 0 2px var(--nds-surface), 0 0 0 4px var(--nds-primary); }
+.nds-avatar--alt { box-shadow: 0 0 0 2px var(--nds-surface), 0 0 0 4px var(--nds-accent); }
+.nds-avatar--more { box-shadow: 0 0 0 2px var(--nds-surface), 0 0 0 4px var(--nds-panel-edge); border-radius: var(--nds-kiri-md); }
+.nds-avatar-group .nds-avatar + .nds-avatar { margin-left: -4px; }
+.nds-avatar__status { border-radius: 2px; transform: rotate(45deg); }
+
+/* ---------- Content ---------- */
+/* Card: a hanafuda-style card. Cut corners, ink frame, the coat as a hem; featured cards wear the sun. */
+.nds-card { border-radius: var(--nds-kiri-lg); padding-bottom: 8px;
+  background-image: var(--nds-checker); background-size: 8px 8px; background-repeat: repeat-x; background-position: left bottom;
+}
+.nds-card__footer { background: var(--nds-surface); }
+.nds-card--flat { background-image: none; padding-bottom: 0; }
+.nds-card--interactive:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--nds-panel-edge); }
+.nds-card--featured { box-shadow: 5px 5px 0 var(--nds-panel-edge); padding-bottom: 12px; background-size: 12px 12px; }
+.nds-card--featured::before { content: ""; position: absolute; top: 14px; right: 14px; width: 14px; height: 14px; border-radius: 50%; background: var(--nds-accent);
+  box-shadow: 0 0 0 3px var(--nds-surface), 0 0 0 5px var(--nds-accent); }
+.nds-card__media { border-bottom-color: var(--nds-panel-edge); }
+
+/* List: the current row is marked with a strip of the coat instead of a plain bar. */
+.nds-list { border-radius: var(--nds-kiri-lg); }
+.nds-list__action[aria-current="true"], .nds-list__action[aria-selected="true"] {
+  box-shadow: none; background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-y; padding-left: calc(var(--nds-space-4) + 4px);
+}
+.nds-list__action[aria-current="true"]:hover, .nds-list__action[aria-selected="true"]:hover { background-color: var(--nds-primary-subtle); background-image: var(--nds-checker); }
+.nds-list__lead--num { border-radius: var(--nds-kiri-xs); box-shadow: 2px 2px 0 var(--nds-panel-edge); }
+.nds-list__action[aria-current="true"] .nds-list__lead--num { background: var(--nds-primary); color: var(--nds-on-primary); border-color: var(--nds-panel-edge); }
+
+/* Table: ink head rule, a sun on the sorted column, the coat on the chosen row. */
+.nds-table-wrap { border-radius: var(--nds-kiri-lg); }
+.nds-table thead th { border-bottom: var(--nds-border-panel) solid var(--nds-panel-edge); }
+.nds-table th[aria-sort] .nds-table__sort::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--nds-accent); margin-left: 2px; }
+.nds-table tbody tr[aria-selected="true"] > :first-child { background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-y; padding-left: calc(var(--nds-space-4) + 4px); }
+.nds-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--nds-primary) 3%, transparent); }
+
+/* Accordion: an open fold shows a green blade on its edge; the chevron turns like a guard. */
+.nds-accordion { border-radius: var(--nds-kiri-lg); }
+.nds-accordion__item[open] > summary { box-shadow: inset 4px 0 0 var(--nds-primary); }
+.nds-accordion__item[open] > summary .nds-icon { color: var(--nds-accent); }
+
+/* EmptyState: the art sits on a sun disc. */
+.nds-empty__art { position: relative; }
+.nds-empty__art::before { content: ""; position: absolute; inset: 18% 28% auto auto; width: 28px; height: 28px; border-radius: 50%; background: var(--nds-accent); opacity: 0.9; }
+
+/* ---------- Navigation ---------- */
+/* NavBar: an ink rule with the coat below; the current link is a blade with a red tip. */
+.nds-navbar { border-bottom: var(--nds-border-panel) solid var(--nds-panel-edge); box-shadow: 0 6px 0 -2px transparent;
+  background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-x; background-position: left bottom; padding-bottom: 6px; }
+.nds-navbar--glass { background-image: var(--nds-checker); }
+.nds-navbar__nav a { border-radius: var(--nds-kiri-sm); }
+.nds-navbar__nav a[aria-current="page"]::after { height: 4px; bottom: -14px; background: linear-gradient(90deg, var(--nds-primary) calc(100% - 8px), var(--nds-accent) 0); clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+
+/* Sidebar: section titles carry a little sun; the current page carries the coat. */
+.nds-sidebar { border-radius: 0 var(--nds-radius-lg) var(--nds-radius-lg) 0; }
+.nds-sidebar__group { display: flex; align-items: center; gap: 6px; }
+.nds-sidebar__group::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--nds-accent); flex: none; }
+.nds-sidebar a { border-radius: var(--nds-kiri-sm); }
+.nds-sidebar a[aria-current="page"] { background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-y; padding-left: calc(var(--nds-space-3) + 4px); }
+
+/* BottomNav: the current tab's icon sits in a cut tile; the primary action is a sun. */
+.nds-bottomnav { border-top-color: var(--nds-panel-edge); }
+.nds-bottomnav a .nds-icon { border-radius: var(--nds-kiri-sm); }
+.nds-bottomnav a[aria-current="page"] .nds-icon { box-shadow: inset 0 -2px 0 var(--nds-primary); }
+.nds-bottomnav__primary .nds-icon { background: var(--nds-accent); color: var(--nds-on-accent); border-radius: 50%; padding: 6px; box-shadow: 2px 2px 0 var(--nds-panel-edge); }
+
+/* Tabs: the selected tab is drawn with a blade: green steel, a red tip. */
+.nds-tabs__list { border-bottom: var(--nds-border-control) solid var(--nds-border-subtle); }
+.nds-tabs__list [role="tab"] { border-radius: var(--nds-kiri-sm) 0 0; }
+.nds-tabs__list [role="tab"]::after { height: 4px; bottom: -2px; background: linear-gradient(90deg, var(--nds-primary) calc(100% - 10px), var(--nds-accent) 0); clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); transform-origin: left; }
+
+/* Breadcrumbs: separators are small diamonds, hishi. */
+.nds-breadcrumbs li + li::before { content: ""; width: 5px; height: 5px; padding: 0; margin: 0 6px; background: var(--nds-primary); transform: rotate(45deg); }
+
+/* Pagination: the current page is a cut green tile with a sun dot. */
+.nds-pagination > a:not(.nds-icon-btn), .nds-pagination > span { border-radius: var(--nds-kiri-sm); }
+.nds-pagination > a[aria-current="page"] { box-shadow: 2px 2px 0 var(--nds-panel-edge); background-image: radial-gradient(circle at calc(100% - 6px) 6px, var(--nds-accent) 0 2.5px, transparent 3px); }
+
+/* Stepper: each step is a hexagonal guard; the path is a dashed rope that turns to steel when done. */
+.nds-stepper__dot { border: 0; border-radius: 0; width: 34px; height: 34px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--nds-surface-sunken); color: var(--nds-text); }
+.nds-stepper li + li::before { top: 16px; height: 3px; background: repeating-linear-gradient(90deg, var(--nds-border) 0 6px, transparent 6px 10px); }
+.nds-stepper li.is-done + li::before { background: var(--nds-primary); }
+.nds-stepper .is-done .nds-stepper__dot { background: var(--nds-primary); }
+.nds-stepper [aria-current="step"] .nds-stepper__dot { box-shadow: none; background: var(--nds-accent); color: var(--nds-on-accent); }
+
+/* ---------- Feedback ---------- */
+/* Banner: the coat runs down its edge; the tone sets the ground. */
+.nds-banner { border-radius: var(--nds-kiri-md); padding-left: calc(var(--nds-space-4) + 6px);
+  background-image: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%); background-size: 6px 6px; background-repeat: repeat-y; }
+
+/* Toast: an ink slip with a checker edge and a sun that pulses once on success. */
+.nds-toast { border-radius: var(--nds-kiri-md); padding-left: calc(var(--nds-space-4) + 6px); box-shadow: var(--nds-ink-shadow);
+  background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-y; }
+.nds-toast__sun { box-shadow: 0 0 0 2px var(--nds-surface-inverse), 0 0 0 3px var(--nds-accent); }
+
+/* ProgressBar: a blade drawn from its sheath, with a pointed tip and a bright edge. */
+.nds-progress { height: 10px; border-radius: 1px; box-shadow: inset 0 0 0 1px var(--nds-border); }
+.nds-progress::before {
+  border-radius: 0;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--nds-on-primary) 45%, var(--nds-primary)) 0 2px, var(--nds-primary) 2px);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+}
+.nds-progress--inline { height: 5px; }
+.nds-progress--segmented::before { clip-path: none; }
+.nds-progress--indeterminate::before { width: 35%; animation: nds-ken-slash 1.3s var(--nds-ease-standard) infinite; }
+
+/* Spinner: a turning sun of eight rays around a red heart, in place of the plain ring. */
+.nds-spinner {
+  border: 0; border-radius: 50%;
+  background: radial-gradient(circle, var(--nds-accent) 0 calc(var(--_s) * 0.16), transparent calc(var(--_s) * 0.16 + 0.5px)),
+    repeating-conic-gradient(var(--nds-primary) 0 15deg, transparent 15deg 45deg);
+  -webkit-mask: radial-gradient(circle, #000 0 calc(var(--_s) * 0.17), transparent calc(var(--_s) * 0.17 + 0.5px) calc(var(--_s) * 0.26), #000 calc(var(--_s) * 0.26 + 0.5px));
+  mask: radial-gradient(circle, #000 0 calc(var(--_s) * 0.17), transparent calc(var(--_s) * 0.17 + 0.5px) calc(var(--_s) * 0.26), #000 calc(var(--_s) * 0.26 + 0.5px));
+  animation: nds-ken-sun 1.6s steps(16) infinite;
+}
+.nds-spinner--sm { --_s: 16px; }
+.nds-spinner--lg { --_s: 40px; }
+
+/* Skeleton: a quiet checker drifting sideways while content loads. */
+.nds-skeleton { border-radius: var(--nds-kiri-xs);
+  background: repeating-conic-gradient(var(--nds-surface-sunken) 0 25%, var(--nds-bg-subtle) 0 50%) 0 0 / 16px 16px;
+  animation: nds-ken-checker 1.6s linear infinite; }
+
+/* Tooltip: a cut slip with an ink border. */
+.nds-tooltip > [role="tooltip"] { border-radius: var(--nds-kiri-sm); box-shadow: 2px 2px 0 var(--nds-primary); }
+
+/* ---------- Overlays ---------- */
+/* Dialog: a large card with the coat across its head and a sun in the corner. */
+.nds-dialog { border-radius: var(--nds-kiri-lg); box-shadow: 6px 6px 0 var(--nds-panel-edge), var(--nds-shadow-3);
+  background-image: var(--nds-checker); background-size: 10px 10px; background-repeat: repeat-x; background-position: left top; }
+.nds-dialog__head { padding-top: calc(var(--nds-space-6) + 10px); }
+
+/* Sheet: the coat runs along its top; the handle is a short blade. */
+.nds-sheet { background-image: var(--nds-checker); background-size: 8px 8px; background-repeat: repeat-x; background-position: left top; }
+.nds-sheet__handle { width: 56px; height: 6px; margin-top: calc(var(--nds-space-2) + 10px); border-radius: 0; background: linear-gradient(90deg, var(--nds-border-strong) calc(100% - 10px), var(--nds-accent) 0); clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%); }
+.nds-sheet--side { background-repeat: repeat-y; background-position: left top; padding-left: 8px; }
+
+/* Menu and Popover: cut panels with an ink offset; the hovered item gets a green edge. */
+.nds-menu__list { border-radius: var(--nds-kiri-md); box-shadow: var(--nds-ink-shadow); }
+.nds-menu__list [role^="menuitem"] { border-radius: var(--nds-kiri-xs); }
+.nds-menu__list [role^="menuitem"]:hover, .nds-menu__list [role^="menuitem"]:focus-visible { box-shadow: inset 3px 0 0 var(--nds-primary); }
+.nds-menu__list .is-danger:hover, .nds-menu__list .is-danger:focus-visible { box-shadow: inset 3px 0 0 var(--nds-danger-text); }
+.nds-popover { border-radius: var(--nds-kiri-md); box-shadow: var(--nds-ink-shadow);
+  background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-x; background-position: left top; padding-top: calc(var(--nds-space-4) + 6px); }
+
+/* ---------- Data ---------- */
+/* Chart: a framed card; straight cut lines, diamond markers and blade-tipped bars (set in the theme's chart marks). */
+.nds-chart { border-radius: var(--nds-kiri-lg); padding-bottom: calc(var(--nds-space-4) + 6px);
+  background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-x; background-position: left bottom; }
+.nds-chart .series-line { stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+.nds-chart .grid line { stroke-dasharray: 1 3; }
+.nds-chart .baseline { stroke: var(--nds-panel-edge); stroke-width: 2; }
+.nds-chart__key { border-radius: 1px; transform: rotate(45deg); width: 10px; height: 10px; }
+.nds-chart__key--line { transform: none; height: 3px; width: 18px; clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 50%, calc(100% - 4px) 100%, 0 100%); }
+.nds-chart__tip { border-radius: var(--nds-kiri-sm); box-shadow: 2px 2px 0 var(--nds-primary); }
+
+/* Stat: a card with the coat as its hem; the figure ends in a red full stop of sun. */
+.nds-stat { border-radius: var(--nds-kiri-lg); padding-bottom: calc(var(--nds-space-5) + 6px);
+  background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-x; background-position: left bottom; }
+.nds-stat__value::after { content: ""; display: inline-block; width: 0.18em; height: 0.18em; margin-left: 0.08em; border-radius: 50%; background: var(--nds-accent); vertical-align: baseline; }
+.nds-stat__spark path { stroke-linejoin: miter; stroke-linecap: square; }
+.nds-stat__spark circle { fill: var(--nds-accent); }
+
+/* ---------- Spatial ---------- */
+.nds-spatial-window { border-radius: var(--nds-kiri-lg); }
+.nds-spatial-window__bar { border-radius: 0; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%); }
+.nds-ornament { border-radius: var(--nds-kiri-lg); }
+.nds-ornament .nds-icon-btn { border-radius: var(--nds-kiri-md); }
+.nds-ornament__sep { width: 5px; height: 5px; background: var(--nds-accent); transform: rotate(45deg); }
+.nds-anchor-label__card { border-radius: var(--nds-kiri-md); }
+.nds-anchor-label__leader { background: repeating-linear-gradient(to bottom, var(--nds-anchor) 0 6px, transparent 6px 9px); }
+.nds-anchor-label__dot { box-shadow: 0 0 0 3px var(--nds-surface), 0 0 0 5px var(--nds-anchor); }
+.nds-anchor-label.is-locking .nds-anchor-label__dot::after { border-radius: 30%; animation-name: nds-ken-ripple; }
+.nds-reticle::before { border-radius: 30%; box-shadow: 0 0 0 2px var(--nds-surface), inset 0 0 0 2px var(--nds-surface), 0 0 0 5px color-mix(in srgb, var(--nds-accent) 35%, transparent); }
+.nds-waypoint__pin { border-radius: 50% 50% 50% 2px; box-shadow: 2px 2px 0 var(--nds-panel-edge); }
+.nds-waypoint.is-live .nds-waypoint__pin { animation: nds-ken-ember 1.6s var(--nds-ease-standard) infinite; }
+.nds-waypoint.is-cluster .nds-waypoint__pin { border-radius: 30%; }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .nds-spinner, .nds-btn[aria-busy="true"]::before { animation-duration: 4s !important; }
+  .nds-skeleton, .nds-waypoint.is-live .nds-waypoint__pin, .nds-progress--indeterminate::before { animation: none !important; }
+  .nds-progress--indeterminate::before { width: 100%; opacity: 0.5; }
+}

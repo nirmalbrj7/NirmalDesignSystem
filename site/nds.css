@@ -73,6 +73,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nds-icon--sm { --nds-icon-size: var(--nds-icon-sm); }
 .nds-icon--lg { --nds-icon-size: var(--nds-icon-lg); }
 .nds-icon--xl { --nds-icon-size: var(--nds-icon-xl); }
+/* Solid accent pieces inside an icon (a theme's sun, say). Themes set --nds-icon-accent; it falls back to the icon's own colour. */
+.nds-icon .a { fill: var(--nds-icon-accent, currentColor); }
 i[data-nds-icon] { display: inline-flex; font-style: normal; }
 
 /* ---------- Material ---------- */
