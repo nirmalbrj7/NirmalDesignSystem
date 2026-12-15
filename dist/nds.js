@@ -321,12 +321,12 @@ var ILLUSTRATIONS = {"empty-stories":{"label":"No stories yet: an open book wait
       var draw = function (focusIso) {
         var first = (view.getDay() - start + 7) % 7;
         var days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
-        var html = '<div class="nds-calendar__head"><button type="button" class="nds-icon-btn nds-icon-btn--sm" data-step="-1" aria-label="Previous month">' + icon('chevron-left') + '</button><span aria-live="polite">' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][view.getMonth()] + ' ' + view.getFullYear() + '</span><button type="button" class="nds-icon-btn nds-icon-btn--sm" data-step="1" aria-label="Next month">' + icon('chevron-right') + '</button></div><div class="nds-calendar__grid" role="grid">';
+        var html = '<div class="nds-calendar__head"><button type="button" class="nds-icon-btn nds-icon-btn--sm" data-step="-1" aria-label="Previous month">' + icon('chevron-left') + '</button><span aria-live="polite">' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][view.getMonth()] + ' ' + view.getFullYear() + '</span><button type="button" class="nds-icon-btn nds-icon-btn--sm" data-step="1" aria-label="Next month">' + icon('chevron-right') + '</button></div><div class="nds-calendar__grid">';
         for (var i = 0; i < 7; i++) html += '<span class="nds-calendar__dow" aria-hidden="true">' + DOW[(i + start) % 7] + '</span>';
         for (var b = 0; b < first; b++) html += '<span></span>';
         for (var d = 1; d <= days; d++) {
           var dt = new Date(view.getFullYear(), view.getMonth(), d), k = iso(dt), sel = k === iso(val);
-          html += '<button type="button" class="nds-calendar__day" data-date="' + k + '" aria-label="' + fmt(dt) + '"' + (sel ? ' aria-selected="true"' : '') + (k === today ? ' aria-current="date"' : '') + ' tabindex="' + (sel ? 0 : -1) + '">' + d + '</button>';
+          html += '<button type="button" class="nds-calendar__day" data-date="' + k + '" aria-label="' + fmt(dt) + '"' + ' aria-pressed="' + sel + '"' + (k === today ? ' aria-current="date"' : '') + ' tabindex="' + (sel ? 0 : -1) + '">' + d + '</button>';
         }
         c.innerHTML = html + '</div>';
         if (!c.querySelector('[tabindex="0"]')) { var f = c.querySelector('.nds-calendar__day'); if (f) f.tabIndex = 0; }

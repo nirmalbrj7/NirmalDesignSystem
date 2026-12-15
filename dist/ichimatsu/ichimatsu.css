@@ -802,7 +802,7 @@ i[data-nds-icon] { display: inline-flex; font-style: normal; }
 .nds-calendar__day { height: 38px; border: 0; border-radius: var(--nds-radius-md); background: transparent; color: var(--nds-text); font-size: 14px; cursor: pointer; font-variant-numeric: tabular-nums; }
 .nds-calendar__day:hover { background: color-mix(in srgb, var(--nds-text) 8%, transparent); }
 .nds-calendar__day[aria-current="date"] { box-shadow: inset 0 0 0 2px var(--nds-border-strong); font-weight: 700; }
-.nds-calendar__day[aria-selected="true"] { background: var(--nds-primary); color: var(--nds-on-primary); font-weight: 700; }
+.nds-calendar__day[aria-pressed="true"], .nds-calendar__day[aria-selected="true"] { background: var(--nds-primary); color: var(--nds-on-primary); font-weight: 700; }
 .nds-calendar__day--out { color: var(--nds-text-disabled); }
 
 /* FileUpload */
