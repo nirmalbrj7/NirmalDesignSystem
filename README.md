@@ -37,6 +37,8 @@ Set `data-theme="day|night|evening|bright"` on `<html>`, or call `NDS.mode.set('
 
 Swap `fuji` for `ichimatsu`, `asanoha` or `homura`. `<theme>.css` holds the fonts, tokens, components and theme layer. `<theme>.js` registers the theme and loads the behaviour layer (`window.NDS`): icons, logos, keyboard patterns, modes, haptics, toasts and charts.
 
+Using React, Vue or Angular? The [`packages/`](packages/README.md) folder has the same components written for each framework.
+
 For finer control, load the parts separately: `fonts.css`, `tokens.css`, `../nds.css` and `theme.css`, then `theme.js` and `../nds.js`.
 
 ## What is in `dist/<theme>/`

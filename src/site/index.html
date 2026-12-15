@@ -329,6 +329,7 @@
   if (startMode) NDS.mode.set(startMode); else NDS.mode.restore();
   var startTheme = params.get('theme');
   if (startTheme && themeSel.querySelector('option[value="' + startTheme + '"]')) { themeSel.value = startTheme; setTheme(startTheme); }
+  else themeSel.value = document.documentElement.getAttribute('data-pg-theme');
   themeText();
   readValues();
   themeSel.addEventListener('change', function () { setTheme(themeSel.value); });

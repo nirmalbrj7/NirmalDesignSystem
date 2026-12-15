@@ -1,0 +1,85 @@
+# React, Vue and Angular components
+
+The same 65 components as the HTML library, written natively for each framework. They render the same classes, roles and ARIA as the documented markup, so every theme (Ichimatsu, Fuji, Asanoha, Homura) and every mode (Day, Night, Evening, Bright sun) works unchanged.
+
+| Package | For | Version |
+|---|---|---|
+| `@nirmal/design-system-react` | React 18 and 19, server rendering included | 0.5.0 |
+| `@nirmal/design-system-vue` | Vue 3.5 | 0.5.0 |
+| `@nirmal/design-system-angular` | Angular 19 and 20, standalone and signals | 0.5.0 |
+| `@nirmal/design-system-core` | Shared helpers: icons, class names, modes, haptics, toasts, charts, calendar maths | 0.5.0 |
+
+## Load a theme first
+
+Each package draws markup only. The look comes from a theme, loaded once on the page:
+
+```html
+<link rel="stylesheet" href="/dist/fuji/fuji.css">
+<script src="/dist/fuji/fuji.js" defer></script>
+```
+
+Swap `fuji` for `ichimatsu`, `asanoha` or `homura`. The theme script gives icons their theme drawings and runs charts, toasts and haptics. Importing any package sets `NDS.manual = true`, so the theme script no longer rewrites the page: the framework owns the DOM.
+
+## React
+
+```tsx
+import { Button, TextField, Dialog } from '@nirmal/design-system-react';
+
+export function Signup() {
+  const [open, setOpen] = useState(false);
+  return <>
+    <TextField label="Name" help="Your full name" />
+    <Button variant="primary" iconStart="plus" onClick={() => setOpen(true)}>Add</Button>
+    <Dialog open={open} onClose={() => setOpen(false)} title="Saved">Your story is safe.</Dialog>
+  </>;
+}
+```
+
+Controlled and uncontrolled props follow React habits: `value` with `onChange`, or `defaultValue`. Every component forwards extra props to its root element.
+
+## Vue
+
+```vue
+<script setup lang="ts">
+import { Button, TextField, Dialog } from '@nirmal/design-system-vue';
+const name = ref(''), open = ref(false);
+</script>
+<template>
+  <TextField v-model="name" label="Name" help="Your full name" />
+  <Button variant="primary" icon-start="plus" @click="open = true">Add</Button>
+  <Dialog v-model:open="open" title="Saved">Your story is safe.</Dialog>
+</template>
+```
+
+Or register every component as `Nds<Name>` with `app.use(NirmalDesignSystem)`. Inputs use `v-model`; toggles also take `v-model:pressed`, dialogs `v-model:open`, pagination `v-model:page` and tables `v-model:sort`. Slots replace React's node props (`#actions`, `#footer`, `#lead`, `#cell-<key>`, one slot per tab id). `class` and `style` go on the wrapper, other attributes on the native control.
+
+## Angular
+
+```ts
+import { NdsButton, NdsTextField, NdsDialog } from '@nirmal/design-system-angular';
+
+@Component({
+  imports: [NdsButton, NdsTextField, NdsDialog, ReactiveFormsModule],
+  template: `
+    <nds-text-field label="Name" help="Your full name" [formControl]="name" />
+    <button ndsButton variant="primary" iconStart="plus" (click)="open.set(true)">Add</button>
+    <nds-dialog [(open)]="open" title="Saved">Your story is safe.</nds-dialog>`,
+})
+export class Signup { name = new FormControl(''); open = signal(false); }
+```
+
+Native elements keep their tag and take an attribute (`button[ndsButton]`, `a[ndsLink]`, `svg[ndsIcon]`, `nav[ndsPagination]`, `li[ndsListItem]`); composite controls are elements (`nds-text-field`, `nds-calendar`, `nds-menu`). Every form control works with `ngModel` and reactive forms, and exposes a signal model too (`[(value)]`, `[(checked)]`). Content goes in by projection: `[ndsNavActions]`, `[ndsDialogFoot]`, `ng-template[ndsTabPanel]`, `ng-template[ndsCell]`. A string child is not wrapped in a paragraph as in React and Vue, so write `<p>` where the docs show one.
+
+## What is checked
+
+From this folder, `npm install`, then:
+
+- `npm run build` builds all four packages into their `dist/`.
+- `npm test` renders 49 shared fixtures in React, Vue and Angular on the server and checks that:
+  - all three give the same elements, classes, roles and ARIA;
+  - every class exists in the theme CSS or the documented markup;
+  - ids are unique and every `for`, `aria-labelledby`, `aria-describedby`, `aria-controls` and `popovertarget` points at an element;
+  - every field has a label and every button, link and named role has an accessible name;
+  - ARIA attributes and roles are valid, no tabindex is positive, and decorative SVGs are hidden.
+
+The colour contrast check stays in the root: `npm test` there checks 228 pairs in each theme.
