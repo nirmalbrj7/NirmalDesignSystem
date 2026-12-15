@@ -516,6 +516,8 @@ body { background-image: radial-gradient(1200px 600px at 0% 0%, color-mix(in srg
 .nds-navbar:not(.nds-navbar--glass) a, .nds-navbar:not(.nds-navbar--glass) .nds-icon-btn, .nds-navbar:not(.nds-navbar--glass) .nds-navbar__title { color: var(--ichi-on-ramp); }
 .nds-navbar:not(.nds-navbar--glass) .nds-icon-btn { background: transparent; border-color: color-mix(in srgb, var(--ichi-on-ramp) 50%, transparent); box-shadow: none; }
 .nds-navbar:not(.nds-navbar--glass) .nds-navbar__nav a:hover { background: color-mix(in srgb, var(--ichi-on-ramp) 14%, transparent); }
+.nds-navbar:not(.nds-navbar--glass) .nds-btn--ghost { color: var(--ichi-on-ramp); }
+.nds-navbar:not(.nds-navbar--glass) .nds-btn--ghost:hover { background: color-mix(in srgb, var(--ichi-on-ramp) 14%, transparent); box-shadow: none; }
 .nds-navbar__nav a[aria-current="page"]::after { background: linear-gradient(90deg, var(--ichi-ember) calc(100% - 8px), var(--ichi-flame-b) 0); }
 .nds-sidebar { background: linear-gradient(180deg, var(--ichi-tint-coat), var(--ichi-tint-water)); }
 .nds-sidebar__group { color: var(--nds-on-primary-subtle); }
