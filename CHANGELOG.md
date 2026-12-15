@@ -8,6 +8,7 @@ Fourteen components for content sites, found by rebuilding nirmalad.com.np on th
 - **Content**: DescriptionList (rows or large-value tiles), StepList (numbered method steps), Figure (picture, caption, credit, optional zoom), Gallery (grid or scrolling strip), VideoEmbed (privacy-friendly, loads on play), CodeBlock (copy button with a spoken confirmation), Kbd.
 - **Overlays**: Lightbox (always dark, arrows, zoom, thumbnails, focus returns on close) and CommandPalette (combobox and listbox with grouped results and arrow-key selection).
 - **Woodblock layer**: checker hems, sun overlines, ink offset shadows and kiri corners for every new part, with bright-mode and forced-colors fallbacks.
+- **Fix**: ghost buttons inside a coloured nav bar now use the bar's on-colour, so a Search button there stays readable.
 - **Checks**: 63 shared fixtures now render the same markup in all three frameworks. Contrast: all 228 pairs per theme still pass.
 
 ## Unreleased (React, Vue and Angular packages)
