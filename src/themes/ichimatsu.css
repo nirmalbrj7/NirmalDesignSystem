@@ -1052,3 +1052,8 @@ body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-t
 .nds-chart__table summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; margin-inline-start: -10px; background: var(--sumi-card); border-radius: 8px; }
 .nds-chart__table table { background: var(--sumi-card); }
 [data-theme="bright"] .nds-chart__table summary, [data-theme="bright"] .nds-chart__table table { background: var(--nds-surface); }
+.nds-chart__table summary { list-style: none; gap: 6px; }
+.nds-chart__table summary::-webkit-details-marker { display: none; }
+.nds-chart__table summary::before { content: ""; width: 0; height: 0; border-block: 5px solid transparent; border-inline-start: 7px solid currentColor; transition: transform var(--nds-motion-fast, 120ms) ease; }
+.nds-chart__table[open] > summary::before { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .nds-chart__table summary::before { transition: none; } }
