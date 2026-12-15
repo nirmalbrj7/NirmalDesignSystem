@@ -1,5 +1,5 @@
-/*! Nirmal Homura 0.3.0: fonts, tokens, components and theme in one file. */
-@import url("https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Work+Sans:ital,wght@0,400..800;1,400..600&family=Teko:wght@400..700&family=Mukta:wght@400;500;600;700&family=JetBrains+Mono:wght@400..700&display=swap");
+/*! Nirmal Homura 0.4.0: fonts, tokens, components and theme in one file. */
+@import url("https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Work+Sans:ital,wght@0,400..800;1,400..600&family=Teko:wght@400..700&family=Mukta:wght@400;500;600;700&family=JetBrains+Mono:wght@400..700&family=Yuji+Boku&display=swap");
 
 /* Nirmal Homura — generated from tokens.json */
 :root, [data-theme="day"] {
@@ -494,7 +494,7 @@
 .nds-deva-body { font-family: var(--font-sans); font-size: 17px; line-height: 30px; font-weight: 400; }
 .nds-kanji { font-family: var(--font-kanji); font-size: 48px; line-height: 48px; font-weight: 400; }
 
-/*! Nirmal Design System 0.3.0 — components. Load after a theme's tokens.css. */
+/*! Nirmal Design System 0.4.0 — components. Load after a theme's tokens.css. */
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -1200,3 +1200,1232 @@ button.nds-chip::after, .nds-chip--input > button::after { content: ""; position
 .nds-badge, .nds-tabs__tab, .nds-segmented > label, .nds-segmented > button { text-transform: uppercase; letter-spacing: 0.05em; }
 .nds-hem { position: relative; }
 .nds-hem::after { content: ""; position: absolute; inset: auto 0 0 0; height: var(--nds-pattern-size, 24px); background-color: transparent; background-image: var(--nds-pattern-image); background-size: auto 100%; background-repeat: repeat-x; pointer-events: none; }
+/* ======================================================================
+   Ichimatsu motif layer: 剣 Ken, the cut.
+   A checkered coat, a red sun worn on a hanafuda-style card, a blade with a
+   hexagonal guard, water that flows and flame that rises. Every motif here is
+   drawn from scratch with tokens, so it follows the four modes and keeps the
+   contrast the tests check. Motion stops under prefers-reduced-motion.
+   ====================================================================== */
+:root, [data-theme] {
+  /* the coat: green and ink checks, as one painted strip */
+  --nds-checker: repeating-conic-gradient(var(--nds-pattern-a) 0 25%, var(--nds-pattern-b) 0 50%);
+  --nds-checker-soft: repeating-conic-gradient(color-mix(in srgb, var(--nds-primary) 14%, transparent) 0 25%, transparent 0 50%);
+  /* kiri, the cut corner: sharp where the blade enters, soft where it leaves */
+  --nds-kiri-xs: 1px 4px;
+  --nds-kiri-sm: 2px 8px;
+  --nds-kiri-md: 3px 12px;
+  --nds-kiri-lg: 4px 18px;
+  /* the sun on solid icons */
+  --nds-icon-accent: var(--nds-accent);
+  /* hard ink shadow, the woodblock offset */
+  --nds-ink-shadow: 3px 3px 0 var(--nds-panel-edge);
+}
+[data-theme="bright"] { --nds-checker-soft: none; }
+
+/* On solid fills the sun takes the fill's own ink, so nothing clashes. */
+.nds-btn, .nds-icon-btn--filled, .nds-chip[aria-pressed="true"], .nds-badge, .nds-banner, .nds-toast,
+.nds-bottomnav__primary, .nds-pagination > [aria-current], .nds-calendar__day[aria-selected="true"],
+.nds-waypoint.is-done, .nds-waypoint.is-live, .nds-stepper .is-done { --nds-icon-accent: currentColor; }
+
+@keyframes nds-ken-slash { from { transform: translateX(-110%) skewX(-24deg); } to { transform: translateX(260%) skewX(-24deg); } }
+@keyframes nds-ken-sun { to { transform: rotate(360deg); } }
+@keyframes nds-ken-checker { from { background-position: 0 0; } to { background-position: 32px 0; } }
+@keyframes nds-ken-ember { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.75; } }
+@keyframes nds-ken-ripple { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.1); opacity: 0; } }
+
+/* ---------- Brand: Logo, Pattern, ModeSwitch, Icon ---------- */
+.nds-logo svg { filter: drop-shadow(2px 2px 0 var(--nds-panel-edge)); }
+[data-theme="night"] .nds-logo svg, [data-theme="evening"] .nds-logo svg { filter: none; }
+.nds-pattern { box-shadow: inset 0 0 0 var(--nds-border-panel) var(--nds-panel-edge); }
+.nds-segmented { border-radius: var(--nds-kiri-md); }
+.nds-segmented > label, .nds-segmented > button { border-radius: var(--nds-kiri-sm); }
+.nds-segmented > label:has(:checked), .nds-segmented > button[aria-checked="true"] {
+  box-shadow: inset 0 calc(var(--nds-border-control) * -1 - 1px) 0 var(--nds-primary), inset 0 0 0 var(--nds-border-control) var(--nds-panel-edge);
+}
+
+/* ---------- Actions ---------- */
+/* Button: cut corners, the coat's checks down the left edge, a woodblock offset that the press strikes out. */
+.nds-btn { border-radius: var(--nds-kiri-md); }
+.nds-btn--primary, .nds-btn--sun, .nds-btn--danger { box-shadow: var(--nds-ink-shadow); padding-left: calc(var(--_px) + 6px); }
+.nds-btn--primary, .nds-btn--primary:hover, .nds-btn--primary:active,
+.nds-btn--danger, .nds-btn--danger:hover { background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, transparent 0 50%); }
+.nds-btn--sun, .nds-btn--sun:hover { background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, color-mix(in srgb, var(--nds-accent) 60%, var(--nds-pattern-b)) 0 50%); }
+.nds-btn--primary, .nds-btn--primary:hover, .nds-btn--primary:active, .nds-btn--danger, .nds-btn--danger:hover, .nds-btn--sun, .nds-btn--sun:hover { background-repeat: repeat-y; background-size: 8px 8px; background-position: left top; }
+.nds-btn--primary:active:not(:disabled), .nds-btn--sun:active:not(:disabled), .nds-btn--danger:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--nds-panel-edge); }
+.nds-btn--secondary { border-color: var(--nds-panel-edge); }
+.nds-btn--secondary:hover { background-image: var(--nds-checker-soft); background-size: 8px 8px; background-repeat: repeat-y; }
+.nds-btn--ghost { position: relative; }
+.nds-btn--ghost:hover { background: transparent; box-shadow: inset 0 -2px 0 var(--nds-primary); }
+.nds-btn:disabled, .nds-btn[aria-disabled="true"] { background-image: none; box-shadow: none; padding-left: var(--_px); }
+/* Busy: a turning sun of eight rays in place of the ring. */
+.nds-btn[aria-busy="true"]::before {
+  width: 20px; height: 20px; border: 0; border-radius: 50%;
+  background: radial-gradient(circle, var(--_spin, currentColor) 0 3px, transparent 3.5px), repeating-conic-gradient(var(--_spin, currentColor) 0 14deg, transparent 14deg 45deg);
+  -webkit-mask: radial-gradient(circle, #000 0 3.5px, transparent 4px 5.5px, #000 6px); mask: radial-gradient(circle, #000 0 3.5px, transparent 4px 5.5px, #000 6px);
+  animation: nds-ken-sun 1.2s steps(8) infinite;
+}
+[data-theme="bright"] .nds-btn--primary, [data-theme="bright"] .nds-btn--sun, [data-theme="bright"] .nds-btn--danger { box-shadow: 0 0 0 2px var(--nds-border-strong), var(--nds-ink-shadow); }
+
+/* IconButton: cut tile; filled ones carry the offset; pressed ones a sun dot. */
+.nds-icon-btn { border-radius: var(--nds-kiri-md); }
+.nds-icon-btn--outline { border-color: var(--nds-panel-edge); }
+.nds-icon-btn--filled { box-shadow: var(--nds-ink-shadow); }
+.nds-icon-btn--filled:active { transform: translate(3px, 3px); box-shadow: none; }
+.nds-icon-btn[aria-pressed="true"] { box-shadow: inset 0 0 0 var(--nds-border-control) var(--nds-primary); }
+.nds-icon-btn[aria-pressed="true"]::before { content: ""; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--nds-accent); }
+
+/* Link: a brush underline that thickens into a blade on hover. */
+.nds-link { text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, var(--nds-link) 45%, transparent); }
+.nds-link:hover { text-decoration-color: var(--nds-link); text-decoration-thickness: 3px; }
+.nds-link--standalone .nds-icon { transition: transform var(--nds-duration-fast) var(--nds-ease-standard); }
+.nds-link--standalone:hover .nds-icon { transform: translateX(3px); }
+
+/* ---------- Inputs ---------- */
+/* TextField, TextArea, Select: cut fields; focus draws a green blade along the bottom. */
+.nds-field__label { letter-spacing: 0.01em; }
+.nds-field__control { border-radius: var(--nds-kiri-sm); }
+.nds-field__control:focus-within { box-shadow: inset 0 -3px 0 var(--nds-primary); }
+.nds-field__control:has([aria-invalid="true"]) { box-shadow: inset 4px 0 0 var(--nds-danger-text); }
+.nds-field__error .nds-icon { color: var(--nds-danger-text); }
+.nds-field__control--select > .nds-icon:last-child { color: var(--nds-primary); }
+
+/* Checkbox: a checked box becomes a patch of the coat, ink and green, with a white cut tick. */
+.nds-check input { border-radius: var(--nds-kiri-xs); border-color: var(--nds-border-strong); }
+.nds-check input:checked {
+  background: var(--nds-primary); border-color: var(--nds-panel-edge);
+  background-image: repeating-conic-gradient(color-mix(in srgb, var(--nds-pattern-b) 55%, transparent) 0 25%, transparent 0 50%); background-size: 8px 8px;
+}
+.nds-check input::before { width: 13px; height: 13px; clip-path: polygon(10% 50%, 0 62%, 38% 100%, 100% 18%, 88% 6%, 38% 74%); }
+.nds-check input:indeterminate { background-image: none; }
+.nds-check input:indeterminate::before { clip-path: polygon(0 40%, 86% 40%, 100% 50%, 86% 60%, 0 60%); }
+
+/* Radio: the chosen option shows the red sun inside a green ring. */
+.nds-radio input { border-color: var(--nds-border-strong); }
+.nds-radio input:checked { background: var(--nds-surface); border-color: var(--nds-primary); border-width: 3px; }
+.nds-radio input::before { width: 8px; height: 8px; background: var(--nds-accent); box-shadow: 0 0 0 1px var(--nds-surface); }
+
+/* Switch: a checked track wears the coat; the knob is a sun that rises when on. */
+.nds-switch input { border-radius: var(--nds-kiri-md); border-color: var(--nds-border-strong); }
+.nds-switch input::before { border-radius: 2px 6px; }
+.nds-switch input:checked {
+  background-color: var(--nds-primary); border-color: var(--nds-panel-edge);
+  background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, transparent 0 50%); background-size: 10px 10px; background-repeat: repeat-y;
+}
+.nds-switch input:checked::before { border-radius: 50%; background: radial-gradient(circle, var(--nds-accent) 0 3.5px, var(--nds-on-primary) 4px); }
+
+/* Slider: the track is a sheathed blade, the thumb a hexagonal guard. */
+.nds-slider::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 0 3px 3px 0;
+  background: linear-gradient(to right, var(--nds-primary) var(--nds-fill), var(--nds-surface-sunken) var(--nds-fill));
+  box-shadow: inset 0 0 0 1px var(--nds-border-subtle), inset 0 1px 0 color-mix(in srgb, var(--nds-on-primary) 35%, transparent);
+}
+.nds-slider::-moz-range-track { border-radius: 0 3px 3px 0; }
+.nds-slider::-moz-range-progress { border-radius: 0; }
+.nds-slider::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -8px; border-radius: 4px; transform: rotate(45deg); background: radial-gradient(circle, var(--nds-accent) 0 3px, var(--nds-surface) 3.5px); border: 3px solid var(--nds-panel-edge); box-shadow: 2px 2px 0 var(--nds-primary); }
+.nds-slider::-moz-range-thumb { border-radius: 3px; transform: rotate(45deg); background: radial-gradient(circle, var(--nds-accent) 0 3px, var(--nds-surface) 3.5px); border: 3px solid var(--nds-panel-edge); }
+
+/* Search: a cut field instead of a pill. */
+.nds-search { border-radius: var(--nds-kiri-md); }
+.nds-search:focus-within { box-shadow: inset 0 -3px 0 var(--nds-primary); }
+.nds-search > .nds-icon:first-child { color: var(--nds-primary); }
+.nds-kbd { border-radius: var(--nds-kiri-xs); border-width: 1px 1px 2px; border-color: var(--nds-border-strong); }
+
+/* DatePicker: today wears a small sun, the chosen day the green coat. */
+.nds-calendar { border-radius: var(--nds-kiri-lg); box-shadow: var(--nds-ink-shadow); }
+.nds-calendar__head { border-bottom: var(--nds-border-hairline) solid var(--nds-border-subtle); padding-bottom: var(--nds-space-2); }
+.nds-calendar__day { border-radius: var(--nds-kiri-sm); }
+.nds-calendar__day[aria-current="date"] { background-image: radial-gradient(circle at 50% calc(100% - 6px), var(--nds-accent) 0 2.5px, transparent 3px); }
+.nds-calendar__day[aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--nds-pattern-b); }
+
+/* FileUpload: the drop area is framed by the coat; dragging over lights it green. */
+.nds-dropzone { border: 0; border-radius: var(--nds-kiri-lg); padding: calc(var(--nds-space-6) + 4px);
+  background-image: linear-gradient(var(--nds-surface), var(--nds-surface)), var(--nds-checker);
+  background-origin: border-box; background-clip: padding-box, border-box; background-size: auto, 8px 8px;
+  border: 4px solid transparent;
+}
+.nds-dropzone:hover, .nds-dropzone.is-dragover { background-image: linear-gradient(var(--nds-primary-subtle), var(--nds-primary-subtle)), var(--nds-checker); }
+.nds-filelist { border-radius: var(--nds-kiri-md); border-color: var(--nds-panel-edge); border-width: var(--nds-border-panel); }
+
+/* ---------- Selection ---------- */
+/* Chip: cut tag; a selected chip gets a red sun edge. */
+.nds-chip { border-radius: var(--nds-kiri-sm); }
+.nds-chip[aria-pressed="true"] { box-shadow: inset 3px 0 0 var(--nds-accent); }
+.nds-chip--input { border-color: var(--nds-border-strong); }
+
+/* Badge: a little banner with a swallowtail; counts are suns, dots are suns with a ray ring. */
+.nds-badge:not(.nds-badge--count):not(.nds-badge--dot) { border-radius: 2px 0 0 2px; padding-right: 12px; clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 50%, 100% 100%, 0 100%); }
+.nds-badge--count { background: var(--nds-accent); color: var(--nds-on-accent); border-color: transparent; }
+.nds-badge--dot { box-shadow: 0 0 0 2px var(--nds-bg), 0 0 0 3px var(--nds-accent); }
+
+/* Avatar: a sun-ring frame, green for people, red for the alternate. */
+.nds-avatar { box-shadow: 0 0 0 2px var(--nds-surface), 0 0 0 4px var(--nds-primary); }
+.nds-avatar--alt { box-shadow: 0 0 0 2px var(--nds-surface), 0 0 0 4px var(--nds-accent); }
+.nds-avatar--more { box-shadow: 0 0 0 2px var(--nds-surface), 0 0 0 4px var(--nds-panel-edge); border-radius: var(--nds-kiri-md); }
+.nds-avatar-group .nds-avatar + .nds-avatar { margin-left: -4px; }
+.nds-avatar__status { border-radius: 2px; transform: rotate(45deg); }
+
+/* ---------- Content ---------- */
+/* Card: a hanafuda-style card. Cut corners, ink frame, the coat as a hem; featured cards wear the sun. */
+.nds-card { border-radius: var(--nds-kiri-lg); padding-bottom: 8px;
+  background-image: var(--nds-checker); background-size: 8px 8px; background-repeat: repeat-x; background-position: left bottom;
+}
+.nds-card__footer { background: var(--nds-surface); }
+.nds-card--flat { background-image: none; padding-bottom: 0; }
+.nds-card--interactive:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--nds-panel-edge); }
+.nds-card--featured { box-shadow: 5px 5px 0 var(--nds-panel-edge); padding-bottom: 12px; background-size: 12px 12px; }
+.nds-card--featured::before { content: ""; position: absolute; top: 14px; right: 14px; width: 14px; height: 14px; border-radius: 50%; background: var(--nds-accent);
+  box-shadow: 0 0 0 3px var(--nds-surface), 0 0 0 5px var(--nds-accent); }
+.nds-card__media { border-bottom-color: var(--nds-panel-edge); }
+
+/* List: the current row is marked with a strip of the coat instead of a plain bar. */
+.nds-list { border-radius: var(--nds-kiri-lg); }
+.nds-list__action[aria-current="true"], .nds-list__action[aria-selected="true"] {
+  box-shadow: none; background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-y; padding-left: calc(var(--nds-space-4) + 4px);
+}
+.nds-list__action[aria-current="true"]:hover, .nds-list__action[aria-selected="true"]:hover { background-color: var(--nds-primary-subtle); background-image: var(--nds-checker); }
+.nds-list__lead--num { border-radius: var(--nds-kiri-xs); box-shadow: 2px 2px 0 var(--nds-panel-edge); }
+.nds-list__action[aria-current="true"] .nds-list__lead--num { background: var(--nds-primary); color: var(--nds-on-primary); border-color: var(--nds-panel-edge); }
+
+/* Table: ink head rule, a sun on the sorted column, the coat on the chosen row. */
+.nds-table-wrap { border-radius: var(--nds-kiri-lg); }
+.nds-table thead th { border-bottom: var(--nds-border-panel) solid var(--nds-panel-edge); }
+.nds-table th[aria-sort] .nds-table__sort::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--nds-accent); margin-left: 2px; }
+.nds-table tbody tr[aria-selected="true"] > :first-child { background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-y; padding-left: calc(var(--nds-space-4) + 4px); }
+.nds-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--nds-primary) 3%, transparent); }
+
+/* Accordion: an open fold shows a green blade on its edge; the chevron turns like a guard. */
+.nds-accordion { border-radius: var(--nds-kiri-lg); }
+.nds-accordion__item[open] > summary { box-shadow: inset 4px 0 0 var(--nds-primary); }
+.nds-accordion__item[open] > summary .nds-icon { color: var(--nds-accent); }
+
+/* EmptyState: the art sits on a sun disc. */
+.nds-empty__art { position: relative; }
+.nds-empty__art::before { content: ""; position: absolute; inset: 18% 28% auto auto; width: 28px; height: 28px; border-radius: 50%; background: var(--nds-accent); opacity: 0.9; }
+
+/* ---------- Navigation ---------- */
+/* NavBar: an ink rule with the coat below; the current link is a blade with a red tip. */
+.nds-navbar { border-bottom: var(--nds-border-panel) solid var(--nds-panel-edge); box-shadow: 0 6px 0 -2px transparent;
+  background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-x; background-position: left bottom; padding-bottom: 6px; }
+.nds-navbar--glass { background-image: var(--nds-checker); }
+.nds-navbar__nav a { border-radius: var(--nds-kiri-sm); }
+.nds-navbar__nav a[aria-current="page"]::after { height: 4px; bottom: 2px; background: linear-gradient(90deg, var(--nds-primary) calc(100% - 8px), var(--nds-accent) 0); clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+
+/* Sidebar: section titles carry a little sun; the current page carries the coat. */
+.nds-sidebar { border-radius: 0 var(--nds-radius-lg) var(--nds-radius-lg) 0; }
+.nds-sidebar__group { display: flex; align-items: center; gap: 6px; }
+.nds-sidebar__group::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--nds-accent); flex: none; }
+.nds-sidebar a { border-radius: var(--nds-kiri-sm); }
+.nds-sidebar a[aria-current="page"] { background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-y; padding-left: calc(var(--nds-space-3) + 4px); }
+
+/* BottomNav: the current tab's icon sits in a cut tile; the primary action is a sun. */
+.nds-bottomnav { border-top-color: var(--nds-panel-edge); }
+.nds-bottomnav a .nds-icon { border-radius: var(--nds-kiri-sm); }
+.nds-bottomnav a[aria-current="page"] .nds-icon { box-shadow: inset 0 -2px 0 var(--nds-primary); }
+.nds-bottomnav__primary .nds-icon { background: var(--nds-accent); color: var(--nds-on-accent); border-radius: 50%; padding: 6px; box-shadow: 2px 2px 0 var(--nds-panel-edge); }
+
+/* Tabs: the selected tab is drawn with a blade: green steel, a red tip. */
+.nds-tabs__list { border-bottom: var(--nds-border-control) solid var(--nds-border-subtle); }
+.nds-tabs__list [role="tab"] { border-radius: var(--nds-kiri-sm) 0 0; }
+.nds-tabs__list [role="tab"]::after { height: 4px; bottom: -2px; background: linear-gradient(90deg, var(--nds-primary) calc(100% - 10px), var(--nds-accent) 0); clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); transform-origin: left; }
+
+/* Breadcrumbs: separators are small diamonds, hishi. */
+.nds-breadcrumbs li + li::before { content: ""; width: 5px; height: 5px; padding: 0; margin: 0 6px; background: var(--nds-primary); transform: rotate(45deg); }
+
+/* Pagination: the current page is a cut green tile with a sun dot. */
+.nds-pagination > a:not(.nds-icon-btn), .nds-pagination > span { border-radius: var(--nds-kiri-sm); }
+.nds-pagination > a[aria-current="page"] { box-shadow: 2px 2px 0 var(--nds-panel-edge); background-image: radial-gradient(circle at calc(100% - 6px) 6px, var(--nds-accent) 0 2.5px, transparent 3px); }
+
+/* Stepper: each step is a hexagonal guard; the path is a dashed rope that turns to steel when done. */
+.nds-stepper__dot { border: 0; border-radius: 0; width: 34px; height: 34px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--nds-surface-sunken); color: var(--nds-text); }
+.nds-stepper li + li::before { top: 16px; height: 3px; background: repeating-linear-gradient(90deg, var(--nds-border) 0 6px, transparent 6px 10px); }
+.nds-stepper li.is-done + li::before { background: var(--nds-primary); }
+.nds-stepper .is-done .nds-stepper__dot { background: var(--nds-primary); }
+.nds-stepper [aria-current="step"] .nds-stepper__dot { box-shadow: none; background: var(--nds-accent); color: var(--nds-on-accent); }
+
+/* ---------- Feedback ---------- */
+/* Banner: the coat runs down its edge; the tone sets the ground. */
+.nds-banner { border-radius: var(--nds-kiri-md); padding-left: calc(var(--nds-space-4) + 6px);
+  background-image: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%); background-size: 6px 6px; background-repeat: repeat-y; }
+
+/* Toast: an ink slip with a checker edge and a sun that pulses once on success. */
+.nds-toast { border-radius: var(--nds-kiri-md); padding-left: calc(var(--nds-space-4) + 6px); box-shadow: var(--nds-ink-shadow);
+  background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-y; }
+.nds-toast__sun { box-shadow: 0 0 0 2px var(--nds-surface-inverse), 0 0 0 3px var(--nds-accent); }
+
+/* ProgressBar: a blade drawn from its sheath, with a pointed tip and a bright edge. */
+.nds-progress { height: 12px; border-radius: 1px; box-shadow: inset 0 0 0 1px var(--nds-border);
+  background: var(--nds-checker-soft) 0 0 / 12px 12px, var(--nds-surface-sunken); }
+.nds-progress::before {
+  border-radius: 0;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--nds-on-primary) 45%, var(--nds-primary)) 0 2px, var(--nds-primary) 2px);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+}
+.nds-progress--inline { height: 5px; }
+.nds-progress--segmented::before { clip-path: none; }
+.nds-progress--indeterminate::before { width: 35%; animation: nds-ken-slash 1.3s var(--nds-ease-standard) infinite; }
+
+/* Spinner: a turning sun of eight rays around a red heart, in place of the plain ring. */
+.nds-spinner {
+  border: 0; border-radius: 50%;
+  background: radial-gradient(circle, var(--nds-accent) 0 calc(var(--_s) * 0.16), transparent calc(var(--_s) * 0.16 + 0.5px)),
+    repeating-conic-gradient(var(--nds-primary) 0 15deg, transparent 15deg 45deg);
+  -webkit-mask: radial-gradient(circle, #000 0 calc(var(--_s) * 0.17), transparent calc(var(--_s) * 0.17 + 0.5px) calc(var(--_s) * 0.26), #000 calc(var(--_s) * 0.26 + 0.5px));
+  mask: radial-gradient(circle, #000 0 calc(var(--_s) * 0.17), transparent calc(var(--_s) * 0.17 + 0.5px) calc(var(--_s) * 0.26), #000 calc(var(--_s) * 0.26 + 0.5px));
+  animation: nds-ken-sun 1.6s steps(16) infinite;
+}
+.nds-spinner--sm { --_s: 16px; }
+.nds-spinner--lg { --_s: 40px; }
+
+/* Skeleton: a quiet checker drifting sideways while content loads. */
+.nds-skeleton { border-radius: var(--nds-kiri-xs);
+  background: var(--nds-checker-soft) 0 0 / 16px 16px, var(--nds-surface-sunken);
+  animation: nds-ken-checker 1.6s linear infinite; }
+
+/* Tooltip: a cut slip with an ink border. */
+.nds-tooltip > [role="tooltip"] { border-radius: var(--nds-kiri-sm); box-shadow: 2px 2px 0 var(--nds-primary); }
+
+/* ---------- Overlays ---------- */
+/* Dialog: a large card with the coat across its head and a sun in the corner. */
+.nds-dialog { border-radius: var(--nds-kiri-lg); box-shadow: 6px 6px 0 var(--nds-panel-edge), var(--nds-shadow-3);
+  background-image: var(--nds-checker); background-size: 10px 10px; background-repeat: repeat-x; background-position: left top; }
+.nds-dialog__head { padding-top: calc(var(--nds-space-6) + 10px); }
+
+/* Sheet: the coat runs along its top; the handle is a short blade. */
+.nds-sheet { background-image: var(--nds-checker); background-size: 8px 8px; background-repeat: repeat-x; background-position: left top; }
+.nds-sheet__handle { width: 56px; height: 6px; margin-top: calc(var(--nds-space-2) + 10px); border-radius: 0; background: linear-gradient(90deg, var(--nds-border-strong) calc(100% - 10px), var(--nds-accent) 0); clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%); }
+.nds-sheet--side { background-repeat: repeat-y; background-position: left top; padding-left: 8px; }
+
+/* Menu and Popover: cut panels with an ink offset; the hovered item gets a green edge. */
+.nds-menu__list { border-radius: var(--nds-kiri-md); box-shadow: var(--nds-ink-shadow); }
+.nds-menu__list [role^="menuitem"] { border-radius: var(--nds-kiri-xs); }
+.nds-menu__list [role^="menuitem"]:hover, .nds-menu__list [role^="menuitem"]:focus-visible { box-shadow: inset 3px 0 0 var(--nds-primary); }
+.nds-menu__list .is-danger:hover, .nds-menu__list .is-danger:focus-visible { box-shadow: inset 3px 0 0 var(--nds-danger-text); }
+.nds-popover { border-radius: var(--nds-kiri-md); box-shadow: var(--nds-ink-shadow);
+  background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-x; background-position: left top; padding-top: calc(var(--nds-space-4) + 6px); }
+
+/* ---------- Data ---------- */
+/* Chart: a framed card; straight cut lines, diamond markers and blade-tipped bars (set in the theme's chart marks). */
+.nds-chart { border-radius: var(--nds-kiri-lg); padding-bottom: calc(var(--nds-space-4) + 6px);
+  background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-x; background-position: left bottom; }
+.nds-chart .series-line { stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+.nds-chart .grid line { stroke-dasharray: 1 3; }
+.nds-chart .baseline { stroke: var(--nds-panel-edge); stroke-width: 2; }
+.nds-chart__key { border-radius: 1px; transform: rotate(45deg); width: 10px; height: 10px; }
+.nds-chart__key--line { transform: none; height: 3px; width: 18px; clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 50%, calc(100% - 4px) 100%, 0 100%); }
+.nds-chart__tip { border-radius: var(--nds-kiri-sm); box-shadow: 2px 2px 0 var(--nds-primary); }
+
+/* Stat: a card with the coat as its hem; the figure ends in a red full stop of sun. */
+.nds-stat { border-radius: var(--nds-kiri-lg); padding-bottom: calc(var(--nds-space-5) + 6px);
+  background-image: var(--nds-checker); background-size: 6px 6px; background-repeat: repeat-x; background-position: left bottom; }
+.nds-stat__value::after { content: ""; display: inline-block; width: 0.18em; height: 0.18em; margin-left: 0.08em; border-radius: 50%; background: var(--nds-accent); vertical-align: baseline; }
+.nds-stat__spark path { stroke-linejoin: miter; stroke-linecap: square; }
+.nds-stat__spark circle { fill: var(--nds-accent); }
+
+/* ---------- Spatial ---------- */
+.nds-spatial-window { border-radius: var(--nds-kiri-lg); }
+.nds-spatial-window__bar { border-radius: 0; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%); }
+.nds-ornament { border-radius: var(--nds-kiri-lg); }
+.nds-ornament .nds-icon-btn { border-radius: var(--nds-kiri-md); }
+.nds-ornament__sep { width: 5px; height: 5px; background: var(--nds-accent); transform: rotate(45deg); }
+.nds-anchor-label__card { border-radius: var(--nds-kiri-md); }
+.nds-anchor-label__leader { background: repeating-linear-gradient(to bottom, var(--nds-anchor) 0 6px, transparent 6px 9px); }
+.nds-anchor-label__dot { box-shadow: 0 0 0 3px var(--nds-surface), 0 0 0 5px var(--nds-anchor); }
+.nds-anchor-label.is-locking .nds-anchor-label__dot::after { border-radius: 30%; animation-name: nds-ken-ripple; }
+.nds-reticle::before { border-radius: 30%; box-shadow: 0 0 0 2px var(--nds-surface), inset 0 0 0 2px var(--nds-surface), 0 0 0 5px color-mix(in srgb, var(--nds-accent) 35%, transparent); }
+.nds-waypoint__pin { border-radius: 50% 50% 50% 2px; box-shadow: 2px 2px 0 var(--nds-panel-edge); }
+.nds-waypoint.is-live .nds-waypoint__pin { animation: nds-ken-ember 1.6s var(--nds-ease-standard) infinite; }
+.nds-waypoint.is-cluster .nds-waypoint__pin { border-radius: 30%; }
+
+/* ======================================================================
+   色 Iro, full colour. The coat, the flame and the water each get their own
+   painted ramp from the theme's Wada palette, and every component wears at
+   least one of them. Text on a ramp is checked against every stop of it
+   (white 4.5:1 or more by day, ink 5:1 or more by night and evening).
+   Bright sun keeps flat fills for the strongest contrast.
+   ====================================================================== */
+:root, [data-theme] {
+  /* coat: deep green to teal */
+  --ichi-coat-a: #004F29; --ichi-coat-b: #1A7444; --ichi-coat-c: #11645F;
+  /* flame: carmine to jasper, with an amber ember for marks only */
+  --ichi-flame-a: #A40027; --ichi-flame-b: #CC1236; --ichi-flame-c: #C2410C; --ichi-ember: #FCB315;
+  /* water: indigo to teal */
+  --ichi-water-a: #00456D; --ichi-water-b: #005B8D; --ichi-water-c: #0E6E78;
+  /* plum, the fifth chart colour, for variety in tags */
+  --ichi-plum: #814893; --ichi-plum-2: #5C3368;
+  --ichi-on-ramp: #FFFFFF;
+  /* soft grounds that carry body text */
+  --ichi-tint-coat: #E3F4E8; --ichi-tint-flame: #FFEDEB; --ichi-tint-water: #E6F2FB; --ichi-tint-ember: #FFF3DC; --ichi-tint-plum: #F5ECF8;
+  --ichi-coat: linear-gradient(135deg, var(--ichi-coat-a), var(--ichi-coat-b) 55%, var(--ichi-coat-c));
+  --ichi-flame: linear-gradient(135deg, var(--ichi-flame-a), var(--ichi-flame-b) 50%, var(--ichi-flame-c));
+  --ichi-water: linear-gradient(135deg, var(--ichi-water-a), var(--ichi-water-b) 55%, var(--ichi-water-c));
+  /* the dawn strip: all four colours in one band, for edges and hems */
+  --ichi-dawn: linear-gradient(90deg, var(--ichi-coat-b), var(--ichi-water-b) 33%, var(--ichi-flame-b) 66%, var(--ichi-ember));
+  --ichi-glow-flame: 0 6px 18px -6px color-mix(in srgb, var(--ichi-flame-b) 70%, transparent);
+  --ichi-glow-coat: 0 6px 18px -6px color-mix(in srgb, var(--ichi-coat-b) 70%, transparent);
+  --ichi-glow-water: 0 6px 18px -6px color-mix(in srgb, var(--ichi-water-b) 70%, transparent);
+  --nds-icon-stroke: 2.25;
+}
+[data-theme="night"], [data-theme="evening"] {
+  --ichi-coat-a: #50986B; --ichi-coat-b: #75B28A; --ichi-coat-c: #62C6BF;
+  --ichi-flame-a: #F96F74; --ichi-flame-b: #FF8A80; --ichi-flame-c: #F08A5D; --ichi-ember: #FCB315;
+  --ichi-water-a: #75A8CF; --ichi-water-b: #8DB8DA; --ichi-water-c: #62C6BF;
+  --ichi-plum: #AA6EBC; --ichi-plum-2: #C79AD4;
+  --ichi-on-ramp: #111314;
+  --ichi-tint-coat: #12271B; --ichi-tint-flame: #2E1416; --ichi-tint-water: #0F2231; --ichi-tint-ember: #2B210D; --ichi-tint-plum: #251A2B;
+}
+[data-theme="evening"] { --ichi-tint-coat: #1F2A1D; --ichi-tint-flame: #33191A; --ichi-tint-water: #1C2329; }
+[data-theme="bright"] {
+  --ichi-coat: var(--nds-primary); --ichi-flame: var(--nds-accent); --ichi-water: var(--nds-info);
+  --ichi-tint-coat: #FFFFFF; --ichi-tint-flame: #FFFFFF; --ichi-tint-water: #FFFFFF; --ichi-tint-ember: #FFFFFF; --ichi-tint-plum: #FFFFFF;
+  --ichi-glow-flame: none; --ichi-glow-coat: none; --ichi-glow-water: none;
+}
+
+/* Dark modes get dark scrollbars and form chrome. */
+[data-theme="night"], [data-theme="evening"] { color-scheme: dark; }
+
+/* Page ground: a faint wash of all three ramps. */
+body { background-image: radial-gradient(1200px 600px at 0% 0%, color-mix(in srgb, var(--ichi-coat-b) 9%, transparent), transparent 70%),
+  radial-gradient(900px 500px at 100% 20%, color-mix(in srgb, var(--ichi-water-b) 8%, transparent), transparent 70%),
+  radial-gradient(900px 600px at 60% 100%, color-mix(in srgb, var(--ichi-flame-b) 6%, transparent), transparent 70%); background-repeat: no-repeat; }
+[data-theme="bright"] body { background-image: none; }
+
+/* Icons: coloured where they stand alone; text icons keep the text colour. */
+.nds-icon .a { fill: var(--ichi-flame-b); }
+
+/* Buttons: painted ramps with the checker hem and a light sheen. */
+.nds-btn--primary, .nds-btn--primary:hover, .nds-btn--primary:active {
+  background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, transparent 0 50%), linear-gradient(180deg, color-mix(in srgb, #fff 16%, transparent), transparent 55%), var(--ichi-coat);
+  background-size: 8px 8px, auto, auto; background-repeat: repeat-y, no-repeat, no-repeat; background-position: left top, 0 0, 0 0;
+  color: var(--ichi-on-ramp); box-shadow: var(--nds-ink-shadow), var(--ichi-glow-coat);
+}
+.nds-btn--sun, .nds-btn--sun:hover, .nds-btn--danger, .nds-btn--danger:hover {
+  background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, var(--ichi-ember) 0 50%), linear-gradient(180deg, color-mix(in srgb, #fff 16%, transparent), transparent 55%), var(--ichi-flame);
+  background-size: 8px 8px, auto, auto; background-repeat: repeat-y, no-repeat, no-repeat; background-position: left top, 0 0, 0 0;
+  color: var(--ichi-on-ramp); box-shadow: var(--nds-ink-shadow), var(--ichi-glow-flame);
+}
+.nds-btn--danger, .nds-btn--danger:hover { background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, transparent 0 50%), linear-gradient(180deg, color-mix(in srgb, #fff 12%, transparent), transparent 55%), linear-gradient(135deg, var(--ichi-flame-a), var(--ichi-flame-b)); }
+.nds-btn--primary:hover, .nds-btn--sun:hover, .nds-btn--danger:hover { filter: saturate(1.15) brightness(1.06); }
+.nds-btn--secondary { color: var(--nds-on-primary-subtle); background: linear-gradient(var(--nds-surface), var(--nds-surface)) padding-box, var(--ichi-coat) border-box; border: 2px solid transparent; }
+.nds-btn--secondary:hover { background: linear-gradient(var(--ichi-tint-coat), var(--ichi-tint-coat)) padding-box, var(--ichi-coat) border-box; }
+.nds-btn--ghost { color: var(--nds-link); }
+.nds-btn--ghost:hover { background: var(--ichi-tint-coat); box-shadow: inset 0 -3px 0 var(--ichi-water-b); }
+.nds-btn:disabled, .nds-btn[aria-disabled="true"] { filter: none; color: var(--nds-text-disabled); background: var(--nds-disabled-bg); }
+[data-theme="bright"] .nds-btn--primary, [data-theme="bright"] .nds-btn--sun, [data-theme="bright"] .nds-btn--danger { color: var(--nds-on-primary); }
+
+/* IconButton: each kind has its colour. */
+.nds-icon-btn--filled { background: var(--ichi-water); color: var(--ichi-on-ramp); box-shadow: var(--nds-ink-shadow), var(--ichi-glow-water); }
+.nds-icon-btn--outline { color: var(--ichi-water-b); background: linear-gradient(var(--nds-surface), var(--nds-surface)) padding-box, var(--ichi-water) border-box; border-color: transparent; }
+.nds-icon-btn:not(.nds-icon-btn--filled):hover { background-color: var(--ichi-tint-water); color: var(--nds-info-text); }
+.nds-icon-btn[aria-pressed="true"] { background: var(--ichi-tint-flame); color: var(--nds-danger-text); box-shadow: inset 0 0 0 2px var(--ichi-flame-b); }
+
+/* Link: the underline is the dawn strip. */
+.nds-link { text-decoration: none; background: var(--ichi-dawn) left bottom / 100% 2px no-repeat; padding-bottom: 1px; }
+.nds-link:hover { background-size: 100% 4px; color: var(--nds-link); }
+
+/* Inputs: coloured labels and a water focus, flame for errors. */
+.nds-field__label { color: var(--nds-on-primary-subtle); }
+.nds-field__control { background: var(--nds-surface); border-color: color-mix(in srgb, var(--ichi-coat-b) 55%, var(--nds-border)); }
+.nds-field__control > .nds-icon:first-child { color: var(--ichi-water-b); }
+.nds-field__control:focus-within { border-color: var(--ichi-water-b); box-shadow: inset 0 -3px 0 var(--ichi-water-b), 0 0 0 4px color-mix(in srgb, var(--ichi-water-b) 18%, transparent); }
+.nds-field__control:has([aria-invalid="true"]) { border-color: var(--nds-danger-text); background: var(--ichi-tint-flame); box-shadow: inset 4px 0 0 var(--ichi-flame-b); }
+.nds-check input:checked { background-color: transparent; background-image: repeating-conic-gradient(color-mix(in srgb, var(--nds-pattern-b) 40%, transparent) 0 25%, transparent 0 50%), var(--ichi-coat); background-size: 8px 8px, auto; }
+.nds-check input:checked::before { background: var(--ichi-on-ramp); }
+.nds-check:nth-of-type(3n+2) input:checked { background-image: repeating-conic-gradient(color-mix(in srgb, var(--nds-pattern-b) 40%, transparent) 0 25%, transparent 0 50%), var(--ichi-water); }
+.nds-check:nth-of-type(3n) input:checked { background-image: repeating-conic-gradient(color-mix(in srgb, var(--nds-pattern-b) 40%, transparent) 0 25%, transparent 0 50%), var(--ichi-flame); }
+.nds-radio input:checked { border-color: var(--ichi-water-b); background: radial-gradient(circle, transparent 0 6px, var(--ichi-tint-water) 6.5px); }
+.nds-radio input::before { background: var(--ichi-flame); }
+.nds-switch input:checked { background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, transparent 0 50%), var(--ichi-coat); background-size: 10px 10px, auto; background-repeat: repeat-y, no-repeat; }
+.nds-switch input:checked::before { background: radial-gradient(circle, var(--ichi-flame-b) 0 3.5px, var(--ichi-ember) 4px 5px, #FFFFFF 5.5px); }
+.nds-slider::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--ichi-coat-b), var(--ichi-water-b) calc(var(--nds-fill) * 0.6), var(--ichi-flame-b) var(--nds-fill), var(--nds-surface-sunken) var(--nds-fill)); }
+.nds-slider::-moz-range-progress { background: linear-gradient(to right, var(--ichi-coat-b), var(--ichi-water-b), var(--ichi-flame-b)); }
+.nds-slider::-webkit-slider-thumb { background: radial-gradient(circle, var(--ichi-flame-b) 0 3px, var(--ichi-ember) 3.5px 5px, var(--nds-surface) 5.5px); box-shadow: 2px 2px 0 var(--ichi-water-b); }
+.nds-segmented { background: var(--ichi-tint-coat); }
+.nds-segmented > label:has(:checked), .nds-segmented > button[aria-checked="true"] { background: var(--nds-surface); color: var(--nds-on-primary-subtle); box-shadow: inset 0 -3px 0 var(--ichi-flame-b), inset 0 0 0 2px var(--ichi-coat-b); }
+.nds-search { background: var(--nds-surface); border-color: var(--ichi-water-b); }
+.nds-search > .nds-icon:first-child { color: var(--ichi-water-b); }
+.nds-calendar__head { background: var(--ichi-water); color: var(--ichi-on-ramp); margin: calc(var(--nds-space-3) * -1) calc(var(--nds-space-3) * -1) var(--nds-space-2); padding: var(--nds-space-3); border-radius: var(--nds-kiri-lg) var(--nds-kiri-lg) 0 0; }
+.nds-calendar__head .nds-icon-btn { color: var(--ichi-on-ramp); background: transparent; border-color: transparent; box-shadow: none; }
+.nds-calendar__day[aria-selected="true"] { background: var(--ichi-coat); color: var(--ichi-on-ramp); }
+.nds-calendar__day:hover:not([aria-selected="true"]) { background: var(--ichi-tint-water); }
+.nds-dropzone { background-image: linear-gradient(var(--ichi-tint-water), var(--ichi-tint-water)), var(--ichi-dawn); background-size: auto, auto; }
+.nds-dropzone .nds-icon { color: var(--ichi-water-b); }
+
+/* Chips and badges: every tone a colour of its own. */
+.nds-chip { border-color: color-mix(in srgb, var(--ichi-water-b) 45%, var(--nds-border)); background: var(--ichi-tint-water); color: var(--nds-info-text); }
+.nds-chip:nth-child(3n+2) { background: var(--ichi-tint-coat); color: var(--nds-success-text); border-color: color-mix(in srgb, var(--ichi-coat-b) 45%, var(--nds-border)); }
+.nds-chip:nth-child(3n) { background: var(--ichi-tint-plum); color: var(--nds-text); border-color: color-mix(in srgb, var(--ichi-plum) 45%, var(--nds-border)); }
+.nds-chip[aria-pressed="true"] { background: var(--ichi-flame); color: var(--ichi-on-ramp); border-color: transparent; box-shadow: var(--ichi-glow-flame); }
+.nds-badge:not(.nds-badge--count):not(.nds-badge--dot) { background: linear-gradient(135deg, var(--ichi-plum), var(--ichi-plum-2)); color: var(--ichi-on-ramp); border-color: transparent; }
+.nds-badge.nds-badge--primary:not(.nds-badge--count), .nds-badge.nds-badge--success:not(.nds-badge--count) { background: var(--ichi-coat); }
+.nds-badge.nds-badge--info:not(.nds-badge--count) { background: var(--ichi-water); }
+.nds-badge.nds-badge--warning:not(.nds-badge--count) { background: linear-gradient(135deg, var(--ichi-ember), #FFD36B); color: #111314; }
+.nds-badge.nds-badge--danger:not(.nds-badge--count), .nds-badge.nds-badge--sun:not(.nds-badge--count) { background: var(--ichi-flame); }
+[data-theme="bright"] .nds-badge:not(.nds-badge--count):not(.nds-badge--dot) { background: var(--nds-surface); color: var(--nds-text); border: 2px solid var(--nds-border-strong); }
+.nds-badge--count { background: var(--ichi-flame); color: var(--ichi-on-ramp); box-shadow: var(--ichi-glow-flame); }
+.nds-avatar { background: var(--ichi-coat); color: var(--ichi-on-ramp); box-shadow: 0 0 0 2px var(--nds-surface), 0 0 0 4px var(--ichi-ember); }
+.nds-avatar:nth-child(2n) { background: var(--ichi-water); }
+.nds-avatar--alt, .nds-avatar:nth-child(3n) { background: var(--ichi-flame); box-shadow: 0 0 0 2px var(--nds-surface), 0 0 0 4px var(--ichi-coat-b); }
+.nds-avatar img { background: none; }
+
+/* Cards: a painted head band, tinted bodies, the dawn strip as hem. */
+.nds-card { background-color: var(--nds-surface); background-image: var(--ichi-dawn); background-size: 100% 6px; background-repeat: no-repeat; background-position: left bottom; }
+.nds-card__media { background: var(--ichi-water); }
+.nds-card__media.nds-pattern, .nds-card__media .nds-pattern { background-color: transparent; }
+.nds-card .nds-overline { color: var(--nds-danger-text); }
+.nds-card--featured { background-image: linear-gradient(160deg, var(--ichi-tint-flame), var(--nds-surface) 55%), linear-gradient(var(--ichi-flame-b), var(--ichi-flame-b)); background-size: auto, 100% 8px; background-repeat: no-repeat; background-position: 0 0, left bottom; box-shadow: 5px 5px 0 var(--ichi-flame-a), var(--ichi-glow-flame); }
+.nds-card--featured::before { background: radial-gradient(circle, var(--ichi-ember) 0 2px, var(--ichi-flame-b) 2.5px); box-shadow: 0 0 0 3px var(--nds-surface), 0 0 0 5px var(--ichi-flame-b), 0 0 14px 4px color-mix(in srgb, var(--ichi-ember) 60%, transparent); }
+.nds-card__footer { background: var(--ichi-tint-coat); }
+.nds-card--interactive:hover { box-shadow: 5px 5px 0 var(--ichi-water-b), var(--ichi-glow-water); }
+
+/* List: numbered leads in turning colours, the current row painted. */
+.nds-list__lead--num { background: var(--ichi-tint-water); color: var(--nds-info-text); border-color: var(--ichi-water-b); box-shadow: 2px 2px 0 var(--ichi-water-b); }
+.nds-list__item:nth-child(3n+2) .nds-list__lead--num { background: var(--ichi-tint-ember); color: var(--nds-warning-text); border-color: var(--ichi-ember); box-shadow: 2px 2px 0 var(--ichi-ember); }
+.nds-list__item:nth-child(3n) .nds-list__lead--num { background: var(--ichi-tint-flame); color: var(--nds-danger-text); border-color: var(--ichi-flame-b); box-shadow: 2px 2px 0 var(--ichi-flame-b); }
+.nds-list__action[aria-current="true"], .nds-list__action[aria-selected="true"] { background-image: var(--nds-checker), linear-gradient(90deg, var(--ichi-tint-coat), color-mix(in srgb, var(--ichi-tint-water) 60%, var(--nds-surface))); background-size: 6px 6px, auto; background-repeat: repeat-y, no-repeat; }
+.nds-list__action[aria-current="true"] .nds-list__lead--num { background: var(--ichi-coat); color: var(--ichi-on-ramp); }
+.nds-list__trail .nds-icon, .nds-list__action > .nds-icon:last-child { color: var(--ichi-water-b); }
+.nds-table thead th, .nds-table thead th[aria-sort] { background: var(--ichi-coat-a); color: var(--ichi-on-ramp); border-bottom: 3px solid transparent; border-image: var(--ichi-dawn) 1; }
+.nds-table th[aria-sort] .nds-table__sort::after { background: var(--ichi-ember); }
+[data-theme="bright"] .nds-table thead th, [data-theme="bright"] .nds-table thead th[aria-sort] { border-image: none; border-bottom-color: var(--nds-panel-edge); }
+.nds-table thead th .nds-icon, .nds-table thead th button { color: inherit; }
+.nds-table tbody tr:nth-child(even) { background: var(--ichi-tint-water); }
+.nds-table tbody tr:hover { background: var(--ichi-tint-coat); }
+.nds-accordion__item > summary .nds-icon { color: var(--ichi-water-b); }
+.nds-accordion__item[open] > summary { background: linear-gradient(90deg, var(--ichi-tint-coat), transparent); box-shadow: inset 5px 0 0 var(--ichi-coat-b); }
+.nds-empty__art::before { background: radial-gradient(circle, var(--ichi-ember) 0 30%, var(--ichi-flame-b) 32%); box-shadow: 0 0 20px 6px color-mix(in srgb, var(--ichi-ember) 45%, transparent); }
+.nds-empty { background: radial-gradient(circle at 50% 30%, var(--ichi-tint-water), transparent 70%); }
+
+/* Navigation: a painted bar, coloured current states. */
+.nds-navbar:not(.nds-navbar--glass) { background-color: transparent; background-image: var(--nds-checker), var(--ichi-coat); background-size: 6px 6px, auto; background-repeat: repeat-x, no-repeat; background-position: left bottom, 0 0; color: var(--ichi-on-ramp); }
+.nds-navbar:not(.nds-navbar--glass) a, .nds-navbar:not(.nds-navbar--glass) .nds-icon-btn, .nds-navbar:not(.nds-navbar--glass) .nds-navbar__title { color: var(--ichi-on-ramp); }
+.nds-navbar:not(.nds-navbar--glass) .nds-icon-btn { background: transparent; border-color: color-mix(in srgb, var(--ichi-on-ramp) 50%, transparent); box-shadow: none; }
+.nds-navbar:not(.nds-navbar--glass) .nds-navbar__nav a:hover { background: color-mix(in srgb, var(--ichi-on-ramp) 14%, transparent); }
+.nds-navbar__nav a[aria-current="page"]::after { background: linear-gradient(90deg, var(--ichi-ember) calc(100% - 8px), var(--ichi-flame-b) 0); }
+.nds-sidebar { background: linear-gradient(180deg, var(--ichi-tint-coat), var(--ichi-tint-water)); }
+.nds-sidebar__group { color: var(--nds-on-primary-subtle); }
+.nds-sidebar__group::before { background: var(--ichi-flame-b); box-shadow: 0 0 0 2px var(--ichi-tint-flame); }
+.nds-sidebar a[aria-current="page"] { background-color: var(--nds-surface); color: var(--nds-on-primary-subtle); box-shadow: 2px 2px 0 var(--ichi-coat-b); }
+.nds-sidebar a .nds-icon { color: var(--ichi-water-b); }
+.nds-sidebar a[aria-current="page"] .nds-icon { color: var(--ichi-flame-b); }
+.nds-bottomnav { background: linear-gradient(var(--nds-surface), var(--nds-surface)) padding-box, var(--ichi-dawn) border-box; border-top: 4px solid transparent; }
+.nds-bottomnav a[aria-current="page"] { color: var(--nds-on-primary-subtle); }
+.nds-bottomnav a[aria-current="page"] .nds-icon { background: var(--ichi-tint-coat); color: var(--ichi-coat-b); box-shadow: inset 0 -3px 0 var(--ichi-coat-b); }
+.nds-bottomnav__primary .nds-icon { background: var(--ichi-flame); color: var(--ichi-on-ramp); box-shadow: 2px 2px 0 var(--nds-panel-edge), var(--ichi-glow-flame); }
+.nds-tabs__list { border-bottom-color: color-mix(in srgb, var(--ichi-water-b) 30%, var(--nds-border-subtle)); }
+.nds-tabs__list [role="tab"][aria-selected="true"] { color: var(--nds-on-primary-subtle); background: linear-gradient(180deg, transparent, var(--ichi-tint-coat)); }
+.nds-tabs__list [role="tab"]::after { background: linear-gradient(90deg, var(--ichi-coat-b), var(--ichi-water-b) calc(100% - 10px), var(--ichi-flame-b) 0); }
+.nds-breadcrumbs li + li::before { background: var(--ichi-flame-b); }
+.nds-breadcrumbs a { color: var(--nds-info-text); }
+.nds-pagination > a[aria-current="page"] { background-color: transparent; background-image: radial-gradient(circle at calc(100% - 6px) 6px, var(--ichi-ember) 0 2.5px, transparent 3px), var(--ichi-coat); color: var(--ichi-on-ramp); }
+.nds-pagination > a:not([aria-current]):not(.nds-icon-btn):hover { background: var(--ichi-tint-water); color: var(--nds-info-text); }
+.nds-stepper .is-done .nds-stepper__dot { background: var(--ichi-coat); color: var(--ichi-on-ramp); }
+.nds-stepper li.is-done + li::before { background: linear-gradient(90deg, var(--ichi-coat-b), var(--ichi-water-b)); }
+.nds-stepper [aria-current="step"] .nds-stepper__dot { background: var(--ichi-flame); color: var(--ichi-on-ramp); box-shadow: 0 0 14px 2px color-mix(in srgb, var(--ichi-flame-b) 45%, transparent); }
+.nds-stepper__dot { background: var(--ichi-tint-water); color: var(--nds-info-text); }
+
+/* Feedback: tones painted with their ramps. */
+.nds-banner { box-shadow: 3px 3px 0 color-mix(in srgb, currentColor 35%, transparent); }
+.nds-banner--info { background-color: var(--ichi-tint-water); }
+.nds-banner--success { background-color: var(--ichi-tint-coat); }
+.nds-banner--warning { background-color: var(--ichi-tint-ember); }
+.nds-banner--danger { background-color: var(--ichi-tint-flame); }
+.nds-toast { background-image: var(--nds-checker), linear-gradient(135deg, var(--nds-surface-inverse), color-mix(in srgb, var(--ichi-water-a) 35%, var(--nds-surface-inverse))); background-size: 6px 6px, auto; background-repeat: repeat-y, no-repeat; box-shadow: 3px 3px 0 var(--ichi-coat-b); }
+[data-theme="night"] .nds-toast, [data-theme="evening"] .nds-toast { background-image: var(--nds-checker), linear-gradient(135deg, var(--nds-surface-inverse), color-mix(in srgb, #FFFFFF 70%, var(--ichi-water-b))); }
+.nds-toast__sun { background: var(--ichi-flame); }
+.nds-progress::before { background: linear-gradient(to bottom, color-mix(in srgb, #FFFFFF 35%, transparent) 0 2px, transparent 2px), linear-gradient(90deg, var(--ichi-coat-b), var(--ichi-water-b) 55%, var(--ichi-flame-b) 85%, var(--ichi-ember)); }
+.nds-progress { background: var(--nds-checker-soft) 0 0 / 12px 12px, var(--ichi-tint-water); }
+.nds-spinner { background: radial-gradient(circle, var(--ichi-flame-b) 0 calc(var(--_s) * 0.16), transparent calc(var(--_s) * 0.16 + 0.5px)),
+  conic-gradient(var(--ichi-coat-b) 0 25%, var(--ichi-water-b) 0 50%, var(--ichi-flame-b) 0 75%, var(--ichi-ember) 0); }
+.nds-spinner { -webkit-mask: radial-gradient(circle, #000 0 calc(var(--_s) * 0.17), transparent calc(var(--_s) * 0.17 + 0.5px) calc(var(--_s) * 0.26), #000 calc(var(--_s) * 0.26 + 0.5px)), repeating-conic-gradient(#000 0 15deg, transparent 15deg 45deg);
+  -webkit-mask-composite: source-in; mask: radial-gradient(circle, #000 0 calc(var(--_s) * 0.17), transparent calc(var(--_s) * 0.17 + 0.5px) calc(var(--_s) * 0.26), #000 calc(var(--_s) * 0.26 + 0.5px)) intersect, repeating-conic-gradient(#000 0 15deg, transparent 15deg 45deg); }
+.nds-skeleton { background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, #FFFFFF 55%, transparent) 50%, transparent 70%) 0 0 / 200% 100%, linear-gradient(90deg, var(--ichi-tint-coat), var(--ichi-tint-water), var(--ichi-tint-flame)); animation: nds-iro-shimmer 1.6s linear infinite; }
+[data-theme="night"] .nds-skeleton, [data-theme="evening"] .nds-skeleton { background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, #FFFFFF 10%, transparent) 50%, transparent 70%) 0 0 / 200% 100%, linear-gradient(90deg, var(--ichi-tint-coat), var(--ichi-tint-water), var(--ichi-tint-flame)); }
+@keyframes nds-iro-shimmer { from { background-position: 150% 0, 0 0; } to { background-position: -50% 0, 0 0; } }
+.nds-tooltip > [role="tooltip"] { box-shadow: 2px 2px 0 var(--ichi-flame-b); }
+
+/* Overlays: painted heads. */
+.nds-dialog { background-image: var(--nds-checker), linear-gradient(180deg, var(--ichi-tint-coat), var(--nds-surface-raised) 140px); background-size: 10px 10px, auto; background-repeat: repeat-x, no-repeat; }
+.nds-dialog__head .nds-icon:first-child { color: var(--ichi-flame-b); }
+.nds-sheet { background-image: var(--nds-checker), linear-gradient(180deg, var(--ichi-tint-water), var(--nds-surface-raised) 120px); background-size: 8px 8px, auto; background-repeat: repeat-x, no-repeat; }
+.nds-menu__list [role^="menuitem"] .nds-icon { color: var(--ichi-water-b); }
+.nds-menu__list [role^="menuitem"]:hover, .nds-menu__list [role^="menuitem"]:focus-visible { background: var(--ichi-tint-coat); box-shadow: inset 3px 0 0 var(--ichi-coat-b); }
+.nds-menu__list .is-danger, .nds-menu__list .is-danger .nds-icon { color: var(--nds-danger-text); }
+.nds-menu__list .is-danger:hover { background: var(--ichi-tint-flame); }
+.nds-popover { background-image: var(--nds-checker), linear-gradient(180deg, var(--ichi-tint-water), var(--nds-surface-raised) 90px); background-size: 6px 6px, auto; background-repeat: repeat-x, no-repeat; }
+
+/* Data: tinted chart cards, painted keys, ramped stats. */
+.nds-chart { background-image: var(--ichi-dawn), linear-gradient(180deg, color-mix(in srgb, var(--ichi-tint-water) 70%, var(--nds-surface)), var(--nds-surface) 60%); background-size: 100% 6px, auto; background-repeat: no-repeat; background-position: left bottom, 0 0; }
+.nds-chart .grid line { stroke: color-mix(in srgb, var(--ichi-water-b) 25%, var(--nds-chart-grid)); }
+.nds-chart .series-area { stroke: none; }
+.nds-chart .marker { stroke: var(--nds-surface); stroke-width: 1.5; }
+.nds-stat { background-image: var(--ichi-dawn), linear-gradient(150deg, var(--ichi-tint-coat), var(--nds-surface) 70%); background-size: 100% 6px, auto; background-repeat: no-repeat; background-position: left bottom, 0 0; }
+.nds-stat__value { background: linear-gradient(135deg, var(--ichi-coat-a), var(--ichi-water-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nds-stat__value::after { background: var(--ichi-flame-b); }
+.nds-stat__spark path { stroke: var(--ichi-water-b); }
+[data-theme="bright"] .nds-stat__value { background: none; color: var(--nds-text); }
+
+/* Spatial: painted pins and labels. */
+.nds-waypoint__pin { background: var(--ichi-water); color: var(--ichi-on-ramp); }
+.nds-waypoint.is-done .nds-waypoint__pin { background: var(--ichi-coat); }
+.nds-waypoint.is-live .nds-waypoint__pin, .nds-waypoint.is-next .nds-waypoint__pin { background: var(--ichi-flame); box-shadow: 2px 2px 0 var(--nds-panel-edge), var(--ichi-glow-flame); }
+.nds-anchor-label__card { box-shadow: 3px 3px 0 var(--ichi-water-b); }
+.nds-spatial-window__bar { background: var(--ichi-dawn); }
+.nds-ornament__sep { background: var(--ichi-ember); }
+
+/* ======================================================================
+   漫 Manga, the comic page. Every panel is inked: thick outlines, hard
+   offset shadows, halftone dots, speed lines and flat pop fills from the
+   palette in place of white. Text on every pop fill holds 4.5:1 in its mode.
+   Bright sun drops the dots and fills, and keeps the ink.
+   ====================================================================== */
+:root, [data-theme] {
+  --manga-ink: var(--nds-border-strong);
+  --manga-drop: #111314;
+  --manga-line: 3px;
+  --manga-paper: #FFF8E7;
+  --manga-sun: #FFE680; --manga-sky: #CDE8FF; --manga-rose: #FFD6D8; --manga-mint: #C8F2D4; --manga-lilac: #EBD9F7; --manga-peach: #FFDDB8;
+  --manga-dot: color-mix(in srgb, #111314 13%, transparent);
+  --manga-dot-on-ramp: color-mix(in srgb, #000000 22%, transparent);
+  --manga-halftone: radial-gradient(circle, var(--manga-dot) 1.15px, transparent 1.6px);
+  --manga-halftone-ramp: radial-gradient(circle, var(--manga-dot-on-ramp) 1.2px, transparent 1.7px);
+  --manga-speed: repeating-conic-gradient(from 0deg at 50% 50%, color-mix(in srgb, var(--manga-ink) 9%, transparent) 0 1.6deg, transparent 1.6deg 7deg);
+  --manga-action: repeating-linear-gradient(-55deg, color-mix(in srgb, #FFFFFF 26%, transparent) 0 5px, transparent 5px 12px);
+  --manga-shadow-sm: 3px 3px 0 var(--manga-drop);
+  --manga-shadow: 5px 5px 0 var(--manga-drop);
+  --manga-shadow-lg: 8px 8px 0 var(--manga-drop);
+  --manga-burst: polygon(50% 0, 61% 18%, 82% 7%, 79% 30%, 100% 34%, 84% 50%, 100% 66%, 79% 70%, 82% 93%, 61% 82%, 50% 100%, 39% 82%, 18% 93%, 21% 70%, 0 66%, 16% 50%, 0 34%, 21% 30%, 18% 7%, 39% 18%);
+}
+[data-theme="night"], [data-theme="evening"] {
+  --manga-drop: #FCB315;
+  --manga-paper: #0E1113;
+  --manga-sun: #3D3108; --manga-sky: #0F2E48; --manga-rose: #4A1820; --manga-mint: #123A24; --manga-lilac: #34204A; --manga-peach: #43260F;
+  --manga-dot: color-mix(in srgb, #FFFFFF 9%, transparent);
+  --manga-dot-on-ramp: color-mix(in srgb, #FFFFFF 26%, transparent);
+  --manga-action: repeating-linear-gradient(-55deg, color-mix(in srgb, #111314 22%, transparent) 0 5px, transparent 5px 12px);
+}
+[data-theme="evening"] { --manga-paper: #1A1613; --manga-drop: #E0A030; }
+[data-theme="bright"] {
+  --manga-drop: #000000; --manga-paper: #FFFFFF;
+  --manga-sun: #FFFFFF; --manga-sky: #FFFFFF; --manga-rose: #FFFFFF; --manga-mint: #FFFFFF; --manga-lilac: #FFFFFF; --manga-peach: #FFFFFF;
+  --manga-halftone: none; --manga-halftone-ramp: none; --manga-speed: none; --manga-action: none;
+}
+
+/* The page is paper with a dot screen. */
+body { background-color: var(--manga-paper); background-image: var(--manga-halftone); background-size: 9px 9px; background-repeat: repeat; }
+
+/* Headings: heavy display type with an inked offset. */
+.nds-banner__title, .nds-toast__title, .nds-list__title { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.01em; }
+.nds-overline { font-weight: 800; letter-spacing: 0.12em; }
+
+/* Buttons: inked, chunky, they jump on hover and slam on press. */
+.nds-btn { border: var(--manga-line) solid var(--manga-ink); font-family: var(--font-display); font-weight: 800; letter-spacing: 0.02em; transition: transform var(--nds-duration-quick) var(--nds-ease-standard), box-shadow var(--nds-duration-quick) var(--nds-ease-standard), filter var(--nds-duration-quick); }
+.nds-btn--ghost { border-color: transparent; }
+.nds-btn--primary, .nds-btn--primary:hover, .nds-btn--primary:active {
+  background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, transparent 0 50%), var(--manga-halftone-ramp), var(--ichi-coat);
+  background-size: 8px 8px, 6px 6px, auto; background-repeat: repeat-y, repeat, no-repeat; background-position: left top, 0 0, 0 0;
+  box-shadow: var(--manga-shadow);
+}
+.nds-btn--sun, .nds-btn--sun:hover {
+  background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, var(--ichi-ember) 0 50%), var(--manga-halftone-ramp), var(--ichi-flame);
+  background-size: 8px 8px, 6px 6px, auto; background-repeat: repeat-y, repeat, no-repeat; background-position: left top, 0 0, 0 0;
+  box-shadow: var(--manga-shadow);
+}
+.nds-btn--danger, .nds-btn--danger:hover {
+  background-image: repeating-conic-gradient(var(--nds-pattern-b) 0 25%, transparent 0 50%), var(--manga-halftone-ramp), linear-gradient(135deg, var(--ichi-flame-a), var(--ichi-flame-b));
+  background-size: 8px 8px, 6px 6px, auto; background-repeat: repeat-y, repeat, no-repeat; background-position: left top, 0 0, 0 0;
+  box-shadow: var(--manga-shadow);
+}
+.nds-btn--secondary { background: var(--manga-sun); border: var(--manga-line) solid var(--manga-ink); color: var(--nds-text); box-shadow: var(--manga-shadow-sm); }
+.nds-btn--secondary:hover { background: var(--manga-sun) var(--manga-halftone) 0 0 / 6px 6px; }
+.nds-btn:not(:disabled):not([aria-disabled="true"]):hover { transform: translate(-2px, -2px); }
+.nds-btn--primary:not(:disabled):hover, .nds-btn--sun:not(:disabled):hover, .nds-btn--danger:not(:disabled):hover { box-shadow: 7px 7px 0 var(--manga-drop); }
+.nds-btn--primary:active:not(:disabled), .nds-btn--sun:active:not(:disabled), .nds-btn--danger:active:not(:disabled), .nds-btn--secondary:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--manga-drop); }
+.nds-btn:disabled, .nds-btn[aria-disabled="true"] { border-color: var(--nds-border-subtle); box-shadow: none; transform: none; }
+.nds-icon-btn--filled, .nds-icon-btn--outline { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow-sm); }
+.nds-icon-btn--filled { background-image: var(--manga-halftone-ramp), var(--ichi-water); background-size: 6px 6px, auto; }
+.nds-icon-btn--outline { background: var(--manga-sky); color: var(--nds-info-text); }
+.nds-icon-btn[aria-pressed="true"] { background: var(--manga-rose); border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow-sm); }
+.nds-link { font-weight: 700; background: linear-gradient(var(--manga-sun), var(--manga-sun)) left 88% / 100% 40% no-repeat, var(--ichi-dawn) left bottom / 100% 3px no-repeat; }
+.nds-link:hover { background-size: 100% 85%, 100% 3px; }
+
+/* Inputs: inked boxes on pop paper, a hard shadow on focus. */
+.nds-field__control, .nds-search, .nds-segmented, .nds-calendar, .nds-dropzone { border: var(--manga-line) solid var(--manga-ink); }
+.nds-field__control, .nds-search { background: var(--nds-surface); box-shadow: var(--manga-shadow-sm); }
+.nds-field__control:focus-within { border-color: var(--manga-ink); box-shadow: 5px 5px 0 var(--ichi-water-b), 0 0 0 3px var(--nds-focus); }
+.nds-field__control:has([aria-invalid="true"]) { background: var(--manga-rose); box-shadow: 5px 5px 0 var(--ichi-flame-b); }
+.nds-field__label { font-family: var(--font-display); font-weight: 800; }
+.nds-check input, .nds-radio input { border-width: var(--manga-line); border-color: var(--manga-ink); box-shadow: 2px 2px 0 var(--manga-drop); }
+.nds-switch input { border: var(--manga-line) solid var(--manga-ink); box-shadow: 2px 2px 0 var(--manga-drop); }
+.nds-segmented { background: var(--manga-sky); box-shadow: var(--manga-shadow-sm); }
+.nds-segmented > label:has(:checked), .nds-segmented > button[aria-checked="true"] { background: var(--manga-sun); color: var(--nds-text); box-shadow: inset 0 0 0 2px var(--manga-ink); }
+.nds-calendar { background: var(--manga-paper); box-shadow: var(--manga-shadow); }
+.nds-dropzone { background: var(--manga-sky) var(--manga-halftone) 0 0 / 7px 7px; border-style: dashed; }
+
+/* Chips and badges: inked tags, a starburst for counts. */
+.nds-chip { border: 2px solid var(--manga-ink); background: var(--manga-sky); color: var(--nds-text); box-shadow: 2px 2px 0 var(--manga-drop); font-weight: 700; }
+.nds-chip:nth-child(3n+2) { background: var(--manga-mint); color: var(--nds-text); border-color: var(--manga-ink); }
+.nds-chip:nth-child(3n) { background: var(--manga-lilac); color: var(--nds-text); border-color: var(--manga-ink); }
+.nds-chip[aria-pressed="true"] { background-image: var(--manga-halftone-ramp), var(--ichi-flame); background-size: 5px 5px, auto; border-color: var(--manga-ink); box-shadow: 3px 3px 0 var(--manga-drop); }
+.nds-badge:not(.nds-badge--count):not(.nds-badge--dot) { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; }
+.nds-badge--count { clip-path: var(--manga-burst); border-radius: 0; min-width: 28px; min-height: 28px; padding: 0 6px; box-shadow: none; font-weight: 900; transform: translate(38%, -34%); background-image: radial-gradient(circle, var(--ichi-flame-b) 55%, var(--ichi-flame-a) 56%); }
+.nds-badge--dot { clip-path: var(--manga-burst); border-radius: 0; background: var(--ichi-flame-b); }
+.nds-avatar { box-shadow: 0 0 0 2px var(--nds-surface), 0 0 0 5px var(--manga-ink), 3px 3px 0 5px var(--manga-drop); font-family: var(--font-display); font-weight: 900; }
+
+/* Cards: comic panels with pop fills and a dot screen in the corner. */
+.nds-card { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background-color: var(--manga-rose);
+  background-image: var(--ichi-dawn), radial-gradient(circle at 100% 0, transparent 0 0, var(--manga-rose) 75%), var(--manga-halftone);
+  background-size: 100% 6px, 100% 100%, 7px 7px; background-repeat: no-repeat, no-repeat, repeat; background-position: left bottom, 0 0, 0 0; }
+.nds-card:nth-child(3n+2) { background-color: var(--manga-sun); background-image: var(--ichi-dawn), radial-gradient(circle at 100% 0, transparent 0 0, var(--manga-sun) 75%), var(--manga-halftone); }
+.nds-card:nth-child(3n) { background-color: var(--manga-mint); background-image: var(--ichi-dawn), radial-gradient(circle at 100% 0, transparent 0 0, var(--manga-mint) 75%), var(--manga-halftone); }
+.nds-card--featured { background-color: var(--manga-sun); background-image: linear-gradient(var(--ichi-flame-b), var(--ichi-flame-b)), radial-gradient(circle at 100% 0, transparent 0 0, var(--manga-sun) 70%), var(--manga-halftone);
+  background-size: 100% 8px, 100% 100%, 7px 7px; background-repeat: no-repeat, no-repeat, repeat; background-position: left bottom, 0 0, 0 0; box-shadow: 8px 8px 0 var(--ichi-flame-a); }
+.nds-card__media { background-image: repeating-conic-gradient(from 0deg at 85% 15%, rgb(255 255 255 / 0.22) 0 2deg, transparent 2deg 9deg), var(--manga-halftone-ramp), var(--ichi-water); background-size: auto, 6px 6px, auto; border-bottom: var(--manga-line) solid var(--manga-ink); }
+.nds-card__footer { background: color-mix(in srgb, var(--nds-surface) 55%, transparent); border-top: 2px solid var(--manga-ink); }
+.nds-card--interactive:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ichi-water-b); }
+
+/* List, table, accordion, empty state: inked frames, pop rows. */
+.nds-list { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background: var(--manga-paper); }
+.nds-list__item + .nds-list__item { border-top: 2px solid var(--manga-ink); }
+.nds-list__action[aria-current="true"], .nds-list__action[aria-selected="true"] { background-image: var(--nds-checker), linear-gradient(var(--manga-sun), var(--manga-sun)); }
+.nds-list__action:hover { background: var(--manga-sky); }
+.nds-list__lead--num { border: 2px solid var(--manga-ink); box-shadow: 2px 2px 0 var(--manga-drop); font-family: var(--font-display); font-weight: 900; }
+.nds-table-wrap { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background: var(--manga-paper); }
+.nds-table thead th, .nds-table thead th[aria-sort] { background-image: var(--manga-halftone-ramp); background-size: 6px 6px; background-color: var(--ichi-coat-a); font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: var(--manga-line) solid var(--manga-ink); border-image: none; }
+.nds-table tbody tr:nth-child(even) { background: var(--manga-sky); }
+.nds-table tbody tr:nth-child(4n) { background: var(--manga-rose); }
+.nds-table tbody tr:hover { background: var(--manga-sun); }
+.nds-table td { border-color: color-mix(in srgb, var(--manga-ink) 40%, transparent); }
+.nds-accordion { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background: var(--manga-paper); }
+.nds-accordion__item + .nds-accordion__item { border-top: 2px solid var(--manga-ink); }
+.nds-accordion__item > summary { font-family: var(--font-display); font-weight: 800; }
+.nds-accordion__item[open] > summary { background: var(--manga-mint); box-shadow: inset 6px 0 0 var(--ichi-coat-b); }
+.nds-empty { background: var(--manga-speed), var(--manga-paper); border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); }
+
+/* Navigation: an inked header strip with speed lines, pop tabs. */
+.nds-navbar:not(.nds-navbar--glass) { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow);
+  background-image: var(--nds-checker), var(--manga-halftone-ramp), var(--ichi-coat); background-size: 6px 6px, 6px 6px, auto; background-repeat: repeat-x, repeat, no-repeat; }
+.nds-navbar__title, .nds-navbar__nav a { font-family: var(--font-display); font-weight: 800; }
+.nds-navbar--glass { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow-sm); background-color: var(--manga-paper); }
+.nds-sidebar { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background: var(--manga-mint) var(--manga-halftone) 0 0 / 8px 8px; }
+.nds-sidebar a { font-weight: 700; }
+.nds-sidebar a[aria-current="page"] { background-color: var(--manga-sun); border: 2px solid var(--manga-ink); box-shadow: 3px 3px 0 var(--manga-drop); }
+.nds-bottomnav { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background: var(--manga-paper); }
+.nds-bottomnav__primary .nds-icon { border: var(--manga-line) solid var(--manga-ink); }
+.nds-tabs__list [role="tab"] { font-family: var(--font-display); font-weight: 800; }
+.nds-tabs__list [role="tab"][aria-selected="true"] { background: var(--manga-sun); color: var(--nds-text); box-shadow: inset 0 0 0 2px var(--manga-ink); border-radius: 6px 6px 0 0; }
+.nds-breadcrumbs a { font-weight: 700; }
+.nds-pagination > a, .nds-pagination > span { border: 2px solid var(--manga-ink); background: var(--manga-paper); font-weight: 800; }
+.nds-pagination > a[aria-current="page"] { box-shadow: 3px 3px 0 var(--manga-drop); }
+.nds-stepper__dot { font-family: var(--font-display); font-weight: 900; }
+
+/* Feedback: shouted banners, speech-bubble toasts and tooltips, action-line loaders. */
+.nds-banner { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background-image: var(--manga-halftone); background-size: 7px 7px; }
+.nds-banner--info { background-color: var(--manga-sky); }
+.nds-banner--success { background-color: var(--manga-mint); }
+.nds-banner--warning { background-color: var(--manga-sun); }
+.nds-banner--danger { background-color: var(--manga-rose); }
+.nds-toast { position: relative; border: var(--manga-line) solid var(--manga-ink); border-radius: 22px; box-shadow: var(--manga-shadow); overflow: visible; }
+.nds-toast::after { content: ""; position: absolute; left: 28px; bottom: -15px; width: 22px; height: 15px; background: var(--manga-ink); clip-path: polygon(0 0, 100% 0, 18% 100%); }
+.nds-tooltip > [role="tooltip"] { border: 2px solid var(--manga-ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--manga-drop); font-weight: 700; }
+.nds-tooltip > [role="tooltip"]::after { content: ""; position: absolute; left: calc(50% - 7px); bottom: -10px; width: 14px; height: 10px; background: var(--manga-ink); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.nds-progress { border: var(--manga-line) solid var(--manga-ink); box-shadow: 3px 3px 0 var(--manga-drop); height: 18px; background: var(--manga-paper) var(--manga-halftone) 0 0 / 6px 6px; }
+.nds-progress::before { background: var(--manga-action), linear-gradient(90deg, var(--ichi-coat-b), var(--ichi-water-b) 55%, var(--ichi-flame-b) 85%, var(--ichi-ember)); background-size: 24px 100%, auto; animation: nds-manga-action 0.8s linear infinite; }
+.nds-progress--segmented { background: var(--manga-paper); }
+.nds-progress--segmented::after { background: repeating-linear-gradient(to right, transparent 0 calc(100% / var(--nds-steps) - 3px), var(--manga-ink) calc(100% / var(--nds-steps) - 3px) calc(100% / var(--nds-steps))); }
+@keyframes nds-manga-action { to { background-position: 24px 0, 0 0; } }
+.nds-spinner { filter: drop-shadow(2px 2px 0 var(--manga-drop)); }
+.nds-skeleton { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--manga-ink) 25%, transparent); }
+
+/* Overlays: inked panels that sit high off the page. */
+.nds-dialog, .nds-sheet, .nds-popover, .nds-menu__list { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow-lg); }
+.nds-dialog { background-image: var(--nds-checker), linear-gradient(180deg, var(--manga-sun), var(--manga-paper) 140px); }
+.nds-sheet { background-image: var(--nds-checker), linear-gradient(180deg, var(--manga-sky), var(--manga-paper) 120px); }
+.nds-popover { background-image: var(--nds-checker), linear-gradient(180deg, var(--manga-mint), var(--manga-paper) 90px); }
+.nds-menu__list { background: var(--manga-paper); }
+.nds-menu__list [role^="menuitem"]:hover, .nds-menu__list [role^="menuitem"]:focus-visible { background: var(--manga-sun); box-shadow: inset 4px 0 0 var(--manga-ink); }
+
+/* Data: chart panels on a dot screen, a stat that shouts. */
+.nds-chart { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow);
+  background-image: var(--ichi-dawn), linear-gradient(180deg, color-mix(in srgb, var(--manga-sky) 92%, transparent), color-mix(in srgb, var(--manga-paper) 94%, transparent) 70%), var(--manga-halftone);
+  background-size: 100% 6px, auto, 8px 8px; background-repeat: no-repeat, no-repeat, repeat; background-position: left bottom, 0 0, 0 0; }
+.nds-chart .bar { stroke: var(--manga-ink); stroke-width: 2; }
+.nds-chart .series-line { stroke-width: 3.5; }
+.nds-chart .marker { stroke: var(--manga-ink); stroke-width: 2; }
+.nds-stat { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); background-color: var(--manga-mint);
+  background-image: var(--ichi-dawn), radial-gradient(circle at 100% 0, transparent 0, var(--manga-mint) 70%), var(--manga-halftone); background-size: 100% 6px, 100% 100%, 7px 7px; background-repeat: no-repeat, no-repeat, repeat; }
+.nds-stat__value { font-family: var(--font-display); font-weight: 900; }
+
+/* Spatial: inked labels and pins. */
+.nds-anchor-label__card, .nds-spatial-window, .nds-ornament { border: var(--manga-line) solid var(--manga-ink); box-shadow: var(--manga-shadow); }
+.nds-waypoint__pin { border: 2px solid var(--manga-ink); box-shadow: 3px 3px 0 var(--manga-drop); }
+
+/* Bright sun keeps the ink and loses the extras. */
+[data-theme="bright"] .nds-progress::before { animation: none; }
+
+.nds-link--standalone { align-self: flex-start; width: fit-content; }
+
+[data-theme="bright"] .nds-card__media { background-image: var(--ichi-water); }
+
+
+/* ======================================================================
+   墨 Sumi, ink and woodblock. The coat's green and black checks, a deep
+   crimson for the scar and the hair, a hanafuda card with a red sun, water
+   in indigo and cyan, and flame in orange and gold. Nothing else. Outlines
+   are brush strokes of uneven weight on washi paper, water curls like a
+   woodblock wave, fire rises in swirls. All motifs are original drawings.
+   Bright sun keeps flat fills and drops every texture.
+   ====================================================================== */
+:root, [data-theme] {
+  --sumi-ink: #1B1612;
+  --sumi-washi: #F4EAD5;
+  --sumi-card: #FBF6EA;
+  --sumi-crimson: #8E1B2C; --sumi-crimson-2: #6A1220; --sumi-scar: #B3202F;
+  --sumi-sun: #C8102E;
+  --sumi-cyan: #3FA7C9;
+  --sumi-brush: "Yuji Boku", "Yuji Syuku", var(--font-kanji);
+  --sumi-bw: 3px 4px 3px 2.5px;
+  --sumi-r: 5px 12px 6px 14px / 12px 5px 14px 6px;
+  --sumi-r-sm: 3px 8px 4px 9px / 8px 3px 9px 4px;
+  --sumi-washi-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E %3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.32 0 0 0 0 0.18 0 0 0 0.11 0'/%3E%3C/filter%3E %3Crect width='260' height='260' filter='url(%23n)'/%3E %3Cg fill='none' stroke='%238a6a3a' stroke-opacity='0.2' stroke-width='.8' stroke-linecap='round'%3E %3Cpath d='M12 34c38 9 71-7 112 3M70 128c33-11 64 7 121-4M24 208c52 6 93-9 156 2M152 62c22 11 52 0 84 11M190 170c18-6 40 4 60-2M40 96c20 4 30-3 52 1M110 240c30-6 50 5 90-3M6 150c12-4 22 3 34-1'/%3E%3C/g%3E%3C/svg%3E");
+  --sumi-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E %3Cdefs%3E%3Cg id='w' fill='%23E1EDF0' stroke='%23005B8D' stroke-opacity='0.32' stroke-width='1.3'%3E %3Ccircle r='19.3'/%3E%3Ccircle r='13.4'/%3E%3Ccircle r='7.6'/%3E%3Ccircle r='2.2' fill='%23005B8D' fill-opacity='0.32' stroke='none'/%3E%3C/g%3E%3C/defs%3E %3Cuse href='%23w' x='0' y='10'/%3E%3Cuse href='%23w' x='40' y='10'/%3E%3Cuse href='%23w' x='20' y='20'/%3E%3Cuse href='%23w' x='0' y='30'/%3E%3Cuse href='%23w' x='40' y='30'/%3E%3C/svg%3E");
+  --sumi-waves-deep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E %3Cdefs%3E%3Cg id='w' fill='%2300456D' stroke='%23BFE3F0' stroke-opacity='0.42' stroke-width='1.3'%3E %3Ccircle r='19.3'/%3E%3Ccircle r='13.4'/%3E%3Ccircle r='7.6'/%3E%3Ccircle r='2.2' fill='%23BFE3F0' fill-opacity='0.42' stroke='none'/%3E%3C/g%3E%3C/defs%3E %3Cuse href='%23w' x='0' y='10'/%3E%3Cuse href='%23w' x='40' y='10'/%3E%3Cuse href='%23w' x='20' y='20'/%3E%3Cuse href='%23w' x='0' y='30'/%3E%3Cuse href='%23w' x='40' y='30'/%3E%3C/svg%3E");
+  --sumi-wave-crest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 200' width='360' height='200'%3E %3Cpath fill='%230E6E78' d='M150 200c20-30 60-52 100-50 34 2 60 20 74 42 6-14 4-30-8-40 22 6 40 26 44 48Z'/%3E %3Cpath fill='%2300456D' d='M0 200V148C30 108 70 70 120 52 170 34 230 40 258 74c18 22 12 52-12 56-20 3-32-12-24-26 6-10 20-10 24 0 4-20-14-38-40-40-46-2-84 36-102 86-6 18-8 36-6 48Z'/%3E %3Cg fill='none' stroke='%23F4EAD5' stroke-linecap='round'%3E %3Cpath stroke-width='5' d='M24 140C60 96 106 66 150 56c46-10 88 0 104 24'/%3E %3Cpath stroke-width='2.5' stroke-opacity='.7' d='M20 176c26-40 64-74 104-90M44 192c20-34 48-60 80-74M70 200c12-24 30-44 52-56'/%3E %3Cpath stroke-width='3' d='M232 112c-4-8 2-16 10-14'/%3E%3C/g%3E %3Cg fill='%23F4EAD5'%3E%3Cpath d='M150 56l6-14 4 12 8-12 2 14 9-10-1 13 10-6-4 12Z'/%3E%3Cpath d='M206 52l6-12 3 11 8-9 0 12 8-6-3 11Z'/%3E %3Ccircle cx='262' cy='30' r='3'/%3E%3Ccircle cx='276' cy='44' r='2'/%3E%3Ccircle cx='248' cy='20' r='2'/%3E%3Ccircle cx='290' cy='60' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  --sumi-flame-swirl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140' width='120' height='140'%3E %3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23A40027'/%3E%3Cstop offset='.6' stop-color='%23E8590C'/%3E%3Cstop offset='1' stop-color='%23FCB315'/%3E%3C/linearGradient%3E%3C/defs%3E %3Cpath fill='url(%23g)' d='M60 140C25 140 8 112 14 84c5-22 22-34 20-56 14 12 18 26 16 38 10-14 10-36 2-56 30 16 44 44 40 70 8-6 12-16 12-26 14 18 20 40 14 60-6 18-28 26-58 26Z'/%3E %3Cpath fill='%23FCB315' d='M60 128c-14 0-22-12-18-24 4-10 14-14 12-26 10 8 14 18 10 28 8-4 12-12 12-20 8 12 8 26 2 34-4 6-10 8-18 8Z'/%3E %3Cg fill='none' stroke='%23A40027' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M10 70c-8-14 0-30 12-32M104 60c10-6 12-20 4-28M96 22c4-8 0-16-6-18'/%3E%3C/g%3E%3C/svg%3E");
+  --sumi-splatter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160' width='160' height='160'%3E%3Cg fill='%231B1612' fill-opacity='0.16'%3E %3Cpath d='M118 22c10-4 22 2 24 12s-6 18-14 22c-6 3-4 10-12 10-10 0-14-10-10-18 3-6-2-10 0-16 2-5 6-8 12-10Z'/%3E %3Ccircle cx='92' cy='18' r='4'/%3E%3Ccircle cx='150' cy='60' r='3'/%3E%3Ccircle cx='104' cy='74' r='5'/%3E%3Ccircle cx='84' cy='44' r='2.5'/%3E %3Ccircle cx='138' cy='86' r='2'/%3E%3Ccircle cx='70' cy='24' r='1.6'/%3E%3Ccircle cx='124' cy='96' r='1.6'/%3E %3Cpath d='M96 56c-14 6-30 18-44 34-2 3 1 5 3 3 14-14 30-26 43-33Z'/%3E%3C/g%3E%3C/svg%3E");
+  --sumi-hanafuda-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120'%3E %3Cg fill='%23C8102E' fill-opacity='0.28'%3E%3Cpath transform='rotate(0 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(22.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(45 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(67.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(90 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(112.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(135 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(157.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(180 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(202.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(225 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(247.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(270 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(292.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(315 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(337.5 60 60)' d='M60 60L57 2h6Z'/%3E%3C/g%3E%3Ccircle cx='60' cy='60' r='27' fill='%23C8102E'/%3E %3Ccircle cx='60' cy='60' r='31' fill='none' stroke='%23C8102E' stroke-opacity='.5' stroke-width='1.5'/%3E%3C/svg%3E");
+  --sumi-tsuba: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E %3Crect x='5' y='5' width='54' height='54' rx='15' fill='%231B1612' stroke='%23FCB315' stroke-width='3.5'/%3E %3Crect x='12.5' y='12.5' width='39' height='39' rx='10' fill='none' stroke='%23FCB315' stroke-opacity='.55' stroke-width='1.6'/%3E %3Cg fill='%231A7444'%3E%3Crect x='9' y='9' width='6' height='6' rx='1'/%3E%3Crect x='49' y='49' width='6' height='6' rx='1'/%3E%3C/g%3E %3Cg fill='%23FCB315'%3E%3Crect x='49' y='9' width='6' height='6' rx='1'/%3E%3Crect x='9' y='49' width='6' height='6' rx='1'/%3E%3C/g%3E %3Cpath fill='%23C8102E' d='M32 18c4.5 0 5.5 7 5.5 14S36.5 46 32 46s-5.5-7-5.5-14S27.5 18 32 18Z'/%3E %3Cpath fill='%23F4EAD5' d='M18 26c-3 2-4 4-4 6s1 4 4 6c-1-4-1-8 0-12ZM46 26c3 2 4 4 4 6s-1 4-4 6c1-4 1-8 0-12Z'/%3E%3C/svg%3E");
+  --sumi-flame-clip: polygon(50% 0, 60% 20%, 76% 8%, 76% 32%, 96% 30%, 86% 52%, 100% 70%, 78% 76%, 72% 100%, 50% 88%, 28% 100%, 22% 76%, 0 70%, 14% 52%, 4% 30%, 24% 32%, 24% 8%, 40% 20%);
+  --sumi-scar-clip: polygon(46% 0, 62% 22%, 58% 38%, 100% 30%, 74% 56%, 84% 100%, 50% 74%, 16% 100%, 30% 58%, 0 40%, 38% 36%);
+  --sumi-checker-lg: repeating-conic-gradient(#1A7444 0 25%, #111314 0 50%);
+  /* the comic layer's fills, retuned to the theme's own colours */
+  --manga-ink: var(--sumi-ink); --manga-drop: var(--sumi-ink);
+  --manga-paper: var(--sumi-washi);
+  --manga-sun: #F7E2B2; --manga-sky: #D8E9EF; --manga-rose: #F2D5D1; --manga-mint: #D8EBDC; --manga-lilac: #EDE2CB; --manga-peach: #F7DCC4;
+  --manga-halftone: none; --manga-halftone-ramp: none; --manga-speed: none;
+  --manga-burst: polygon(50% 0, 60% 20%, 76% 8%, 76% 32%, 96% 30%, 86% 52%, 100% 70%, 78% 76%, 72% 100%, 50% 88%, 28% 100%, 22% 76%, 0 70%, 14% 52%, 4% 30%, 24% 32%, 24% 8%, 40% 20%);
+  /* plum is gone: its slot becomes the scar's burgundy */
+  --ichi-plum: #8E1B2C; --ichi-plum-2: #6A1220; --ichi-tint-plum: #F6E3E0;
+  --ichi-dawn: linear-gradient(90deg, #1A7444, #005B8D 30%, #3FA7C9 48%, #C2410C 70%, #FCB315);
+}
+[data-theme="night"], [data-theme="evening"] {
+  --sumi-ink: #F1E6CF; --sumi-washi: #14110E; --sumi-card: #1E1915;
+  --sumi-crimson: #EF5350; --sumi-crimson-2: #F6B3AE; --sumi-scar: #FF8A80; --sumi-sun: #E8475A;
+  --sumi-washi-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E %3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 0.95 0 0 0 0 0.9 0 0 0 0 0.8 0 0 0 0.05 0'/%3E%3C/filter%3E %3Crect width='260' height='260' filter='url(%23n)'/%3E %3Cg fill='none' stroke='%23f3e3c3' stroke-opacity='0.09' stroke-width='.8' stroke-linecap='round'%3E %3Cpath d='M12 34c38 9 71-7 112 3M70 128c33-11 64 7 121-4M24 208c52 6 93-9 156 2M152 62c22 11 52 0 84 11M190 170c18-6 40 4 60-2M40 96c20 4 30-3 52 1M110 240c30-6 50 5 90-3M6 150c12-4 22 3 34-1'/%3E%3C/g%3E%3C/svg%3E");
+  --sumi-waves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E %3Cdefs%3E%3Cg id='w' fill='%230F2531' stroke='%238DB8DA' stroke-opacity='0.3' stroke-width='1.3'%3E %3Ccircle r='19.3'/%3E%3Ccircle r='13.4'/%3E%3Ccircle r='7.6'/%3E%3Ccircle r='2.2' fill='%238DB8DA' fill-opacity='0.3' stroke='none'/%3E%3C/g%3E%3C/defs%3E %3Cuse href='%23w' x='0' y='10'/%3E%3Cuse href='%23w' x='40' y='10'/%3E%3Cuse href='%23w' x='20' y='20'/%3E%3Cuse href='%23w' x='0' y='30'/%3E%3Cuse href='%23w' x='40' y='30'/%3E%3C/svg%3E");
+  --sumi-waves-deep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20'%3E %3Cdefs%3E%3Cg id='w' fill='%23123A52' stroke='%23BFE3F0' stroke-opacity='0.35' stroke-width='1.3'%3E %3Ccircle r='19.3'/%3E%3Ccircle r='13.4'/%3E%3Ccircle r='7.6'/%3E%3Ccircle r='2.2' fill='%23BFE3F0' fill-opacity='0.35' stroke='none'/%3E%3C/g%3E%3C/defs%3E %3Cuse href='%23w' x='0' y='10'/%3E%3Cuse href='%23w' x='40' y='10'/%3E%3Cuse href='%23w' x='20' y='20'/%3E%3Cuse href='%23w' x='0' y='30'/%3E%3Cuse href='%23w' x='40' y='30'/%3E%3C/svg%3E");
+  --sumi-wave-crest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 200' width='360' height='200'%3E %3Cpath fill='%231E7F84' d='M150 200c20-30 60-52 100-50 34 2 60 20 74 42 6-14 4-30-8-40 22 6 40 26 44 48Z'/%3E %3Cpath fill='%231E5A80' d='M0 200V148C30 108 70 70 120 52 170 34 230 40 258 74c18 22 12 52-12 56-20 3-32-12-24-26 6-10 20-10 24 0 4-20-14-38-40-40-46-2-84 36-102 86-6 18-8 36-6 48Z'/%3E %3Cg fill='none' stroke='%23F1E6CF' stroke-linecap='round'%3E %3Cpath stroke-width='5' d='M24 140C60 96 106 66 150 56c46-10 88 0 104 24'/%3E %3Cpath stroke-width='2.5' stroke-opacity='.7' d='M20 176c26-40 64-74 104-90M44 192c20-34 48-60 80-74M70 200c12-24 30-44 52-56'/%3E %3Cpath stroke-width='3' d='M232 112c-4-8 2-16 10-14'/%3E%3C/g%3E %3Cg fill='%23F1E6CF'%3E%3Cpath d='M150 56l6-14 4 12 8-12 2 14 9-10-1 13 10-6-4 12Z'/%3E%3Cpath d='M206 52l6-12 3 11 8-9 0 12 8-6-3 11Z'/%3E %3Ccircle cx='262' cy='30' r='3'/%3E%3Ccircle cx='276' cy='44' r='2'/%3E%3Ccircle cx='248' cy='20' r='2'/%3E%3Ccircle cx='290' cy='60' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  --sumi-splatter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160' width='160' height='160'%3E%3Cg fill='%23F1E6CF' fill-opacity='0.1'%3E %3Cpath d='M118 22c10-4 22 2 24 12s-6 18-14 22c-6 3-4 10-12 10-10 0-14-10-10-18 3-6-2-10 0-16 2-5 6-8 12-10Z'/%3E %3Ccircle cx='92' cy='18' r='4'/%3E%3Ccircle cx='150' cy='60' r='3'/%3E%3Ccircle cx='104' cy='74' r='5'/%3E%3Ccircle cx='84' cy='44' r='2.5'/%3E %3Ccircle cx='138' cy='86' r='2'/%3E%3Ccircle cx='70' cy='24' r='1.6'/%3E%3Ccircle cx='124' cy='96' r='1.6'/%3E %3Cpath d='M96 56c-14 6-30 18-44 34-2 3 1 5 3 3 14-14 30-26 43-33Z'/%3E%3C/g%3E%3C/svg%3E");
+  --sumi-hanafuda-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120'%3E %3Cg fill='%23E8475A' fill-opacity='0.3'%3E%3Cpath transform='rotate(0 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(22.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(45 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(67.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(90 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(112.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(135 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(157.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(180 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(202.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(225 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(247.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(270 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(292.5 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(315 60 60)' d='M60 60L57 2h6Z'/%3E%3Cpath transform='rotate(337.5 60 60)' d='M60 60L57 2h6Z'/%3E%3C/g%3E%3Ccircle cx='60' cy='60' r='27' fill='%23E8475A'/%3E %3Ccircle cx='60' cy='60' r='31' fill='none' stroke='%23E8475A' stroke-opacity='.5' stroke-width='1.5'/%3E%3C/svg%3E");
+  --sumi-tsuba: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E %3Crect x='5' y='5' width='54' height='54' rx='15' fill='%232A231D' stroke='%23FCB315' stroke-width='3.5'/%3E %3Crect x='12.5' y='12.5' width='39' height='39' rx='10' fill='none' stroke='%23FCB315' stroke-opacity='.55' stroke-width='1.6'/%3E %3Cg fill='%2375B28A'%3E%3Crect x='9' y='9' width='6' height='6' rx='1'/%3E%3Crect x='49' y='49' width='6' height='6' rx='1'/%3E%3C/g%3E %3Cg fill='%23FCB315'%3E%3Crect x='49' y='9' width='6' height='6' rx='1'/%3E%3Crect x='9' y='49' width='6' height='6' rx='1'/%3E%3C/g%3E %3Cpath fill='%23EF5350' d='M32 18c4.5 0 5.5 7 5.5 14S36.5 46 32 46s-5.5-7-5.5-14S27.5 18 32 18Z'/%3E %3Cpath fill='%2314110E' d='M18 26c-3 2-4 4-4 6s1 4 4 6c-1-4-1-8 0-12ZM46 26c3 2 4 4 4 6s-1 4-4 6c1-4 1-8 0-12Z'/%3E%3C/svg%3E");
+  --manga-drop: #FCB315; --manga-ink: #F1E6CF;
+  --manga-sun: #33280C; --manga-sky: #0F2733; --manga-rose: #3A1519; --manga-mint: #12301F; --manga-lilac: #231D16; --manga-peach: #3A220F;
+  --ichi-plum: #EF5350; --ichi-plum-2: #F6B3AE; --ichi-tint-plum: #2E1517;
+}
+[data-theme="evening"] { --sumi-washi: #1A1511; --manga-drop: #E0A030; }
+[data-theme="bright"] {
+  --sumi-ink: #000000; --sumi-washi: #FFFFFF; --sumi-card: #FFFFFF;
+  --sumi-washi-tex: none; --sumi-waves: none; --sumi-waves-deep: none; --sumi-wave-crest: none; --sumi-flame-swirl: none; --sumi-splatter: none; --sumi-hanafuda-sun: none;
+  --sumi-r: 4px; --sumi-r-sm: 3px; --sumi-bw: 3px;
+  --manga-ink: #000000; --manga-drop: #000000; --manga-paper: #FFFFFF;
+  --manga-sun: #FFFFFF; --manga-sky: #FFFFFF; --manga-rose: #FFFFFF; --manga-mint: #FFFFFF; --manga-lilac: #FFFFFF; --manga-peach: #FFFFFF;
+  --ichi-tint-plum: #FFFFFF;
+}
+
+/* Washi paper under everything. */
+body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-tex); background-size: 260px 260px; }
+
+/* Brush headings. */
+/* Brush only at 32px and up; titles, labels and body stay in the readable faces. */
+.nds-display-xl, .nds-display, .nds-h1, .nds-h2 { font-family: var(--sumi-brush); font-weight: 400; font-stretch: normal; letter-spacing: 0.01em; }
+
+/* Brush outlines: uneven weight, uneven corners. */
+.nds-card, .nds-list, .nds-table-wrap, .nds-accordion, .nds-banner, .nds-toast, .nds-dialog, .nds-sheet, .nds-popover, .nds-menu__list,
+.nds-chart, .nds-stat, .nds-empty, .nds-sidebar, .nds-navbar:not(.nds-navbar--glass), .nds-bottomnav, .nds-calendar, .nds-dropzone,
+.nds-anchor-label__card, .nds-spatial-window, .nds-ornament { border-width: var(--sumi-bw); border-radius: var(--sumi-r); }
+.nds-field__control, .nds-search, .nds-segmented, .nds-chip, .nds-pagination > a, .nds-pagination > span, .nds-list__lead--num { border-radius: var(--sumi-r-sm); }
+.nds-field__control, .nds-search { border-width: 2.5px 3px 2.5px 2px; }
+
+/* Icons: brush ends, a touch of ink bleed. */
+.nds-icon { stroke-linecap: round; stroke-linejoin: round; }
+
+/* Buttons: blade edges. A curved tip on the right like a sword point; on
+   hover a slash runs across with a water trail (coat and blue buttons) or a
+   flame trail (sun and danger). The checker hem is large. */
+.nds-btn { border-width: 3px 3px 3px 2px; border-radius: 3px 26px 3px 3px / 3px 100% 3px 3px; padding-inline-end: calc(var(--_px) + 8px);
+  font-family: var(--font-display); font-weight: 800; letter-spacing: 0.02em;
+  transition: transform var(--nds-duration-quick) var(--nds-ease-standard), box-shadow var(--nds-duration-quick) var(--nds-ease-standard), background-position 520ms var(--nds-ease-standard); }
+.nds-btn--ghost { border-radius: 3px 18px 3px 3px / 3px 100% 3px 3px; }
+.nds-btn--primary, .nds-btn--primary:hover, .nds-btn--primary:active {
+  background-image: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.6) 46%, var(--sumi-cyan) 50%, transparent 58%), var(--sumi-checker-lg), var(--ichi-coat);
+  background-size: 320% 100%, 14px 14px, auto; background-repeat: no-repeat, repeat-y, no-repeat; background-position: 130% 0, left top, 0 0; }
+.nds-btn--sun, .nds-btn--sun:hover, .nds-btn--danger, .nds-btn--danger:hover {
+  background-image: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.55) 46%, var(--ichi-ember) 50%, transparent 58%), var(--sumi-checker-lg), var(--ichi-flame);
+  background-size: 320% 100%, 14px 14px, auto; background-repeat: no-repeat, repeat-y, no-repeat; background-position: 130% 0, left top, 0 0; }
+.nds-btn--danger, .nds-btn--danger:hover { background-image: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.55) 46%, var(--ichi-ember) 50%, transparent 58%), var(--sumi-checker-lg), linear-gradient(135deg, var(--ichi-flame-a), var(--sumi-crimson-2)); }
+.nds-btn--secondary, .nds-btn--secondary:hover { background-color: var(--sumi-card);
+  background-image: linear-gradient(112deg, transparent 40%, color-mix(in srgb, var(--sumi-cyan) 45%, transparent) 50%, transparent 58%), var(--sumi-checker-lg);
+  background-size: 320% 100%, 14px 14px; background-repeat: no-repeat, repeat-y; background-position: 130% 0, left top; padding-inline-start: calc(var(--_px) + 8px); }
+.nds-btn:not(:disabled):not([aria-disabled="true"]):hover { transform: translate(-2px, -2px); background-position: -30% 0, left top, 0 0; }
+.nds-btn--primary:not(:disabled):hover, .nds-btn--secondary:not(:disabled):hover { box-shadow: var(--manga-shadow), -6px 0 14px -4px var(--sumi-cyan); }
+.nds-btn--sun:not(:disabled):hover, .nds-btn--danger:not(:disabled):hover { box-shadow: var(--manga-shadow), -6px 0 14px -4px var(--ichi-ember); }
+.nds-btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--manga-drop); }
+[data-theme="bright"] .nds-btn--primary, [data-theme="bright"] .nds-btn--sun, [data-theme="bright"] .nds-btn--danger, [data-theme="bright"] .nds-btn--secondary { background-image: none; }
+.nds-icon-btn--filled, .nds-icon-btn--outline { border-radius: 4px 14px 4px 14px; }
+.nds-icon-btn--filled { background-image: var(--sumi-waves-deep), var(--ichi-water); background-size: 20px 10px, auto; }
+.nds-icon-btn--outline { background: var(--sumi-card); }
+.nds-icon-btn[aria-pressed="true"] { background: var(--manga-rose); }
+.nds-link { background: linear-gradient(color-mix(in srgb, var(--ichi-ember) 35%, transparent), color-mix(in srgb, var(--ichi-ember) 35%, transparent)) left 92% / 100% 30% no-repeat,
+  linear-gradient(90deg, var(--ichi-water-b), var(--sumi-cyan) 50%, var(--ichi-flame-c)) left bottom / 100% 2.5px no-repeat; }
+
+/* Inputs: washi wells with brush edges. */
+.nds-field__control, .nds-search { background: var(--sumi-card); }
+.nds-field__control:focus-within { box-shadow: 4px 4px 0 var(--ichi-water-b), 0 0 0 3px var(--nds-focus); }
+.nds-segmented { background: var(--sumi-card); }
+.nds-segmented > label:has(:checked), .nds-segmented > button[aria-checked="true"] { background: var(--sumi-checker-lg) left / 10px 10px repeat-y, var(--manga-sun); padding-inline-start: 14px; }
+/* Waves only in a frame round the drop zone, so its text sits on plain paper. */
+.nds-dropzone { background: linear-gradient(var(--sumi-card), var(--sumi-card)) center / calc(100% - 24px) calc(100% - 24px) no-repeat, var(--sumi-waves) 0 0 / 40px 20px; border-style: dashed; }
+.nds-calendar { background: var(--sumi-card); }
+
+/* Chips: brush tags in the coat, water and flame washes. */
+.nds-chip { background: var(--manga-sky); }
+.nds-chip:nth-child(3n+2) { background: var(--manga-mint); }
+.nds-chip:nth-child(3n) { background: var(--manga-sun); }
+.nds-chip[aria-pressed="true"] { background-image: var(--ichi-flame); }
+
+/* Badges: a flame-shaped scar mark leads every tag; counts wear the mark itself. */
+.nds-badge:not(.nds-badge--count):not(.nds-badge--dot) { border-radius: 2px 9px 2px 9px; background: linear-gradient(135deg, var(--sumi-crimson), var(--sumi-crimson-2)); color: var(--ichi-on-ramp); }
+.nds-badge:not(.nds-badge--count):not(.nds-badge--dot)::before { content: ""; flex: none; width: 10px; height: 12px; background: currentColor; clip-path: var(--sumi-scar-clip); }
+.nds-badge--count { clip-path: var(--sumi-flame-clip); min-width: 30px; min-height: 30px; background-image: radial-gradient(circle at 50% 60%, var(--sumi-scar) 48%, var(--sumi-crimson-2) 50%); color: #FFFFFF; }
+[data-theme="night"] .nds-badge--count, [data-theme="evening"] .nds-badge--count { color: #111314; }
+:is([data-theme="night"],[data-theme="evening"]) .nds-badge.nds-badge:not(.nds-badge--count):not(.nds-badge--dot) { background: linear-gradient(135deg, #A12A3A, #6A1220); color: #F4EAD5; box-shadow: inset 0 0 0 1px rgb(244 234 213 / 0.35); }
+.nds-badge--dot { clip-path: var(--sumi-flame-clip); width: 14px; height: 14px; background: var(--sumi-scar); }
+
+/* Cards: hanafuda. An off-white card, a thin red line inside the ink frame,
+   and a red sun with rays in the corner. The featured card holds the full sun. */
+.nds-card, .nds-card:nth-child(3n+2), .nds-card:nth-child(3n) { background-color: var(--sumi-card);
+  background-image: var(--sumi-sun-faint), var(--sumi-washi-tex); background-size: 96px 96px, 260px 260px;
+  background-repeat: no-repeat, repeat; background-position: right -22px top -22px, 0 0;
+  box-shadow: inset 0 0 0 5px var(--sumi-card), inset 0 0 0 6.5px var(--sumi-scar), var(--manga-shadow); }
+.nds-card:has(.nds-card__media) { background-image: var(--sumi-washi-tex); background-size: 260px 260px; background-position: 0 0; }
+.nds-card--featured { background-color: var(--sumi-card); background-image: var(--sumi-sun-feat), var(--sumi-washi-tex);
+  background-size: 150px 150px, 260px 260px; background-position: right -50px top -50px, 0 0;
+  box-shadow: inset 0 0 0 5px var(--sumi-card), inset 0 0 0 7px var(--sumi-scar), 7px 7px 0 var(--sumi-crimson); }
+.nds-card__media { background-image: var(--sumi-hanafuda-sun), var(--sumi-wave-crest), var(--sumi-waves-deep), var(--ichi-water); background-size: 92px 92px, 70% auto, 40px 20px, auto; background-repeat: no-repeat; background-repeat: no-repeat, no-repeat, repeat, no-repeat; background-position: right 10px top 8px, left bottom, 0 0, 0 0; }
+.nds-card__footer { background: color-mix(in srgb, var(--sumi-card) 70%, transparent); border-top: 2px solid var(--manga-ink); }
+.nds-card--interactive:hover { box-shadow: inset 0 0 0 5px var(--sumi-card), inset 0 0 0 6.5px var(--sumi-scar), 8px 8px 0 var(--ichi-water-b); }
+[data-theme="bright"] .nds-card, [data-theme="bright"] .nds-card--featured { box-shadow: var(--manga-shadow); }
+[data-theme="bright"] .nds-card__media { background-image: var(--ichi-water); }
+
+/* Lists, tables, accordions: washi frames, a checker hem on the selected row. */
+.nds-list, .nds-table-wrap, .nds-accordion, .nds-empty { background-color: var(--sumi-card); background-image: var(--sumi-washi-tex); }
+.nds-list__action[aria-current="true"], .nds-list__action[aria-selected="true"] { background-image: var(--sumi-checker-lg), linear-gradient(var(--manga-sun), var(--manga-sun)); background-size: 12px 12px, auto; background-repeat: repeat-y, no-repeat; }
+.nds-table thead th, .nds-table thead th[aria-sort] { background-color: var(--ichi-coat-a); background-image: none; }
+.nds-table tbody tr:nth-child(4n) { background: var(--manga-rose); }
+.nds-accordion__item[open] > summary { background: var(--manga-mint); box-shadow: inset 8px 0 0 var(--ichi-coat-b); }
+.nds-empty { background-image: var(--sumi-wave-crest), var(--sumi-washi-tex); background-size: 240px auto, 260px 260px; background-repeat: no-repeat, repeat; background-position: right bottom, 0 0; }
+
+/* Navigation: the coat itself. */
+.nds-navbar:not(.nds-navbar--glass) { background-image: var(--sumi-checker-lg), var(--ichi-coat); background-size: 12px 12px, auto; background-repeat: repeat-x, no-repeat; background-position: left bottom, 0 0; }
+.nds-sidebar { background-color: var(--sumi-card); background-image: var(--sumi-checker-lg), var(--sumi-washi-tex); background-size: 14px 14px, 260px 260px; background-repeat: repeat-y, repeat; background-position: left top, 0 0; padding-inline-start: 22px; }
+.nds-sidebar a[aria-current="page"] { background-color: var(--manga-sun); border-radius: var(--sumi-r-sm); }
+.nds-tabs__list [role="tab"][aria-selected="true"] { background: var(--manga-sun); box-shadow: inset 0 0 0 2px var(--manga-ink), inset 0 -5px 0 var(--sumi-scar); }
+
+/* Feedback: alerts carry the scar mark; toasts are washi slips with a coat hem. */
+.nds-banner { background-image: var(--sumi-washi-tex); background-size: 260px 260px; padding-inline-end: 56px; position: relative; }
+.nds-banner::after { content: ""; position: absolute; right: 14px; top: 12px; width: 28px; height: 32px; clip-path: var(--sumi-scar-clip); background: var(--sumi-scar); opacity: 0.9; }
+.nds-banner--info::after { background: var(--ichi-water-b); }
+.nds-banner--success::after { background: var(--ichi-coat-b); }
+.nds-banner--warning::after { background: var(--ichi-flame-c); }
+/* Pattern stays in the right-hand gutter, never under the words. */
+.nds-banner--info { background-image: linear-gradient(90deg, var(--nds-info-subtle) calc(100% - 52px), transparent calc(100% - 52px)), var(--sumi-waves); background-size: auto, 40px 20px; }
+.nds-banner--danger, .nds-banner--warning { background-image: var(--sumi-flame-swirl), var(--sumi-washi-tex); background-size: 46px 54px, 260px 260px; background-repeat: no-repeat, repeat; background-position: right 2px bottom -16px, 0 0; }
+.nds-toast { border-radius: var(--sumi-r); padding-inline-start: 26px; background-image: var(--sumi-checker-lg); background-size: 14px 14px; background-repeat: repeat-y; background-position: left top; }
+.nds-toast::after { content: none; }
+.nds-tooltip > [role="tooltip"] { border-radius: var(--sumi-r-sm); }
+
+/* Loaders. */
+/* Spinner: a square sword guard turning. */
+.nds-spinner, .nds-spinner--sm, .nds-spinner--lg { border: 0; border-radius: 0; -webkit-mask: none; mask: none; background: var(--sumi-tsuba) center / contain no-repeat; filter: drop-shadow(2px 2px 0 color-mix(in srgb, var(--manga-drop) 60%, transparent)); animation: nds-spin 1.4s cubic-bezier(.6, .1, .4, .9) infinite; }
+[data-theme="bright"] .nds-spinner { background: none; border: 3px solid var(--nds-border); border-top-color: var(--nds-primary); border-radius: 50%; filter: none; }
+/* Progress: a blade drawn from its black sheath, the edge leaves a water trail. */
+.nds-progress { height: 16px; border-width: 2px 3px 2px 2px; border-radius: 3px 10px 10px 3px; box-shadow: 3px 3px 0 color-mix(in srgb, var(--manga-drop) 70%, transparent);
+  background: linear-gradient(90deg, var(--ichi-ember) 0 8px, transparent 8px), repeating-linear-gradient(90deg, transparent 0 22px, rgb(255 255 255 / 0.08) 22px 24px), #1B1612; }
+.nds-progress::before { left: 8px; width: calc(var(--nds-value, 0%) - 8px); border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 55%, calc(100% - 6px) 100%, 0 100%);
+  background: radial-gradient(10px 5px at 6px 100%, transparent 70%, rgb(255 255 255 / 0.35) 72% 100%) 0 0 / 12px 100% repeat-x,
+    linear-gradient(180deg, #F5F8FA 0 30%, #C9D3DA 55%, #8FA3B3 100%);
+  box-shadow: none; filter: drop-shadow(-4px 0 6px var(--sumi-cyan)); animation: none; }
+.nds-progress--segmented { background: linear-gradient(90deg, var(--ichi-ember) 0 8px, transparent 8px), #1B1612; }
+.nds-progress--segmented::after { background: repeating-linear-gradient(to right, transparent 0 calc(100% / var(--nds-steps) - 3px), var(--ichi-ember) calc(100% / var(--nds-steps) - 3px) calc(100% / var(--nds-steps))); }
+.nds-progress--indeterminate::before { width: 38%; animation: nds-ken-slash 1.3s var(--nds-ease-standard) infinite; }
+[data-theme="bright"] .nds-progress { background: var(--nds-surface-sunken); }
+[data-theme="bright"] .nds-progress::before { background: var(--nds-primary); filter: none; }
+/* Skeleton: water rolling over washi. */
+.nds-skeleton { background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.5) 50%, transparent 70%) 0 0 / 200% 100%, var(--sumi-waves) 0 0 / 40px 20px; animation: nds-sumi-tide 2.4s linear infinite; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ichi-water-b) 35%, transparent); border-radius: 3px 8px 3px 8px; }
+[data-theme="night"] .nds-skeleton, [data-theme="evening"] .nds-skeleton { background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.08) 50%, transparent 70%) 0 0 / 200% 100%, var(--sumi-waves) 0 0 / 40px 20px; }
+[data-theme="bright"] .nds-skeleton { background: var(--nds-surface-sunken); animation: none; }
+@keyframes nds-sumi-tide { from { background-position: 200% 0, 0 0; } to { background-position: -100% 0, 40px 0; } }
+
+/* Overlays: washi panels with the coat hem along the top. */
+.nds-dialog, .nds-sheet, .nds-popover { background-color: var(--sumi-card); background-image: var(--sumi-checker-lg), var(--sumi-washi-tex); background-size: 14px 14px, 260px 260px; background-repeat: repeat-x, repeat; background-position: left top, 0 0; }
+.nds-menu__list { background: var(--sumi-card); }
+
+/* Data: water and flame only, brush-weight lines. */
+.nds-chart { background-color: var(--sumi-card); background-image: linear-gradient(90deg, var(--ichi-water-b), var(--sumi-cyan) 45%, var(--ichi-flame-c) 75%, var(--ichi-ember)), linear-gradient(var(--sumi-card) 0 58%, transparent 92%), var(--sumi-waves);
+  background-size: 100% 5px, 100% 100%, 40px 20px; background-repeat: no-repeat, no-repeat, repeat; background-position: left bottom, 0 0, 0 0; }
+.nds-chart svg { background: color-mix(in srgb, var(--sumi-card) 82%, transparent); border-radius: 6px; }
+.nds-chart .series-line { stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.nds-chart .bar { stroke: var(--manga-ink); stroke-width: 1.5; }
+.nds-stat { background-color: var(--sumi-card); background-image: var(--sumi-flame-swirl), var(--sumi-washi-tex); background-size: 54px 64px, 260px 260px; background-repeat: no-repeat, repeat; background-position: right 10px bottom 10px, 0 0; }
+[data-theme="bright"] .nds-chart, [data-theme="bright"] .nds-stat { background-image: none; }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .nds-spinner, .nds-btn[aria-busy="true"]::before { animation-duration: 4s !important; }
+  .nds-skeleton, .nds-waypoint.is-live .nds-waypoint__pin, .nds-progress--indeterminate::before { animation: none !important; }
+  .nds-btn--primary:hover, .nds-btn--sun:hover, .nds-btn--danger:hover { filter: none; }
+  .nds-progress--indeterminate::before { width: 100%; opacity: 0.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nds-progress::before { animation: none !important; }
+  .nds-btn:hover, .nds-card--interactive:hover { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nds-btn { transition: none !important; }
+  .nds-btn:hover, .nds-btn:active { background-position: 130% 0, left top, 0 0 !important; }
+  .nds-spinner { animation-duration: 6s !important; }
+  .nds-skeleton { background-position: 0 0, 0 0 !important; }
+}
+
+/* ======================================================================
+   Access pass. Night and evening read red, not pink or coral. No text
+   sits on a pattern. Brush lettering is kept to big headings. Every
+   control keeps a 44px hit area and shows its state with more than
+   colour, and Windows high contrast still shows loaders and status dots.
+   ====================================================================== */
+:root, [data-theme] {
+  --sumi-sun-faint: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27 width=%27120%27 height=%27120%27%3E%3Cg fill=%27%23C8102E%27 fill-opacity=%270.14%27%3E%3Cpath transform=%27rotate(0 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(22.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(45 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(67.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(90 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(112.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(135 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(157.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(180 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(202.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(225 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(247.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(270 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(292.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(315 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(337.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3C/g%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2727%27 fill=%27%23C8102E%27 fill-opacity=%270.2%27/%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2731%27 fill=%27none%27 stroke=%27%23C8102E%27 stroke-opacity=%270.3%27 stroke-width=%271.5%27/%3E%3C/svg%3E");
+  --sumi-sun-feat: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27 width=%27120%27 height=%27120%27%3E%3Cg fill=%27%23C8102E%27 fill-opacity=%270.16%27%3E%3Cpath transform=%27rotate(0 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(22.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(45 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(67.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(90 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(112.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(135 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(157.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(180 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(202.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(225 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(247.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(270 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(292.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(315 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(337.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3C/g%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2727%27 fill=%27%23C8102E%27 fill-opacity=%271%27/%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2731%27 fill=%27none%27 stroke=%27%23C8102E%27 stroke-opacity=%270.5%27 stroke-width=%271.5%27/%3E%3C/svg%3E");
+}
+[data-theme="night"], [data-theme="evening"] {
+  --sumi-crimson-2: #F0622E; --sumi-scar: #EF5350; --sumi-sun: #EF5350;
+  --sumi-hanafuda-sun: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27 width=%27120%27 height=%27120%27%3E%3Cg fill=%27%23EF5350%27 fill-opacity=%270.3%27%3E%3Cpath transform=%27rotate(0 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(22.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(45 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(67.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(90 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(112.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(135 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(157.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(180 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(202.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(225 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(247.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(270 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(292.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(315 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(337.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3C/g%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2727%27 fill=%27%23EF5350%27 fill-opacity=%271%27/%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2731%27 fill=%27none%27 stroke=%27%23EF5350%27 stroke-opacity=%270.5%27 stroke-width=%271.5%27/%3E%3C/svg%3E");
+  --sumi-sun-faint: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27 width=%27120%27 height=%27120%27%3E%3Cg fill=%27%23EF5350%27 fill-opacity=%270.14%27%3E%3Cpath transform=%27rotate(0 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(22.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(45 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(67.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(90 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(112.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(135 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(157.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(180 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(202.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(225 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(247.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(270 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(292.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(315 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(337.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3C/g%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2727%27 fill=%27%23EF5350%27 fill-opacity=%270.2%27/%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2731%27 fill=%27none%27 stroke=%27%23EF5350%27 stroke-opacity=%270.3%27 stroke-width=%271.5%27/%3E%3C/svg%3E");
+  --sumi-sun-feat: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27 width=%27120%27 height=%27120%27%3E%3Cg fill=%27%23EF5350%27 fill-opacity=%270.16%27%3E%3Cpath transform=%27rotate(0 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(22.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(45 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(67.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(90 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(112.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(135 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(157.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(180 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(202.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(225 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(247.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(270 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(292.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(315 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3Cpath transform=%27rotate(337.5 60 60)%27 d=%27M60 60L57 2h6Z%27/%3E%3C/g%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2727%27 fill=%27%23EF5350%27 fill-opacity=%271%27/%3E%3Ccircle cx=%2760%27 cy=%2760%27 r=%2731%27 fill=%27none%27 stroke=%27%23EF5350%27 stroke-opacity=%270.5%27 stroke-width=%271.5%27/%3E%3C/svg%3E");
+  --ichi-flame-a: #EF5350; --ichi-flame-b: #F0622E; --ichi-flame-c: #F59E3B;
+  --ichi-plum-2: #F0622E;
+}
+[data-theme="bright"] { --sumi-sun-faint: none; --sumi-sun-feat: none; }
+
+/* Readable faces for titles and figures. */
+.nds-h3, .nds-stat__value, .nds-dialog h2, .nds-sheet h2, .nds-empty h3,
+.nds-banner__title, .nds-toast__title, .nds-list__title, .nds-accordion__item > summary,
+.nds-table thead th, .nds-table thead th[aria-sort] { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.01em; }
+
+/* The featured card keeps its full sun; the words stop short of it. */
+.nds-card--featured > .nds-card__body:first-child { padding-inline-end: 64px; }
+
+/* Words never sit on the checker hem of a filled button. */
+.nds-btn--primary, .nds-btn--sun, .nds-btn--danger { padding-inline-start: max(var(--_px), 22px); }
+
+/* The empty state's wave stays below its words. */
+.nds-empty { background-size: 180px auto, 260px 260px; padding-bottom: calc(var(--nds-space-8) + 72px); }
+
+/* The current page in the sidebar is marked by a scar bar as well as colour. */
+.nds-sidebar a[aria-current="page"] { box-shadow: inset 4px 0 0 var(--sumi-scar); font-weight: 700; }
+
+/* Focus rings stay clear of the brush frames on every ground. */
+:focus-visible { outline-offset: 3px; }
+.nds-card:focus-within:has(.nds-card__link:focus-visible) { outline: var(--nds-focus-width) solid var(--nds-focus); outline-offset: 3px; }
+
+/* Windows high contrast: keep loaders, the progress fill and status dots. */
+@media (forced-colors: active) {
+  .nds-spinner, .nds-spinner--sm, .nds-spinner--lg { background: none; border: 3px solid CanvasText; border-top-color: Highlight; border-radius: 50%; filter: none; }
+  .nds-progress { border: 1px solid CanvasText; }
+  .nds-progress::before { forced-color-adjust: none; background: Highlight; filter: none; clip-path: none; }
+  .nds-badge--dot, .nds-badge--count { forced-color-adjust: none; background: CanvasText; color: Canvas; }
+  .nds-banner::after, .nds-badge::before { forced-color-adjust: none; background: CanvasText; }
+}
+
+/* Access: the chart's "Show data table" control and its table sit on a plain plate, never on the wave texture, and the control is a 44px target. */
+.nds-chart__table summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; margin-inline-start: -10px; background: var(--sumi-card); border-radius: 8px; }
+.nds-chart__table table { background: var(--sumi-card); }
+[data-theme="bright"] .nds-chart__table summary, [data-theme="bright"] .nds-chart__table table { background: var(--nds-surface); }
+.nds-chart__table summary { list-style: none; gap: 6px; }
+.nds-chart__table summary::-webkit-details-marker { display: none; }
+.nds-chart__table summary::before { content: ""; width: 0; height: 0; border-block: 5px solid transparent; border-inline-start: 7px solid currentColor; transition: transform var(--nds-motion-fast, 120ms) ease; }
+.nds-chart__table[open] > summary::before { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .nds-chart__table summary::before { transition: none; } }
+
+/* Access: a selected chip is one smooth flame wash, so its label never sits on a tiled pattern. */
+.nds-chip[aria-pressed="true"] { background-size: auto; background-repeat: no-repeat; }
+
+/* ======================================================================
+   Homura: the flame pillar.
+   Tokens and original art for the shared woodblock layer (_woodblock.css).
+   Generated art: every motif is drawn here from scratch, per mode.
+   ====================================================================== */
+:root, [data-theme] {
+  --ichi-coat-a: #F15A30;
+  --ichi-coat-b: #FF6E47;
+  --ichi-coat-c: #EC804B;
+  --ichi-flame-a: #FCB315;
+  --ichi-flame-b: #FFC444;
+  --ichi-flame-c: #FFCF82;
+  --ichi-ember: #F8ED43;
+  --ichi-water-a: #EC804B;
+  --ichi-water-b: #FEA47B;
+  --ichi-water-c: #FFCAB3;
+  --ichi-plum: #EB7B7B;
+  --ichi-plum-2: #D6555A;
+  --ichi-on-ramp: #111314;
+  --ichi-tint-coat: #FFE5DD;
+  --ichi-tint-flame: #FFF3DC;
+  --ichi-tint-water: #FFE5DA;
+  --ichi-tint-ember: #FFF8C8;
+  --ichi-tint-plum: #FFE4E2;
+  --ichi-dawn: linear-gradient(90deg, #7E001A, #B0172E 22%, #F15A30 50%, #FCB315 78%, #F8ED43);
+  --sumi-ink: #1C120C;
+  --sumi-washi: #FBF3E6;
+  --sumi-card: #FFFCF5;
+  --sumi-crimson: #B0172E;
+  --sumi-crimson-2: #7E001A;
+  --sumi-scar: #F15A30;
+  --sumi-sun: #F15A30;
+  --sumi-cyan: #FCB315;
+  --sumi-brush: "Yuji Boku", var(--font-display);
+  --sumi-bw: 3px 3.5px 3px 3px;
+  --sumi-r: 2px 8px 2px 8px;
+  --sumi-r-sm: 2px 5px 2px 5px;
+  --sumi-washi-tex: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27260%27%20height%3D%27260%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.78%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.45%200%200%200%200%200.25%200%200%200%200%200.12%200%200%200%200.1%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27260%27%20height%3D%27260%27%20filter%3D%27url(%23n)%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%238a4a2a%27%20stroke-opacity%3D%270.2%27%20stroke-width%3D%27.8%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M12%2034c38%209%2071-7%20112%203M70%20128c33-11%2064%207%20121-4M24%20208c52%206%2093-9%20156%202M152%2062c22%2011%2052%200%2084%2011M190%20170c18-6%2040%204%2060-2M40%2096c20%204%2030-3%2052%201M110%20240c30-6%2050%205%2090-3M6%20150c12-4%2022%203%2034-1%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --sumi-splatter: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20160%20160%27%20width%3D%27160%27%20height%3D%27160%27%3E%3Cg%20fill%3D%27%231C120C%27%20fill-opacity%3D%270.16%27%3E%3Cpath%20d%3D%27M118%2022c10-4%2022%202%2024%2012s-6%2018-14%2022c-6%203-4%2010-12%2010-10%200-14-10-10-18%203-6-2-10%200-16%202-5%206-8%2012-10Z%27%2F%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%2718%27%20r%3D%274%27%2F%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%2760%27%20r%3D%273%27%2F%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%2774%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%2784%27%20cy%3D%2744%27%20r%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%27138%27%20cy%3D%2786%27%20r%3D%272%27%2F%3E%3Ccircle%20cx%3D%2770%27%20cy%3D%2724%27%20r%3D%271.6%27%2F%3E%3Ccircle%20cx%3D%27124%27%20cy%3D%2796%27%20r%3D%271.6%27%2F%3E%3Cpath%20d%3D%27M96%2056c-14%206-30%2018-44%2034-2%203%201%205%203%203%2014-14%2030-26%2043-33Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --sumi-waves: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2020%27%20width%3D%2740%27%20height%3D%2720%27%3E%3Crect%20width%3D%2740%27%20height%3D%2720%27%20fill%3D%27%23FFE5DD%27%2F%3E%3Cpath%20d%3D%27M-10%2021C-10%2013.86%20-2.2%2010.8%202%204C3.2%2010.46%2010%2013.52%2010%2021ZM10%2021C10%2013.86%2017.8%2010.8%2022%204C23.2%2010.46%2030%2013.52%2030%2021ZM30%2021C30%2013.86%2037.8%2010.8%2042%204C43.2%2010.46%2050%2013.52%2050%2021Z%27%20fill%3D%27%23FFA289%27%20fill-opacity%3D%270.55%27%2F%3E%3Cpath%20d%3D%27M2%2021C2%2015.54%206.44%2013.2%208%208C11.12%2012.94%2018%2015.28%2018%2021ZM22%2021C22%2015.54%2026.44%2013.2%2028%208C31.12%2012.94%2038%2015.28%2038%2021Z%27%20fill%3D%27%23F15A30%27%20fill-opacity%3D%270.35%27%2F%3E%3C%2Fsvg%3E");
+  --sumi-waves-deep: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2020%27%20width%3D%2740%27%20height%3D%2720%27%3E%3Crect%20width%3D%2740%27%20height%3D%2720%27%20fill%3D%27%23521000%27%2F%3E%3Cpath%20d%3D%27M-10%2021C-10%2013.86%20-2.2%2010.8%202%204C3.2%2010.46%2010%2013.52%2010%2021ZM10%2021C10%2013.86%2017.8%2010.8%2022%204C23.2%2010.46%2030%2013.52%2030%2021ZM30%2021C30%2013.86%2037.8%2010.8%2042%204C43.2%2010.46%2050%2013.52%2050%2021Z%27%20fill%3D%27%239A2800%27%20fill-opacity%3D%270.9%27%2F%3E%3Cpath%20d%3D%27M2%2021C2%2015.54%206.44%2013.2%208%208C11.12%2012.94%2018%2015.28%2018%2021ZM22%2021C22%2015.54%2026.44%2013.2%2028%208C31.12%2012.94%2038%2015.28%2038%2021Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%270.55%27%2F%3E%3C%2Fsvg%3E");
+  --sumi-wave-crest: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20360%20200%27%20width%3D%27360%27%20height%3D%27200%27%3E%3Cpath%20d%3D%27M0%20200v-8c50-10%20110-12%20180-6s130%206%20180-2V200Z%27%20fill%3D%27%23521000%27%2F%3E%3Cpath%20d%3D%27M77%20204C77%20141%2095.44%20114%20102%2054C114.72%20111%20143%20138%20143%20204ZM104%20204C104%20123.36%20131.48%2088.8%20146%2012C151.04%2084.96%20176%20119.52%20176%20204ZM141%20204C141%20132.6%20161.8%20102%20170%2034C182%2098.6%20211%20129.2%20211%20204ZM172%20204C172%20121.68%20202.84%2086.4%20220%208C223.12%2082.48%20248%20117.76%20248%20204ZM212%20204C212%20142.68%20237.76%20116.4%20252%2058C254.88%20113.48%20276%20139.76%20276%20204ZM63%20204C63%20162%2073.64%20144%2076%20104C87.52%20142%20109%20160%20109%20204ZM248%20204C248%20162.84%20267.96%20145.2%20280%20106C279.28%20143.24%20292%20160.88%20292%20204Z%27%20fill%3D%27%23B0172E%27%2F%3E%3Cpath%20d%3D%27M105%20204C105%20145.2%20125.36%20120%20136%2064C140.08%20117.2%20159%20142.4%20159%20204ZM138%20204C138%20133.44%20155.04%20103.2%20162%2036C171.12%2099.84%20194%20130.08%20194%20204ZM173%20204C173%20141%20195.36%20114%20208%2054C209.68%20111%20227%20138%20227%20204ZM209%20204C209%20156.96%20227.64%20136.8%20238%2092C239.92%20134.56%20255%20154.72%20255%20204ZM84%20204C84%20163.68%2094.6%20146.4%2098%20108C106.4%20144.48%20124%20161.76%20124%20204Z%27%20fill%3D%27%23F15A30%27%2F%3E%3Cpath%20d%3D%27M134%20204C134%20157.8%20148.6%20138%20156%2094C159.6%20135.8%20174%20155.6%20174%20204ZM165%20204C165%20150.24%20177.28%20127.2%20182%2076C189.44%20124.64%20207%20147.68%20207%20204ZM198%20204C198%20165.36%20213.24%20148.8%20222%20112C222.72%20146.96%20234%20163.52%20234%20204Z%27%20fill%3D%27%23FCB315%27%2F%3E%3Cpath%20d%3D%27M163%20204C163%20174.6%20172.2%20162%20176%20134C180.8%20160.6%20193%20173.2%20193%20204Z%27%20fill%3D%27%23FFF4B8%27%20fill-opacity%3D%27.9%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FCB315%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M72%20120c-14-18-6-40%2012-44M290%20110c14-16%208-36-8-42M310%2060c6-10%202-20-6-24%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27%23FCB315%27%3E%3Cpath%20d%3D%27M60%2065.2l3%204.800000000000001-3%204.800000000000001-3-4.800000000000001Z%27%2F%3E%3Cpath%20d%3D%27M300%2036l2.5%204-2.5%204-2.5-4Z%27%2F%3E%3Cpath%20d%3D%27M120%2026.8l2%203.2-2%203.2-2-3.2Z%27%2F%3E%3Cpath%20d%3D%27M250%2015.2l3%204.800000000000001-3%204.800000000000001-3-4.800000000000001Z%27%2F%3E%3Cpath%20d%3D%27M330%2086.8l2%203.2-2%203.2-2-3.2Z%27%2F%3E%3Cpath%20d%3D%27M40%20136l2.5%204-2.5%204-2.5-4Z%27%2F%3E%3Cpath%20d%3D%27M196%206.8l2%203.2-2%203.2-2-3.2Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --sumi-flame-swirl: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%20140%27%20width%3D%27120%27%20height%3D%27140%27%3E%3Cpath%20d%3D%27M12%20142C12%2084.88%2047.64%2060.4%2066%206C73.92%2057.68%20108%2082.16%20108%20142ZM8%20142C8%20112.6%2017.6%20100%2020%2072C29.6%2098.6%2048%20111.2%2048%20142ZM74%20142C74%20106.72%2092.6%2091.6%20104%2058C102.8%2089.92%20114%20105.04%20114%20142Z%27%20fill%3D%27%23B0172E%27%2F%3E%3Cpath%20d%3D%27M25%20142C25%2096.64%2049.8%2077.2%2062%2034C69.2%2075.04%2095%2094.48%2095%20142Z%27%20fill%3D%27%23F15A30%27%2F%3E%3Cpath%20d%3D%27M38%20142C38%20110.92%2051.96%2097.6%2058%2068C64.48%2096.12%2082%20109.44%2082%20142Z%27%20fill%3D%27%23FCB315%27%2F%3E%3Cpath%20d%3D%27M49%20142C49%20125.2%2056.48%20118%2060%20102C62.64%20117.2%2071%20124.4%2071%20142Z%27%20fill%3D%27%23FFF4B8%27%2F%3E%3C%2Fsvg%3E");
+  --sumi-hanafuda-sun: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%20120%27%20width%3D%27120%27%20height%3D%27120%27%3E%3Cpath%20transform%3D%27rotate(0%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(36%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23F15A30%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(72%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(108%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23F15A30%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(144%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(180%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23F15A30%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(216%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(252%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23F15A30%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(288%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(324%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23F15A30%27%20fill-opacity%3D%271%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2727.6%27%20fill%3D%27%23FFF4B8%27%20fill-opacity%3D%271%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2731.2%27%20fill%3D%27none%27%20stroke%3D%27%23FCB315%27%20stroke-opacity%3D%271%27%20stroke-width%3D%271.5%27%2F%3E%3C%2Fsvg%3E");
+  --sumi-sun-faint: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%20120%27%20width%3D%27120%27%20height%3D%27120%27%3E%3Cpath%20transform%3D%27rotate(0%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23BF3606%27%20fill-opacity%3D%270.15%27%2F%3E%3Cpath%20transform%3D%27rotate(36%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23BF3606%27%20fill-opacity%3D%270.15%27%2F%3E%3Cpath%20transform%3D%27rotate(72%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23BF3606%27%20fill-opacity%3D%270.15%27%2F%3E%3Cpath%20transform%3D%27rotate(108%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23BF3606%27%20fill-opacity%3D%270.15%27%2F%3E%3Cpath%20transform%3D%27rotate(144%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23BF3606%27%20fill-opacity%3D%270.15%27%2F%3E%3Cpath%20transform%3D%27rotate(180%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23BF3606%27%20fill-opacity%3D%270.15%27%2F%3E%3Cpath%20transform%3D%27rotate(216%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23BF3606%27%20fill-opacity%3D%270.15%27%2F%3E%3Cpath%20transform%3D%27rotate(252%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23BF3606%27%20fill-opacity%3D%270.15%27%2F%3E%3Cpath%20transform%3D%27rotate(288%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23BF3606%27%20fill-opacity%3D%270.15%27%2F%3E%3Cpath%20transform%3D%27rotate(324%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23BF3606%27%20fill-opacity%3D%270.15%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2727.6%27%20fill%3D%27%23F15A30%27%20fill-opacity%3D%270.13%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2731.2%27%20fill%3D%27none%27%20stroke%3D%27%23BF3606%27%20stroke-opacity%3D%270.43%27%20stroke-width%3D%271.5%27%2F%3E%3C%2Fsvg%3E");
+  --sumi-sun-feat: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%20120%27%20width%3D%27120%27%20height%3D%27120%27%3E%3Cpath%20transform%3D%27rotate(0%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23B0172E%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(36%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23F15A30%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(72%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23B0172E%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(108%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23F15A30%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(144%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23B0172E%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(180%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23F15A30%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(216%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23B0172E%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(252%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23F15A30%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(288%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23B0172E%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(324%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23F15A30%27%20fill-opacity%3D%271%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2727.6%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2731.2%27%20fill%3D%27none%27%20stroke%3D%27%23B0172E%27%20stroke-opacity%3D%271%27%20stroke-width%3D%271.5%27%2F%3E%3C%2Fsvg%3E");
+  --sumi-tsuba: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%20width%3D%2764%27%20height%3D%2764%27%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2729%27%20fill%3D%27%231C120C%27%2F%3E%3Cpath%20transform%3D%27rotate(0%2032%2032)%27%20d%3D%27M26.88%2019.2C26.88%2011.14%2031.32%207.68%2033.92%200C34%207.3%2037.12%2010.75%2037.12%2019.2Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(45%2032%2032)%27%20d%3D%27M26.88%2019.2C26.88%2011.14%2031.32%207.68%2033.92%200C34%207.3%2037.12%2010.75%2037.12%2019.2Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(90%2032%2032)%27%20d%3D%27M26.88%2019.2C26.88%2011.14%2031.32%207.68%2033.92%200C34%207.3%2037.12%2010.75%2037.12%2019.2Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(135%2032%2032)%27%20d%3D%27M26.88%2019.2C26.88%2011.14%2031.32%207.68%2033.92%200C34%207.3%2037.12%2010.75%2037.12%2019.2Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(180%2032%2032)%27%20d%3D%27M26.88%2019.2C26.88%2011.14%2031.32%207.68%2033.92%200C34%207.3%2037.12%2010.75%2037.12%2019.2Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(225%2032%2032)%27%20d%3D%27M26.88%2019.2C26.88%2011.14%2031.32%207.68%2033.92%200C34%207.3%2037.12%2010.75%2037.12%2019.2Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(270%2032%2032)%27%20d%3D%27M26.88%2019.2C26.88%2011.14%2031.32%207.68%2033.92%200C34%207.3%2037.12%2010.75%2037.12%2019.2Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(315%2032%2032)%27%20d%3D%27M26.88%2019.2C26.88%2011.14%2031.32%207.68%2033.92%200C34%207.3%2037.12%2010.75%2037.12%2019.2Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2714.72%27%20fill%3D%27%23F8ED43%27%20fill-opacity%3D%271%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2716.64%27%20fill%3D%27none%27%20stroke%3D%27%23F15A30%27%20stroke-opacity%3D%271%27%20stroke-width%3D%270.8%27%2F%3E%3C%2Fsvg%3E");
+  --sumi-flame-clip: polygon(50% 0, 60% 20%, 76% 8%, 76% 32%, 96% 30%, 86% 52%, 100% 70%, 78% 76%, 72% 100%, 50% 88%, 28% 100%, 22% 76%, 0 70%, 14% 52%, 4% 30%, 24% 32%, 24% 8%, 40% 20%);
+  --sumi-scar-clip: polygon(50% 0, 60% 22%, 78% 42%, 86% 66%, 74% 90%, 50% 100%, 26% 90%, 14% 66%, 22% 44%, 34% 30%, 42% 44%);
+  --sumi-checker-lg: conic-gradient(from 150deg at 50% 0, #FCB315 0 60deg, #9A2800 0);
+  --nds-checker: conic-gradient(from 150deg at 50% 0, var(--nds-pattern-a) 0 60deg, var(--nds-pattern-b) 0);
+  --manga-ink: var(--sumi-ink);
+  --manga-drop: var(--sumi-ink);
+  --manga-paper: var(--sumi-washi);
+  --manga-sun: #FFF0C2;
+  --manga-sky: #E3F0FA;
+  --manga-rose: #FFE1DA;
+  --manga-mint: #E0F2E5;
+  --manga-lilac: #F6E3EA;
+  --manga-peach: #FFE2CC;
+}
+[data-theme="night"], [data-theme="evening"] {
+  --ichi-coat-a: #FF6E47;
+  --ichi-coat-b: #FF8A66;
+  --ichi-coat-c: #FFA289;
+  --ichi-flame-a: #FCB315;
+  --ichi-flame-b: #FFCF82;
+  --ichi-flame-c: #F8ED43;
+  --ichi-ember: #F8ED43;
+  --ichi-water-a: #EC804B;
+  --ichi-water-b: #FEA47B;
+  --ichi-water-c: #FFCAB3;
+  --ichi-plum: #FCA19F;
+  --ichi-plum-2: #EB7B7B;
+  --ichi-on-ramp: #111314;
+  --ichi-tint-coat: #3A1A10;
+  --ichi-tint-flame: #33270B;
+  --ichi-tint-water: #3A1E10;
+  --ichi-tint-ember: #33300A;
+  --ichi-tint-plum: #3A1416;
+  --sumi-ink: #F4EBDD;
+  --sumi-washi: #111314;
+  --sumi-card: #1C1A17;
+  --sumi-crimson: #FF6E47;
+  --sumi-crimson-2: #FFA289;
+  --sumi-scar: #FF6E47;
+  --sumi-sun: #FCB315;
+  --sumi-washi-tex: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27260%27%20height%3D%27260%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.78%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200.96%200%200%200%200%200.85%200%200%200%200%200.7%200%200%200%200.06%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27260%27%20height%3D%27260%27%20filter%3D%27url(%23n)%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23f3d3b3%27%20stroke-opacity%3D%270.2%27%20stroke-width%3D%27.8%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M12%2034c38%209%2071-7%20112%203M70%20128c33-11%2064%207%20121-4M24%20208c52%206%2093-9%20156%202M152%2062c22%2011%2052%200%2084%2011M190%20170c18-6%2040%204%2060-2M40%2096c20%204%2030-3%2052%201M110%20240c30-6%2050%205%2090-3M6%20150c12-4%2022%203%2034-1%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --sumi-splatter: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20160%20160%27%20width%3D%27160%27%20height%3D%27160%27%3E%3Cg%20fill%3D%27%23F4EBDD%27%20fill-opacity%3D%270.16%27%3E%3Cpath%20d%3D%27M118%2022c10-4%2022%202%2024%2012s-6%2018-14%2022c-6%203-4%2010-12%2010-10%200-14-10-10-18%203-6-2-10%200-16%202-5%206-8%2012-10Z%27%2F%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%2718%27%20r%3D%274%27%2F%3E%3Ccircle%20cx%3D%27150%27%20cy%3D%2760%27%20r%3D%273%27%2F%3E%3Ccircle%20cx%3D%27104%27%20cy%3D%2774%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%2784%27%20cy%3D%2744%27%20r%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%27138%27%20cy%3D%2786%27%20r%3D%272%27%2F%3E%3Ccircle%20cx%3D%2770%27%20cy%3D%2724%27%20r%3D%271.6%27%2F%3E%3Ccircle%20cx%3D%27124%27%20cy%3D%2796%27%20r%3D%271.6%27%2F%3E%3Cpath%20d%3D%27M96%2056c-14%206-30%2018-44%2034-2%203%201%205%203%203%2014-14%2030-26%2043-33Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --sumi-waves: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2020%27%20width%3D%2740%27%20height%3D%2720%27%3E%3Crect%20width%3D%2740%27%20height%3D%2720%27%20fill%3D%27%23241410%27%2F%3E%3Cpath%20d%3D%27M-10%2021C-10%2013.86%20-2.2%2010.8%202%204C3.2%2010.46%2010%2013.52%2010%2021ZM10%2021C10%2013.86%2017.8%2010.8%2022%204C23.2%2010.46%2030%2013.52%2030%2021ZM30%2021C30%2013.86%2037.8%2010.8%2042%204C43.2%2010.46%2050%2013.52%2050%2021Z%27%20fill%3D%27%239A2800%27%20fill-opacity%3D%270.6%27%2F%3E%3Cpath%20d%3D%27M2%2021C2%2015.54%206.44%2013.2%208%208C11.12%2012.94%2018%2015.28%2018%2021ZM22%2021C22%2015.54%2026.44%2013.2%2028%208C31.12%2012.94%2038%2015.28%2038%2021Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%270.35%27%2F%3E%3C%2Fsvg%3E");
+  --sumi-waves-deep: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2040%2020%27%20width%3D%2740%27%20height%3D%2720%27%3E%3Crect%20width%3D%2740%27%20height%3D%2720%27%20fill%3D%27%232A0A00%27%2F%3E%3Cpath%20d%3D%27M-10%2021C-10%2013.86%20-2.2%2010.8%202%204C3.2%2010.46%2010%2013.52%2010%2021ZM10%2021C10%2013.86%2017.8%2010.8%2022%204C23.2%2010.46%2030%2013.52%2030%2021ZM30%2021C30%2013.86%2037.8%2010.8%2042%204C43.2%2010.46%2050%2013.52%2050%2021Z%27%20fill%3D%27%23761C00%27%20fill-opacity%3D%270.9%27%2F%3E%3Cpath%20d%3D%27M2%2021C2%2015.54%206.44%2013.2%208%208C11.12%2012.94%2018%2015.28%2018%2021ZM22%2021C22%2015.54%2026.44%2013.2%2028%208C31.12%2012.94%2038%2015.28%2038%2021Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%270.45%27%2F%3E%3C%2Fsvg%3E");
+  --sumi-wave-crest: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20360%20200%27%20width%3D%27360%27%20height%3D%27200%27%3E%3Cpath%20d%3D%27M0%20200v-8c50-10%20110-12%20180-6s130%206%20180-2V200Z%27%20fill%3D%27%232A0A00%27%2F%3E%3Cpath%20d%3D%27M77%20204C77%20141%2095.44%20114%20102%2054C114.72%20111%20143%20138%20143%20204ZM104%20204C104%20123.36%20131.48%2088.8%20146%2012C151.04%2084.96%20176%20119.52%20176%20204ZM141%20204C141%20132.6%20161.8%20102%20170%2034C182%2098.6%20211%20129.2%20211%20204ZM172%20204C172%20121.68%20202.84%2086.4%20220%208C223.12%2082.48%20248%20117.76%20248%20204ZM212%20204C212%20142.68%20237.76%20116.4%20252%2058C254.88%20113.48%20276%20139.76%20276%20204ZM63%20204C63%20162%2073.64%20144%2076%20104C87.52%20142%20109%20160%20109%20204ZM248%20204C248%20162.84%20267.96%20145.2%20280%20106C279.28%20143.24%20292%20160.88%20292%20204Z%27%20fill%3D%27%239A2800%27%2F%3E%3Cpath%20d%3D%27M105%20204C105%20145.2%20125.36%20120%20136%2064C140.08%20117.2%20159%20142.4%20159%20204ZM138%20204C138%20133.44%20155.04%20103.2%20162%2036C171.12%2099.84%20194%20130.08%20194%20204ZM173%20204C173%20141%20195.36%20114%20208%2054C209.68%20111%20227%20138%20227%20204ZM209%20204C209%20156.96%20227.64%20136.8%20238%2092C239.92%20134.56%20255%20154.72%20255%20204ZM84%20204C84%20163.68%2094.6%20146.4%2098%20108C106.4%20144.48%20124%20161.76%20124%20204Z%27%20fill%3D%27%23F15A30%27%2F%3E%3Cpath%20d%3D%27M134%20204C134%20157.8%20148.6%20138%20156%2094C159.6%20135.8%20174%20155.6%20174%20204ZM165%20204C165%20150.24%20177.28%20127.2%20182%2076C189.44%20124.64%20207%20147.68%20207%20204ZM198%20204C198%20165.36%20213.24%20148.8%20222%20112C222.72%20146.96%20234%20163.52%20234%20204Z%27%20fill%3D%27%23FCB315%27%2F%3E%3Cpath%20d%3D%27M163%20204C163%20174.6%20172.2%20162%20176%20134C180.8%20160.6%20193%20173.2%20193%20204Z%27%20fill%3D%27%23FFF4B8%27%20fill-opacity%3D%27.9%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23FCB315%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M72%20120c-14-18-6-40%2012-44M290%20110c14-16%208-36-8-42M310%2060c6-10%202-20-6-24%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27%23FCB315%27%3E%3Cpath%20d%3D%27M60%2065.2l3%204.800000000000001-3%204.800000000000001-3-4.800000000000001Z%27%2F%3E%3Cpath%20d%3D%27M300%2036l2.5%204-2.5%204-2.5-4Z%27%2F%3E%3Cpath%20d%3D%27M120%2026.8l2%203.2-2%203.2-2-3.2Z%27%2F%3E%3Cpath%20d%3D%27M250%2015.2l3%204.800000000000001-3%204.800000000000001-3-4.800000000000001Z%27%2F%3E%3Cpath%20d%3D%27M330%2086.8l2%203.2-2%203.2-2-3.2Z%27%2F%3E%3Cpath%20d%3D%27M40%20136l2.5%204-2.5%204-2.5-4Z%27%2F%3E%3Cpath%20d%3D%27M196%206.8l2%203.2-2%203.2-2-3.2Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --sumi-hanafuda-sun: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%20120%27%20width%3D%27120%27%20height%3D%27120%27%3E%3Cpath%20transform%3D%27rotate(0%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(36%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(72%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(108%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(144%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(180%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(216%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(252%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(288%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(324%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%271%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2727.6%27%20fill%3D%27%23FFF4B8%27%20fill-opacity%3D%271%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2731.2%27%20fill%3D%27none%27%20stroke%3D%27%23FCB315%27%20stroke-opacity%3D%271%27%20stroke-width%3D%271.5%27%2F%3E%3C%2Fsvg%3E");
+  --sumi-sun-faint: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%20120%27%20width%3D%27120%27%20height%3D%27120%27%3E%3Cpath%20transform%3D%27rotate(0%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%270.16%27%2F%3E%3Cpath%20transform%3D%27rotate(36%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%270.16%27%2F%3E%3Cpath%20transform%3D%27rotate(72%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%270.16%27%2F%3E%3Cpath%20transform%3D%27rotate(108%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%270.16%27%2F%3E%3Cpath%20transform%3D%27rotate(144%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%270.16%27%2F%3E%3Cpath%20transform%3D%27rotate(180%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%270.16%27%2F%3E%3Cpath%20transform%3D%27rotate(216%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%270.16%27%2F%3E%3Cpath%20transform%3D%27rotate(252%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%270.16%27%2F%3E%3Cpath%20transform%3D%27rotate(288%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%270.16%27%2F%3E%3Cpath%20transform%3D%27rotate(324%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%270.16%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2727.6%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%270.14%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2731.2%27%20fill%3D%27none%27%20stroke%3D%27%23FF6E47%27%20stroke-opacity%3D%270.44%27%20stroke-width%3D%271.5%27%2F%3E%3C%2Fsvg%3E");
+  --sumi-sun-feat: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%20120%27%20width%3D%27120%27%20height%3D%27120%27%3E%3Cpath%20transform%3D%27rotate(0%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(36%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(72%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(108%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(144%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(180%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(216%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(252%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(288%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FF6E47%27%20fill-opacity%3D%271%27%2F%3E%3Cpath%20transform%3D%27rotate(324%2060%2060)%27%20d%3D%27M50.4%2036C50.4%2020.88%2058.73%2014.4%2063.6%200C63.74%2013.68%2069.6%2020.16%2069.6%2036Z%27%20fill%3D%27%23FCB315%27%20fill-opacity%3D%271%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2727.6%27%20fill%3D%27%23F8ED43%27%20fill-opacity%3D%271%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2731.2%27%20fill%3D%27none%27%20stroke%3D%27%23FF6E47%27%20stroke-opacity%3D%271%27%20stroke-width%3D%271.5%27%2F%3E%3C%2Fsvg%3E");
+  --sumi-checker-lg: conic-gradient(from 150deg at 50% 0, #FCB315 0 60deg, #7E001A 0);
+  --manga-ink: #F4EBDD;
+  --manga-drop: #FCB315;
+  --manga-paper: #111314;
+  --manga-sun: #3A2C08;
+  --manga-sky: #10283A;
+  --manga-rose: #3D1712;
+  --manga-mint: #12301F;
+  --manga-lilac: #301A22;
+  --manga-peach: #40210E;
+}
+[data-theme="evening"] {
+  --ichi-tint-coat: #3B1E12;
+  --ichi-tint-flame: #3A2A10;
+  --ichi-tint-water: #3A2014;
+  --sumi-washi: #1B130D;
+  --sumi-card: #271B12;
+  --sumi-ink: #F6E6D0;
+  --manga-ink: #F6E6D0;
+  --manga-paper: #1B130D;
+  --manga-drop: #E0A030;
+}
+/* Bright keeps plain fills: the layer's bright values, replayed after the art above. */
+[data-theme="bright"] {
+  --nds-checker-soft: none;
+}
+[data-theme="bright"] {
+  --ichi-coat: var(--nds-primary); --ichi-flame: var(--nds-accent); --ichi-water: var(--nds-info);
+  --ichi-tint-coat: #FFFFFF; --ichi-tint-flame: #FFFFFF; --ichi-tint-water: #FFFFFF; --ichi-tint-ember: #FFFFFF; --ichi-tint-plum: #FFFFFF;
+  --ichi-glow-flame: none; --ichi-glow-coat: none; --ichi-glow-water: none;
+}
+[data-theme="bright"] {
+  --manga-drop: #000000; --manga-paper: #FFFFFF;
+  --manga-sun: #FFFFFF; --manga-sky: #FFFFFF; --manga-rose: #FFFFFF; --manga-mint: #FFFFFF; --manga-lilac: #FFFFFF; --manga-peach: #FFFFFF;
+  --manga-halftone: none; --manga-halftone-ramp: none; --manga-speed: none; --manga-action: none;
+}
+[data-theme="bright"] {
+  --sumi-ink: #000000; --sumi-washi: #FFFFFF; --sumi-card: #FFFFFF;
+  --sumi-washi-tex: none; --sumi-waves: none; --sumi-waves-deep: none; --sumi-wave-crest: none; --sumi-flame-swirl: none; --sumi-splatter: none; --sumi-hanafuda-sun: none;
+  --sumi-r: 4px; --sumi-r-sm: 3px; --sumi-bw: 3px;
+  --manga-ink: #000000; --manga-drop: #000000; --manga-paper: #FFFFFF;
+  --manga-sun: #FFFFFF; --manga-sky: #FFFFFF; --manga-rose: #FFFFFF; --manga-mint: #FFFFFF; --manga-lilac: #FFFFFF; --manga-peach: #FFFFFF;
+  --ichi-tint-plum: #FFFFFF;
+}
+[data-theme="bright"] {
+  --sumi-sun-faint: none; --sumi-sun-feat: none;
+}
+[data-theme="bright"] {
+  --ichi-on-ramp: #FFFFFF;
+  --sumi-scar: #9A2800;
+  --sumi-crimson: #761C00;
+  --sumi-crimson-2: #761C00;
+}
+.nds-badge:not(.nds-badge--count):not(.nds-badge--dot) { background: linear-gradient(135deg, #B0172E, #7E001A); color: #FFFFFF; }
+:is([data-theme="night"],[data-theme="evening"]) .nds-badge.nds-badge:not(.nds-badge--count):not(.nds-badge--dot) { background: linear-gradient(135deg, #7E001A, #521000); color: #FFE5DD; box-shadow: inset 0 0 0 1px rgb(255 201 186 / 0.4); }
+[data-theme="bright"] .nds-badge.nds-badge:not(.nds-badge--count):not(.nds-badge--dot) { background: var(--nds-primary); color: var(--nds-on-primary); box-shadow: none; }
+.nds-btn--danger, .nds-btn--danger:hover { background-image: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.55) 46%, var(--ichi-ember) 50%, transparent 58%), var(--sumi-checker-lg), linear-gradient(135deg, #EB7B7B, #E36A6E); }
+[data-theme="bright"] .nds-btn--danger { background-image: none; background-color: var(--nds-danger); color: #FFFFFF; }
+/* Progress: the theme's own track and fill. */
+.nds-progress { border-radius: 3px 2px 2px 3px;
+  background: radial-gradient(circle at 8px 50%, #F8ED43 0 3px, transparent 3.5px), repeating-linear-gradient(90deg, transparent 0 22px, rgb(255 255 255 / 0.1) 22px 24px), #2A0F06; }
+.nds-progress::before { left: 14px; width: calc(var(--nds-value, 0%) - 14px); clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); border-radius: 2px;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.4) 0 2px, transparent 2px), linear-gradient(90deg, #B0172E, #F15A30 45%, #FCB315 85%, #F8ED43); filter: drop-shadow(0 0 5px #F15A30); }
+.nds-progress--segmented { background: radial-gradient(circle at 8px 50%, #F8ED43 0 3px, transparent 3.5px), #2A0F06; }
+[data-theme="bright"] .nds-progress, [data-theme="bright"] .nds-progress--segmented { background: var(--nds-surface-sunken); }
+[data-theme="bright"] .nds-progress::before { background: var(--nds-primary); filter: none; }
+@media (forced-colors: active) { .nds-progress::before { background: Highlight; clip-path: none; } }
+/* Homura shape: poster-sharp actions with a flame-tooth hem. */
+.nds-btn, .nds-btn--ghost { border-radius: 2px; }
+.nds-icon-btn--filled, .nds-icon-btn--outline { border-radius: 2px 10px 2px 10px; }
+.nds-badge:not(.nds-badge--count):not(.nds-badge--dot) { border-radius: 2px; }
+.nds-badge--count { color: var(--ichi-on-ramp); }
+.nds-tabs__list [role="tab"][aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--manga-ink), inset 0 -5px 0 var(--ichi-flame-a); }

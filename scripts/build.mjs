@@ -53,7 +53,8 @@ for (const id of themeIds) {
   const f = path.join(ROOT, `src/themes/${id}.icons.mjs`);
   if (fs.existsSync(f)) themeIcons[id] = (await import(pathToFileURL(f).href)).default;
 }
-const themeLayer = (id) => (fs.existsSync(path.join(ROOT, `src/themes/${id}.css`)) ? read(`src/themes/${id}.css`) : '');
+const themeLayer = (id, T) => (T.layer ? read(`src/themes/_${T.layer}.css`) + '\n' : '') +
+  (fs.existsSync(path.join(ROOT, `src/themes/${id}.css`)) ? read(`src/themes/${id}.css`) : '');
 
 const report = [];
 for (const id of themeIds) buildTheme(id);
@@ -143,7 +144,7 @@ function buildTheme(id) {
     `:root {\n  --nds-logo-word-weight: ${L0.wordmarkWeight || 800};\n  --nds-logo-word-style: ${L0.wordmarkStyle || 'normal'};\n  --nds-logo-word-stretch: ${L0.wordmarkStretch || '100%'};\n  --nds-logo-word-tracking: ${L0.wordmarkTracking || '0'};\n  --nds-logo-word-transform: ${L0.wordmarkTransform || 'none'};\n  --nds-pattern-tile: ${P0.w || P0.tile}px;\n}\n` +
     MODES.map((m, i) => `${i === 0 ? ':root, ' : ''}[data-theme="${m}"] { --nds-pattern-image: ${patternUri(m)}; }`).join('\n') + '\n' +
     `/* ${P0.name}: the theme's pattern, painted per mode. */\n.nds-pattern { background-image: var(--nds-pattern-image); background-size: var(--nds-pattern-size, var(--nds-pattern-tile)) auto; }\n` +
-    (T.css || '') + '\n' + themeLayer(id);
+    (T.css || '') + '\n' + themeLayer(id, T);
   const themeJs = `/*! ${T.title} ${VERSION}: theme registration. Load before nds.js. */\nwindow.NDS = window.NDS || {};\nwindow.NDS.theme = ${JSON.stringify({ id: T.id, name: T.name, kanji: T.kanji, title: T.title, tagline: T.tagline, defaultMode: T.defaultMode || 'day', logo: { tileRx: T.logo.tileRx, tile: T.logo.tile || '', marks: T.logo.marks, n: T.logo.n, sun: T.logo.sun }, pattern: { name: T.pattern.name, tile: T.pattern.tile, w: T.pattern.w || T.pattern.tile, h: T.pattern.h || T.pattern.tile, svg: T.pattern.svg }, chart: T.chart, icons: themeIcons[id] })};\n`;
   write(`${out}/theme.js`, themeJs);
   write(`${out}/${id}.js`, themeJs + ndsJs);

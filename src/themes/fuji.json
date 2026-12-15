@@ -658,7 +658,7 @@
       "mono": "\"JetBrains Mono\", ui-monospace, \"SFMono-Regular\", Menlo, monospace",
       "kanji": "\"Shippori Mincho\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif"
     },
-    "google": "family=Cormorant:ital,wght@0,500..700;1,500..700&family=Albert+Sans:ital,wght@0,400..800;1,400..600&family=Martel:wght@400;600;700;800&family=Mukta:wght@400;500;600;700&family=JetBrains+Mono:wght@400..700&family=Shippori+Mincho:wght@600;800",
+    "google": "family=Cormorant:ital,wght@0,500..700;1,500..700&family=Albert+Sans:ital,wght@0,400..800;1,400..600&family=Martel:wght@400;600;700;800&family=Mukta:wght@400;500;600;700&family=JetBrains+Mono:wght@400..700&family=Shippori+Mincho:wght@600;800&family=Yuji+Mai",
     "displayStretch": "100%",
     "groups": [
       {
@@ -1047,5 +1047,13 @@
     "motif": "a hanging wisteria cluster",
     "panel": "a 1px rim and a soft shadow"
   },
-  "css": "/* Fuji: pills for actions and choices, glass-soft panels. */\n.nds-btn, .nds-icon-btn, .nds-chip, .nds-segmented, .nds-segmented > label, .nds-segmented > button { border-radius: var(--nds-radius-full); }\n.nds-h2 { font-style: italic; }\n.nds-card, .nds-list, .nds-table-wrap, .nds-accordion { box-shadow: var(--nds-shadow-1); }\n[data-theme=\"bright\"] .nds-h2 { font-family: var(--font-sans); font-style: normal; font-weight: 700; }\n[data-theme=\"bright\"] .nds-display-xl, [data-theme=\"bright\"] .nds-display, [data-theme=\"bright\"] .nds-h1 { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; }"
+  "css": "/* Fuji: pills for actions and choices, glass-soft panels. */\n.nds-btn, .nds-icon-btn, .nds-chip, .nds-segmented, .nds-segmented > label, .nds-segmented > button { border-radius: var(--nds-radius-full); }\n.nds-h2 { font-style: italic; }\n.nds-card, .nds-list, .nds-table-wrap, .nds-accordion { box-shadow: var(--nds-shadow-1); }\n[data-theme=\"bright\"] .nds-h2 { font-family: var(--font-sans); font-style: normal; font-weight: 700; }\n[data-theme=\"bright\"] .nds-display-xl, [data-theme=\"bright\"] .nds-display, [data-theme=\"bright\"] .nds-h1 { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; }",
+  "layer": "woodblock",
+  "chart": {
+    "marker": "circle",
+    "bar": "round",
+    "fill": "gradient",
+    "area": true,
+    "rowColors": true
+  }
 }

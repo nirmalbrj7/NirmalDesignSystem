@@ -1,5 +1,5 @@
 {
-  "$description": "Nirmal Homura 0.3.0. Import with scripts/figma-import.js or the Figma MCP. Colour aliases point into Primitives.",
+  "$description": "Nirmal Homura 0.4.0. Import with scripts/figma-import.js or the Figma MCP. Colour aliases point into Primitives.",
   "collections": [
     {
       "name": "Primitives",

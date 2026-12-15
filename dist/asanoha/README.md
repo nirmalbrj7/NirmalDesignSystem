@@ -1,6 +1,6 @@
 **麻の葉 Asanoha**: Sakura and bamboo. Soft pink, bamboo green and a warm ember, for products that look after people.
 
-Nirmal Asanoha is one of four themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All four themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.3.0.
+Nirmal Asanoha is one of four themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All four themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.4.0.
 
 ## Principles
 
@@ -48,7 +48,11 @@ Asanoha speaks like a kind older sister: warm, plain and protective. It reassure
 
 ## Iconography
 
-Icons are drawn with round caps and joins at a 2px stroke, the same weight as the ink outline. Drawn on a 24px grid with 2px padding, the same set as every Nirmal theme. 141 icons cover navigation, actions, status, content, media, places, spatial and MR (anchor, headset, hand, pinch, gaze, reticle states), data, system and research. Write `<i data-nds-icon="name"></i>` and the behaviour layer draws them inline in `currentColor`. Illicons (two-tone, 64px) mark features and small empty states; spot illustrations (checker, discs, the sun) mark welcome, empty, offline, error, success and onboarding. No emoji in the interface. No characters or faces in illustrations.
+Icons are drawn with round caps and joins at a 2px stroke, the same weight as the ink outline. Drawn on a 24px grid with 2px padding, the same set as every Nirmal theme.
+
+From 0.4.0 Asanoha cuts every icon in straight hexagonal facets. Status marks sit in a hexagon, the star becomes the six-point hemp-leaf star, the guard (`tsuba`) holds one inside a hexagon, the wave becomes bamboo with its nodes and a leaf, and pins carry one accent leaf (`--nds-icon-accent`).
+
+The woodblock layer, shared by all four themes, gives Asanoha a bamboo grove under a large hemp-leaf star on card media, a hexagon star on the featured card, bevelled hexagon-cut actions and a diamond hem. Progress ends in a hexagon point, loaders turn the hemp-leaf star, and big headings use the brush face Yuji Syuku. Patterns never sit under text, and every motif follows all four modes. 141 icons cover navigation, actions, status, content, media, places, spatial and MR (anchor, headset, hand, pinch, gaze, reticle states), data, system and research. Write `<i data-nds-icon="name"></i>` and the behaviour layer draws them inline in `currentColor`. Illicons (two-tone, 64px) mark features and small empty states; spot illustrations (checker, discs, the sun) mark welcome, empty, offline, error, success and onboarding. No emoji in the interface. No characters or faces in illustrations.
 
 ## Logo
 
