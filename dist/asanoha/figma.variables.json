@@ -1,5 +1,5 @@
 {
-  "$description": "Nirmal Asanoha 0.2.0. Import with scripts/figma-import.js or the Figma MCP. Colour aliases point into Primitives.",
+  "$description": "Nirmal Asanoha 0.3.0. Import with scripts/figma-import.js or the Figma MCP. Colour aliases point into Primitives.",
   "collections": [
     {
       "name": "Primitives",

@@ -1,4 +1,4 @@
-/*! Nirmal Homura 0.2.0: fonts, tokens, components and theme in one file. */
+/*! Nirmal Homura 0.3.0: fonts, tokens, components and theme in one file. */
 @import url("https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Work+Sans:ital,wght@0,400..800;1,400..600&family=Teko:wght@400..700&family=Mukta:wght@400;500;600;700&family=JetBrains+Mono:wght@400..700&display=swap");
 
 /* Nirmal Homura — generated from tokens.json */
@@ -494,7 +494,7 @@
 .nds-deva-body { font-family: var(--font-sans); font-size: 17px; line-height: 30px; font-weight: 400; }
 .nds-kanji { font-family: var(--font-kanji); font-size: 48px; line-height: 48px; font-weight: 400; }
 
-/*! Nirmal Design System 0.2.0 — components. Load after a theme's tokens.css. */
+/*! Nirmal Design System 0.3.0 — components. Load after a theme's tokens.css. */
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

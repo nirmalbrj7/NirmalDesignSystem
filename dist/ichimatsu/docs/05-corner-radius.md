@@ -1,6 +1,6 @@
 # Corner radius
 
-Ichimatsu is mostly square with softened corners: 8px controls, 12px cards, 16px dialogs and spatial windows, 4px chips and badges. The checker and tables stay square. Only avatars, switches and the sun are fully round.
+Ichimatsu is mostly square with softened corners: 8px controls, 12px cards, 16px dialogs and spatial windows, 4px chips and badges. The checker and tables stay square. Only avatars, switches and the sun are fully round. The motif layer cuts corners asymmetrically (`--nds-kiri-xs` to `--nds-kiri-lg`): a sharp corner where the blade enters and a softer one where it leaves.
 
 ## Tokens
 
