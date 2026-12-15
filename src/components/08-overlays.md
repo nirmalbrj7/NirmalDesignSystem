@@ -103,7 +103,7 @@ A short list of actions or options that opens from a button. Up to seven items, 
 .nds-menu__list { position: absolute; top: calc(100% + 6px); left: 0; z-index: var(--nds-z-dropdown); min-width: 220px; padding: var(--nds-space-1); background: var(--nds-surface-raised); border: var(--nds-border-panel) solid var(--nds-panel-edge); border-radius: var(--nds-radius-md); box-shadow: var(--nds-shadow-2); animation: nds-scale-in var(--nds-duration-quick) var(--nds-ease-enter); transform-origin: top left; }
 .nds-menu__list[hidden] { display: none; }
 .nds-menu__list--static { position: static; animation: none; }
-.nds-menu__list [role^="menuitem"] { display: flex; align-items: center; gap: var(--nds-space-3); width: 100%; min-height: 40px; padding: 0 var(--nds-space-3); border: 0; border-radius: var(--nds-radius-sm); background: transparent; color: var(--nds-text); font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; }
+.nds-menu__list [role^="menuitem"] { display: flex; align-items: center; gap: var(--nds-space-3); width: 100%; min-height: 44px; padding: 0 var(--nds-space-3); border: 0; border-radius: var(--nds-radius-sm); background: transparent; color: var(--nds-text); font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; }
 .nds-menu__list [role^="menuitem"] .nds-icon { color: var(--nds-text-muted); }
 .nds-menu__list [role^="menuitem"] .nds-kbd { margin-left: auto; }
 .nds-menu__list [role^="menuitem"]:hover, .nds-menu__list [role^="menuitem"]:focus-visible { background: color-mix(in srgb, var(--nds-text) 7%, transparent); outline: none; }

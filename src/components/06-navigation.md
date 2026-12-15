@@ -24,7 +24,7 @@ The top app bar: logo or back button, the page or product name, primary destinat
 .nds-navbar--glass { background: var(--nds-glass); -webkit-backdrop-filter: blur(var(--nds-blur-glass)) saturate(var(--nds-saturate-glass)); backdrop-filter: blur(var(--nds-blur-glass)) saturate(var(--nds-saturate-glass)); border-bottom: var(--nds-border-hairline) solid var(--nds-glass-rim); border-radius: var(--nds-radius-lg); }
 .nds-navbar__title { flex: 1; min-width: 0; font-weight: 700; font-size: 17px; line-height: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nds-navbar__nav { display: flex; gap: var(--nds-space-1); flex: 1; }
-.nds-navbar__nav a { position: relative; display: inline-flex; align-items: center; min-height: var(--nds-size-control-md); padding: 0 var(--nds-space-3); border-radius: var(--nds-radius-md); color: var(--nds-text-muted); font-weight: 600; font-size: 15px; text-decoration: none; }
+.nds-navbar__nav a { position: relative; display: inline-flex; align-items: center; min-height: var(--nds-size-touch); padding: 0 var(--nds-space-3); border-radius: var(--nds-radius-md); color: var(--nds-text-muted); font-weight: 600; font-size: 15px; text-decoration: none; }
 .nds-navbar__nav a:hover { color: var(--nds-text); background: color-mix(in srgb, var(--nds-text) 6%, transparent); }
 .nds-navbar__nav a[aria-current="page"] { color: var(--nds-text); }
 .nds-navbar__nav a[aria-current="page"]::after { content: ""; position: absolute; left: var(--nds-space-3); right: var(--nds-space-3); bottom: -12px; height: 3px; background: var(--nds-primary); }
@@ -162,7 +162,7 @@ Moves through long result sets page by page. Show the first, last, current and i
 
 ```css
 .nds-pagination { display: flex; align-items: center; gap: var(--nds-space-1); font-variant-numeric: tabular-nums; }
-.nds-pagination > a:not(.nds-icon-btn), .nds-pagination > span { display: inline-grid; place-items: center; min-width: var(--nds-size-control-md); height: var(--nds-size-control-md); padding: 0 var(--nds-space-2); border-radius: var(--nds-radius-md); color: var(--nds-text); font-weight: 600; font-size: 14px; text-decoration: none; }
+.nds-pagination > a:not(.nds-icon-btn), .nds-pagination > span { display: inline-grid; place-items: center; min-width: var(--nds-size-touch); height: var(--nds-size-touch); padding: 0 var(--nds-space-2); border-radius: var(--nds-radius-md); color: var(--nds-text); font-weight: 600; font-size: 14px; text-decoration: none; }
 .nds-pagination > span { color: var(--nds-text-muted); }
 .nds-pagination > a:not(.nds-icon-btn):hover { background: color-mix(in srgb, var(--nds-text) 6%, transparent); }
 .nds-pagination > a[aria-current="page"] { background: var(--nds-primary); color: var(--nds-on-primary); }
