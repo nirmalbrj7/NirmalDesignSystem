@@ -198,7 +198,7 @@ export function FieldPalette({ title = 'Add a field', types = FIELD_TYPES, onAdd
 }
 
 export interface BuilderField { id: string; label: string; type: string; required?: boolean; logic?: string; }
-export interface FormCanvasProps extends React.HTMLAttributes<HTMLOListElement> {
+export interface FormCanvasProps extends Omit<React.HTMLAttributes<HTMLOListElement>, 'onSelect'> {
   label: string;
   fields: BuilderField[];
   selected?: string;
@@ -323,7 +323,7 @@ export function PhotoCapture({ legend, slots, onTake, onRetake, className, ...re
       <legend>{legend} <span className="nds-text-muted">{`· ${done} of ${slots.length} taken`}</span></legend>
       <div className="nds-photocapture__grid">
         {slots.map((s) => s.src
-          ? <figure key={s.id} className="nds-photoslot is-done"><div className="nds-photoslot__img"><img src={s.src} alt={s.label} /></div><figcaption>{s.label}</figcaption>
+          ? <figure key={s.id} className="nds-photoslot is-done"><div className="nds-photoslot__img"><img src={s.src} alt={s.label} loading="lazy" decoding="async" /></div><figcaption>{s.label}</figcaption>
               <button type="button" className={buttonClass({ variant: 'ghost', size: 'sm' })} aria-label={`Retake ${s.label}`} onClick={() => onRetake?.(s.id)}>Retake</button></figure>
           : <label key={s.id} className="nds-photoslot"><input type="file" accept="image/*" capture="environment" className="nds-visually-hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) onTake?.(s.id, f); }} />
               <span className="nds-photoslot__add"><Icon name="camera" />{s.label}</span></label>)}
@@ -345,7 +345,7 @@ export interface SignatureCaptureProps extends Omit<React.HTMLAttributes<HTMLDiv
 export function SignatureCapture({ consent, date, typedLabel = 'Or type your full name', onChange, className, ...rest }: SignatureCaptureProps) {
   const id = useRid();
   const pad = React.useRef<HTMLCanvasElement>(null);
-  const api = React.useRef<{ clear(): void; destroy(): void }>();
+  const api = React.useRef<{ clear(): void; destroy(): void } | null>(null);
   const state = React.useRef<SignatureValue>({ drawn: false, typed: '' });
   const emit = (p: Partial<SignatureValue>) => { state.current = { ...state.current, ...p }; onChange?.(state.current); };
   React.useEffect(() => {
