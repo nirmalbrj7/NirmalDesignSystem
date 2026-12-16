@@ -13,9 +13,9 @@
 - Focus is always `nds-focus`, a separate hue from primary so the ring is visible on primary buttons.
 - Code against semantic tokens. Primitives (`{{theme.words.primitiveExample}}`) exist for charts, illustrations and new semantic tokens, not for components.
 
-## Source plates
+## Source colours
 
-{{gen:wadaList}}
+{{gen:sourceList}}
 
 ## Semantic tokens by mode
 
@@ -36,7 +36,7 @@
 
 ## Primitive ramps
 
-Ten steps per hue in OKLCH, 50 lightest to 900 darkest, with the Wada key colour sitting on its nearest step.
+Ten steps per hue in OKLCH, 50 lightest to 900 darkest, with {{gen:keyColourNote}} sitting on its nearest step.
 
 {{gen:primitivesTable}}
 

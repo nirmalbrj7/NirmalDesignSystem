@@ -13,7 +13,7 @@ Homura takes its palette from Sanzo Wada's plates 190 and 298: Ivory Buff for th
 - Focus is always `nds-focus`, a separate hue from primary so the ring is visible on primary buttons.
 - Code against semantic tokens. Primitives (`nds-red-500`) exist for charts, illustrations and new semantic tokens, not for components.
 
-## Source plates
+## Source colours
 
 - **Plate 190**: Ivory Buff `#EBD3A2`, English Red `#D96629`, Black `#111314`
 - **Plate 298**: Peach Red `#F15A30`, Lemon Yellow `#F8ED43`, Raw Sienna `#BB7125`, Black `#111314`

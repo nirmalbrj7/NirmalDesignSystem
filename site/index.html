@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nirmal Design System 0.5.0</title>
+<title>Nirmal Design System 0.6.0</title>
 <meta name="claude:search" content="A live playground for the Nirmal Design System: colour, type, icons, illustrations and fifty working components shown side by side. Switch theme and mode (day, evening, night, bright sun) from the top bar and every card redraws. A component gallery and style guide in the manner of a design system documentation site.">
 <meta name="description" content="Nirmal Design System: four themes from Sanzo Wada's colour plates, four modes from dawn to direct sun, one component library.">
 <link rel="stylesheet" href="nds.css">
@@ -31,6 +31,13 @@
   .pg-hero__art .nds-pattern { position: absolute; inset: 0; }
   .pg-hero__sun { position: absolute; right: 28px; top: 28px; width: 96px; height: 96px; border-radius: 50%; background: var(--nds-accent); }
   .pg-hero__slab { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: var(--nds-primary); }
+  /* NewHope: a dawn sun over a rebuilt brick course, and a teal and apricot horizon under the bar. */
+  [data-pg-theme="newhope"] .pg-bar { border-bottom: 0; box-shadow: inset 0 -3px 0 transparent; }
+  [data-pg-theme="newhope"] .pg-bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: linear-gradient(90deg, var(--nds-primary) 0 62%, var(--nds-accent) 62% 100%); }
+  [data-pg-theme="newhope"] .pg-hero { background: linear-gradient(180deg, var(--nds-surface) 55%, var(--nds-accent-subtle)); }
+  [data-pg-theme="newhope"] .pg-hero__sun { top: auto; bottom: 40px; width: 120px; height: 120px; box-shadow: 0 0 0 10px color-mix(in srgb, var(--nds-accent) 22%, transparent), 0 0 0 22px color-mix(in srgb, var(--nds-accent) 10%, transparent); }
+  [data-pg-theme="newhope"] .pg-hero__slab { height: 64px; background-color: var(--nds-primary); background-image: linear-gradient(var(--nds-primary-hover) 2px, transparent 2px), linear-gradient(90deg, var(--nds-primary-hover) 2px, transparent 2px); background-size: 48px 32px, 48px 32px; background-position: 0 0, 0 0; }
+  [data-theme="bright"][data-pg-theme="newhope"] .pg-hero { background: var(--nds-surface); }
   .pg-section { margin: var(--nds-space-12) 0 var(--nds-space-6); scroll-margin-top: 96px; }
   .pg-section > h2 { margin: 0 0 var(--nds-space-2); }
   .pg-section > p { margin: 0 0 var(--nds-space-6); color: var(--nds-text-muted); max-width: 68ch; }
@@ -188,11 +195,11 @@
 <header class="pg-bar">
   <div class="pg-bar__title">
     <span data-nds-logo data-size="36" data-lockup aria-label="Nirmal"></span>
-    <small>Design System 0.5.0</small>
+    <small>Design System 0.6.0</small>
   </div>
   <div class="nds-field__control nds-field__control--select" style="width: 200px;">
     <i data-nds-icon="palette"></i>
-    <select class="nds-field__select" id="pg-theme-select" aria-label="Theme"><option value="asanoha">Asanoha 麻の葉</option><option value="fuji">Fuji 藤</option><option value="homura">Homura 炎</option><option value="ichimatsu">Ichimatsu 市松</option></select>
+    <select class="nds-field__select" id="pg-theme-select" aria-label="Theme"><option value="asanoha">Asanoha 麻の葉</option><option value="fuji">Fuji 藤</option><option value="homura">Homura 炎</option><option value="ichimatsu">Ichimatsu 市松</option><option value="newhope">NewHope 希望</option></select>
     <i data-nds-icon="chevron-down"></i>
   </div>
   <div class="nds-segmented" role="radiogroup" aria-label="Display mode" data-nds-mode-switch>
@@ -209,7 +216,7 @@
   <nav class="pg-nav" aria-label="Contents">
     <p class="nds-overline">Foundations</p>
     <a href="#f-color">Colour</a><a href="#f-type">Typography</a><a href="#f-icons">Icons</a><a href="#f-illicons">Illicons</a><a href="#f-illustrations">Illustrations</a>
-    <p class="nds-overline">Brand</p><a href="#c-Logo">Logo</a><a href="#c-Pattern">Pattern</a><a href="#c-ModeSwitch">ModeSwitch</a><a href="#c-Icon">Icon</a><p class="nds-overline">Actions</p><a href="#c-Button">Button</a><a href="#c-IconButton">IconButton</a><a href="#c-Link">Link</a><p class="nds-overline">Inputs</p><a href="#c-TextField">TextField</a><a href="#c-TextArea">TextArea</a><a href="#c-Select">Select</a><a href="#c-Checkbox">Checkbox</a><a href="#c-Radio">Radio</a><a href="#c-Switch">Switch</a><a href="#c-Slider">Slider</a><a href="#c-SegmentedControl">SegmentedControl</a><a href="#c-Search">Search</a><a href="#c-DatePicker">DatePicker</a><a href="#c-FileUpload">FileUpload</a><p class="nds-overline">Selection</p><a href="#c-Chip">Chip</a><a href="#c-Badge">Badge</a><a href="#c-Avatar">Avatar</a><p class="nds-overline">Content</p><a href="#c-Card">Card</a><a href="#c-List">List</a><a href="#c-Table">Table</a><a href="#c-Accordion">Accordion</a><a href="#c-EmptyState">EmptyState</a><a href="#c-DescriptionList">DescriptionList</a><a href="#c-StepList">StepList</a><a href="#c-Figure">Figure</a><a href="#c-Gallery">Gallery</a><a href="#c-VideoEmbed">VideoEmbed</a><a href="#c-CodeBlock">CodeBlock</a><a href="#c-Kbd">Kbd</a><p class="nds-overline">Page</p><a href="#c-SkipLink">SkipLink</a><a href="#c-PageHeader">PageHeader</a><a href="#c-PageSection">PageSection</a><a href="#c-EntryList">EntryList</a><a href="#c-SiteFooter">SiteFooter</a><p class="nds-overline">Navigation</p><a href="#c-NavBar">NavBar</a><a href="#c-Sidebar">Sidebar</a><a href="#c-BottomNav">BottomNav</a><a href="#c-Tabs">Tabs</a><a href="#c-Breadcrumbs">Breadcrumbs</a><a href="#c-Pagination">Pagination</a><a href="#c-Stepper">Stepper</a><p class="nds-overline">Feedback</p><a href="#c-Banner">Banner</a><a href="#c-Toast">Toast</a><a href="#c-ProgressBar">ProgressBar</a><a href="#c-Spinner">Spinner</a><a href="#c-Skeleton">Skeleton</a><a href="#c-Tooltip">Tooltip</a><p class="nds-overline">Overlays</p><a href="#c-Dialog">Dialog</a><a href="#c-Sheet">Sheet</a><a href="#c-Menu">Menu</a><a href="#c-Popover">Popover</a><a href="#c-Lightbox">Lightbox</a><a href="#c-CommandPalette">CommandPalette</a><p class="nds-overline">Data</p><a href="#c-Chart">Chart</a><a href="#c-Stat">Stat</a><p class="nds-overline">Spatial</p><a href="#c-SpatialWindow">SpatialWindow</a><a href="#c-Ornament">Ornament</a><a href="#c-AnchorLabel">AnchorLabel</a><a href="#c-Reticle">Reticle</a><a href="#c-Waypoint">Waypoint</a>
+    <p class="nds-overline">Brand</p><a href="#c-Logo">Logo</a><a href="#c-Pattern">Pattern</a><a href="#c-ModeSwitch">ModeSwitch</a><a href="#c-Icon">Icon</a><p class="nds-overline">Actions</p><a href="#c-Button">Button</a><a href="#c-IconButton">IconButton</a><a href="#c-Link">Link</a><p class="nds-overline">Inputs</p><a href="#c-TextField">TextField</a><a href="#c-TextArea">TextArea</a><a href="#c-Select">Select</a><a href="#c-Checkbox">Checkbox</a><a href="#c-Radio">Radio</a><a href="#c-Switch">Switch</a><a href="#c-Slider">Slider</a><a href="#c-SegmentedControl">SegmentedControl</a><a href="#c-Search">Search</a><a href="#c-DatePicker">DatePicker</a><a href="#c-FileUpload">FileUpload</a><p class="nds-overline">Selection</p><a href="#c-Chip">Chip</a><a href="#c-Badge">Badge</a><a href="#c-Avatar">Avatar</a><p class="nds-overline">Content</p><a href="#c-Card">Card</a><a href="#c-List">List</a><a href="#c-Table">Table</a><a href="#c-Accordion">Accordion</a><a href="#c-EmptyState">EmptyState</a><a href="#c-DescriptionList">DescriptionList</a><a href="#c-StepList">StepList</a><a href="#c-Figure">Figure</a><a href="#c-Gallery">Gallery</a><a href="#c-VideoEmbed">VideoEmbed</a><a href="#c-CodeBlock">CodeBlock</a><a href="#c-Kbd">Kbd</a><p class="nds-overline">Page</p><a href="#c-SkipLink">SkipLink</a><a href="#c-PageHeader">PageHeader</a><a href="#c-PageSection">PageSection</a><a href="#c-EntryList">EntryList</a><a href="#c-SiteFooter">SiteFooter</a><p class="nds-overline">Navigation</p><a href="#c-NavBar">NavBar</a><a href="#c-Sidebar">Sidebar</a><a href="#c-BottomNav">BottomNav</a><a href="#c-Tabs">Tabs</a><a href="#c-Breadcrumbs">Breadcrumbs</a><a href="#c-Pagination">Pagination</a><a href="#c-Stepper">Stepper</a><p class="nds-overline">Feedback</p><a href="#c-Banner">Banner</a><a href="#c-Toast">Toast</a><a href="#c-ProgressBar">ProgressBar</a><a href="#c-Spinner">Spinner</a><a href="#c-Skeleton">Skeleton</a><a href="#c-Tooltip">Tooltip</a><p class="nds-overline">Overlays</p><a href="#c-Dialog">Dialog</a><a href="#c-Sheet">Sheet</a><a href="#c-Menu">Menu</a><a href="#c-Popover">Popover</a><a href="#c-Lightbox">Lightbox</a><a href="#c-CommandPalette">CommandPalette</a><p class="nds-overline">Data</p><a href="#c-Chart">Chart</a><a href="#c-Stat">Stat</a><p class="nds-overline">Records</p><a href="#c-SyncStatus">SyncStatus</a><a href="#c-SyncQueue">SyncQueue</a><a href="#c-ConflictResolver">ConflictResolver</a><a href="#c-DataTable">DataTable</a><a href="#c-FilterBar">FilterBar</a><a href="#c-FieldPalette">FieldPalette</a><a href="#c-FormCanvas">FormCanvas</a><a href="#c-FieldInspector">FieldInspector</a><a href="#c-SeverityScale">SeverityScale</a><a href="#c-GeoCapture">GeoCapture</a><a href="#c-PhotoCapture">PhotoCapture</a><a href="#c-SignatureCapture">SignatureCapture</a><a href="#c-CaseTimeline">CaseTimeline</a><a href="#c-MapPanel">MapPanel</a><a href="#c-PermissionMatrix">PermissionMatrix</a><a href="#c-SecretField">SecretField</a><a href="#c-AiSuggestion">AiSuggestion</a><p class="nds-overline">Spatial</p><a href="#c-SpatialWindow">SpatialWindow</a><a href="#c-Ornament">Ornament</a><a href="#c-AnchorLabel">AnchorLabel</a><a href="#c-Reticle">Reticle</a><a href="#c-Waypoint">Waypoint</a>
   </nav>
 
   <main class="pg-main" id="main">
@@ -907,6 +914,207 @@
   <div class="nds-stat"><p class="nds-stat__label">Drop-off before chapter 3</p><p class="nds-stat__value">18<span class="nds-stat__unit">%</span></p><p class="nds-stat__delta is-down"><i data-nds-icon="trend-up" class="nds-icon--sm"></i>4 points worse</p></div>
 </div>
 </div></section>
+<section class="pg-card" id="c-SyncStatus"><header class="pg-card-head"><h2 class="nds-label-lg">SyncStatus</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="SyncStatus">
+<div class="nds-stack" style="--nds-stack-gap: var(--nds-space-3); align-items: flex-start;">
+  <span class="nds-sync" data-state="device" role="status"><i data-nds-icon="smartphone" class="nds-icon--sm"></i>Saved on this phone</span>
+  <span class="nds-sync" data-state="queued" role="status"><i data-nds-icon="clock" class="nds-icon--sm"></i>3 waiting to send</span>
+  <span class="nds-sync" data-state="syncing" role="status"><i data-nds-icon="sync" class="nds-icon--sm"></i>Sending 2 of 3</span>
+  <span class="nds-sync" data-state="synced" role="status"><i data-nds-icon="success" class="nds-icon--sm"></i>Synced 2 min ago</span>
+  <span class="nds-sync" data-state="conflict" role="status"><i data-nds-icon="warning" class="nds-icon--sm"></i>Changed by someone else</span>
+  <span class="nds-sync" data-state="offline" role="status"><i data-nds-icon="cloud-off" class="nds-icon--sm"></i>Offline · your work is safe</span>
+</div>
+</div></section>
+<section class="pg-card" id="c-SyncQueue"><header class="pg-card-head"><h2 class="nds-label-lg">SyncQueue</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="SyncQueue">
+<section class="nds-syncqueue" aria-labelledby="sq-title">
+  <header class="nds-syncqueue__head"><h3 id="sq-title" class="nds-h4">Waiting to send</h3><button class="nds-btn nds-btn--primary nds-btn--sm" type="button"><i data-nds-icon="sync"></i>Send now</button></header>
+  <ul class="nds-syncqueue__list">
+    <li class="nds-syncqueue__item"><span class="nds-syncqueue__title">Household RT-0412 · damage survey</span><span class="nds-syncqueue__meta">12 photos · 8.4 MB</span><span class="nds-sync" data-state="queued"><i data-nds-icon="clock" class="nds-icon--sm"></i>Waiting</span></li>
+    <li class="nds-syncqueue__item"><span class="nds-syncqueue__title">Household RT-0415 · retrofit plan</span><span class="nds-syncqueue__meta">Edited 09:42</span><span class="nds-sync" data-state="syncing"><i data-nds-icon="sync" class="nds-icon--sm"></i>Sending</span></li>
+    <li class="nds-syncqueue__item"><span class="nds-syncqueue__title">Household RT-0398 · follow-up</span><span class="nds-syncqueue__meta">The server says a required photo is missing</span><span class="nds-sync" data-state="error"><i data-nds-icon="error" class="nds-icon--sm"></i>Needs a fix</span></li>
+  </ul>
+</section>
+</div></section>
+<section class="pg-card" id="c-ConflictResolver"><header class="pg-card-head"><h2 class="nds-label-lg">ConflictResolver</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="ConflictResolver">
+<form class="nds-conflict" aria-labelledby="cf-title">
+  <h3 id="cf-title" class="nds-h4">2 fields were changed by someone else</h3>
+  <fieldset class="nds-conflict__field">
+    <legend>Roof condition</legend>
+    <label class="nds-conflict__option"><input type="radio" name="cf-roof" value="mine"><span class="nds-conflict__who">Your change · 09:41</span><span class="nds-conflict__value">Partial collapse</span></label>
+    <label class="nds-conflict__option"><input type="radio" name="cf-roof" value="theirs"><span class="nds-conflict__who">Sita Rai · 10:05</span><span class="nds-conflict__value">Cracked, standing</span></label>
+  </fieldset>
+  <fieldset class="nds-conflict__field">
+    <legend>People living here</legend>
+    <label class="nds-conflict__option"><input type="radio" name="cf-people" value="mine"><span class="nds-conflict__who">Your change · 09:41</span><span class="nds-conflict__value">5</span></label>
+    <label class="nds-conflict__option"><input type="radio" name="cf-people" value="theirs"><span class="nds-conflict__who">Sita Rai · 10:05</span><span class="nds-conflict__value">6</span></label>
+  </fieldset>
+  <div class="nds-row" style="justify-content: flex-end;"><button class="nds-btn nds-btn--primary" type="submit">Save choices</button></div>
+</form>
+</div></section>
+<section class="pg-card" id="c-DataTable"><header class="pg-card-head"><h2 class="nds-label-lg">DataTable</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="DataTable">
+<div class="nds-datatable">
+  <div class="nds-datatable__toolbar">
+    <div class="nds-search" data-nds-search style="flex: 1 1 16rem;"><i data-nds-icon="search" class="nds-search__icon"></i><input class="nds-search__input" type="search" aria-label="Search households" placeholder="Search by name, ward or case id"></div>
+    <button class="nds-btn nds-btn--secondary" type="button"><i data-nds-icon="filter"></i>Filters</button>
+  </div>
+  <div class="nds-datatable__bulk" role="status"><span>2 selected</span><button class="nds-btn nds-btn--ghost nds-btn--sm" type="button"><i data-nds-icon="user"></i>Assign</button><button class="nds-btn nds-btn--ghost nds-btn--sm" type="button"><i data-nds-icon="download"></i>Export</button></div>
+  <div class="nds-table-wrap">
+    <table class="nds-table">
+      <caption class="nds-visually-hidden">Households in ward 4</caption>
+      <thead><tr><th scope="col" class="nds-datatable__select"><input type="checkbox" aria-label="Select all households" data-nds-select-all></th><th scope="col">Household</th><th scope="col">Ward</th><th scope="col">Damage</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        <tr aria-selected="true"><td class="nds-datatable__select"><input type="checkbox" checked aria-label="Select Gurung household"></td><td><a href="#">Gurung household</a><span class="nds-datatable__sub">RT-0412</span></td><td>4</td><td><span class="nds-severity-tag" data-level="3">Severe</span></td><td><span class="nds-badge nds-badge--warning">Needs visit</span></td></tr>
+        <tr aria-selected="true"><td class="nds-datatable__select"><input type="checkbox" checked aria-label="Select Tamang household"></td><td><a href="#">Tamang household</a><span class="nds-datatable__sub">RT-0415</span></td><td>4</td><td><span class="nds-severity-tag" data-level="2">Moderate</span></td><td><span class="nds-badge nds-badge--info">Plan drafted</span></td></tr>
+        <tr><td class="nds-datatable__select"><input type="checkbox" aria-label="Select Shrestha household"></td><td><a href="#">Shrestha household</a><span class="nds-datatable__sub">RT-0398</span></td><td>4</td><td><span class="nds-severity-tag" data-level="1">Minor</span></td><td><span class="nds-badge nds-badge--success">Complete</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="nds-datatable__count">Showing 3 of 128 households</p>
+</div>
+</div></section>
+<section class="pg-card" id="c-FilterBar"><header class="pg-card-head"><h2 class="nds-label-lg">FilterBar</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="FilterBar">
+<div class="nds-filterbar" role="group" aria-label="Active filters">
+  <span class="nds-filterbar__label">Filters</span>
+  <span class="nds-chip nds-chip--input">Ward 4<button class="nds-chip__remove" type="button" aria-label="Remove filter: Ward 4"><i data-nds-icon="close" class="nds-icon--xs"></i></button></span>
+  <span class="nds-chip nds-chip--input">Severe or unsafe<button class="nds-chip__remove" type="button" aria-label="Remove filter: Severe or unsafe"><i data-nds-icon="close" class="nds-icon--xs"></i></button></span>
+  <span class="nds-chip nds-chip--input">Not visited<button class="nds-chip__remove" type="button" aria-label="Remove filter: Not visited"><i data-nds-icon="close" class="nds-icon--xs"></i></button></span>
+  <button class="nds-btn nds-btn--ghost nds-btn--sm" type="button">Clear all</button>
+  <span class="nds-filterbar__count" role="status">42 households</span>
+</div>
+</div></section>
+<section class="pg-card" id="c-FieldPalette"><header class="pg-card-head"><h2 class="nds-label-lg">FieldPalette</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="FieldPalette">
+<section class="nds-fieldpalette" aria-labelledby="fp-title">
+  <h3 id="fp-title" class="nds-overline">Add a field</h3>
+  <div class="nds-fieldpalette__grid">
+    <button class="nds-fieldpalette__item" type="button"><i data-nds-icon="type"></i>Short text</button>
+    <button class="nds-fieldpalette__item" type="button"><i data-nds-icon="notebook"></i>Long text</button>
+    <button class="nds-fieldpalette__item" type="button"><i data-nds-icon="ruler"></i>Number</button>
+    <button class="nds-fieldpalette__item" type="button"><i data-nds-icon="checklist"></i>Choices</button>
+    <button class="nds-fieldpalette__item" type="button"><i data-nds-icon="calendar"></i>Date</button>
+    <button class="nds-fieldpalette__item" type="button"><i data-nds-icon="camera"></i>Photo</button>
+    <button class="nds-fieldpalette__item" type="button"><i data-nds-icon="gps-fix"></i>Location</button>
+    <button class="nds-fieldpalette__item" type="button"><i data-nds-icon="signature"></i>Signature</button>
+  </div>
+</section>
+</div></section>
+<section class="pg-card" id="c-FormCanvas"><header class="pg-card-head"><h2 class="nds-label-lg">FormCanvas</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="FormCanvas">
+<ol class="nds-formcanvas" aria-label="Form fields: Damage survey">
+  <li class="nds-builderfield"><span class="nds-builderfield__handle" aria-hidden="true"><i data-nds-icon="drag"></i></span><button class="nds-builderfield__body" type="button" aria-pressed="false"><span class="nds-builderfield__label">Owner's name <span class="nds-builderfield__req" aria-hidden="true">*</span><span class="nds-visually-hidden">(required)</span></span><span class="nds-builderfield__type">Short text</span></button><span class="nds-builderfield__moves"><button class="nds-icon-btn nds-icon-btn--sm" type="button" aria-label="Move Owner's name up" disabled><i data-nds-icon="chevron-up"></i></button><button class="nds-icon-btn nds-icon-btn--sm" type="button" aria-label="Move Owner's name down"><i data-nds-icon="chevron-down"></i></button></span></li>
+  <li class="nds-builderfield" aria-current="true"><span class="nds-builderfield__handle" aria-hidden="true"><i data-nds-icon="drag"></i></span><button class="nds-builderfield__body" type="button" aria-pressed="true"><span class="nds-builderfield__label">Is anyone living in the house? <span class="nds-builderfield__req" aria-hidden="true">*</span><span class="nds-visually-hidden">(required)</span></span><span class="nds-builderfield__type">Choices · Yes, No</span></button><span class="nds-badge nds-badge--primary">Selected</span><span class="nds-builderfield__moves"><button class="nds-icon-btn nds-icon-btn--sm" type="button" aria-label="Move Is anyone living in the house? up"><i data-nds-icon="chevron-up"></i></button><button class="nds-icon-btn nds-icon-btn--sm" type="button" aria-label="Move Is anyone living in the house? down"><i data-nds-icon="chevron-down"></i></button></span></li>
+  <li class="nds-builderfield"><span class="nds-builderfield__handle" aria-hidden="true"><i data-nds-icon="drag"></i></span><button class="nds-builderfield__body" type="button" aria-pressed="false"><span class="nds-builderfield__label">How many people live here?</span><span class="nds-builderfield__type">Number</span></button><span class="nds-builderfield__logic"><i data-nds-icon="route" class="nds-icon--sm"></i>Shown when lived in = Yes</span><span class="nds-builderfield__moves"><button class="nds-icon-btn nds-icon-btn--sm" type="button" aria-label="Move How many people live here? up"><i data-nds-icon="chevron-up"></i></button><button class="nds-icon-btn nds-icon-btn--sm" type="button" aria-label="Move How many people live here? down"><i data-nds-icon="chevron-down"></i></button></span></li>
+  <li class="nds-builderfield"><span class="nds-builderfield__handle" aria-hidden="true"><i data-nds-icon="drag"></i></span><button class="nds-builderfield__body" type="button" aria-pressed="false"><span class="nds-builderfield__label">Photo of the front wall <span class="nds-builderfield__req" aria-hidden="true">*</span><span class="nds-visually-hidden">(required)</span></span><span class="nds-builderfield__type">Photo · at least 1</span></button><span class="nds-builderfield__moves"><button class="nds-icon-btn nds-icon-btn--sm" type="button" aria-label="Move Photo of the front wall up"><i data-nds-icon="chevron-up"></i></button><button class="nds-icon-btn nds-icon-btn--sm" type="button" aria-label="Move Photo of the front wall down" disabled><i data-nds-icon="chevron-down"></i></button></span></li>
+</ol>
+</div></section>
+<section class="pg-card" id="c-FieldInspector"><header class="pg-card-head"><h2 class="nds-label-lg">FieldInspector</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="FieldInspector">
+<aside class="nds-inspector" aria-labelledby="fi-title">
+  <header class="nds-inspector__head"><p class="nds-overline">Number field</p><h3 id="fi-title" class="nds-h4">How many people live here?</h3></header>
+  <div class="nds-field"><label class="nds-field__label" for="fi-q">Question</label><input class="nds-field__control" id="fi-q" value="How many people live here?"></div>
+  <div class="nds-field"><label class="nds-field__label" for="fi-h">Help text</label><input class="nds-field__control" id="fi-h" value="Count everyone who sleeps here most nights."></div>
+  <label class="nds-check"><input type="checkbox">Answer required</label>
+  <fieldset class="nds-inspector__logic">
+    <legend>Show this field when</legend>
+    <div class="nds-rule"><span class="nds-rule__part">Is anyone living in the house?</span><span class="nds-rule__op">is</span><span class="nds-rule__part">Yes</span><button class="nds-icon-btn nds-icon-btn--sm" type="button" aria-label="Remove rule"><i data-nds-icon="close"></i></button></div>
+    <button class="nds-btn nds-btn--ghost nds-btn--sm" type="button"><i data-nds-icon="plus"></i>Add a rule</button>
+  </fieldset>
+</aside>
+</div></section>
+<section class="pg-card" id="c-SeverityScale"><header class="pg-card-head"><h2 class="nds-label-lg">SeverityScale</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="SeverityScale">
+<fieldset class="nds-severity">
+  <legend>Overall damage</legend>
+  <label class="nds-severity__option" data-level="0"><input type="radio" name="sev"><span class="nds-severity__mark" aria-hidden="true">0</span><span class="nds-severity__text"><strong>None</strong> No visible damage</span></label>
+  <label class="nds-severity__option" data-level="1"><input type="radio" name="sev"><span class="nds-severity__mark" aria-hidden="true">1</span><span class="nds-severity__text"><strong>Minor</strong> Hairline cracks, plaster fallen</span></label>
+  <label class="nds-severity__option" data-level="2"><input type="radio" name="sev" checked><span class="nds-severity__mark" aria-hidden="true">2</span><span class="nds-severity__text"><strong>Moderate</strong> Wide cracks, safe to enter</span></label>
+  <label class="nds-severity__option" data-level="3"><input type="radio" name="sev"><span class="nds-severity__mark" aria-hidden="true">3</span><span class="nds-severity__text"><strong>Severe</strong> Walls cracked through, unsafe to sleep in</span></label>
+  <label class="nds-severity__option" data-level="4"><input type="radio" name="sev"><span class="nds-severity__mark" aria-hidden="true">4</span><span class="nds-severity__text"><strong>Collapsed</strong> Do not enter</span></label>
+</fieldset>
+</div></section>
+<section class="pg-card" id="c-GeoCapture"><header class="pg-card-head"><h2 class="nds-label-lg">GeoCapture</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="GeoCapture">
+<div class="nds-geocapture" role="group" aria-labelledby="gc-l">
+  <div class="nds-geocapture__head"><span id="gc-l" class="nds-field__label">House location</span><span class="nds-badge nds-badge--success">Good · ± 6 m</span></div>
+  <p class="nds-geocapture__coords">27.67102° N, 85.42981° E</p>
+  <div class="nds-geocapture__meter" aria-hidden="true"><span style="--nds-fill: 82%"></span></div>
+  <p class="nds-field__help">Stand at the front door. Only your team and the household can see this point.</p>
+  <div class="nds-row"><button class="nds-btn nds-btn--secondary" type="button"><i data-nds-icon="gps-fix"></i>Capture again</button><button class="nds-btn nds-btn--ghost" type="button"><i data-nds-icon="map-pin"></i>Set on map</button></div>
+</div>
+</div></section>
+<section class="pg-card" id="c-PhotoCapture"><header class="pg-card-head"><h2 class="nds-label-lg">PhotoCapture</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="PhotoCapture">
+<fieldset class="nds-photocapture">
+  <legend>Photos of the house <span class="nds-text-muted">· 2 of 4 taken</span></legend>
+  <div class="nds-photocapture__grid">
+    <figure class="nds-photoslot is-done"><div class="nds-photoslot__img" style="background: var(--nds-pattern-b);"><i data-nds-icon="image"></i></div><figcaption>Front wall</figcaption><button class="nds-btn nds-btn--ghost nds-btn--sm" type="button">Retake</button></figure>
+    <figure class="nds-photoslot is-done"><div class="nds-photoslot__img" style="background: var(--nds-pattern-b);"><i data-nds-icon="image"></i></div><figcaption>Left side</figcaption><button class="nds-btn nds-btn--ghost nds-btn--sm" type="button">Retake</button></figure>
+    <label class="nds-photoslot"><input type="file" accept="image/*" capture="environment" class="nds-visually-hidden"><span class="nds-photoslot__add"><i data-nds-icon="camera"></i>Right side</span></label>
+    <label class="nds-photoslot"><input type="file" accept="image/*" capture="environment" class="nds-visually-hidden"><span class="nds-photoslot__add"><i data-nds-icon="camera"></i>Biggest crack</span></label>
+  </div>
+</fieldset>
+</div></section>
+<section class="pg-card" id="c-SignatureCapture"><header class="pg-card-head"><h2 class="nds-label-lg">SignatureCapture</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="SignatureCapture">
+<div class="nds-signature" data-nds-signature>
+  <p class="nds-signature__consent">I agree that this information can be shared with the retrofit team and the ward office.</p>
+  <canvas class="nds-signature__pad" width="560" height="160" role="img" aria-label="Signature area. Draw with your finger, or type your name below."></canvas>
+  <div class="nds-signature__line" aria-hidden="true"><i data-nds-icon="signature" class="nds-icon--sm"></i>Sign above the line</div>
+  <div class="nds-row" style="justify-content: space-between;"><button class="nds-btn nds-btn--ghost nds-btn--sm" type="button" data-nds-signature-clear>Clear</button><span class="nds-caption nds-text-muted">16 Dec 2026, 10:14</span></div>
+  <div class="nds-field"><label class="nds-field__label" for="sig-typed">Or type your full name</label><input class="nds-field__control" id="sig-typed" autocomplete="name"></div>
+</div>
+</div></section>
+<section class="pg-card" id="c-CaseTimeline"><header class="pg-card-head"><h2 class="nds-label-lg">CaseTimeline</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="CaseTimeline">
+<ol class="nds-casetimeline" aria-label="Case history">
+  <li class="nds-casetimeline__item" data-tone="success"><span class="nds-casetimeline__dot"><i data-nds-icon="check" class="nds-icon--xs"></i></span><p class="nds-casetimeline__what"><strong>Retrofit plan approved</strong> by Er. Anil Karki</p><time class="nds-casetimeline__when" datetime="2026-12-14T15:20">14 Dec, 15:20</time></li>
+  <li class="nds-casetimeline__item" data-tone="info"><span class="nds-casetimeline__dot"><i data-nds-icon="edit" class="nds-icon--xs"></i></span><p class="nds-casetimeline__what"><strong>Plan drafted</strong> by Sita Rai · 3 fields changed</p><time class="nds-casetimeline__when" datetime="2026-12-12T11:02">12 Dec, 11:02</time></li>
+  <li class="nds-casetimeline__item" data-tone="warning"><span class="nds-casetimeline__dot"><i data-nds-icon="house-crack" class="nds-icon--xs"></i></span><p class="nds-casetimeline__what"><strong>Damage survey</strong> by Sita Rai · Severe, 12 photos</p><time class="nds-casetimeline__when" datetime="2026-12-09T09:41">9 Dec, 09:41</time></li>
+  <li class="nds-casetimeline__item"><span class="nds-casetimeline__dot"><i data-nds-icon="plus" class="nds-icon--xs"></i></span><p class="nds-casetimeline__what"><strong>Household registered</strong> from the ward list</p><time class="nds-casetimeline__when" datetime="2026-12-02T08:00">2 Dec, 08:00</time></li>
+</ol>
+</div></section>
+<section class="pg-card" id="c-MapPanel"><header class="pg-card-head"><h2 class="nds-label-lg">MapPanel</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="MapPanel">
+<section class="nds-mappanel" aria-label="Households on the map">
+  <div class="nds-mappanel__map" role="img" aria-label="Map of ward 4 with 42 households">
+    <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="300" style="fill:var(--nds-bg-subtle)"/><path d="M0 210C120 180 200 240 320 200S520 120 600 150" style="fill:none;stroke:var(--nds-info);stroke-width:10;opacity:.35"/><path d="M80 0V300M260 0V300M440 0V300M0 90H600M0 240H600" style="stroke:var(--nds-border-subtle);stroke-width:6"/></svg>
+    <span class="nds-mapmarker" data-level="3" style="left: 30%; top: 40%;" title="Gurung household, severe"></span>
+    <span class="nds-mapmarker" data-level="2" style="left: 52%; top: 28%;" title="Tamang household, moderate"></span>
+    <span class="nds-mapmarker" data-level="1" style="left: 64%; top: 62%;" title="Shrestha household, minor"></span>
+    <span class="nds-mapmarker nds-mapmarker--cluster" style="left: 80%; top: 36%;">12</span>
+    <div class="nds-mappanel__tools nds-glass"><button class="nds-icon-btn" type="button" aria-label="Zoom in"><i data-nds-icon="plus"></i></button><button class="nds-icon-btn" type="button" aria-label="Zoom out"><i data-nds-icon="minus"></i></button><button class="nds-icon-btn" type="button" aria-label="Show my location"><i data-nds-icon="locate"></i></button><button class="nds-icon-btn" type="button" aria-label="Map layers"><i data-nds-icon="layers"></i></button></div>
+  </div>
+  <ul class="nds-mappanel__legend" aria-label="Legend">
+    <li><span class="nds-severity-tag" data-level="1">Minor</span></li>
+    <li><span class="nds-severity-tag" data-level="2">Moderate</span></li>
+    <li><span class="nds-severity-tag" data-level="3">Severe</span></li>
+    <li><span class="nds-severity-tag" data-level="4">Collapsed</span></li>
+  </ul>
+</section>
+</div></section>
+<section class="pg-card" id="c-PermissionMatrix"><header class="pg-card-head"><h2 class="nds-label-lg">PermissionMatrix</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="PermissionMatrix">
+<div class="nds-table-wrap">
+  <table class="nds-table nds-permissions">
+    <caption>What each role can do</caption>
+    <thead><tr><th scope="col">Role</th><th scope="col">View records</th><th scope="col">Edit records</th><th scope="col">Approve plans</th><th scope="col">Export data</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Field assessor</th><td><input type="checkbox" checked aria-label="Field assessor: view records"></td><td><input type="checkbox" checked aria-label="Field assessor: edit records"></td><td><input type="checkbox" aria-label="Field assessor: approve plans"></td><td><input type="checkbox" aria-label="Field assessor: export data"></td></tr>
+      <tr><th scope="row">Engineer</th><td><input type="checkbox" checked aria-label="Engineer: view records"></td><td><input type="checkbox" checked aria-label="Engineer: edit records"></td><td><input type="checkbox" checked aria-label="Engineer: approve plans"></td><td><input type="checkbox" aria-label="Engineer: export data"></td></tr>
+      <tr><th scope="row">Administrator</th><td><input type="checkbox" checked disabled aria-label="Administrator: view records (always)"></td><td><input type="checkbox" checked disabled aria-label="Administrator: edit records (always)"></td><td><input type="checkbox" checked aria-label="Administrator: approve plans"></td><td><input type="checkbox" checked aria-label="Administrator: export data"></td></tr>
+    </tbody>
+  </table>
+</div>
+</div></section>
+<section class="pg-card" id="c-SecretField"><header class="pg-card-head"><h2 class="nds-label-lg">SecretField</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="SecretField">
+<div class="nds-field nds-secret">
+  <label class="nds-field__label" for="sec-key">AI provider API key</label>
+  <div class="nds-secret__row">
+    <input class="nds-field__control nds-secret__input" id="sec-key" type="password" value="sk-example-not-a-real-key" autocomplete="off" spellcheck="false" aria-describedby="sec-help">
+    <button class="nds-icon-btn nds-icon-btn--outline" type="button" aria-label="Show key" aria-pressed="false" aria-controls="sec-key" data-nds-reveal><i data-nds-icon="eye"></i></button>
+    <button class="nds-btn nds-btn--secondary" type="button"><i data-nds-icon="activity"></i>Test</button>
+  </div>
+  <p class="nds-field__help" id="sec-help"><i data-nds-icon="lock" class="nds-icon--xs"></i> Stored encrypted on the server. Saved keys show only their last 4 characters.</p>
+  <p class="nds-secret__status" role="status"><i data-nds-icon="success" class="nds-icon--sm"></i>Connected · tested 10:02</p>
+</div>
+</div></section>
+<section class="pg-card" id="c-AiSuggestion"><header class="pg-card-head"><h2 class="nds-label-lg">AiSuggestion</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="AiSuggestion">
+<aside class="nds-aisuggest" aria-labelledby="ai-t">
+  <p class="nds-aisuggest__label" id="ai-t"><i data-nds-icon="sparkle" class="nds-icon--sm"></i>Suggestion · not saved</p>
+  <p class="nds-aisuggest__value">Damage: <strong>Severe</strong>. Diagonal cracks through both side walls.</p>
+  <p class="nds-aisuggest__source">Suggested from 4 photos by the assessment model. An engineer must check before accepting.</p>
+  <div class="nds-row"><button class="nds-btn nds-btn--primary nds-btn--sm" type="button"><i data-nds-icon="check"></i>Accept</button><button class="nds-btn nds-btn--secondary nds-btn--sm" type="button"><i data-nds-icon="edit"></i>Edit</button><button class="nds-btn nds-btn--ghost nds-btn--sm" type="button">Dismiss</button></div>
+</aside>
+</div></section>
 <section class="pg-card" id="c-SpatialWindow"><header class="pg-card-head"><h2 class="nds-label-lg">SpatialWindow</h2><span class="nds-caption">Spatial</span></header><div class="nds-preview" data-preview="SpatialWindow">
 <div class="nds-spatial-scene">
   <div class="nds-spatial-window" role="region" aria-label="Chapter 3">
@@ -959,7 +1167,7 @@
 </div></section>
 
     <footer class="pg-foot nds-body-sm">
-      Nirmal Design System 0.5.0. Colours after Sanzo Wada, <em>A Dictionary of Color Combinations</em>. Fonts under the SIL Open Font License.
+      Nirmal Design System 0.6.0. Colours after Sanzo Wada, <em>A Dictionary of Color Combinations</em>. Fonts under the SIL Open Font License.
     </footer>
   </main>
 </div>
@@ -984,7 +1192,7 @@
     document.getElementById('pg-kanji').textContent = t.kanji || '';
     document.getElementById('pg-name').textContent = t.title || 'Nirmal';
     document.getElementById('pg-tagline').textContent = t.tagline || '';
-    document.title = (t.title || 'Nirmal') + ' · Nirmal Design System 0.5.0';
+    document.title = (t.title || 'Nirmal') + ' · Nirmal Design System 0.6.0';
   }
   function setTheme(id) {
     var link = document.getElementById('pg-theme');
