@@ -31,6 +31,13 @@
   .pg-hero__art .nds-pattern { position: absolute; inset: 0; }
   .pg-hero__sun { position: absolute; right: 28px; top: 28px; width: 96px; height: 96px; border-radius: 50%; background: var(--nds-accent); }
   .pg-hero__slab { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: var(--nds-primary); }
+  /* NewHope: a dawn sun over a rebuilt brick course, and a teal and apricot horizon under the bar. */
+  [data-pg-theme="newhope"] .pg-bar { border-bottom: 0; box-shadow: inset 0 -3px 0 transparent; }
+  [data-pg-theme="newhope"] .pg-bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: linear-gradient(90deg, var(--nds-primary) 0 62%, var(--nds-accent) 62% 100%); }
+  [data-pg-theme="newhope"] .pg-hero { background: linear-gradient(180deg, var(--nds-surface) 55%, var(--nds-accent-subtle)); }
+  [data-pg-theme="newhope"] .pg-hero__sun { top: auto; bottom: 40px; width: 120px; height: 120px; box-shadow: 0 0 0 10px color-mix(in srgb, var(--nds-accent) 22%, transparent), 0 0 0 22px color-mix(in srgb, var(--nds-accent) 10%, transparent); }
+  [data-pg-theme="newhope"] .pg-hero__slab { height: 64px; background-color: var(--nds-primary); background-image: linear-gradient(var(--nds-primary-hover) 2px, transparent 2px), linear-gradient(90deg, var(--nds-primary-hover) 2px, transparent 2px); background-size: 48px 32px, 48px 32px; background-position: 0 0, 0 0; }
+  [data-theme="bright"][data-pg-theme="newhope"] .pg-hero { background: var(--nds-surface); }
   .pg-section { margin: var(--nds-space-12) 0 var(--nds-space-6); scroll-margin-top: 96px; }
   .pg-section > h2 { margin: 0 0 var(--nds-space-2); }
   .pg-section > p { margin: 0 0 var(--nds-space-6); color: var(--nds-text-muted); max-width: 68ch; }

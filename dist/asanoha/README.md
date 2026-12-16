@@ -1,6 +1,6 @@
 **麻の葉 Asanoha**: Sakura and bamboo. Soft pink, bamboo green and a warm ember, for products that look after people.
 
-Nirmal Asanoha is one of four themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All four themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.5.0.
+Nirmal Asanoha is one of five themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All five themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.6.0.
 
 ## Principles
 
@@ -52,7 +52,7 @@ Icons are drawn with round caps and joins at a 2px stroke, the same weight as th
 
 From 0.4.0 Asanoha cuts every icon in straight hexagonal facets. Status marks sit in a hexagon, the star becomes the six-point hemp-leaf star, the guard (`tsuba`) holds one inside a hexagon, the wave becomes bamboo with its nodes and a leaf, and pins carry one accent leaf (`--nds-icon-accent`).
 
-The woodblock layer, shared by all four themes, gives Asanoha a bamboo grove under a large hemp-leaf star on card media, a hexagon star on the featured card, bevelled hexagon-cut actions and a diamond hem. Progress ends in a hexagon point, loaders turn the hemp-leaf star, and big headings use the brush face Yuji Syuku. Patterns never sit under text, and every motif follows all four modes. 141 icons cover navigation, actions, status, content, media, places, spatial and MR (anchor, headset, hand, pinch, gaze, reticle states), data, system and research. Write `<i data-nds-icon="name"></i>` and the behaviour layer draws them inline in `currentColor`. Illicons (two-tone, 64px) mark features and small empty states; spot illustrations (checker, discs, the sun) mark welcome, empty, offline, error, success and onboarding. No emoji in the interface. No characters or faces in illustrations.
+The woodblock layer, shared by all four themes, gives Asanoha a bamboo grove under a large hemp-leaf star on card media, a hexagon star on the featured card, bevelled hexagon-cut actions and a diamond hem. Progress ends in a hexagon point, loaders turn the hemp-leaf star, and big headings use the brush face Yuji Syuku. Patterns never sit under text, and every motif follows all four modes. 153 icons cover navigation, actions, status, content, media, places, spatial and MR (anchor, headset, hand, pinch, gaze, reticle states), data, system and research. Write `<i data-nds-icon="name"></i>` and the behaviour layer draws them inline in `currentColor`. Illicons (two-tone, 64px) mark features and small empty states; spot illustrations (checker, discs, the sun) mark welcome, empty, offline, error, success and onboarding. No emoji in the interface. No characters or faces in illustrations.
 
 ## Logo
 
@@ -60,7 +60,7 @@ The mark is a pink hexagon, the cell the asanoha star is built from, outlined in
 
 ## Components
 
-64 components, each with a live preview and guidelines:
+81 components, each with a live preview and guidelines:
 
 - **Brand**: Logo, Pattern, ModeSwitch, Icon
 - **Actions**: Button, IconButton, Link
@@ -72,6 +72,7 @@ The mark is a pink hexagon, the cell the asanoha star is built from, outlined in
 - **Feedback**: Banner, Toast, ProgressBar, Spinner, Skeleton, Tooltip
 - **Overlays**: Dialog, Sheet, Menu, Popover, Lightbox, CommandPalette
 - **Data**: Chart, Stat
+- **Records**: SyncStatus, SyncQueue, ConflictResolver, DataTable, FilterBar, FieldPalette, FormCanvas, FieldInspector, SeverityScale, GeoCapture, PhotoCapture, SignatureCapture, CaseTimeline, MapPanel, PermissionMatrix, SecretField, AiSuggestion
 - **Spatial**: SpatialWindow, Ornament, AnchorLabel, Reticle, Waypoint
 
 Components are CSS classes plus data attributes (`components/bundle.css`), with a small behaviour script (`window.NDS` in `components/bundle.js`) for icons, art, keyboard patterns, modes, haptics, toasts and charts. They work in plain HTML and in any framework.

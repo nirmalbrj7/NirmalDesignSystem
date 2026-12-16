@@ -19,4 +19,4 @@ The Logos asset group and `dist/asanoha/logos/` hold: `mark-day.svg`, `mark-nigh
 - Put the mark on the pattern, on busy photos, or inside another shape.
 - Stretch, rotate, outline, add shadows or effects.
 - Rebuild the wordmark in another font.
-- Use the old navy tile mark beside this one. The four themes share the N; the tile, its motif and the accent mark tell them apart. In Asanoha the motif is a hexagon, the cell of the hemp-leaf star, with a bamboo bud.
+- Use the old navy tile mark beside this one. Every theme shares the N; the tile, its motif and the accent mark tell them apart. In Asanoha the motif is a hexagon, the cell of the hemp-leaf star, with a bamboo bud.

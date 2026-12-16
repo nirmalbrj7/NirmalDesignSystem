@@ -291,6 +291,41 @@
       if (clear) clear.addEventListener('click', function () { input.value = ''; input.focus(); emit(input, 'input'); });
       doc.addEventListener('keydown', function (e) { if (e.key === '/' && !/input|textarea|select/i.test(doc.activeElement.tagName) && !doc.activeElement.isContentEditable) { e.preventDefault(); input.focus(); } });
     });
+    // Records: select-all for a DataTable, reveal for a SecretField, drawing for a SignatureCapture.
+    $all('input[data-nds-select-all]', scope).forEach(function (all) {
+      if (!once(all, 'selectall')) return;
+      var table = all.closest('table'); if (!table) return;
+      var rows = function () { return $all('tbody input[type="checkbox"]:not(:disabled)', table); };
+      var sync = function () {
+        var r = rows(), on = r.filter(function (c) { return c.checked; }).length;
+        all.checked = on > 0 && on === r.length; all.indeterminate = on > 0 && on < r.length;
+        r.forEach(function (c) { var tr = c.closest('tr'); if (tr) tr.setAttribute('aria-selected', String(c.checked)); });
+        emit(table, 'nds:select', { count: on });
+      };
+      all.addEventListener('change', function () { rows().forEach(function (c) { c.checked = all.checked; }); sync(); });
+      table.addEventListener('change', function (e) { if (e.target !== all && e.target.matches('tbody input[type="checkbox"]')) sync(); });
+      sync();
+    });
+    $all('[data-nds-reveal]', scope).forEach(function (b) {
+      if (!once(b, 'reveal')) return;
+      var input = doc.getElementById(b.getAttribute('aria-controls')); if (!input) return;
+      b.addEventListener('click', function () {
+        var show = input.type === 'password'; input.type = show ? 'text' : 'password';
+        b.setAttribute('aria-pressed', String(show)); b.setAttribute('aria-label', show ? 'Hide key' : 'Show key');
+        var i = b.querySelector('svg[data-nds-i]'); if (i) { i.setAttribute('data-nds-i', show ? 'eye-off' : 'eye'); repaintIcons(b); }
+      });
+    });
+    $all('[data-nds-signature]', scope).forEach(function (w) {
+      if (!once(w, 'signature')) return;
+      var cv = w.querySelector('canvas'); if (!cv || !cv.getContext) return;
+      var ctx = cv.getContext('2d'), down = false, inked = false;
+      var pos = function (e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+      cv.addEventListener('pointerdown', function (e) { down = true; cv.setPointerCapture(e.pointerId); var p = pos(e); ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = cssVar('--nds-text', cv) || '#000'; ctx.beginPath(); ctx.moveTo(p[0], p[1]); });
+      cv.addEventListener('pointermove', function (e) { if (!down) return; var p = pos(e); ctx.lineTo(p[0], p[1]); ctx.stroke(); inked = true; });
+      ['pointerup', 'pointercancel'].forEach(function (ev) { cv.addEventListener(ev, function () { if (down && inked) emit(w, 'nds:signature', { signed: true }); down = false; }); });
+      var clear = w.querySelector('[data-nds-signature-clear]');
+      if (clear) clear.addEventListener('click', function () { ctx.clearRect(0, 0, cv.width, cv.height); inked = false; emit(w, 'nds:signature', { signed: false }); });
+    });
     $all('[data-nds-dropzone]', scope).forEach(function (z) {
       if (!once(z, 'drop')) return;
       ['dragenter', 'dragover'].forEach(function (ev) { z.addEventListener(ev, function () { z.classList.add('is-dragover'); }); });

@@ -21,7 +21,7 @@ const allThemes = fs.readdirSync(path.join(ROOT, 'src/themes')).filter((f) => f.
 const themeIds = argThemes.length ? argThemes : allThemes;
 
 /* ---------- components (shared by every theme) ---------- */
-const GROUP_ORDER = ['Brand', 'Actions', 'Inputs', 'Selection', 'Content', 'Page', 'Navigation', 'Feedback', 'Overlays', 'Data', 'Spatial'];
+const GROUP_ORDER = ['Brand', 'Actions', 'Inputs', 'Selection', 'Content', 'Page', 'Navigation', 'Feedback', 'Overlays', 'Data', 'Records', 'Spatial'];
 const componentFiles = fs.readdirSync(path.join(ROOT, 'src/components')).filter((f) => f.endsWith('.md')).sort();
 let components = [];
 for (const f of componentFiles) components.push(...parseComponents(read('src/components/' + f), f));
@@ -371,7 +371,11 @@ function makeGens(T, R, val, check, primList, fams, assets) {
     colorTable: (_, prefix) => table(['Token', ...modeHead, 'Use'], Object.keys(T.color).filter((n) => !prefix || prefix.split(',').some((p) => n.startsWith(p))).map((n) => [`\`${n}\``, ...MODES.map((m) => show(n, m)), T.color[n].usage])),
     primitivesTable: () => table(['Ramp', ...['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'].map(String)], Object.entries(T.primitives).filter(([, s]) => Object.keys(s).length >= 8).map(([r, s]) => [r, ...['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'].map((k) => (s[k] ? sw(s[k]) : ''))])),
     otherPrimitives: () => Object.entries(T.primitives).filter(([, s]) => Object.keys(s).length < 8).map(([r, s]) => `- **${r}**: ${Object.entries(s).map(([k, v]) => `${k} ${sw(v)}`).join(', ')}`).join('\n'),
-    wadaList: () => T.wada.map((w) => `- **Plate ${w.plate}**: ${w.colors.map(([n, h]) => `${n} ${sw(h)}`).join(', ')}`).join('\n'),
+    // A theme names where its colours came from: Sanzo Wada plates (`wada`) or its own named sources (`sources`).
+    sourceList: () => (T.wada || []).map((w) => `- **Plate ${w.plate}**: ${w.colors.map(([n, h]) => `${n} ${sw(h)}`).join(', ')}`)
+      .concat((T.sources || []).map((w) => `- **${w.name}**: ${w.colors.map(([n, h]) => `${n} ${sw(h)}`).join(', ')}`)).join('\n'),
+    keyColourNote: () => (T.wada ? 'the Wada key colour' : 'the theme\'s key colour'),
+    themeCount: () => ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][allThemes.length - 1] || String(allThemes.length),
     contrastTable: () => table(['Mode', 'Foreground', 'Ground', 'Ratio', 'Needs', 'Result'], check.rows.map((r) => [r.mode, `\`${r.fg}\``, `\`${r.bg}\``, r.ratio.toFixed(2), String(r.min), r.ratio >= r.min ? 'pass' : '**fail**'])),
     contrastSummary: () => F.modes.map((m) => { const rows = check.rows.filter((r) => r.mode === m.id); const low = rows.reduce((a, r) => (r.ratio / r.min < a.ratio / a.min ? r : a), rows[0]); return `- **${m.name}**: ${rows.length} pairs, ${rows.filter((r) => r.ratio < r.min).length} below target. Tightest: \`${low.fg}\` on \`${low.bg}\` at ${low.ratio.toFixed(2)}:1 (needs ${low.min}).`; }).join('\n'),
     typeTable: () => table(['Style', 'Family', 'Size / line', 'Weight', 'Tracking', 'Use'], T.type.groups.flatMap((g) => g.styles.map((s) => [`\`.${s.name}\``, `\`${s.family || g.family}\``, `${s.fontSize} / ${s.lineHeight}`, String(s.fontWeight), s.letterSpacing || '0', s.usage]))),

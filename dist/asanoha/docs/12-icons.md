@@ -4,7 +4,7 @@ Icons are drawn with round caps and joins at a 2px stroke, the same weight as th
 
 From 0.4.0 Asanoha cuts every icon in straight hexagonal facets. Status marks sit in a hexagon, the star becomes the six-point hemp-leaf star, the guard (`tsuba`) holds one inside a hexagon, the wave becomes bamboo with its nodes and a leaf, and pins carry one accent leaf (`--nds-icon-accent`).
 
-The woodblock layer, shared by all four themes, gives Asanoha a bamboo grove under a large hemp-leaf star on card media, a hexagon star on the featured card, bevelled hexagon-cut actions and a diamond hem. Progress ends in a hexagon point, loaders turn the hemp-leaf star, and big headings use the brush face Yuji Syuku. Patterns never sit under text, and every motif follows all four modes. 141 icons ship in ten categories.
+The woodblock layer, shared by all four themes, gives Asanoha a bamboo grove under a large hemp-leaf star on card media, a hexagon star on the featured card, bevelled hexagon-cut actions and a diamond hem. Progress ends in a hexagon point, loaders turn the hemp-leaf star, and big headings use the brush face Yuji Syuku. Patterns never sit under text, and every motif follows all four modes. 153 icons ship in ten categories.
 
 ## Using icons
 
@@ -25,6 +25,7 @@ The woodblock layer, shared by all four themes, gives Asanoha a bamboo grove und
 - **Data** (8): `chart-bar`, `chart-line`, `chart-pie`, `table`, `database`, `trend-up`, `trend-down`, `activity`
 - **System** (15): `sun`, `moon`, `sunset`, `contrast`, `wifi`, `wifi-off`, `cloud`, `cloud-off`, `battery`, `bluetooth`, `smartphone`, `desktop`, `qr`, `language`, `accessibility`
 - **Research** (10): `book`, `story`, `notebook`, `lightbulb`, `flask`, `palette`, `type`, `ruler`, `checker`, `wave`
+- **Field** (12): `house-crack`, `hard-hat`, `hammer`, `clipboard`, `checklist`, `sync`, `key`, `hand-heart`, `signature`, `sparkle`, `form`, `gps-fix`
 - **Motifs** (5): `sun-card`, `blade`, `tsuba`, `flame`, `water`
 
 ## Drawing new icons

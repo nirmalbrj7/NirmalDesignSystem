@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.0 (NewHope theme and Records) and packages 0.7.0
+
+A fifth theme, **NewHope 希望**, for disaster management, housing recovery, reconstruction, community support and non-profit work, and a new **Records** group of 17 components for field data collection, case management and form building. NewHope was chosen over "NewBorn", which reads as babies and maternity care.
+
+- **NewHope 希望 (harbour and dawn)**: harbour teal for action, warm paper grounds, night slate text and one dawn apricot accent kept for progress and good news. Status uses sprout green, brick, sky and amber, always with an icon and words. Lexend for headings, Atkinson Hyperlegible Next for body text at 17px, Atkinson Hyperlegible Mono for case ids, Noto Sans Devanagari for Nepali and Hindi. Soft 6 to 14px corners, 2px control borders, a 3px focus ring, calm motion with no overshoot (夜明け Yoake), quiet haptics (灯 Akari) and a running-bond brick pattern. Logo: the shared N under a roof line with a rising sun. Day is the home mode; Bright sun is tuned for field work.
+- **Field-ready sizes**: NewHope sets controls to 48px (56px for large and for fields), touch targets to 48px, and underlines links in text.
+- **Records**: SyncStatus, SyncQueue, ConflictResolver, DataTable (search, select all with indeterminate state, bulk actions, count, severity tags), FilterBar, FieldPalette, FormCanvas (select a field, Move up and Move down buttons as well as drag), FieldInspector with show-when rules, SeverityScale (number, shape and word for each grade), GeoCapture (accuracy in words and metres), PhotoCapture (named slots that open the camera), SignatureCapture (consent text, signature pad and a typed-name alternative), CaseTimeline, MapPanel (controls, markers, clusters, legend), PermissionMatrix, SecretField (masked key, show toggle, test and status) and AiSuggestion (marked "not saved", with source and accept, edit, dismiss). Each has docs, a live preview and styles in all five themes.
+- **Behaviour layer**: select-all checkboxes keep row selection and `aria-selected` in step (`nds:select`), secret fields toggle between hidden and shown (`aria-pressed`, label and icon change), and signature pads draw with finger, pen or mouse (`nds:signature`).
+- **Icons**: a Field set of 12: `house-crack`, `hard-hat`, `hammer`, `clipboard`, `checklist`, `sync`, `key`, `hand-heart`, `signature`, `sparkle`, `form` and `gps-fix` (153 icons in all).
+- **Guides**: new UX principles (trauma-informed forms, offline as normal, people not cases, humans decide, audit trails) and documentation standards for every theme; accessibility adds forms, records and field work; layout grids add responsive patterns for list and detail, forms, dashboards, builders and tables.
+- **Build**: the colour guide lists a theme's own source colours when it has no Wada plates, and guides no longer assume four themes.
+- **Packages 0.7.0**: the 17 Records components in React, Vue and Angular with the same markup, plus core helpers `SYNC_STATES`, `DAMAGE_LEVELS`, `geoQuality`, `formatCoords` and `wireSignature`. The package check now reads every theme in `dist/`, and 81 shared fixtures cover the new parts.
+- **Contrast**: all 228 pairs pass in every theme, NewHope included.
+
 ## 0.5.0 (page parts) and packages 0.6.0
 
 Fourteen components for content sites, found by rebuilding nirmalad.com.np on the system. Each has docs, a live preview, styles in all four themes and React, Vue and Angular versions with the same markup.

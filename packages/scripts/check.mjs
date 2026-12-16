@@ -122,7 +122,8 @@ function a11y(where, root) {
 // ---- CSS ----------------------------------------------------------------
 const cssPath = path.join(repo, 'dist/nds.css');
 const css = existsSync(cssPath) ? readFileSync(cssPath, 'utf8') : '';
-const themeCss = ['ichimatsu', 'fuji', 'asanoha', 'homura'].map((t) => path.join(repo, `dist/${t}/${t}.css`)).filter(existsSync).map((p) => readFileSync(p, 'utf8')).join('\n');
+const distDir = path.join(repo, 'dist');
+const themeCss = (existsSync(distDir) ? (await import('node:fs')).readdirSync(distDir, { withFileTypes: true }) : []).filter((d) => d.isDirectory()).map((d) => d.name).map((t) => path.join(repo, `dist/${t}/${t}.css`)).filter(existsSync).map((p) => readFileSync(p, 'utf8')).join('\n');
 const allCss = css + themeCss;
 // Classes that the documentation's own markup uses as hooks count too (nds-tabs, is-error).
 const docsMarkup = existsSync(path.join(repo, 'src/components')) ? (await import('node:fs')).readdirSync(path.join(repo, 'src/components')).filter((f) => f.endsWith('.md')).map((f) => readFileSync(path.join(repo, 'src/components', f), 'utf8')).join('\n') : '';
