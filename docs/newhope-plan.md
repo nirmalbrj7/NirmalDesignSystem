@@ -50,13 +50,13 @@ Seventeen parts that RetrofitTwin and any data collection product need, document
 8. ✓ Field icon set: 12 new icons. (`src/icons/icons.mjs`)
 9. ✓ Run the package accessibility rules on every preview: no problems.
 
-## Phase 4. Framework packages ✓ (check ○)
+## Phase 4. Framework packages ✓
 
 1. ✓ Core helpers: `SYNC_STATES`, `DAMAGE_LEVELS`, `geoQuality`, `formatCoords`, `wireSignature`. (`packages/core/src/records.ts`)
 2. ✓ React, Vue and Angular versions of all 17 parts with the same markup. (`packages/*/src/records.*`)
 3. ✓ Export them, register them in the Vue plugin, add 18 shared fixtures.
 4. ✓ Make the package check read every theme in `dist/`.
-5. ○ Install the packages' listed dependencies and run `npm run build` and `npm test` in `packages/`. Waiting on approval to install.
+5. ✓ Install the packages' listed dependencies and run `npm run build` and `npm test` in `packages/`. Fixed five type errors and a React image preload; all 81 components render the same markup in React, Vue and Angular with no accessibility problems.
 
 ## Phase 5. Guides and documentation ✓
 
@@ -70,7 +70,7 @@ Seventeen parts that RetrofitTwin and any data collection product need, document
 
 ## Phase 6. Review and release ○
 
-1. ○ Open a pull request with screenshots for review.
+1. ✓ Open a pull request for review (#5). ○ Add screenshots once a headless browser is available.
 2. ○ Address review comments.
 3. ○ Merge to `main` (Cloudflare then deploys design-system.nirmalad.com.np). Only on the owner's go-ahead.
 4. ○ Tag the release (0.6.0, packages 0.7.0). The owner's step.
