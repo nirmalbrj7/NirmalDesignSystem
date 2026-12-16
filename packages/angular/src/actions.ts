@@ -57,13 +57,13 @@ export class NdsIconButton {
   selector: 'a[ndsLink]',
   imports: [NdsIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class]': 'cls()', '[attr.target]': 'external() ? "_blank" : null', '[attr.rel]': 'external() ? "noopener" : null' },
+  host: { '[class]': 'cls()', '[attr.target]': 'external() ? "_blank" : null', '[attr.rel]': 'external() ? "noopener noreferrer" : null' },
   template: `<ng-content />@if (trailing()) {<svg [ndsIcon]="trailing()!" size="sm"></svg>}@if (external()) {<span class="nds-visually-hidden"> (opens in a new tab)</span>}`,
 })
 export class NdsLink {
   /** A link on its own line: bold, no underline until hover, with an arrow. */
   readonly standalone = input(false, { transform: booleanAttribute });
-  /** Opens in a new tab with rel="noopener" and the external icon. */
+  /** Opens in a new tab with rel="noopener noreferrer" and the external icon. */
   readonly external = input(false, { transform: booleanAttribute });
   readonly icon = input<string>();
   protected cls = computed(() => linkClass(this.standalone()));

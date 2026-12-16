@@ -1,6 +1,6 @@
 **炎 Homura**: Flame on ivory paper. Fire red, sumi ink and gold, set like a poster, for launches, talks and anything that needs energy.
 
-Nirmal Homura is one of four themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All four themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.4.0.
+Nirmal Homura is one of four themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All four themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.5.0.
 
 ## Principles
 
@@ -58,16 +58,17 @@ The mark is a sumi-ink tile with 8px corners. The N sits on it in ivory, and a p
 
 ## Components
 
-50 components, each with a live preview and guidelines:
+64 components, each with a live preview and guidelines:
 
 - **Brand**: Logo, Pattern, ModeSwitch, Icon
 - **Actions**: Button, IconButton, Link
 - **Inputs**: TextField, TextArea, Select, Checkbox, Radio, Switch, Slider, SegmentedControl, Search, DatePicker, FileUpload
 - **Selection**: Chip, Badge, Avatar
-- **Content**: Card, List, Table, Accordion, EmptyState
+- **Content**: Card, List, Table, Accordion, EmptyState, DescriptionList, StepList, Figure, Gallery, VideoEmbed, CodeBlock, Kbd
+- **Page**: SkipLink, PageHeader, PageSection, EntryList, SiteFooter
 - **Navigation**: NavBar, Sidebar, BottomNav, Tabs, Breadcrumbs, Pagination, Stepper
 - **Feedback**: Banner, Toast, ProgressBar, Spinner, Skeleton, Tooltip
-- **Overlays**: Dialog, Sheet, Menu, Popover
+- **Overlays**: Dialog, Sheet, Menu, Popover, Lightbox, CommandPalette
 - **Data**: Chart, Stat
 - **Spatial**: SpatialWindow, Ornament, AnchorLabel, Reticle, Waypoint
 

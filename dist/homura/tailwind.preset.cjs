@@ -1,4 +1,4 @@
-// Nirmal Homura 0.4.0 Tailwind preset. Load tokens.css too; values are CSS variables so modes switch at runtime.
+// Nirmal Homura 0.5.0 Tailwind preset. Load tokens.css too; values are CSS variables so modes switch at runtime.
 module.exports = {
   "theme": {
     "extend": {
