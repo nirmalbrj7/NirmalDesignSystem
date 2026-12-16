@@ -16,6 +16,7 @@ export const iconCategories = {
   Data: ['chart-bar', 'chart-line', 'chart-pie', 'table', 'database', 'trend-up', 'trend-down', 'activity'],
   System: ['sun', 'moon', 'sunset', 'contrast', 'wifi', 'wifi-off', 'cloud', 'cloud-off', 'battery', 'bluetooth', 'smartphone', 'desktop', 'qr', 'language', 'accessibility'],
   Research: ['book', 'story', 'notebook', 'lightbulb', 'flask', 'palette', 'type', 'ruler', 'checker', 'wave'],
+  Field: ['house-crack', 'hard-hat', 'hammer', 'clipboard', 'checklist', 'sync', 'key', 'hand-heart', 'signature', 'sparkle', 'form', 'gps-fix'],
   Motifs: ['sun-card', 'blade', 'tsuba', 'flame', 'water'],
 };
 
@@ -168,6 +169,19 @@ export const icons = {
 
   // Motifs: original drawings of traditional craft shapes, shared by every theme.
   'sun-card': r(7, 2.5, 10, 19, 1) + c(12, 5.5, 0.6) + c(12, 13.5, 2.5) + p('M12 8.5v1.5M12 17v1.5M8.5 13.5H10M14 13.5h1.5'),
+  // Field and recovery (added with NewHope; every theme can use them)
+  'house-crack': p('M3 11l9-7 9 7M5 9.5V21h14V9.5M12 21l-1.5-4 2-2.5-1.5-3.5'),
+  'hard-hat': p('M3 18h18M4 18v-2a8 8 0 0 1 16 0v2M10 8.3V6a2 2 0 0 1 4 0v2.3M8 9.5V14M16 9.5V14'),
+  hammer: p('M14.5 5.5l4 4M12 8l4-4 4 4-4 4M13.5 9.5l-9 9a1.4 1.4 0 0 0 2 2l9-9'),
+  clipboard: r(5, 4, 14, 17, 2) + r(9, 2.5, 6, 3, 1) + p('M9 11h6M9 15h4'),
+  checklist: p('M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6.5h9M11 12.5h9M11 18.5h9'),
+  sync: p('M20 11a8 8 0 0 0-14.3-4.6L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.6L20 16M20 20v-4h-4'),
+  key: c(8, 15, 4) + p('M11 12l8.5-8.5M16.5 6.5l2.5 2.5M14 9l2 2'),
+  'hand-heart': p('M3 14h3l3.5 2.5h4a1.5 1.5 0 0 1 0 3H9M13.5 19.5l5.3-2.3a1.6 1.6 0 0 1 1.4 2.8L14 22.5H6L3 21M15.5 11.5S11 9 11 6a2.2 2.2 0 0 1 4.5-1A2.2 2.2 0 0 1 20 6c0 3-4.5 5.5-4.5 5.5z'),
+  signature: p('M3 17c2-4 4-9 6-9s-1 8 1 8 3-4 4.5-4-.5 3 1 3 2-1.5 3.5-1.5M3 21h18'),
+  sparkle: p('M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z'),
+  form: r(4, 3, 16, 18, 2) + p('M8 8h8M8 12h8M8 16h4'),
+  'gps-fix': c(12, 12, 6) + c(12, 12, 2) + p('M12 2v4M12 18v4M2 12h4M18 12h4'),
   blade: p('M10 14L20 4M7.5 11.5l5 5M8.8 15.2L4 20'),
   tsuba: p('M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9zM12 9v6') + c(8.5, 12, 0.6) + c(15.5, 12, 0.6),
   flame: p('M12 21c-3.9 0-7-2.8-7-6.5 0-2.6 1.5-4.4 3-5.5.2 1.7 1 2.8 2.2 3.3C10 9 11 5.5 13.5 3c.5 3 2.5 4.3 4 6.3 1 1.3 1.5 3 1.5 4.7 0 4-3.1 7-7 7zM12 21c-1.7 0-3-1.3-3-3 0-1.5 1.2-2.3 2-3.5.8 1.2 4 2 4 3.5 0 1.7-1.3 3-3 3z'),

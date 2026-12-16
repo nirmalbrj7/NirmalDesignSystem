@@ -1,0 +1,79 @@
+/* Nirmal NewHope — theme layer. Load after nds.css. */
+.nds-display-xl, .nds-display, .nds-h1, .nds-h2 { font-stretch: 100%; }
+:root {
+  --nds-logo-word-weight: 700;
+  --nds-logo-word-style: normal;
+  --nds-logo-word-stretch: 100%;
+  --nds-logo-word-tracking: -0.01em;
+  --nds-logo-word-transform: lowercase;
+  --nds-pattern-tile: 48px;
+}
+:root, [data-theme="day"] { --nds-pattern-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2024%22%20width%3D%2248%22%20height%3D%2224%22%3E%3Crect%20width%3D%2248%22%20height%3D%2224%22%20fill%3D%22%23EFEEE8%22%2F%3E%3Cpath%20d%3D%22M0%200.5H48M0%2012.5H48M0.5%200.5V12.5M24.5%2012.5V24.5%22%20fill%3D%22none%22%20stroke%3D%22%23D9D5C9%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E"); }
+[data-theme="night"] { --nds-pattern-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2024%22%20width%3D%2248%22%20height%3D%2224%22%3E%3Crect%20width%3D%2248%22%20height%3D%2224%22%20fill%3D%22%23121D1C%22%2F%3E%3Cpath%20d%3D%22M0%200.5H48M0%2012.5H48M0.5%200.5V12.5M24.5%2012.5V24.5%22%20fill%3D%22none%22%20stroke%3D%22%2326403D%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E"); }
+[data-theme="evening"] { --nds-pattern-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2024%22%20width%3D%2248%22%20height%3D%2224%22%3E%3Crect%20width%3D%2248%22%20height%3D%2224%22%20fill%3D%22%231E1812%22%2F%3E%3Cpath%20d%3D%22M0%200.5H48M0%2012.5H48M0.5%200.5V12.5M24.5%2012.5V24.5%22%20fill%3D%22none%22%20stroke%3D%22%2345372A%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E"); }
+[data-theme="bright"] { --nds-pattern-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2024%22%20width%3D%2248%22%20height%3D%2224%22%3E%3Crect%20width%3D%2248%22%20height%3D%2224%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M0%200.5H48M0%2012.5H48M0.5%200.5V12.5M24.5%2012.5V24.5%22%20fill%3D%22none%22%20stroke%3D%22%23000000%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E"); }
+/* Running bond: the theme's pattern, painted per mode. */
+.nds-pattern { background-image: var(--nds-pattern-image); background-size: var(--nds-pattern-size, var(--nds-pattern-tile)) auto; }
+
+/* ======================================================================
+   NewHope: harbour teal and a dawn sun.
+   NewHope's own layer. It uses no woodblock art: it raises touch and
+   reading sizes for field work, keeps links underlined, adds the dawn
+   rule and the horizon line, and holds up in forced colours.
+   ====================================================================== */
+:root, [data-theme] {
+  --nh-horizon: linear-gradient(90deg, var(--nds-primary) 0 62%, var(--nds-accent) 62% 100%);
+  /* Field-first sizes: every control is at least 48px tall, and the
+     invisible touch area under small controls is 48px too. */
+  --nds-size-control-md: 48px;
+  --nds-size-control-lg: 56px;
+  --nds-size-control-xl: 64px;
+  --nds-size-touch: 48px;
+  --nds-size-touch-field: 56px;
+}
+
+/* Reading: one step larger by default, and generous line spacing. */
+body, .nds-body { font-size: 17px; line-height: 27px; }
+.nds-btn { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+.nds-btn--lg { font-size: 17px; }
+.nds-field__label { font-size: 15px; font-weight: 700; }
+.nds-field__control { font-size: 17px; }
+.nds-field__help, .nds-field__error { font-size: 15px; }
+.nds-check, .nds-radio { font-size: 17px; }
+
+/* Links stay underlined everywhere except standalone navigation links. */
+:where(a):not(.nds-btn):not(.nds-link--standalone):not([role="tab"]) { text-decoration-line: underline; }
+
+/* Panels: a quiet edge and a soft lift; one featured card wears the dawn rule. */
+.nds-card, .nds-list, .nds-table-wrap { box-shadow: var(--nds-shadow-1); }
+.nds-card--interactive:hover { box-shadow: var(--nds-shadow-2); }
+.nds-card--featured { box-shadow: var(--nds-shadow-frame); }
+
+/* The horizon: a teal and apricot line under page headers. */
+.nds-page-header { border-bottom: 0; position: relative; }
+.nds-page-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px; background: var(--nh-horizon); }
+
+/* Status chips and badges read as pills with a leading shape. */
+.nds-badge { border-radius: var(--nds-radius-full); font-weight: 700; }
+
+/* Focus: 3px sky ring with a 2px gap, visible on teal and on photos. */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: var(--nds-focus-width) solid var(--nds-focus);
+  outline-offset: var(--nds-focus-offset);
+}
+
+/* Yoake: rise, never bounce. */
+@keyframes nh-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.nds-menu, .nds-popover, .nds-tooltip--open, .nds-toast { animation: nh-rise var(--nds-duration-quick) var(--nds-ease-enter); }
+
+/* Bright sun: no shadows, black outlines, no gradients. */
+[data-theme="bright"] .nds-card, [data-theme="bright"] .nds-list, [data-theme="bright"] .nds-table-wrap { box-shadow: none; border-width: 2px; }
+[data-theme="bright"] .nds-page-header::after { background: var(--nds-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nds-menu, .nds-popover, .nds-tooltip--open, .nds-toast { animation: none; }
+}
+@media (forced-colors: active) {
+  .nds-page-header::after { background: CanvasText; }
+  .nds-card--featured { box-shadow: none; border: 2px solid CanvasText; }
+}

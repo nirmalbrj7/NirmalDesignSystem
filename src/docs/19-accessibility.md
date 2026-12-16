@@ -25,3 +25,17 @@ Nirmal targets WCAG 2.2 AA in Day, Night and Evening and AAA contrast in Bright 
 6. Status messages use live regions (`role="status"`); urgent errors `role="alert"`.
 7. Time limits can be extended; walking stories can pause anywhere.
 8. Spatial: every gaze or dwell action has a direct alternative (hand, controller, voice or phone).
+
+## Forms, records and field work
+
+These apply to every theme and matter most in data-collection tools such as surveys, case management and assessments, the work the Records components are built for.
+
+- **One question per idea.** Ask only what is needed, say why sensitive questions are asked, and offer "Prefer not to say" where an answer is personal.
+- **Errors keep work.** Validate on leave or on submit, never on each keystroke. Keep every answer after an error, move focus to an error summary that links to each field, and say how to fix it.
+- **Save without a connection.** Show where each record lives with SyncStatus. Never discard a queued record without a confirmation that names it.
+- **Gloves and sunlight.** Use 56px targets (`nds-size-touch-field`) and Bright mode outdoors. Never rely on hover, long-press or a precise drag alone: every drag (form-builder fields, map pins) has buttons that do the same thing.
+- **Grades and status.** Severity and status always carry a shape, a number or icon, and a word, as SeverityScale and the map markers do.
+- **Consent.** A signature always has a typed-name alternative, and the consent words sit right above it. Read them aloud on request.
+- **Maps.** A map is never the only way to find a record; pair it with a list or table of the same records.
+- **AI suggestions.** Mark them as suggestions, say what they were based on, and save nothing until a person accepts or edits them.
+- **Languages.** Let people switch language on every screen, including sign-in, and keep the choice per device.

@@ -2,7 +2,7 @@
 
 The shared design language for Nirmal's products: locative stories, mixed reality research tools, studio apps and the website.
 
-The system is one component library with four themes. Each product picks one theme. Every theme works in four modes, from morning light to direct sun.
+The system is one component library with five themes. Each product picks one theme. Every theme works in four modes, from morning light to direct sun.
 
 | Theme | Kanji | Idea | Type | Home mode |
 |---|---|---|---|---|
@@ -10,10 +10,13 @@ The system is one component library with four themes. Each product picks one the
 | **Fuji** | 藤 | Wisteria at night. Violet dusk, lavender light and one rose blossom, for evening stories and headsets. Plates 331 and 307. | Cormorant, Albert Sans | Night |
 | **Asanoha** | 麻の葉 | Sakura and bamboo. Soft pink, bamboo green and a warm ember, for products that look after people. Plates 242 and 276. | Zen Maru Gothic, Nunito Sans | Day |
 | **Homura** | 炎 | Flame on ivory paper. Fire red, sumi ink and gold, set like a poster, for launches and talks. Plates 190 and 298. | Dela Gothic One, Work Sans | Day |
+| **NewHope** | 希望 | Harbour and dawn. Steady teal, warm paper and one apricot sunrise, for disaster recovery, housing reconstruction, community support and non-profits. | Lexend, Atkinson Hyperlegible Next | Day |
 
 All four themes are complete in 0.2.0. Each has its own colours, type, corner radius, borders, shadows, motion, haptics, icon stroke, logo motif, pattern and illustration floor, on the same 50 components and the same token names. A product switches theme by loading a different stylesheet. From 0.3.0 a theme can also carry a motif layer and its own icon drawings; Ichimatsu is the first, with blade-cut icons and a checker-and-sun treatment on every component. From 0.4.0 that treatment is a shared woodblock layer, and Fuji, Asanoha and Homura carry their own art and icon drawings on it: wisteria, hemp-leaf and bamboo, and flame.
 
-Theme colours come from Sanzo Wada's *A Dictionary of Color Combinations*. The themes take only colour, traditional Japanese patterns and mood from their inspirations: no characters, logos or quotations.
+NewHope arrives in 0.6.0 for public-service work: case management, field data collection and community support. It is built for people under stress, on cheap phones, outdoors and offline. Body text is 17px in Atkinson Hyperlegible Next, controls are 48px and 56px for gloved hands, motion is calm with no bounce, and it adds a Records group of 17 components (sync status and queue, conflict resolver, data table, filter bar, form builder parts, severity scale, location, photo and signature capture, case timeline, map panel, permissions, secret field and AI suggestion) that every theme can use.
+
+The first four themes take their colours from Sanzo Wada's *A Dictionary of Color Combinations*, and take only colour, traditional Japanese patterns and mood from their inspirations: no characters, logos or quotations. NewHope's colours are its own, chosen for contrast and calm: harbour teal, dawn apricot, warm paper and night slate, with sprout green, brick, sky and concrete for status.
 
 ## Modes
 
@@ -35,7 +38,7 @@ Set `data-theme="day|night|evening|bright"` on `<html>`, or call `NDS.mode.set('
 <button class="nds-btn nds-btn--primary"><i data-nds-icon="walk"></i>Start walk</button>
 ```
 
-Swap `fuji` for `ichimatsu`, `asanoha` or `homura`. `<theme>.css` holds the fonts, tokens, components and theme layer. `<theme>.js` registers the theme and loads the behaviour layer (`window.NDS`): icons, logos, keyboard patterns, modes, haptics, toasts and charts.
+Swap `fuji` for `ichimatsu`, `asanoha`, `homura` or `newhope`. `<theme>.css` holds the fonts, tokens, components and theme layer. `<theme>.js` registers the theme and loads the behaviour layer (`window.NDS`): icons, logos, keyboard patterns, modes, haptics, toasts and charts.
 
 Using React, Vue or Angular? The [`packages/`](packages/README.md) folder has the same components written for each framework.
 
