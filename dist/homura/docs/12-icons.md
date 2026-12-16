@@ -4,7 +4,7 @@ Icons are cut with square caps and mitred joins at a heavy 2.5px stroke, to stan
 
 From 0.4.0 Homura cuts every icon sharp. The sun and the guard (`tsuba`) become flame wheels with a gold core (`--nds-icon-accent`), the flame is a pillar of straight tongues, the wave becomes a row of flames, the checker a row of flame teeth, and status marks sit in an octagon.
 
-The woodblock layer, shared by all four themes, gives Homura a flame pillar in gold, orange and crimson on card media, flame wheels on the featured card, poster-sharp actions and a gold and crimson tooth hem. Progress is a blade that burns from crimson to gold, the spinner a turning flame wheel, and big headings use the brush face Yuji Boku. Patterns never sit under text, and every motif follows all four modes. 141 icons ship in ten categories.
+The woodblock layer, shared by all four themes, gives Homura a flame pillar in gold, orange and crimson on card media, flame wheels on the featured card, poster-sharp actions and a gold and crimson tooth hem. Progress is a blade that burns from crimson to gold, the spinner a turning flame wheel, and big headings use the brush face Yuji Boku. Patterns never sit under text, and every motif follows all four modes. 153 icons ship in ten categories.
 
 ## Using icons
 
@@ -25,6 +25,7 @@ The woodblock layer, shared by all four themes, gives Homura a flame pillar in g
 - **Data** (8): `chart-bar`, `chart-line`, `chart-pie`, `table`, `database`, `trend-up`, `trend-down`, `activity`
 - **System** (15): `sun`, `moon`, `sunset`, `contrast`, `wifi`, `wifi-off`, `cloud`, `cloud-off`, `battery`, `bluetooth`, `smartphone`, `desktop`, `qr`, `language`, `accessibility`
 - **Research** (10): `book`, `story`, `notebook`, `lightbulb`, `flask`, `palette`, `type`, `ruler`, `checker`, `wave`
+- **Field** (12): `house-crack`, `hard-hat`, `hammer`, `clipboard`, `checklist`, `sync`, `key`, `hand-heart`, `signature`, `sparkle`, `form`, `gps-fix`
 - **Motifs** (5): `sun-card`, `blade`, `tsuba`, `flame`, `water`
 
 ## Drawing new icons

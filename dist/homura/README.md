@@ -1,6 +1,6 @@
 **炎 Homura**: Flame on ivory paper. Fire red, sumi ink and gold, set like a poster, for launches, talks and anything that needs energy.
 
-Nirmal Homura is one of four themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All four themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.5.0.
+Nirmal Homura is one of five themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All five themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.6.0.
 
 ## Principles
 
@@ -50,7 +50,7 @@ Icons are cut with square caps and mitred joins at a heavy 2.5px stroke, to stan
 
 From 0.4.0 Homura cuts every icon sharp. The sun and the guard (`tsuba`) become flame wheels with a gold core (`--nds-icon-accent`), the flame is a pillar of straight tongues, the wave becomes a row of flames, the checker a row of flame teeth, and status marks sit in an octagon.
 
-The woodblock layer, shared by all four themes, gives Homura a flame pillar in gold, orange and crimson on card media, flame wheels on the featured card, poster-sharp actions and a gold and crimson tooth hem. Progress is a blade that burns from crimson to gold, the spinner a turning flame wheel, and big headings use the brush face Yuji Boku. Patterns never sit under text, and every motif follows all four modes. 141 icons cover navigation, actions, status, content, media, places, spatial and MR (anchor, headset, hand, pinch, gaze, reticle states), data, system and research. Write `<i data-nds-icon="name"></i>` and the behaviour layer draws them inline in `currentColor`. Illicons (two-tone, 64px) mark features and small empty states; spot illustrations (checker, discs, the sun) mark welcome, empty, offline, error, success and onboarding. No emoji in the interface. No characters or faces in illustrations.
+The woodblock layer, shared by all four themes, gives Homura a flame pillar in gold, orange and crimson on card media, flame wheels on the featured card, poster-sharp actions and a gold and crimson tooth hem. Progress is a blade that burns from crimson to gold, the spinner a turning flame wheel, and big headings use the brush face Yuji Boku. Patterns never sit under text, and every motif follows all four modes. 153 icons cover navigation, actions, status, content, media, places, spatial and MR (anchor, headset, hand, pinch, gaze, reticle states), data, system and research. Write `<i data-nds-icon="name"></i>` and the behaviour layer draws them inline in `currentColor`. Illicons (two-tone, 64px) mark features and small empty states; spot illustrations (checker, discs, the sun) mark welcome, empty, offline, error, success and onboarding. No emoji in the interface. No characters or faces in illustrations.
 
 ## Logo
 
@@ -58,7 +58,7 @@ The mark is a sumi-ink tile with 8px corners. The N sits on it in ivory, and a p
 
 ## Components
 
-64 components, each with a live preview and guidelines:
+81 components, each with a live preview and guidelines:
 
 - **Brand**: Logo, Pattern, ModeSwitch, Icon
 - **Actions**: Button, IconButton, Link
@@ -70,6 +70,7 @@ The mark is a sumi-ink tile with 8px corners. The N sits on it in ivory, and a p
 - **Feedback**: Banner, Toast, ProgressBar, Spinner, Skeleton, Tooltip
 - **Overlays**: Dialog, Sheet, Menu, Popover, Lightbox, CommandPalette
 - **Data**: Chart, Stat
+- **Records**: SyncStatus, SyncQueue, ConflictResolver, DataTable, FilterBar, FieldPalette, FormCanvas, FieldInspector, SeverityScale, GeoCapture, PhotoCapture, SignatureCapture, CaseTimeline, MapPanel, PermissionMatrix, SecretField, AiSuggestion
 - **Spatial**: SpatialWindow, Ornament, AnchorLabel, Reticle, Waypoint
 
 Components are CSS classes plus data attributes (`components/bundle.css`), with a small behaviour script (`window.NDS` in `components/bundle.js`) for icons, art, keyboard patterns, modes, haptics, toasts and charts. They work in plain HTML and in any framework.

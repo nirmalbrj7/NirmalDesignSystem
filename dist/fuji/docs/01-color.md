@@ -13,7 +13,7 @@ Fuji takes its palette from Sanzo Wada's plates 331 and 307. Dull Violet Black i
 - Focus is always `nds-focus`, a separate hue from primary so the ring is visible on primary buttons.
 - Code against semantic tokens. Primitives (`nds-violet-700`) exist for charts, illustrations and new semantic tokens, not for components.
 
-## Source plates
+## Source colours
 
 - **Plate 331**: Dull Violet Black `#1E0E3F`, Violet `#4F4086`, Light Mauve `#9A72AA`, Indian Lake `#C53C69`
 - **Plate 307**: Grayish Lavender A `#B5B1D8`, Aconite Violet `#A36AA5`, Cotinga Purple `#501345`, Carmine `#CC1236`

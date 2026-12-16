@@ -33,3 +33,13 @@ A 4, 8 and 12 column fluid grid with fixed margins, on a 4px baseline. Content s
 ## Spatial layout
 
 Windows sit in a curved arc around the person at `nds-spatial-default` (1.25 m), centred 10 to 15 degrees below eye level, within `nds-spatial-fov-comfort` (60 degrees). A second window opens beside the first, never in front of it. See the Spatial guide.
+
+## Responsive patterns for record screens
+
+Data tools have three screen shapes. Use the same breakpoints as above.
+
+- **List and detail**: below 1024px the list fills the screen and a record opens as its own page with a back link; from 1024px the list sits in a 360px column and the record fills the rest.
+- **Form**: one column, at most `nds-size-measure` wide, on every size. Section navigation moves from a top progress bar (below 1024px) to a sticky side list (from 1024px). Action buttons sit at the end of each section and, on phones, in a sticky bottom bar above the keyboard.
+- **Dashboard**: Stats on a 2-column grid below 768px, 4 columns from 1024px; charts take full width below 768px; a map never goes below 260px high.
+- **Builder**: below 1024px the field palette and inspector open as sheets over the canvas; from 1024px they are side panels (palette 280px, inspector 360px) with the canvas between.
+- **Tables**: keep the first column and status on phones and move the rest into the row's detail view; never make the whole page scroll sideways.

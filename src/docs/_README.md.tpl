@@ -1,6 +1,6 @@
 **{{theme.kanji}} {{theme.name}}**: {{theme.tagline}}
 
-{{theme.title}} is one of four themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All four themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release {{version}}.
+{{theme.title}} is one of {{gen:themeCount}} themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All {{gen:themeCount}} themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release {{version}}.
 
 ## Principles
 

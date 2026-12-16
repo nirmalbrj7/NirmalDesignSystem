@@ -13,7 +13,7 @@ Asanoha takes its palette from Sanzo Wada's plates 242 and 276: Eosine Pink for 
 - Focus is always `nds-focus`, a separate hue from primary so the ring is visible on primary buttons.
 - Code against semantic tokens. Primitives (`nds-pink-500`) exist for charts, illustrations and new semantic tokens, not for components.
 
-## Source plates
+## Source colours
 
 - **Plate 242**: Eosine Pink `#F37F94`, Diamine Green `#1A7444`, Burnt Sienna `#AE5224`, Black `#111314`
 - **Plate 276**: Eosine Pink `#F37F94`, Seashell Pink `#FDD4BD`, Yellow Green `#AFD472`, Black `#111314`

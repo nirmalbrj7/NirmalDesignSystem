@@ -13,7 +13,7 @@ Ichimatsu takes its palette from Sanzo Wada's plates 313 and 216: Diamine Green 
 - Focus is always `nds-focus`, a separate hue from primary so the ring is visible on primary buttons.
 - Code against semantic tokens. Primitives (`nds-green-600`) exist for charts, illustrations and new semantic tokens, not for components.
 
-## Source plates
+## Source colours
 
 - **Plate 313**: Carmine `#CC1236`, Yellow `#FFF200`, Diamine Green `#1A7444`, Black `#111314`
 - **Plate 216**: Jasper Red `#EB5324`, Green `#489B6E`, Black `#111314`

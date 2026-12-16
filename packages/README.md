@@ -1,17 +1,29 @@
 # React, Vue and Angular components
 
-Every component of the HTML library (64 documented, including the 14 page parts added in 0.6.0), written natively for each framework. They render the same classes, roles and ARIA as the documented markup, so every theme (Ichimatsu, Fuji, Asanoha, Homura) and every mode (Day, Night, Evening, Bright sun) works unchanged.
+Every component of the HTML library (81 documented, including the 14 page parts added in 0.6.0 and the 17 Records parts added in 0.7.0), written natively for each framework. They render the same classes, roles and ARIA as the documented markup, so every theme (Ichimatsu, Fuji, Asanoha, Homura, NewHope) and every mode (Day, Night, Evening, Bright sun) works unchanged.
 
 | Package | For | Version |
 |---|---|---|
-| `@nirmal/design-system-react` | React 18 and 19, server rendering included | 0.6.0 |
-| `@nirmal/design-system-vue` | Vue 3.5 | 0.6.0 |
-| `@nirmal/design-system-angular` | Angular 19 and 20, standalone and signals | 0.6.0 |
-| `@nirmal/design-system-core` | Shared helpers: icons, class names, modes, haptics, toasts, charts, calendar maths | 0.6.0 |
+| `@nirmal/design-system-react` | React 18 and 19, server rendering included | 0.7.0 |
+| `@nirmal/design-system-vue` | Vue 3.5 | 0.7.0 |
+| `@nirmal/design-system-angular` | Angular 19 and 20, standalone and signals | 0.7.0 |
+| `@nirmal/design-system-core` | Shared helpers: icons, class names, modes, haptics, toasts, charts, calendar maths, Records helpers | 0.7.0 |
 
 ## Page parts (0.6.0)
 
 Content sites get the pieces a page is built from: `SkipLink`, `PageHeader`, `PageSection`, `EntryList` with `Entry`, `SiteFooter`, `DescriptionList` with `DescriptionRow`, `StepList` with `Step`, `Figure`, `Gallery`, `VideoEmbed`, `CodeBlock`, `Kbd`, `Lightbox` and `CommandPalette`. Lightbox and CommandPalette use a native `<dialog>`, return focus on close and lock page scroll while open. VideoEmbed loads nothing from the video site until play is pressed. In Angular they are `NdsPageHeader` (`<header ndsPageHeader>`), `NdsPageSection`, `NdsEntry`, `NdsSiteFooter`, `NdsFigure`, `NdsLightbox`, `NdsCommandPalette` and so on.
+
+## Records (0.7.0)
+
+Parts for field data collection, case management and form builders, made with the NewHope theme and styled in every theme: `SyncStatus`, `SyncQueue`, `ConflictResolver`, `DataTable` (with `SeverityTag` and rich cells), `FilterBar`, `FieldPalette`, `FormCanvas`, `FieldInspector` with `LogicRules` and `LogicRule`, `SeverityScale`, `GeoCapture`, `PhotoCapture`, `SignatureCapture`, `CaseTimeline`, `MapPanel`, `PermissionMatrix`, `SecretField` and `AiSuggestion`. Core adds `SYNC_STATES`, `DAMAGE_LEVELS`, `geoQuality`, `formatCoords` and `wireSignature`.
+
+```tsx
+<SyncStatus state="queued" label="3 waiting to send" />
+<SeverityScale legend="Overall damage" name="damage" value={damage} onChange={setDamage} />
+<FormCanvas label="Form fields: Damage survey" fields={fields} selected={id} onSelect={setId} onMove={move} />
+```
+
+In Vue the same parts use `v-model` and emit events (`@send-now`, `@move`, `@take`); in Angular they are `nds-` elements with signal inputs and `[(value)]`, and a `DataTable` takes projected `[ndsToolbar]` and `[ndsBulk]` content.
 
 ## Load a theme first
 
@@ -22,7 +34,7 @@ Each package draws markup only. The look comes from a theme, loaded once on the 
 <script src="/dist/fuji/fuji.js" defer></script>
 ```
 
-Swap `fuji` for `ichimatsu`, `asanoha` or `homura`. The theme script gives icons their theme drawings and runs charts, toasts and haptics. Importing any package sets `NDS.manual = true`, so the theme script no longer rewrites the page: the framework owns the DOM.
+Swap `fuji` for `ichimatsu`, `asanoha`, `homura` or `newhope`. The theme script gives icons their theme drawings and runs charts, toasts and haptics. Importing any package sets `NDS.manual = true`, so the theme script no longer rewrites the page: the framework owns the DOM.
 
 ## React
 
