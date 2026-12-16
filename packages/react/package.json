@@ -1,7 +1,7 @@
 {
   "name": "@nirmal/design-system-react",
-  "version": "0.5.0",
-  "description": "React components for the Nirmal Design System: all 50 components with the same markup, classes and accessibility as the CSS library, in every theme.",
+  "version": "0.6.0",
+  "description": "React components for the Nirmal Design System: all 64 components with the same markup, classes and accessibility as the CSS library, in every theme.",
   "type": "module",
   "license": "UNLICENSED",
   "sideEffects": false,
@@ -9,6 +9,6 @@
   "types": "./dist/index.d.ts",
   "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
   "files": ["dist"],
-  "dependencies": { "@nirmal/design-system-core": "0.5.0" },
-  "peerDependencies": { "@nirmal/design-system": "^0.4.0", "react": ">=18", "react-dom": ">=18" }
+  "dependencies": { "@nirmal/design-system-core": "0.6.0" },
+  "peerDependencies": { "@nirmal/design-system": "^0.5.0", "react": ">=18", "react-dom": ">=18" }
 }

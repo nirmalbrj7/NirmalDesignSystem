@@ -1,13 +1,17 @@
 # React, Vue and Angular components
 
-The same 65 components as the HTML library, written natively for each framework. They render the same classes, roles and ARIA as the documented markup, so every theme (Ichimatsu, Fuji, Asanoha, Homura) and every mode (Day, Night, Evening, Bright sun) works unchanged.
+Every component of the HTML library (64 documented, including the 14 page parts added in 0.6.0), written natively for each framework. They render the same classes, roles and ARIA as the documented markup, so every theme (Ichimatsu, Fuji, Asanoha, Homura) and every mode (Day, Night, Evening, Bright sun) works unchanged.
 
 | Package | For | Version |
 |---|---|---|
-| `@nirmal/design-system-react` | React 18 and 19, server rendering included | 0.5.0 |
-| `@nirmal/design-system-vue` | Vue 3.5 | 0.5.0 |
-| `@nirmal/design-system-angular` | Angular 19 and 20, standalone and signals | 0.5.0 |
-| `@nirmal/design-system-core` | Shared helpers: icons, class names, modes, haptics, toasts, charts, calendar maths | 0.5.0 |
+| `@nirmal/design-system-react` | React 18 and 19, server rendering included | 0.6.0 |
+| `@nirmal/design-system-vue` | Vue 3.5 | 0.6.0 |
+| `@nirmal/design-system-angular` | Angular 19 and 20, standalone and signals | 0.6.0 |
+| `@nirmal/design-system-core` | Shared helpers: icons, class names, modes, haptics, toasts, charts, calendar maths | 0.6.0 |
+
+## Page parts (0.6.0)
+
+Content sites get the pieces a page is built from: `SkipLink`, `PageHeader`, `PageSection`, `EntryList` with `Entry`, `SiteFooter`, `DescriptionList` with `DescriptionRow`, `StepList` with `Step`, `Figure`, `Gallery`, `VideoEmbed`, `CodeBlock`, `Kbd`, `Lightbox` and `CommandPalette`. Lightbox and CommandPalette use a native `<dialog>`, return focus on close and lock page scroll while open. VideoEmbed loads nothing from the video site until play is pressed. In Angular they are `NdsPageHeader` (`<header ndsPageHeader>`), `NdsPageSection`, `NdsEntry`, `NdsSiteFooter`, `NdsFigure`, `NdsLightbox`, `NdsCommandPalette` and so on.
 
 ## Load a theme first
 

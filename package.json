@@ -1,6 +1,6 @@
 {
   "name": "@nirmal/design-system",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Nirmal Design System: one component library, four themes (Ichimatsu, Fuji, Asanoha, Homura), four modes (Day, Night, Evening, Bright sun).",
   "type": "module",
   "license": "UNLICENSED",
