@@ -136,7 +136,7 @@ export const DataTable = defineComponent({
                 {props.rows.map((r) => {
                   const on = sel.value.includes(r.id);
                   return (
-                    <tr key={r.id} aria-selected={props.selectable ? String(on) : undefined}>
+                    <tr key={r.id} aria-selected={props.selectable ? on : undefined}>
                       {props.selectable && <td class="nds-datatable__select"><input type="checkbox" aria-label={`Select ${cellText(r[key])}`} checked={on} onChange={() => { sel.value = on ? sel.value.filter((x) => x !== r.id) : [...sel.value, r.id]; }} /></td>}
                       {props.columns.map((c) => <td key={c.key}>{cellContent(r[c.key])}</td>)}
                     </tr>
@@ -214,7 +214,7 @@ export const FormCanvas = defineComponent({
           return (
             <li key={f.id} class="nds-builderfield" aria-current={on ? 'true' : undefined}>
               <span class="nds-builderfield__handle" aria-hidden="true">{iconNode('drag')}</span>
-              <button type="button" class="nds-builderfield__body" aria-pressed={String(on)} onClick={() => emit('select', f.id)}>
+              <button type="button" class="nds-builderfield__body" aria-pressed={on} onClick={() => emit('select', f.id)}>
                 <span class="nds-builderfield__label">{f.label}{f.required && [' ', <span class="nds-builderfield__req" aria-hidden="true">*</span>, <span class="nds-visually-hidden">(required)</span>]}</span>
                 <span class="nds-builderfield__type">{f.type}</span>
               </button>
@@ -327,7 +327,7 @@ export const PhotoCapture = defineComponent({
           <legend>{props.legend} <span class="nds-text-muted">{`· ${done} of ${props.slots.length} taken`}</span></legend>
           <div class="nds-photocapture__grid">
             {props.slots.map((s) => s.src
-              ? <figure key={s.id} class="nds-photoslot is-done"><div class="nds-photoslot__img"><img src={s.src} alt={s.label} /></div><figcaption>{s.label}</figcaption>
+              ? <figure key={s.id} class="nds-photoslot is-done"><div class="nds-photoslot__img"><img src={s.src} alt={s.label} loading="lazy" decoding="async" /></div><figcaption>{s.label}</figcaption>
                   <button type="button" class={buttonClass({ variant: 'ghost', size: 'sm' })} aria-label={`Retake ${s.label}`} onClick={() => emit('retake', s.id)}>Retake</button></figure>
               : <label key={s.id} class="nds-photoslot"><input type="file" accept="image/*" capture="environment" class="nds-visually-hidden" onChange={(e: Event) => { const f = (e.target as HTMLInputElement).files?.[0]; if (f) emit('take', s.id, f); }} />
                   <span class="nds-photoslot__add">{iconNode('camera')}{s.label}</span></label>)}
@@ -396,7 +396,7 @@ export const MapPanel = defineComponent({
   },
   emits: { zoomIn: () => true, zoomOut: () => true, locate: () => true, layers: () => true },
   setup(props, { slots, emit }) {
-    const tool = (icon: string, name: string, ev: 'zoomIn' | 'zoomOut' | 'locate' | 'layers') => <button type="button" class="nds-icon-btn" aria-label={name} onClick={() => emit(ev)}>{iconNode(icon)}</button>;
+    const tool = (icon: string, name: string, ev: 'zoomIn' | 'zoomOut' | 'locate' | 'layers') => <button type="button" class="nds-icon-btn" aria-label={name} onClick={() => (emit as (e: string) => void)(ev)}>{iconNode(icon)}</button>;
     return () => (
       <section class="nds-mappanel" aria-label={props.label}>
         <div class="nds-mappanel__map" role="img" aria-label={props.mapLabel}>
@@ -467,7 +467,7 @@ export const SecretField = defineComponent({
         <label class="nds-field__label" for={id}>{props.label}</label>
         <div class="nds-secret__row">
           <input {...attrs} class="nds-field__control nds-secret__input" id={id} type={shown.value ? 'text' : 'password'} value={props.modelValue} autocomplete="off" spellcheck={false} aria-describedby={id + '-h'} onInput={(e: Event) => emit('update:modelValue', (e.target as HTMLInputElement).value)} />
-          <button type="button" class="nds-icon-btn nds-icon-btn--outline" aria-label={shown.value ? 'Hide key' : 'Show key'} aria-pressed={String(shown.value)} aria-controls={id} onClick={() => { shown.value = !shown.value; }}>{iconNode(shown.value ? 'eye-off' : 'eye')}</button>
+          <button type="button" class="nds-icon-btn nds-icon-btn--outline" aria-label={shown.value ? 'Hide key' : 'Show key'} aria-pressed={shown.value} aria-controls={id} onClick={() => { shown.value = !shown.value; }}>{iconNode(shown.value ? 'eye-off' : 'eye')}</button>
           <button type="button" class={buttonClass({ variant: 'secondary' })} onClick={() => emit('test')}>{iconNode('activity')}{props.testLabel}</button>
         </div>
         <p class="nds-field__help" id={id + '-h'}>{iconNode('lock', 'xs')} {props.help}</p>

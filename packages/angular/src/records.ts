@@ -355,7 +355,7 @@ export interface PhotoSlot { id: string; label: string; /** The photo, once take
     <legend>{{ legend() }} <span class="nds-text-muted">{{ countText() }}</span></legend>
     <div class="nds-photocapture__grid">
       @for (s of slots(); track s.id) {
-        @if (s.src) {<figure class="nds-photoslot is-done"><div class="nds-photoslot__img"><img [src]="s.src" [alt]="s.label" /></div><figcaption>{{ s.label }}</figcaption><button type="button" [class]="ghost" [attr.aria-label]="'Retake ' + s.label" (click)="retake.emit(s.id)">Retake</button></figure>}
+        @if (s.src) {<figure class="nds-photoslot is-done"><div class="nds-photoslot__img"><img [src]="s.src" [alt]="s.label" loading="lazy" decoding="async" /></div><figcaption>{{ s.label }}</figcaption><button type="button" [class]="ghost" [attr.aria-label]="'Retake ' + s.label" (click)="retake.emit(s.id)">Retake</button></figure>}
         @else {<label class="nds-photoslot"><input type="file" accept="image/*" capture="environment" class="nds-visually-hidden" (change)="pick(s.id, $event)" /><span class="nds-photoslot__add"><svg ndsIcon="camera"></svg>{{ s.label }}</span></label>}
       }
     </div>
