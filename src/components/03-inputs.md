@@ -85,6 +85,33 @@ Multi-line text for notes, narration scripts and feedback. Grows with content up
 .nds-field__textarea { resize: vertical; min-height: 96px; max-height: 320px; line-height: 24px; }
 ```
 
+## CodeField
+<!-- meta: group="Inputs" height=340 -->
+A plain-text TextArea variant for source code and structured data. It preserves indentation, uses the theme's monospace face, and lets long lines scroll independently of the page. It does not parse code or intercept Tab.
+
+**Consumer provides**: add `nds-field--code` to the TextArea wrapper, `wrap="off"` and `spellcheck="false"` to the native textarea. Keep a visible label, connect help or error text with `aria-describedby`, and use `readonly` for output users can still select and copy. Validate length and syntax in the application without silently trimming pasted input.
+
+In React and Vue apply the wrapper class to `TextArea` and pass the native attributes through. In Angular apply the class to a wrapper around the documented native textarea markup.
+
+```html preview
+<div class="nds-field nds-field--code">
+  <label class="nds-field__label" for="code-demo">Input JSON</label>
+  <p class="nds-field__help" id="code-demo-help">Paste or type JSON. Long lines scroll horizontally.</p>
+  <div class="nds-field__control nds-field__control--multiline"><textarea class="nds-field__textarea" id="code-demo" rows="6" wrap="off" spellcheck="false" aria-describedby="code-demo-help">{
+  "name": "Courtyard walk",
+  "stops": 4
+}</textarea></div>
+</div>
+```
+
+```css
+.nds-field--code .nds-field__textarea {
+  min-height: 10rem; max-height: 24rem; width: 100%; overflow: auto;
+  font-family: var(--font-mono); line-height: 1.55; tab-size: 4;
+  direction: ltr; text-align: left;
+}
+```
+
 ## Select
 <!-- meta: group="Inputs" height=200 -->
 Chooses one option from a list of five to fifteen. Uses the native `<select>` for reliable keyboard, screen reader and mobile behaviour, styled to match the fields.

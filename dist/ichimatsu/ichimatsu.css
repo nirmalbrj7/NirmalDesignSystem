@@ -709,6 +709,13 @@ i[data-nds-icon] { display: inline-flex; font-style: normal; }
 .nds-field__control--multiline { align-items: stretch; padding: var(--nds-space-1) var(--nds-space-3); }
 .nds-field__textarea { resize: vertical; min-height: 96px; max-height: 320px; line-height: 24px; }
 
+/* CodeField */
+.nds-field--code .nds-field__textarea {
+  min-height: 10rem; max-height: 24rem; width: 100%; overflow: auto;
+  font-family: var(--font-mono); line-height: 1.55; tab-size: 4;
+  direction: ltr; text-align: left;
+}
+
 /* Select */
 .nds-field__control--select { position: relative; }
 .nds-field__select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 28px; margin-right: -28px; position: relative; z-index: 1; }
