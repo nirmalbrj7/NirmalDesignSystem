@@ -58,11 +58,11 @@ The mark is a sumi-ink tile with 8px corners. The N sits on it in ivory, and a p
 
 ## Components
 
-81 components, each with a live preview and guidelines:
+82 components, each with a live preview and guidelines:
 
 - **Brand**: Logo, Pattern, ModeSwitch, Icon
 - **Actions**: Button, IconButton, Link
-- **Inputs**: TextField, TextArea, Select, Checkbox, Radio, Switch, Slider, SegmentedControl, Search, DatePicker, FileUpload
+- **Inputs**: TextField, TextArea, CodeField, Select, Checkbox, Radio, Switch, Slider, SegmentedControl, Search, DatePicker, FileUpload
 - **Selection**: Chip, Badge, Avatar
 - **Content**: Card, List, Table, Accordion, EmptyState, DescriptionList, StepList, Figure, Gallery, VideoEmbed, CodeBlock, Kbd
 - **Page**: SkipLink, PageHeader, PageSection, EntryList, SiteFooter
