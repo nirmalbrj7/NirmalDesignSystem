@@ -60,13 +60,13 @@ The mark is a rounded teal tile with a roof line drawn over the N in pale aprico
 
 ## Components
 
-82 components, each with a live preview and guidelines:
+84 components, each with a live preview and guidelines:
 
 - **Brand**: Logo, Pattern, ModeSwitch, Icon
 - **Actions**: Button, IconButton, Link
-- **Inputs**: TextField, TextArea, CodeField, Select, Checkbox, Radio, Switch, Slider, SegmentedControl, Search, DatePicker, FileUpload
+- **Inputs**: TextField, TextArea, CodeField, Select, Checkbox, Radio, Switch, Slider, SegmentedControl, ColorField, Search, DatePicker, FileUpload
 - **Selection**: Chip, Badge, Avatar
-- **Content**: Card, List, Table, Accordion, EmptyState, DescriptionList, StepList, Figure, Gallery, VideoEmbed, CodeBlock, Kbd
+- **Content**: Card, PromptCard, List, Table, Accordion, EmptyState, DescriptionList, StepList, Figure, Gallery, VideoEmbed, CodeBlock, Kbd
 - **Page**: SkipLink, PageHeader, PageSection, EntryList, SiteFooter
 - **Navigation**: NavBar, Sidebar, BottomNav, Tabs, Breadcrumbs, Pagination, Stepper
 - **Feedback**: Banner, Toast, ProgressBar, Spinner, Skeleton, Tooltip

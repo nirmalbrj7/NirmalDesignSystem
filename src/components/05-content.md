@@ -52,6 +52,33 @@ A framed group of content about one thing: a story, a place, a dataset. Cards we
 .nds-card--flat { border: 0; box-shadow: none; background: var(--nds-bg-subtle); }
 ```
 
+## PromptCard
+<!-- meta: group="Content" height=360 -->
+A framed prompt that is itself a single action, such as choosing an answer or drawing another card. The default treatment matches Card; the quiet treatment uses the sunken surface. Use the same emphasis for equally weighted choices.
+
+**Consumer provides**: a native button with the prompt in its accessible name. Never nest another control inside. If the action replaces the prompt in place, announce the new prompt in a separate polite status region and keep focus on the invoking control. Do not rely on hover, animation or color alone.
+
+```html preview
+<div class="nds-row" style="gap: var(--nds-space-4); flex-wrap: wrap;">
+  <button class="nds-card nds-prompt-card" type="button">
+    <span class="nds-overline nds-text-muted">Option A</span>
+    <span class="nds-h3">Take the river path</span>
+  </button>
+  <button class="nds-card nds-prompt-card" type="button">
+    <span class="nds-overline nds-text-muted">Option B</span>
+    <span class="nds-h3">Cross the bridge</span>
+  </button>
+</div>
+```
+
+```css
+.nds-prompt-card { appearance: none; min-block-size: 11rem; min-inline-size: 0; padding: var(--nds-space-5); align-items: center; justify-content: center; gap: var(--nds-space-3); font-family: inherit; text-align: center; overflow-wrap: anywhere; cursor: pointer; }
+.nds-prompt-card--quiet { background: var(--nds-surface-sunken); }
+.nds-prompt-card:hover { border-color: var(--nds-border-strong); text-decoration: underline; text-underline-offset: 0.15em; }
+.nds-prompt-card:focus-visible { outline: var(--nds-focus-width) solid var(--nds-focus); outline-offset: var(--nds-focus-offset); }
+.nds-prompt-card:disabled { cursor: not-allowed; opacity: var(--nds-opacity-disabled, .5); }
+```
+
 ## List
 <!-- meta: group="Content" height=380 -->
 Rows of related items with a leading visual, text in up to three lines, and trailing metadata or a control. Rows are at least 56px tall for touch.

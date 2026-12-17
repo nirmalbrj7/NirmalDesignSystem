@@ -293,6 +293,29 @@ Switches between two to five views or modes of the same content: Map, List, AR. 
 .nds-segmented--sm > label, .nds-segmented--sm > button { min-height: calc(var(--nds-size-control-sm) - 8px); padding: 0 var(--nds-space-3); font-size: 13px; }
 ```
 
+## ColorField
+<!-- meta: group="Inputs" height=180 -->
+Choose a custom color, for example for an annotation or export. The swatch shows the chosen color, not a theme token. Keep the readable label and value outside the swatch, and use the native picker for keyboard and platform support.
+
+**Consumer provides**: a labeled native color input and a visible hex value updated on input. Keep the value semantically associated with the input if it adds information beyond the native control. Use ordinary field help and error text for product-specific constraints.
+
+```html preview
+<label class="nds-field" style="max-width: 300px">
+  <span class="nds-field__label">Ink color</span>
+  <span class="nds-color-field">
+    <input class="nds-color-field__input" type="color" value="#234638">
+    <span class="nds-color-field__value" aria-hidden="true">Initial: #234638</span>
+  </span>
+</label>
+```
+
+```css
+.nds-color-field { display: flex; align-items: center; gap: var(--nds-space-3); padding: var(--nds-space-2); background: var(--nds-surface); color: var(--nds-text); border: var(--nds-border-control) solid var(--nds-border-strong); border-radius: var(--nds-radius-md); }
+.nds-color-field__input { inline-size: max(44px, var(--nds-size-control-md)); block-size: max(44px, var(--nds-size-control-md)); flex: none; padding: var(--nds-space-1); border: var(--nds-border-control) solid var(--nds-border-strong); border-radius: var(--nds-radius-sm); background: var(--nds-surface); cursor: pointer; }
+.nds-color-field__input:focus-visible { outline: var(--nds-focus-width) solid var(--nds-focus); outline-offset: var(--nds-focus-offset); }
+.nds-color-field__value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+```
+
 ## Search
 <!-- meta: group="Inputs" height=180 -->
 Finds stories, places and people. A field with a search icon, a clear button once there is text, and an optional keyboard hint. Results update as people type after 250ms, or on Enter for expensive searches.
