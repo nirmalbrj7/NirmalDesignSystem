@@ -572,23 +572,23 @@
       },
       "chart-2": {
         "$type": "color",
-        "$value": "#0068A8",
-        "$description": "Series 2, blue."
+        "$value": "#C25200",
+        "$description": "Series 2, vermilion."
       },
       "chart-3": {
         "$type": "color",
-        "$value": "#C25200",
-        "$description": "Series 3, vermilion."
+        "$value": "#0068A8",
+        "$description": "Series 3, blue."
       },
       "chart-4": {
         "$type": "color",
-        "$value": "#A8487F",
-        "$description": "Series 4, reddish purple."
+        "$value": "#856A00",
+        "$description": "Series 4, ochre. Also the one highlighted series in a focus chart."
       },
       "chart-5": {
         "$type": "color",
-        "$value": "#856A00",
-        "$description": "Series 5, ochre. Also the one highlighted series in a focus chart."
+        "$value": "#A8487F",
+        "$description": "Series 5, reddish purple."
       },
       "chart-other": {
         "$type": "color",
@@ -889,23 +889,23 @@
       },
       "chart-2": {
         "$type": "color",
-        "$value": "#5AAEE6",
-        "$description": "Series 2, blue."
+        "$value": "#F08A3C",
+        "$description": "Series 2, vermilion."
       },
       "chart-3": {
         "$type": "color",
-        "$value": "#F08A3C",
-        "$description": "Series 3, vermilion."
+        "$value": "#5AAEE6",
+        "$description": "Series 3, blue."
       },
       "chart-4": {
         "$type": "color",
-        "$value": "#DD8FC0",
-        "$description": "Series 4, reddish purple."
+        "$value": "#D6B43C",
+        "$description": "Series 4, ochre. Also the one highlighted series in a focus chart."
       },
       "chart-5": {
         "$type": "color",
-        "$value": "#D6B43C",
-        "$description": "Series 5, ochre. Also the one highlighted series in a focus chart."
+        "$value": "#DD8FC0",
+        "$description": "Series 5, reddish purple."
       },
       "chart-other": {
         "$type": "color",
@@ -1206,23 +1206,23 @@
       },
       "chart-2": {
         "$type": "color",
-        "$value": "#5AAEE6",
-        "$description": "Series 2, blue."
+        "$value": "#F08A3C",
+        "$description": "Series 2, vermilion."
       },
       "chart-3": {
         "$type": "color",
-        "$value": "#F08A3C",
-        "$description": "Series 3, vermilion."
+        "$value": "#5AAEE6",
+        "$description": "Series 3, blue."
       },
       "chart-4": {
         "$type": "color",
-        "$value": "#DD8FC0",
-        "$description": "Series 4, reddish purple."
+        "$value": "#D6B43C",
+        "$description": "Series 4, ochre. Also the one highlighted series in a focus chart."
       },
       "chart-5": {
         "$type": "color",
-        "$value": "#D6B43C",
-        "$description": "Series 5, ochre. Also the one highlighted series in a focus chart."
+        "$value": "#DD8FC0",
+        "$description": "Series 5, reddish purple."
       },
       "chart-other": {
         "$type": "color",
@@ -1523,23 +1523,23 @@
       },
       "chart-2": {
         "$type": "color",
-        "$value": "#0068A8",
-        "$description": "Series 2, blue."
+        "$value": "#C25200",
+        "$description": "Series 2, vermilion."
       },
       "chart-3": {
         "$type": "color",
-        "$value": "#C25200",
-        "$description": "Series 3, vermilion."
+        "$value": "#0068A8",
+        "$description": "Series 3, blue."
       },
       "chart-4": {
         "$type": "color",
-        "$value": "#A8487F",
-        "$description": "Series 4, reddish purple."
+        "$value": "#856A00",
+        "$description": "Series 4, ochre. Also the one highlighted series in a focus chart."
       },
       "chart-5": {
         "$type": "color",
-        "$value": "#856A00",
-        "$description": "Series 5, ochre. Also the one highlighted series in a focus chart."
+        "$value": "#A8487F",
+        "$description": "Series 5, reddish purple."
       },
       "chart-other": {
         "$type": "color",

@@ -1316,18 +1316,7 @@
         {
           "name": "chart/2",
           "type": "COLOR",
-          "description": "Series 2, blue.",
-          "values": {
-            "Day": "#0068A8",
-            "Night": "#5AAEE6",
-            "Evening": "#5AAEE6",
-            "Bright sun": "#0068A8"
-          }
-        },
-        {
-          "name": "chart/3",
-          "type": "COLOR",
-          "description": "Series 3, vermilion.",
+          "description": "Series 2, vermilion.",
           "values": {
             "Day": "#C25200",
             "Night": "#F08A3C",
@@ -1336,25 +1325,36 @@
           }
         },
         {
-          "name": "chart/4",
+          "name": "chart/3",
           "type": "COLOR",
-          "description": "Series 4, reddish purple.",
+          "description": "Series 3, blue.",
           "values": {
-            "Day": "#A8487F",
-            "Night": "#DD8FC0",
-            "Evening": "#DD8FC0",
-            "Bright sun": "#A8487F"
+            "Day": "#0068A8",
+            "Night": "#5AAEE6",
+            "Evening": "#5AAEE6",
+            "Bright sun": "#0068A8"
           }
         },
         {
-          "name": "chart/5",
+          "name": "chart/4",
           "type": "COLOR",
-          "description": "Series 5, ochre. Also the one highlighted series in a focus chart.",
+          "description": "Series 4, ochre. Also the one highlighted series in a focus chart.",
           "values": {
             "Day": "#856A00",
             "Night": "#D6B43C",
             "Evening": "#D6B43C",
             "Bright sun": "#856A00"
+          }
+        },
+        {
+          "name": "chart/5",
+          "type": "COLOR",
+          "description": "Series 5, reddish purple.",
+          "values": {
+            "Day": "#A8487F",
+            "Night": "#DD8FC0",
+            "Evening": "#DD8FC0",
+            "Bright sun": "#A8487F"
           }
         },
         {
