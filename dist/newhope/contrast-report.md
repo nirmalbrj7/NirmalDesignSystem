@@ -228,3 +228,7 @@
 | bright | `nds-chart-4` | `nds-bg` | 5.39 | 3 | pass |
 | bright | `nds-chart-5` | `nds-surface` | 5.17 | 3 | pass |
 | bright | `nds-chart-5` | `nds-bg` | 5.17 | 3 | pass |
+| day | `nds-text` | `heatmap step 5` | 8.43 | 4.5 | pass |
+| night | `nds-text` | `heatmap step 5` | 5.25 | 4.5 | pass |
+| evening | `nds-text` | `heatmap step 5` | 5.13 | 4.5 | pass |
+| bright | `nds-text` | `heatmap step 5` | 10.01 | 7 | pass |

@@ -1,6 +1,6 @@
 # Documentation standards
 
-How Nirmal documents themes, tokens and components, so every page reads the same and stays true to the code. Theme: Asanoha, release 0.6.0.
+How Nirmal documents themes, tokens and components, so every page reads the same and stays true to the code. Theme: Asanoha, release 0.7.0.
 
 ## Where documentation lives
 

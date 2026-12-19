@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nirmal Design System 0.6.0</title>
+<title>Nirmal Design System 0.7.0</title>
 <meta name="claude:search" content="A live playground for the Nirmal Design System: colour, type, icons, illustrations and fifty working components shown side by side. Switch theme and mode (day, evening, night, bright sun) from the top bar and every card redraws. A component gallery and style guide in the manner of a design system documentation site.">
 <meta name="description" content="Nirmal Design System: four themes from Sanzo Wada's colour plates, four modes from dawn to direct sun, one component library.">
 <link rel="stylesheet" href="nds.css">
@@ -195,7 +195,7 @@
 <header class="pg-bar">
   <div class="pg-bar__title">
     <span data-nds-logo data-size="36" data-lockup aria-label="Nirmal"></span>
-    <small>Design System 0.6.0</small>
+    <small>Design System 0.7.0</small>
   </div>
   <div class="nds-field__control nds-field__control--select" style="width: 200px;">
     <i data-nds-icon="palette"></i>
@@ -936,6 +936,18 @@
   <figure class="nds-chart" data-nds-chart="hbar" data-unit="%" data-labels='["Felt present","Wanted more stories","Got lost","Felt unsafe"]' data-series='[{"name":"Participants","values":[82,64,18,6]}]'>
     <figcaption><span class="nds-label">Post-walk survey, n = 48</span></figcaption>
   </figure>
+  <figure class="nds-chart" data-nds-chart="funnel" data-labels='["Registered","Assessed","Approved","Under construction","Completed"]' data-series='[{"name":"Homes","values":[240,198,151,96,62]}]'>
+    <figcaption><span class="nds-label">How far homes have come</span></figcaption>
+  </figure>
+  <figure class="nds-chart" data-nds-chart="range" data-unit=" d" data-labels='["Assessment","Design","Household choice"]' data-series='[{"name":"Shortest","values":[2,5,1]},{"name":"Median","values":[6,14,4]},{"name":"Longest","values":[19,41,12]}]'>
+    <figcaption><span class="nds-label">Days to a decision</span></figcaption>
+  </figure>
+  <figure class="nds-chart" data-nds-chart="stack" data-percent data-labels='["Older people","Disability","No flag"]' data-series='[{"name":"Completed","values":[12,6,44]},{"name":"Under way","values":[20,11,61]},{"name":"Waiting","values":[9,8,30],"muted":true}]'>
+    <figcaption><span class="nds-label">Progress by household group</span></figcaption>
+  </figure>
+  <figure class="nds-chart" data-nds-chart="heatmap" data-empty="Hidden: small group" data-labels='["Intake","Design","Build","Done"]' data-series='[{"name":"Gorkha","values":[12,8,21,9]},{"name":"Dhading","values":[4,15,6,2]},{"name":"Rasuwa","values":[null,null,null,null]}]'>
+    <figcaption><span class="nds-label">Homes by district and phase</span></figcaption>
+  </figure>
 </div>
 </div></section>
 <section class="pg-card" id="c-Stat"><header class="pg-card-head"><h2 class="nds-label-lg">Stat</h2><span class="nds-caption">Data</span></header><div class="nds-preview" data-preview="Stat">
@@ -1198,7 +1210,7 @@
 </div></section>
 
     <footer class="pg-foot nds-body-sm">
-      Nirmal Design System 0.6.0. Colours after Sanzo Wada, <em>A Dictionary of Color Combinations</em>. Fonts under the SIL Open Font License.
+      Nirmal Design System 0.7.0. Colours after Sanzo Wada, <em>A Dictionary of Color Combinations</em>. Fonts under the SIL Open Font License.
     </footer>
   </main>
 </div>
@@ -1223,7 +1235,7 @@
     document.getElementById('pg-kanji').textContent = t.kanji || '';
     document.getElementById('pg-name').textContent = t.title || 'Nirmal';
     document.getElementById('pg-tagline').textContent = t.tagline || '';
-    document.title = (t.title || 'Nirmal') + ' · Nirmal Design System 0.6.0';
+    document.title = (t.title || 'Nirmal') + ' · Nirmal Design System 0.7.0';
   }
   function setTheme(id) {
     var link = document.getElementById('pg-theme');

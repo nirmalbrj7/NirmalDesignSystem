@@ -1,6 +1,6 @@
 {
   "name": "@nirmal/design-system-vue",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Vue 3 components for the Nirmal Design System: all 81 components with the same markup, classes and accessibility as the CSS library, in every theme.",
   "type": "module",
   "license": "UNLICENSED",
@@ -9,6 +9,6 @@
   "types": "./dist/index.d.ts",
   "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
   "files": ["dist"],
-  "dependencies": { "@nirmal/design-system-core": "0.7.0" },
+  "dependencies": { "@nirmal/design-system-core": "0.8.0" },
   "peerDependencies": { "@nirmal/design-system": "^0.5.0", "vue": "^3.5.0" }
 }

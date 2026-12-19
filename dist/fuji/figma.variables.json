@@ -1,5 +1,5 @@
 {
-  "$description": "Nirmal Fuji 0.6.0. Import with scripts/figma-import.js or the Figma MCP. Colour aliases point into Primitives.",
+  "$description": "Nirmal Fuji 0.7.0. Import with scripts/figma-import.js or the Figma MCP. Colour aliases point into Primitives.",
   "collections": [
     {
       "name": "Primitives",

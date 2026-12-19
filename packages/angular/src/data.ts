@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterRenderEffect, booleanAttribute, computed, inject, input } from '@angular/core';
-import { drawChart, onModeChange, type ChartSeries } from '@nirmal/design-system-core';
+import { drawChart, onModeChange, type ChartSeries, type ChartType } from '@nirmal/design-system-core';
 import { NdsIcon, useTrusted } from './icon.js';
 
-/** Bar, horizontal bar and line charts in the theme's chart colours, with a legend, tooltip and data table. */
+/** Bar, horizontal bar, line, stacked, funnel, range and heatmap charts in the theme's chart colours, with a legend, tooltip and data table. */
 @Component({
   selector: 'nds-chart',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -11,17 +11,21 @@ import { NdsIcon, useTrusted } from './icon.js';
 })
 export class NdsChart {
   private el = inject<ElementRef<HTMLElement>>(ElementRef);
-  readonly type = input<'bar' | 'hbar' | 'line'>('bar');
+  readonly type = input<ChartType>('bar');
   readonly labels = input.required<string[]>();
   readonly series = input.required<ChartSeries[]>();
   /** Appended to values in tooltips and the table, for example " m" or "%". */
   readonly unit = input('');
+  /** For stack: every row is a whole, shown to 100%. */
+  readonly percent = input(false, { transform: booleanAttribute });
+  /** Words for missing or withheld values. Default "No data". */
+  readonly empty = input<string>();
   /** The chart's title; it also names the chart for screen readers. */
   readonly caption = input.required<string>();
   readonly sub = input<string>();
   constructor() {
     const fig = () => this.el.nativeElement.querySelector('figure') as HTMLElement | null;
-    const draw = () => { const f = fig(); if (f) drawChart(f, { type: this.type(), labels: this.labels(), series: this.series(), unit: this.unit() }); };
+    const draw = () => { const f = fig(); if (f) drawChart(f, { type: this.type(), labels: this.labels(), series: this.series(), unit: this.unit(), percent: this.percent(), empty: this.empty() }); };
     afterRenderEffect(() => draw());
     const off = onModeChange(() => setTimeout(draw, 30));
     inject(DestroyRef).onDestroy(off);

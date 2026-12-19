@@ -1,22 +1,26 @@
 'use client';
 import * as React from 'react';
-import { cx, drawChart, onModeChange, sparkMarkup, type ChartSeries } from '@nirmal/design-system-core';
+import { cx, drawChart, onModeChange, sparkMarkup, type ChartSeries, type ChartType } from '@nirmal/design-system-core';
 import { Icon } from './icon.js';
 
 export interface ChartProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
-  type?: 'bar' | 'hbar' | 'line';
+  type?: ChartType;
   labels: string[];
   series: ChartSeries[];
   /** Appended to values in tooltips and the table, for example " m" or "%". */
   unit?: string;
+  /** For stack: every row is a whole, shown to 100%. */
+  percent?: boolean;
+  /** Words for missing or withheld values. Default "No data". */
+  empty?: string;
   /** The chart's title; it also names the chart for screen readers. */
   caption: React.ReactNode;
   sub?: React.ReactNode;
 }
-/** Bar, horizontal bar and line charts in the theme's chart colours, with a legend, tooltip and data table. */
-export function Chart({ type = 'bar', labels, series, unit = '', caption, sub, className, ...rest }: ChartProps) {
+/** Bar, horizontal bar, line, stacked, funnel, range and heatmap charts in the theme's chart colours, with a legend, tooltip and data table. */
+export function Chart({ type = 'bar', labels, series, unit = '', percent = false, empty, caption, sub, className, ...rest }: ChartProps) {
   const ref = React.useRef<HTMLElement>(null);
-  const data = JSON.stringify({ type, labels, series, unit });
+  const data = JSON.stringify({ type, labels, series, unit, percent, empty });
   React.useEffect(() => {
     const el = ref.current; if (!el) return;
     const draw = () => drawChart(el, JSON.parse(data));
