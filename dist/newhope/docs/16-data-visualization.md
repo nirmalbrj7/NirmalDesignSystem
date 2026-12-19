@@ -24,10 +24,10 @@ Series take colours in this fixed order and keep them when filters change. A six
 | Series | Day | Night | Evening | Bright sun |
 | --- | --- | --- | --- | --- |
 | `nds-chart-1` | `#00766A` | `#3FBFA6` | `#3FBFA6` | `#00766A` |
-| `nds-chart-2` | `#0068A8` | `#5AAEE6` | `#5AAEE6` | `#0068A8` |
-| `nds-chart-3` | `#C25200` | `#F08A3C` | `#F08A3C` | `#C25200` |
-| `nds-chart-4` | `#A8487F` | `#DD8FC0` | `#DD8FC0` | `#A8487F` |
-| `nds-chart-5` | `#856A00` | `#D6B43C` | `#D6B43C` | `#856A00` |
+| `nds-chart-2` | `#C25200` | `#F08A3C` | `#F08A3C` | `#C25200` |
+| `nds-chart-3` | `#0068A8` | `#5AAEE6` | `#5AAEE6` | `#0068A8` |
+| `nds-chart-4` | `#856A00` | `#D6B43C` | `#D6B43C` | `#856A00` |
+| `nds-chart-5` | `#A8487F` | `#DD8FC0` | `#DD8FC0` | `#A8487F` |
 
 `nds-chart-other` is the grey for "Other", totals, baselines and context. `nds-chart-grid` draws gridlines. Each mode's set was run through the palette validator (lightness band, chroma floor, colour-vision separation of neighbours, normal-vision separation, 3:1 against the surface) on that mode's surface.
 

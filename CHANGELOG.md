@@ -5,6 +5,7 @@
 - **Four chart types**: `stack` (parts of a whole, with `data-percent` for shares), `funnel` (ordered steps with the share of the first), `range` (low, median, high) and `heatmap` (one hue in five steps). They work in every theme and in the React, Vue and Angular `Chart`.
 - **Missing and withheld values**: `null` draws a gap and is written with your words (`data-empty`), never as zero. `muted` series take the grey for context.
 - **Charts on their own**: `dist/charts.js`, `dist/charts.css` and `dist/charts.d.ts` hold the charts and Stat for apps that bring their own component library.
+- **NewHope chart order**: the same five colours now run teal, vermilion, blue, ochre, purple. Teal and blue next to each other were too alike, above all for colour-blind readers. A chart with two or more series changes colour.
 - **Fixes**: a chart redrawn after a change of width keeps its newest data, crowded month names are thinned out, and names at line ends no longer overlap.
 - **Checks**: the contrast test now covers numbers on the darkest heatmap step, in every theme and mode.
 - **Windows**: the design system, its contrast test and the framework packages now build there too.
