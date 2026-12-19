@@ -38,9 +38,20 @@ const ndsCss = `/*! Nirmal Design System ${VERSION} — components. Load after a
 write('dist/nds.css', ndsCss);
 
 const iconJs = 'var ICONS = ' + JSON.stringify(icons) + ';\nvar ILLICONS = ' + JSON.stringify(illicons) + ';\nvar ILLUSTRATIONS = ' + JSON.stringify(illustrations) + ';\n';
-const ndsJs = read('src/js/nds.js').replace('/*__ICONS__*/', iconJs).replace('__VERSION__', VERSION);
+const chartsJs = read('src/js/charts.js');
+const ndsJs = read('src/js/nds.js').replace('/*__ICONS__*/', iconJs).replace('/*__CHARTS__*/', () => chartsJs).replace('__VERSION__', VERSION);
 if (/<\/script|<!--/i.test(ndsJs)) throw new Error('nds.js must not contain </script or <!--');
 write('dist/nds.js', ndsJs);
+// The charts alone, as a module, for apps that bring their own components.
+write('dist/charts.js', `/*! Nirmal Design System ${VERSION} — charts only. */\n${chartsJs}
+let style = { marker: 'circle', bar: 'round', fill: 'solid', area: false, rowColors: false };
+const charts = createCharts(globalThis, () => style);
+export const drawChart = charts.chart;
+export const sparkMarkup = charts.sparkMarkup;
+export function setChartStyle(next) { style = { ...style, ...next }; }
+`);
+write('dist/charts.d.ts', read('src/js/charts.d.ts'));
+write('dist/charts.css', `/*! Nirmal Design System ${VERSION} — styles for charts.js. Needs the --nds-* colour tokens. */\n${components.filter((c) => c.name === 'Chart' || c.name === 'Stat').map((c) => c.css).join('\n')}\n`);
 
 /* ---------- icons, shared ---------- */
 const iconSvg = (name, { stroke = 'currentColor', width = 2, cap = 'round', join = 'round', size = 24, set = icons } = {}) =>

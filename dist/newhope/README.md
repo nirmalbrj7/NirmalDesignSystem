@@ -1,6 +1,6 @@
 **希望 NewHope**: Harbour teal and a dawn sun. A calm, plain-spoken theme for disaster recovery, housing, reconstruction, community support and non-profit work.
 
-Nirmal NewHope is one of five themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All five themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.6.0.
+Nirmal NewHope is one of five themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All five themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.7.0.
 
 ## Principles
 

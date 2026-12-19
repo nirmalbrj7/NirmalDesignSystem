@@ -6,8 +6,14 @@ export type Mode = 'day' | 'night' | 'evening' | 'bright';
 export type ModeChoice = Mode | 'auto';
 export type HapticName = 'select' | 'tap' | 'confirm' | 'success' | 'warning' | 'error' | 'anchor';
 export interface ToastOptions { title: string; body?: string; tone?: 'neutral' | 'success' | 'warning' | 'danger' | 'info'; action?: string; onAction?: () => void; duration?: number; }
-export interface ChartSeries { name: string; values: number[]; }
-export interface ChartOptions { type?: 'bar' | 'hbar' | 'line'; labels?: string[]; series?: ChartSeries[]; unit?: string; }
+/** A null value is unknown or withheld: a gap in the chart. `muted` paints the series grey, as context. */
+export interface ChartSeries { name: string; values: (number | null)[]; muted?: boolean; }
+export type ChartType = 'bar' | 'hbar' | 'line' | 'stack' | 'funnel' | 'range' | 'heatmap';
+export interface ChartOptions {
+  type?: ChartType; labels?: string[]; series?: ChartSeries[]; unit?: string;
+  /** For stack: every row is a whole, shown to 100%. */ percent?: boolean;
+  /** Words for missing values. Default "No data". */ empty?: string;
+}
 
 interface ThemeInfo { id?: string; logo?: { tile?: string; tileRx: number; marks: string; n: string; sun: string }; icons?: Record<string, string>; }
 interface NDSLike {

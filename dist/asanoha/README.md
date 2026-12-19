@@ -1,6 +1,6 @@
 **麻の葉 Asanoha**: Sakura and bamboo. Soft pink, bamboo green and a warm ember, for products that look after people.
 
-Nirmal Asanoha is one of five themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All five themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.6.0.
+Nirmal Asanoha is one of five themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All five themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.7.0.
 
 ## Principles
 

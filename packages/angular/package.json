@@ -1,6 +1,6 @@
 {
   "name": "@nirmal/design-system-angular",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Angular standalone components for the Nirmal Design System: all 81 components with the same markup, classes and accessibility as the CSS library, in every theme. Signals, forms support, SSR safe.",
   "type": "module",
   "license": "UNLICENSED",
@@ -9,6 +9,6 @@
   "types": "./dist/index.d.ts",
   "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
   "files": ["dist"],
-  "dependencies": { "@nirmal/design-system-core": "0.7.0", "tslib": "^2.6.0" },
+  "dependencies": { "@nirmal/design-system-core": "0.8.0", "tslib": "^2.6.0" },
   "peerDependencies": { "@nirmal/design-system": "^0.5.0", "@angular/core": ">=19.0.0", "@angular/common": ">=19.0.0", "@angular/forms": ">=19.0.0", "@angular/platform-browser": ">=19.0.0" }
 }

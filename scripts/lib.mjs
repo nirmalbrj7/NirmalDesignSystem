@@ -1,9 +1,10 @@
 // Shared helpers for the Nirmal Design System build. No dependencies.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-export const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
 export const readJSON = (p) => JSON.parse(read(p));
 export function write(p, text) {
   const abs = path.isAbsolute(p) ? p : path.join(ROOT, p);

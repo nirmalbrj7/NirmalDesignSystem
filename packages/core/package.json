@@ -1,6 +1,6 @@
 {
   "name": "@nirmal/design-system-core",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Framework-free helpers shared by the React, Vue and Angular packages of the Nirmal Design System: icon drawings, class names, modes, haptics, toasts, charts, calendar maths and the Records helpers (sync states, damage scale, location quality, signature pad).",
   "type": "module",
   "license": "UNLICENSED",

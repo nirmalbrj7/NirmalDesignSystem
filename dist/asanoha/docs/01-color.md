@@ -118,9 +118,9 @@ Ten steps per hue in OKLCH, 50 lightest to 900 darkest, with the Wada key colour
 
 Every pair is tested by `npm test` (`scripts/check-contrast.mjs`) in every mode. Text needs 4.5:1 (7:1 in Bright sun); control borders, focus rings, chart marks and primary fills need 3:1.
 
-- **Day**: 57 pairs, 0 below target. Tightest: `nds-primary` on `nds-bg` at 3.19:1 (needs 3).
-- **Night**: 57 pairs, 0 below target. Tightest: `nds-border` on `nds-surface` at 3.85:1 (needs 3).
-- **Evening**: 57 pairs, 0 below target. Tightest: `nds-border` on `nds-surface` at 4.09:1 (needs 3).
-- **Bright sun**: 57 pairs, 0 below target. Tightest: `nds-on-accent` on `nds-accent` at 7.72:1 (needs 7).
+- **Day**: 58 pairs, 0 below target. Tightest: `nds-primary` on `nds-bg` at 3.19:1 (needs 3).
+- **Night**: 58 pairs, 0 below target. Tightest: `nds-border` on `nds-surface` at 3.85:1 (needs 3).
+- **Evening**: 58 pairs, 0 below target. Tightest: `nds-border` on `nds-surface` at 4.09:1 (needs 3).
+- **Bright sun**: 58 pairs, 0 below target. Tightest: `nds-on-accent` on `nds-accent` at 7.72:1 (needs 7).
 
 The full table is in `contrast-report.md` beside the tokens.

@@ -116,9 +116,9 @@ Ten steps per hue in OKLCH, 50 lightest to 900 darkest, with the theme's key col
 
 Every pair is tested by `npm test` (`scripts/check-contrast.mjs`) in every mode. Text needs 4.5:1 (7:1 in Bright sun); control borders, focus rings, chart marks and primary fills need 3:1.
 
-- **Day**: 57 pairs, 0 below target. Tightest: `nds-on-accent` on `nds-accent` at 4.55:1 (needs 4.5).
-- **Night**: 57 pairs, 0 below target. Tightest: `nds-on-info` on `nds-info` at 5.81:1 (needs 4.5).
-- **Evening**: 57 pairs, 0 below target. Tightest: `nds-border` on `nds-surface` at 4.11:1 (needs 3).
-- **Bright sun**: 57 pairs, 0 below target. Tightest: `nds-danger-text` on `nds-danger-subtle` at 8.58:1 (needs 7).
+- **Day**: 58 pairs, 0 below target. Tightest: `nds-on-accent` on `nds-accent` at 4.55:1 (needs 4.5).
+- **Night**: 58 pairs, 0 below target. Tightest: `nds-text` on `heatmap step 5` at 5.25:1 (needs 4.5).
+- **Evening**: 58 pairs, 0 below target. Tightest: `nds-text` on `heatmap step 5` at 5.13:1 (needs 4.5).
+- **Bright sun**: 58 pairs, 0 below target. Tightest: `nds-danger-text` on `nds-danger-subtle` at 8.58:1 (needs 7).
 
 The full table is in `contrast-report.md` beside the tokens.

@@ -41,13 +41,25 @@ export interface ToastOptions {
   duration?: number;
 }
 
-export interface ChartSeries { name: string; values: number[]; }
+export interface ChartSeries {
+  name: string;
+  /** null means unknown or withheld: a gap in the chart, and the `empty` words in text. */
+  values: (number | null)[];
+  /** Grey for context instead of the series' own colour. */
+  muted?: boolean;
+}
 export interface ChartOptions {
-  type?: 'bar' | 'hbar' | 'line';
+  type?: 'bar' | 'hbar' | 'line' | 'stack' | 'funnel' | 'range' | 'heatmap';
   labels?: string[];
   series?: ChartSeries[];
   /** Appended to values in tooltips and the table, for example " m" or "%". */
   unit?: string;
+  /** For stack: every row is a whole, shown to 100%. */
+  percent?: boolean;
+  /** Words for missing values. Default "No data". */
+  empty?: string;
+  /** Writes every value, for example as money. */
+  format?: (value: number | null) => string;
 }
 
 export interface ThemeInfo {

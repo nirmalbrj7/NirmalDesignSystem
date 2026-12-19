@@ -2,9 +2,10 @@
 // Contrast test for every theme and mode. Text pairs need 4.5:1 (7:1 in Bright),
 // non-text marks (control borders, focus ring, chart series, primary fill) need 3:1.
 //   node scripts/check-contrast.mjs [theme...]
+import { pathToFileURL } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, readJSON, makeResolver, contrast } from './lib.mjs';
+import { ROOT, readJSON, makeResolver, contrast, over, toHex } from './lib.mjs';
 
 const GROUNDS = ['nds-bg', 'nds-bg-subtle', 'nds-surface', 'nds-surface-raised'];
 export const TEXT_PAIRS = [
@@ -49,10 +50,16 @@ export function checkTheme(T, val) {
       }
     }
   }
+  // Heatmap numbers sit on up to 48% of series 1 over the surface (HEAT in src/js/charts.js).
+  for (const [mode, v] of Object.entries(val)) {
+    const min = mode === 'bright' ? 7 : 4.5;
+    const ratio = contrast(v['nds-text'], over(toHex(v['nds-chart-1']) + '7A', v['nds-surface']));
+    rows.push({ mode, kind: 'text', fg: 'nds-text', bg: 'heatmap step 5', ratio, min, note: '' });
+  }
   return { rows, failures: rows.filter((r) => r.ratio < r.min) };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const F = readJSON('src/foundations.json');
   const ids = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(path.join(ROOT, 'src/themes')).filter((f) => f.endsWith('.json')).map((f) => f.replace('.json', ''));
   let failed = 0;
