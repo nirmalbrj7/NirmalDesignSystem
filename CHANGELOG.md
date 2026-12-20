@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.8.0 (Records for corrections and imports)
+
+Eight new **Records** components, taken from what RetrofitTwin's forms and admin screens needed. Each has docs, a live preview and styles in all five themes.
+
+- **ChoiceOther**: a choice whose "Other" option reveals a "Your own answer" box under it.
+- **ImageChoice**: answer by picking a picture card; the label is always shown, and a card whose picture fails shows the label alone.
+- **LocationFallback**: shown when photos were taken without a location; counts them and offers "Use my location" or typed coordinates.
+- **ExpressionField**: a monospaced formula box for show-when rules and calculations that names unknown functions and suggests the nearest one.
+- **RevisionHistory**: earlier versions of a submitted record, newest first, with who, when, the reason and the changed questions.
+- **ReasonDialog**: a dialog that asks why before correcting or reopening a record; the reason goes into the history.
+- **EditableTable**: a table of inputs with add and remove rows and a problem written in the row.
+- **ImportReport**: the check of a spreadsheet before import: totals, problems by row, warnings, then confirm.
+- The React, Vue and Angular packages do not have these eight yet; use the markup from the docs.
+- **Contrast**: all pairs still pass in every theme.
+
 ## 0.7.0 (charts for programmes) and packages 0.8.0
 
 - **Four chart types**: `stack` (parts of a whole, with `data-percent` for shares), `funnel` (ordered steps with the share of the first), `range` (low, median, high) and `heatmap` (one hue in five steps). They work in every theme and in the React, Vue and Angular `Chart`.

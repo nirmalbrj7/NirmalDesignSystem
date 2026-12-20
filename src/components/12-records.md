@@ -522,3 +522,243 @@ A value suggested by an AI model, shown beside the field it would fill, clearly 
 .nds-aisuggest__source { margin: 0; font-size: 14px; line-height: 20px; color: var(--nds-text-muted); }
 @media (forced-colors: active) { .nds-aisuggest { border: 2px dashed CanvasText; } }
 ```
+
+## ChoiceOther
+<!-- meta: group="Records" height=260 -->
+A single or multiple choice question whose last option is "Other". Choosing it reveals a text box for the person's own answer, directly under the option, so the answer stays tied to the choice.
+
+**States**: "Other" not chosen (text box hidden), chosen (text box shown and focused), chosen but empty (error on submit: "Write your own answer, or choose another option").
+
+**Behaviour**: the text box is shown with `hidden` toggled by the radio or checkbox, and is linked to it with `aria-controls`. Its value is saved with the choice, never as a separate question.
+
+```html preview
+<fieldset class="nds-fieldset nds-choiceother">
+  <legend class="nds-field__label">Main wall material</legend>
+  <label class="nds-radio"><input type="radio" name="wall"> Stone in mud mortar</label>
+  <label class="nds-radio"><input type="radio" name="wall"> Brick in cement mortar</label>
+  <label class="nds-radio"><input type="radio" name="wall" checked aria-controls="wall-other"> Other</label>
+  <div class="nds-field nds-choiceother__own" id="wall-other">
+    <label class="nds-field__label" for="wall-other-t">Your own answer</label>
+    <div class="nds-field__control"><input class="nds-field__input" id="wall-other-t" value="Rammed earth"></div>
+  </div>
+</fieldset>
+```
+
+```css
+.nds-choiceother__own { margin: calc(-1 * var(--nds-space-1)) 0 0 calc(24px + var(--nds-space-3)); padding-left: var(--nds-space-3); border-left: var(--nds-border-control) solid var(--nds-primary); }
+.nds-choiceother__own[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) { .nds-choiceother__own { animation: nds-choiceother-in var(--nds-duration-quick) var(--nds-ease-enter); } }
+@keyframes nds-choiceother-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (forced-colors: active) { .nds-choiceother__own { border-left-color: Highlight; } }
+```
+
+## ImageChoice
+<!-- meta: group="Records" height=280 -->
+A choice question answered by picking a picture, such as a roof shape or a crack pattern. Each option is a card with the picture above its label; the label is always shown, so the choice never depends on the picture alone.
+
+**States**: rest, hover, focus (ring around the card), chosen (primary edge and a tick), picture missing (the card shows the label only, never a broken image).
+
+**Behaviour**: each card is a real radio (or checkbox for several answers) inside a `<label>`. Pictures load lazily and are hidden if they fail.
+
+```html preview
+<fieldset class="nds-fieldset">
+  <legend class="nds-field__label">Roof shape</legend>
+  <div class="nds-imagechoice">
+    <label class="nds-imagechoice__card"><input type="radio" name="roof" class="nds-visually-hidden" checked><span class="nds-imagechoice__img" style="background: var(--nds-pattern-b);"><i data-nds-icon="home"></i></span><span class="nds-imagechoice__label">Gable</span></label>
+    <label class="nds-imagechoice__card"><input type="radio" name="roof" class="nds-visually-hidden"><span class="nds-imagechoice__img" style="background: var(--nds-pattern-b);"><i data-nds-icon="home"></i></span><span class="nds-imagechoice__label">Hip</span></label>
+    <label class="nds-imagechoice__card"><input type="radio" name="roof" class="nds-visually-hidden"><span class="nds-imagechoice__label">Flat (no picture)</span></label>
+  </div>
+</fieldset>
+```
+
+```css
+.nds-imagechoice { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--nds-space-3); }
+.nds-imagechoice__card { position: relative; display: grid; align-content: start; gap: var(--nds-space-2); padding: var(--nds-space-2); border: var(--nds-border-control) solid var(--nds-border-subtle); border-radius: var(--nds-radius-lg); background: var(--nds-surface); cursor: pointer; transition: border-color var(--nds-duration-fast) var(--nds-ease-standard), background var(--nds-duration-fast) var(--nds-ease-standard); }
+.nds-imagechoice__card:hover { border-color: var(--nds-border); }
+.nds-imagechoice__card:has(input:checked) { border-color: var(--nds-primary); background: var(--nds-primary-subtle); }
+.nds-imagechoice__card:has(input:checked)::after { content: "✓"; position: absolute; top: var(--nds-space-2); right: var(--nds-space-2); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--nds-primary); color: var(--nds-on-primary); font-weight: 700; font-size: 14px; }
+.nds-imagechoice__card:has(input:focus-visible) { outline: var(--nds-focus-width) solid var(--nds-focus); outline-offset: var(--nds-focus-offset); }
+.nds-imagechoice__img { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: var(--nds-radius-md); overflow: hidden; color: var(--nds-text-muted); }
+.nds-imagechoice__img img { width: 100%; height: 100%; object-fit: cover; }
+.nds-imagechoice__label { font-weight: 600; font-size: 15px; line-height: 22px; }
+.nds-imagechoice__card:has(input:checked) .nds-imagechoice__label { color: var(--nds-on-primary-subtle); }
+@media (forced-colors: active) { .nds-imagechoice__card:has(input:checked) { border: 3px solid Highlight; } }
+```
+
+## LocationFallback
+<!-- meta: group="Records" height=300 -->
+Shown when a question requires a location but some photos were taken without one, for example with GPS off. It says how many photos lack a location and offers two ways to add one: the device's location now, or coordinates typed in.
+
+**Content**: count the photos ("Photos without a location: 2") and say why it matters: the form cannot be sent until every photo has a place.
+
+**Behaviour**: "Use my location" asks the device once and fills both boxes; "Use these coordinates" applies them to every photo without a location. Latitude must be between -90 and 90, longitude between -180 and 180.
+
+```html preview
+<section class="nds-locfallback" aria-labelledby="lf-t">
+  <p class="nds-locfallback__title" id="lf-t"><i data-nds-icon="map-pin"></i>Photos without a location: 2</p>
+  <p class="nds-locfallback__help">This question needs a location for every photo. Add one before you send the form.</p>
+  <div class="nds-locfallback__row">
+    <button class="nds-btn nds-btn--secondary nds-btn--sm" type="button"><i data-nds-icon="gps-fix"></i>Use my location</button>
+    <div class="nds-field"><label class="nds-field__label" for="lf-lat">Latitude</label><div class="nds-field__control"><input class="nds-field__input" id="lf-lat" inputmode="decimal" value="28.0925"></div></div>
+    <div class="nds-field"><label class="nds-field__label" for="lf-lng">Longitude</label><div class="nds-field__control"><input class="nds-field__input" id="lf-lng" inputmode="decimal" value="84.56"></div></div>
+    <button class="nds-btn nds-btn--primary nds-btn--sm" type="button">Use these coordinates</button>
+  </div>
+</section>
+```
+
+```css
+.nds-locfallback { display: grid; gap: var(--nds-space-2); padding: var(--nds-space-4); border: var(--nds-border-control) solid var(--nds-warning); border-radius: var(--nds-radius-lg); background: var(--nds-warning-subtle); }
+.nds-locfallback__title { display: inline-flex; align-items: center; gap: var(--nds-space-2); margin: 0; font-weight: 700; color: var(--nds-warning-text); }
+.nds-locfallback__help { margin: 0; font-size: 14px; line-height: 20px; color: var(--nds-text); }
+.nds-locfallback__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--nds-space-3); }
+.nds-locfallback__row .nds-field { width: 9rem; }
+@media (forced-colors: active) { .nds-locfallback { border-color: CanvasText; } }
+```
+
+## ExpressionField
+<!-- meta: group="Records" height=260 -->
+A one-line formula box for form logic: "show this question when…", calculations and checks. It uses the monospaced face, lists the question names it can use, and warns about words it does not know, such as a misspelt function, before the form is published.
+
+**States**: rest, valid, warning (an unknown function or question name: the form can still be saved, but the word is named), error (the formula cannot be read: "Missing closing bracket").
+
+**Content**: name the word and offer the nearest known one: "Unknown function `cont`. Did you mean `count`?"
+
+```html preview
+<div class="nds-field nds-exprfield">
+  <label class="nds-field__label" for="ex1">Show this question when</label>
+  <div class="nds-field__control"><input class="nds-field__input" id="ex1" spellcheck="false" value="cont(rooms) > 2 and storeys >= 2" aria-describedby="ex1-w"></div>
+  <p class="nds-exprfield__warning" id="ex1-w"><i data-nds-icon="warning" class="nds-icon--sm"></i>Unknown function <code>cont</code>. Did you mean <code>count</code>?</p>
+  <p class="nds-field__help">Questions: <code>rooms</code>, <code>storeys</code>, <code>wall_material</code></p>
+</div>
+```
+
+```css
+.nds-exprfield .nds-field__input { font-family: var(--font-mono); font-size: 15px; }
+.nds-exprfield:has(.nds-exprfield__warning) .nds-field__control { border-color: var(--nds-warning); }
+.nds-exprfield__warning { display: flex; align-items: center; gap: var(--nds-space-1); margin: 0; font-size: 14px; line-height: 20px; color: var(--nds-warning-text); }
+.nds-exprfield code { font-family: var(--font-mono); padding: 0 4px; border-radius: var(--nds-radius-xs); background: var(--nds-bg-subtle); }
+@media (forced-colors: active) { .nds-exprfield:has(.nds-exprfield__warning) .nds-field__control { border: 2px dashed CanvasText; } }
+```
+
+## RevisionHistory
+<!-- meta: group="Records" height=320 -->
+The earlier versions of a submitted record, newest first. Each entry says who changed it, when, why, and which answers changed, with a link to see the answers as they were. Nothing is ever overwritten.
+
+**Content**: the reason is the person's own words and is required for every correction. List changed questions by their label, not their key.
+
+**Behaviour**: a list (`<ol>`) in reverse order. The current version is marked and is not a link.
+
+```html preview
+<section class="nds-revisions" aria-labelledby="rev-t">
+  <h3 class="nds-h4" id="rev-t">Earlier versions</h3>
+  <ol class="nds-revisions__list">
+    <li class="nds-revisions__item is-current"><p class="nds-revisions__meta"><span class="nds-badge nds-badge--primary">Version 3 · current</span> Asha Shrestha · 12 Dec, 10:42</p><p class="nds-revisions__reason">"Reopened to add the second crack photo."</p><p class="nds-revisions__changed">Changed: Photos of cracks</p></li>
+    <li class="nds-revisions__item"><p class="nds-revisions__meta"><span class="nds-badge">Version 2</span> Ram Thapa · 9 Dec, 16:05</p><p class="nds-revisions__reason">"The attic was counted as a storey."</p><p class="nds-revisions__changed">Changed: Number of storeys</p><a class="nds-link" href="#">View earlier answers</a></li>
+    <li class="nds-revisions__item"><p class="nds-revisions__meta"><span class="nds-badge">Version 1</span> Ram Thapa · 8 Dec, 11:20</p><p class="nds-revisions__reason">First submitted.</p><a class="nds-link" href="#">View earlier answers</a></li>
+  </ol>
+</section>
+```
+
+```css
+.nds-revisions { display: grid; gap: var(--nds-space-3); }
+.nds-revisions h3 { margin: 0; }
+.nds-revisions__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.nds-revisions__item { position: relative; display: grid; gap: var(--nds-space-1); padding: 0 0 var(--nds-space-4) var(--nds-space-6); border-left: var(--nds-border-control) solid var(--nds-border-subtle); margin-left: 6px; }
+.nds-revisions__item:last-child { border-left-color: transparent; padding-bottom: 0; }
+.nds-revisions__item::before { content: ""; position: absolute; left: -8px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--nds-surface); border: var(--nds-border-control) solid var(--nds-border); }
+.nds-revisions__item.is-current::before { background: var(--nds-primary); border-color: var(--nds-primary); }
+.nds-revisions__item p { margin: 0; }
+.nds-revisions__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nds-space-2); font-size: 14px; line-height: 20px; color: var(--nds-text-muted); }
+.nds-revisions__reason { font-size: 15px; line-height: 22px; }
+.nds-revisions__changed { font-size: 14px; line-height: 20px; color: var(--nds-text-muted); }
+.nds-revisions__item > .nds-link { justify-self: start; font-size: 14px; }
+@media (forced-colors: active) { .nds-revisions__item.is-current::before { background: Highlight; } }
+```
+
+## ReasonDialog
+<!-- meta: group="Records" height=320 -->
+A dialog that asks why before a change that others rely on: correcting or reopening a submitted form, sending a decision back. The reason is required and is kept in the record's history.
+
+**States**: reason empty (the confirm button is enabled but submitting shows "Say why you are making this change"), filled, saving.
+
+**Content**: the title names the action and the record; the help text says where the reason will be shown.
+
+```html preview
+<div class="nds-dialog nds-dialog--static nds-reasondialog" role="dialog" aria-modal="false" aria-labelledby="rd-t">
+  <div class="nds-dialog__head"><h2 class="nds-h4" id="rd-t">Reopen "House registration"?</h2><button class="nds-icon-btn nds-icon-btn--sm" type="button" aria-label="Close"><i data-nds-icon="close"></i></button></div>
+  <div class="nds-dialog__body">
+    <p>The form goes back to the field team as a draft. The version sent now is kept.</p>
+    <div class="nds-field">
+      <label class="nds-field__label" for="rd-r">Reason</label>
+      <div class="nds-field__control nds-field__control--multiline"><textarea class="nds-field__textarea" id="rd-r" rows="3" aria-describedby="rd-h">Add the second crack photo.</textarea></div>
+      <p class="nds-field__help" id="rd-h">Shown to everyone in the form's history.</p>
+    </div>
+  </div>
+  <div class="nds-dialog__foot"><button class="nds-btn nds-btn--ghost" type="button">Cancel</button><button class="nds-btn nds-btn--primary" type="button">Reopen form</button></div>
+</div>
+```
+
+```css
+.nds-reasondialog .nds-dialog__body { display: grid; gap: var(--nds-space-3); }
+.nds-reasondialog .nds-dialog__body > p { margin: 0; }
+```
+
+## EditableTable
+<!-- meta: group="Records" height=340 -->
+A table whose cells are inputs, for lists that are edited as a whole, such as a price list. Rows can be added and removed; a row with a problem is marked and the problem is written in the row.
+
+**States**: rest, editing (focus ring on the cell), row with error (danger edge and message), new row (empty, first cell focused).
+
+**Behaviour**: every input has an accessible name from its column and row (`aria-label="Unit price, Cement"`). Removing a row is undoable until the list is saved. Numbers are right-aligned and use tabular figures.
+
+```html preview
+<div class="nds-table-wrap nds-edittable">
+  <table class="nds-table">
+    <thead><tr><th scope="col">Item</th><th scope="col">Unit</th><th scope="col" class="is-num">Unit price</th><th scope="col"><span class="nds-visually-hidden">Remove</span></th></tr></thead>
+    <tbody>
+      <tr><td><input class="nds-edittable__input" aria-label="Item, row 1" value="Cement (50 kg bag)"></td><td><input class="nds-edittable__input" aria-label="Unit, row 1" value="bag"></td><td class="is-num"><input class="nds-edittable__input" aria-label="Unit price, row 1" inputmode="decimal" value="950"></td><td><button class="nds-icon-btn nds-icon-btn--sm" type="button" aria-label="Remove row 1"><i data-nds-icon="trash"></i></button></td></tr>
+      <tr class="is-invalid"><td><input class="nds-edittable__input" aria-label="Item, row 2" value="Rebar 12 mm"></td><td><input class="nds-edittable__input" aria-label="Unit, row 2" value="kg"></td><td class="is-num"><input class="nds-edittable__input" aria-label="Unit price, row 2" value="" aria-invalid="true" aria-describedby="et-e2"></td><td><button class="nds-icon-btn nds-icon-btn--sm" type="button" aria-label="Remove row 2"><i data-nds-icon="trash"></i></button></td></tr>
+      <tr class="nds-edittable__error"><td colspan="4" id="et-e2"><i data-nds-icon="error" class="nds-icon--sm"></i>Row 2: enter a unit price.</td></tr>
+    </tbody>
+  </table>
+  <button class="nds-btn nds-btn--ghost nds-btn--sm" type="button"><i data-nds-icon="plus"></i>Add a row</button>
+</div>
+```
+
+```css
+.nds-edittable { display: grid; justify-items: start; gap: var(--nds-space-2); }
+.nds-edittable .nds-table td { padding: var(--nds-space-1) var(--nds-space-2); }
+.nds-edittable__input { width: 100%; min-width: 5rem; min-height: 40px; padding: 0 var(--nds-space-2); border: var(--nds-border-hairline) solid transparent; border-radius: var(--nds-radius-sm); background: transparent; color: var(--nds-text); font: inherit; }
+.nds-edittable .is-num .nds-edittable__input { text-align: right; font-variant-numeric: tabular-nums; }
+.nds-edittable__input:hover { border-color: var(--nds-border-subtle); }
+.nds-edittable__input:focus { outline: var(--nds-focus-width) solid var(--nds-focus); outline-offset: 0; background: var(--nds-surface); }
+.nds-edittable__input[aria-invalid="true"] { border: var(--nds-border-control) solid var(--nds-danger); }
+.nds-edittable tr.is-invalid > td:first-child { box-shadow: inset 4px 0 0 var(--nds-danger); }
+.nds-edittable__error td { padding: var(--nds-space-1) var(--nds-space-4) var(--nds-space-2); color: var(--nds-danger-text); font-size: 14px; }
+.nds-edittable__error .nds-icon { vertical-align: -3px; margin-right: var(--nds-space-1); }
+@media (forced-colors: active) { .nds-edittable__input { border-color: CanvasText; } .nds-edittable__input[aria-invalid="true"] { border-style: dashed; } }
+```
+
+## ImportReport
+<!-- meta: group="Records" height=300 -->
+The result of checking a spreadsheet before it is imported: how many rows can be imported, the problems that stop a row (with the row number), and warnings that do not. Nothing is imported until the person confirms.
+
+**Content**: give the totals first, then each problem as "Row 7: unit price is not a number". Group more than ten problems of one kind ("Rows 12–30: unit missing").
+
+```html preview
+<section class="nds-importreport" aria-labelledby="ir-t">
+  <p class="nds-importreport__title" id="ir-t"><i data-nds-icon="file"></i>prices-gorkha-2026.xlsx · 46 rows read</p>
+  <ul class="nds-importreport__totals"><li><span class="nds-badge nds-badge--success">44 ready</span></li><li><span class="nds-badge nds-badge--danger">2 problems</span></li><li><span class="nds-badge nds-badge--warning">1 warning</span></li></ul>
+  <div class="nds-banner nds-banner--danger" role="alert"><i data-nds-icon="error"></i><div class="nds-banner__body"><p class="nds-banner__title">These rows will not be imported</p><ul class="nds-importreport__list"><li>Row 7: unit price is not a number ("nine fifty").</li><li>Row 31: item name is missing.</li></ul></div></div>
+  <div class="nds-banner nds-banner--warning"><i data-nds-icon="warning"></i><div class="nds-banner__body"><ul class="nds-importreport__list"><li>Row 12: "Rebar 12mm" is already in the list and will be replaced.</li></ul></div></div>
+  <div class="nds-row"><button class="nds-btn nds-btn--primary" type="button">Import 44 rows</button><button class="nds-btn nds-btn--ghost" type="button">Cancel</button></div>
+</section>
+```
+
+```css
+.nds-importreport { display: grid; gap: var(--nds-space-3); }
+.nds-importreport__title { display: inline-flex; align-items: center; gap: var(--nds-space-2); margin: 0; font-weight: 700; }
+.nds-importreport__totals { display: flex; flex-wrap: wrap; gap: var(--nds-space-2); margin: 0; padding: 0; list-style: none; }
+.nds-importreport__list { margin: var(--nds-space-1) 0 0; padding-left: var(--nds-space-5); font-size: 14px; line-height: 20px; }
+.nds-importreport__list li + li { margin-top: 2px; }
+```

@@ -1,6 +1,6 @@
 **市松 Ichimatsu**: A checkered field, one red sun. Calm green work surfaces with one red accent that marks the moment that matters.
 
-Nirmal Ichimatsu is one of five themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All five themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.7.0.
+Nirmal Ichimatsu is one of five themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All five themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.8.0.
 
 ## Principles
 
@@ -57,7 +57,7 @@ The mark is a rounded tile split into a 2 by 2 checker: two green quadrants, two
 
 ## Components
 
-84 components, each with a live preview and guidelines:
+92 components, each with a live preview and guidelines:
 
 - **Brand**: Logo, Pattern, ModeSwitch, Icon
 - **Actions**: Button, IconButton, Link
@@ -69,7 +69,7 @@ The mark is a rounded tile split into a 2 by 2 checker: two green quadrants, two
 - **Feedback**: Banner, Toast, ProgressBar, Spinner, Skeleton, Tooltip
 - **Overlays**: Dialog, Sheet, Menu, Popover, Lightbox, CommandPalette
 - **Data**: Chart, Stat
-- **Records**: SyncStatus, SyncQueue, ConflictResolver, DataTable, FilterBar, FieldPalette, FormCanvas, FieldInspector, SeverityScale, GeoCapture, PhotoCapture, SignatureCapture, CaseTimeline, MapPanel, PermissionMatrix, SecretField, AiSuggestion
+- **Records**: SyncStatus, SyncQueue, ConflictResolver, DataTable, FilterBar, FieldPalette, FormCanvas, FieldInspector, SeverityScale, GeoCapture, PhotoCapture, SignatureCapture, CaseTimeline, MapPanel, PermissionMatrix, SecretField, AiSuggestion, ChoiceOther, ImageChoice, LocationFallback, ExpressionField, RevisionHistory, ReasonDialog, EditableTable, ImportReport
 - **Spatial**: SpatialWindow, Ornament, AnchorLabel, Reticle, Waypoint
 
 Components are CSS classes plus data attributes (`components/bundle.css`), with a small behaviour script (`window.NDS` in `components/bundle.js`) for icons, art, keyboard patterns, modes, haptics, toasts and charts. They work in plain HTML and in any framework.

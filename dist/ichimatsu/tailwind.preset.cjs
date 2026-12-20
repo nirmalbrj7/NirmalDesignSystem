@@ -1,4 +1,4 @@
-// Nirmal Ichimatsu 0.7.0 Tailwind preset. Load tokens.css too; values are CSS variables so modes switch at runtime.
+// Nirmal Ichimatsu 0.8.0 Tailwind preset. Load tokens.css too; values are CSS variables so modes switch at runtime.
 module.exports = {
   "theme": {
     "extend": {
