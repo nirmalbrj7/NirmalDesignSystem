@@ -1,6 +1,6 @@
 **麻の葉 Asanoha**: Sakura and bamboo. Soft pink, bamboo green and a warm ember, for products that look after people.
 
-Nirmal Asanoha is one of five themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All five themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.7.0.
+Nirmal Asanoha is one of five themes of the Nirmal Design System, the shared language of Nirmal's products: locative stories, mixed reality research tools, studio apps and the website. All five themes share token names and components; this one sets the colours, type, shapes, motion and haptics. Release 0.8.0.
 
 ## Principles
 
@@ -60,7 +60,7 @@ The mark is a pink hexagon, the cell the asanoha star is built from, outlined in
 
 ## Components
 
-84 components, each with a live preview and guidelines:
+92 components, each with a live preview and guidelines:
 
 - **Brand**: Logo, Pattern, ModeSwitch, Icon
 - **Actions**: Button, IconButton, Link
@@ -72,7 +72,7 @@ The mark is a pink hexagon, the cell the asanoha star is built from, outlined in
 - **Feedback**: Banner, Toast, ProgressBar, Spinner, Skeleton, Tooltip
 - **Overlays**: Dialog, Sheet, Menu, Popover, Lightbox, CommandPalette
 - **Data**: Chart, Stat
-- **Records**: SyncStatus, SyncQueue, ConflictResolver, DataTable, FilterBar, FieldPalette, FormCanvas, FieldInspector, SeverityScale, GeoCapture, PhotoCapture, SignatureCapture, CaseTimeline, MapPanel, PermissionMatrix, SecretField, AiSuggestion
+- **Records**: SyncStatus, SyncQueue, ConflictResolver, DataTable, FilterBar, FieldPalette, FormCanvas, FieldInspector, SeverityScale, GeoCapture, PhotoCapture, SignatureCapture, CaseTimeline, MapPanel, PermissionMatrix, SecretField, AiSuggestion, ChoiceOther, ImageChoice, LocationFallback, ExpressionField, RevisionHistory, ReasonDialog, EditableTable, ImportReport
 - **Spatial**: SpatialWindow, Ornament, AnchorLabel, Reticle, Waypoint
 
 Components are CSS classes plus data attributes (`components/bundle.css`), with a small behaviour script (`window.NDS` in `components/bundle.js`) for icons, art, keyboard patterns, modes, haptics, toasts and charts. They work in plain HTML and in any framework.

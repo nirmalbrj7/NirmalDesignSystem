@@ -1,4 +1,4 @@
-/*! Nirmal Design System 0.7.0 — charts only. */
+/*! Nirmal Design System 0.8.0 — charts only. */
 /* Charts of the Nirmal Design System: inline SVG, no dependencies.
  * The build puts this function inside nds.js and also ships it alone as dist/charts.js, so an app
  * that has its own component library can use the charts without the rest.
