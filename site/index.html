@@ -39,6 +39,8 @@
   [data-pg-theme="newhope"] .pg-hero__slab { height: 64px; background-color: var(--nds-primary); background-image: linear-gradient(var(--nds-primary-hover) 2px, transparent 2px), linear-gradient(90deg, var(--nds-primary-hover) 2px, transparent 2px); background-size: 48px 32px, 48px 32px; background-position: 0 0, 0 0; }
   [data-theme="bright"][data-pg-theme="newhope"] .pg-hero { background: var(--nds-surface); }
   .pg-section { margin: var(--nds-space-12) 0 var(--nds-space-6); scroll-margin-top: 96px; }
+  #react-example .nds-codeblock__head { flex-wrap: wrap; }
+  #react-example-copy[hidden] { display: none; }
   .pg-section > h2 { margin: 0 0 var(--nds-space-2); }
   .pg-section > p { margin: 0 0 var(--nds-space-6); color: var(--nds-text-muted); max-width: 68ch; }
   .pg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--nds-space-3); }
@@ -216,6 +218,7 @@
   <nav class="pg-nav" aria-label="Contents">
     <p class="nds-overline">Foundations</p>
     <a href="#f-color">Colour</a><a href="#f-type">Typography</a><a href="#f-icons">Icons</a><a href="#f-illicons">Illicons</a><a href="#f-illustrations">Illustrations</a>
+    <a href="#react-example">React example</a>
     <p class="nds-overline">Brand</p><a href="#c-Logo">Logo</a><a href="#c-Pattern">Pattern</a><a href="#c-ModeSwitch">ModeSwitch</a><a href="#c-Icon">Icon</a><p class="nds-overline">Actions</p><a href="#c-Button">Button</a><a href="#c-IconButton">IconButton</a><a href="#c-Link">Link</a><p class="nds-overline">Inputs</p><a href="#c-TextField">TextField</a><a href="#c-TextArea">TextArea</a><a href="#c-CodeField">CodeField</a><a href="#c-Select">Select</a><a href="#c-Checkbox">Checkbox</a><a href="#c-Radio">Radio</a><a href="#c-Switch">Switch</a><a href="#c-Slider">Slider</a><a href="#c-SegmentedControl">SegmentedControl</a><a href="#c-ColorField">ColorField</a><a href="#c-Search">Search</a><a href="#c-DatePicker">DatePicker</a><a href="#c-FileUpload">FileUpload</a><p class="nds-overline">Selection</p><a href="#c-Chip">Chip</a><a href="#c-Badge">Badge</a><a href="#c-Avatar">Avatar</a><p class="nds-overline">Content</p><a href="#c-Card">Card</a><a href="#c-PromptCard">PromptCard</a><a href="#c-List">List</a><a href="#c-Table">Table</a><a href="#c-Accordion">Accordion</a><a href="#c-EmptyState">EmptyState</a><a href="#c-DescriptionList">DescriptionList</a><a href="#c-StepList">StepList</a><a href="#c-Figure">Figure</a><a href="#c-Gallery">Gallery</a><a href="#c-VideoEmbed">VideoEmbed</a><a href="#c-CodeBlock">CodeBlock</a><a href="#c-Kbd">Kbd</a><p class="nds-overline">Page</p><a href="#c-SkipLink">SkipLink</a><a href="#c-PageHeader">PageHeader</a><a href="#c-PageSection">PageSection</a><a href="#c-EntryList">EntryList</a><a href="#c-SiteFooter">SiteFooter</a><p class="nds-overline">Navigation</p><a href="#c-NavBar">NavBar</a><a href="#c-Sidebar">Sidebar</a><a href="#c-BottomNav">BottomNav</a><a href="#c-Tabs">Tabs</a><a href="#c-Breadcrumbs">Breadcrumbs</a><a href="#c-Pagination">Pagination</a><a href="#c-Stepper">Stepper</a><p class="nds-overline">Feedback</p><a href="#c-Banner">Banner</a><a href="#c-Toast">Toast</a><a href="#c-ProgressBar">ProgressBar</a><a href="#c-Spinner">Spinner</a><a href="#c-Skeleton">Skeleton</a><a href="#c-Tooltip">Tooltip</a><p class="nds-overline">Overlays</p><a href="#c-Dialog">Dialog</a><a href="#c-Sheet">Sheet</a><a href="#c-Menu">Menu</a><a href="#c-Popover">Popover</a><a href="#c-Lightbox">Lightbox</a><a href="#c-CommandPalette">CommandPalette</a><p class="nds-overline">Data</p><a href="#c-Chart">Chart</a><a href="#c-Stat">Stat</a><p class="nds-overline">Records</p><a href="#c-SyncStatus">SyncStatus</a><a href="#c-SyncQueue">SyncQueue</a><a href="#c-ConflictResolver">ConflictResolver</a><a href="#c-DataTable">DataTable</a><a href="#c-FilterBar">FilterBar</a><a href="#c-FieldPalette">FieldPalette</a><a href="#c-FormCanvas">FormCanvas</a><a href="#c-FieldInspector">FieldInspector</a><a href="#c-SeverityScale">SeverityScale</a><a href="#c-GeoCapture">GeoCapture</a><a href="#c-PhotoCapture">PhotoCapture</a><a href="#c-SignatureCapture">SignatureCapture</a><a href="#c-CaseTimeline">CaseTimeline</a><a href="#c-MapPanel">MapPanel</a><a href="#c-PermissionMatrix">PermissionMatrix</a><a href="#c-SecretField">SecretField</a><a href="#c-AiSuggestion">AiSuggestion</a><a href="#c-ChoiceOther">ChoiceOther</a><a href="#c-ImageChoice">ImageChoice</a><a href="#c-LocationFallback">LocationFallback</a><a href="#c-ExpressionField">ExpressionField</a><a href="#c-RevisionHistory">RevisionHistory</a><a href="#c-ReasonDialog">ReasonDialog</a><a href="#c-EditableTable">EditableTable</a><a href="#c-ImportReport">ImportReport</a><p class="nds-overline">Spatial</p><a href="#c-SpatialWindow">SpatialWindow</a><a href="#c-Ornament">Ornament</a><a href="#c-AnchorLabel">AnchorLabel</a><a href="#c-Reticle">Reticle</a><a href="#c-Waypoint">Waypoint</a>
   </nav>
 
@@ -228,6 +231,7 @@
         <div class="nds-row" style="margin-top: var(--nds-space-6); --nds-gap: 12px; flex-wrap: wrap;">
           <a class="nds-btn nds-btn--primary" href="#c-Button"><i data-nds-icon="grid"></i>Components</a>
           <a class="nds-btn nds-btn--secondary" href="#f-color"><i data-nds-icon="palette"></i>Foundations</a>
+          <a class="nds-btn nds-btn--secondary" href="#react-example">React example</a>
         </div>
       </div>
       <div class="pg-hero__art" aria-hidden="true"><div class="nds-pattern"></div><div class="pg-hero__sun"></div><div class="pg-hero__slab"></div></div>
@@ -273,6 +277,78 @@
       <h2 class="nds-h2">Illustrations</h2>
       <p>Spot illustrations for empty, offline, success and onboarding moments.</p>
       <div class="pg-art pg-art--wide" id="pg-illustrations"></div>
+    </section>
+
+    <section class="pg-section" id="react-example" aria-labelledby="react-example-title">
+      <h2 class="nds-h2" id="react-example-title">React example: Project name</h2>
+      <p>A complete React 18/19 form with an accessible error and a preview. Copy it into your app, import one generated theme stylesheet, then render <code>&lt;ProjectName /&gt;</code>.</p>
+      <p><a class="nds-link" href="https://github.com/nirmalbrj7/NirmalDesignSystem/tree/main/packages#react">React setup guide</a> · <a class="nds-link" href="examples/ProjectName.tsx" download>Download TSX</a></p>
+      <div class="nds-codeblock">
+        <div class="nds-codeblock__head">
+          <span class="nds-codeblock__label">ProjectName.tsx</span>
+          <button class="nds-codeblock__copy" id="react-example-copy" type="button" hidden>Copy React code</button>
+        </div>
+        <pre tabindex="0" role="region" aria-label="ProjectName.tsx source"><code id="react-example-source">'use client';
+
+import { useId, useRef, useState, type FormEvent } from 'react';
+
+export default function ProjectName() {
+  const id = useId();
+  const field = useRef&lt;HTMLInputElement&gt;(null);
+  const [name, setName] = useState('');
+  const [error, setError] = useState('');
+  const [preview, setPreview] = useState('');
+
+  function previewName(event: FormEvent&lt;HTMLFormElement&gt;) {
+    event.preventDefault();
+    const value = name.trim();
+    if (!value) {
+      setPreview('');
+      setError('Enter a project name.');
+      requestAnimationFrame(() =&gt; field.current?.focus());
+      return;
+    }
+    setError('');
+    setPreview(value);
+  }
+
+  return (
+    &lt;form className=&quot;nds-stack&quot; noValidate onSubmit={previewName}&gt;
+      &lt;div className=&quot;nds-field&quot;&gt;
+        &lt;label className=&quot;nds-field__label&quot; htmlFor={id}&gt;Project name (required)&lt;/label&gt;
+        &lt;div className=&quot;nds-field__control&quot;&gt;
+          &lt;input
+            id={id}
+            ref={field}
+            className=&quot;nds-field__input&quot;
+            type=&quot;text&quot;
+            value={name}
+            required
+            maxLength={60}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? id + '-error ' + id + '-help' : id + '-help'}
+            onChange={(event) =&gt; {
+              setName(event.currentTarget.value);
+              setError('');
+              setPreview('');
+            }}
+          /&gt;
+        &lt;/div&gt;
+        &lt;p className=&quot;nds-field__help&quot; id={id + '-help'}&gt;Use up to 60 characters.&lt;/p&gt;
+        {error &amp;&amp; &lt;p className=&quot;nds-field__error&quot; id={id + '-error'}&gt;{error}&lt;/p&gt;}
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;button className=&quot;nds-btn nds-btn--primary&quot; type=&quot;submit&quot;&gt;Preview name&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div role=&quot;status&quot;&gt;
+        {preview &amp;&amp; &lt;p className=&quot;nds-banner nds-banner--success&quot;&gt;Preview: {preview}&lt;/p&gt;}
+      &lt;/div&gt;
+    &lt;/form&gt;
+  );
+}
+</code></pre>
+      </div>
+      <p class="nds-body-sm" id="react-example-status" role="status"></p>
     </section>
 
     <section class="pg-section" id="components">
@@ -1305,6 +1381,18 @@
 
 <script>
 (function () {
+  var copyExample = document.getElementById('react-example-copy');
+  var copyStatus = document.getElementById('react-example-status');
+  var exampleSource = document.getElementById('react-example-source');
+  copyExample.hidden = false;
+  copyExample.addEventListener('click', async function () {
+    try {
+      await navigator.clipboard.writeText(exampleSource.textContent);
+      copyStatus.textContent = 'React code copied.';
+    } catch {
+      copyStatus.textContent = 'Copy is unavailable. Select the code or use Download TSX.';
+    }
+  });
   var params = new URLSearchParams(location.search);
   var themeSel = document.getElementById('pg-theme-select');
   var SWATCHES = ['nds-bg', 'nds-surface', 'nds-surface-raised', 'nds-surface-inverse', 'nds-text', 'nds-text-muted', 'nds-border', 'nds-primary', 'nds-primary-subtle', 'nds-accent', 'nds-accent-subtle', 'nds-highlight', 'nds-link', 'nds-focus', 'nds-success', 'nds-warning', 'nds-danger', 'nds-info'];
