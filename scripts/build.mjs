@@ -343,13 +343,16 @@ function buildSite() {
   const themes = allThemes.map((id) => readJSON(`src/themes/${id}.json`));
   const cards = components.map((c) => `<section class="pg-card" id="c-${c.name}"><header class="pg-card-head"><h2 class="nds-label-lg">${c.name}</h2><span class="nds-caption">${c.meta.group || ''}</span></header><div class="nds-preview" data-preview="${c.name}">\n${c.preview}\n</div></section>`).join('\n');
   const nav = GROUP_ORDER.map((g) => { const items = components.filter((c) => c.meta.group === g); return items.length ? `<p class="nds-overline">${g}</p>` + items.map((c) => `<a href="#c-${c.name}">${c.name}</a>`).join('') : ''; }).join('');
+  const reactExample = read('packages/examples/react/ProjectName.tsx');
   const html = read('src/site/index.html')
     .replace('<!--THEMES-->', themes.map((t) => `<option value="${t.id}">${t.name} ${t.kanji}</option>`).join(''))
     .replace('<!--MODES-->', F.modes.map((m) => `<option value="${m.id}">${m.name} · ${m.native}</option>`).join(''))
     .replace('<!--NAV-->', nav)
     .replace('<!--CARDS-->', cards)
+    .replace('<!--REACT-EXAMPLE-->', () => esc(reactExample))
     .replace(/__VERSION__/g, VERSION);
   write('site/index.html', html);
+  write('site/examples/ProjectName.tsx', reactExample);
   for (const t of themes) {
     const d = `dist/${t.id}`;
     if (!fs.existsSync(path.join(ROOT, d, 'tokens.css'))) continue;

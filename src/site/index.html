@@ -39,6 +39,8 @@
   [data-pg-theme="newhope"] .pg-hero__slab { height: 64px; background-color: var(--nds-primary); background-image: linear-gradient(var(--nds-primary-hover) 2px, transparent 2px), linear-gradient(90deg, var(--nds-primary-hover) 2px, transparent 2px); background-size: 48px 32px, 48px 32px; background-position: 0 0, 0 0; }
   [data-theme="bright"][data-pg-theme="newhope"] .pg-hero { background: var(--nds-surface); }
   .pg-section { margin: var(--nds-space-12) 0 var(--nds-space-6); scroll-margin-top: 96px; }
+  #react-example .nds-codeblock__head { flex-wrap: wrap; }
+  #react-example-copy[hidden] { display: none; }
   .pg-section > h2 { margin: 0 0 var(--nds-space-2); }
   .pg-section > p { margin: 0 0 var(--nds-space-6); color: var(--nds-text-muted); max-width: 68ch; }
   .pg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--nds-space-3); }
@@ -216,6 +218,7 @@
   <nav class="pg-nav" aria-label="Contents">
     <p class="nds-overline">Foundations</p>
     <a href="#f-color">Colour</a><a href="#f-type">Typography</a><a href="#f-icons">Icons</a><a href="#f-illicons">Illicons</a><a href="#f-illustrations">Illustrations</a>
+    <a href="#react-example">React example</a>
     <!--NAV-->
   </nav>
 
@@ -228,6 +231,7 @@
         <div class="nds-row" style="margin-top: var(--nds-space-6); --nds-gap: 12px; flex-wrap: wrap;">
           <a class="nds-btn nds-btn--primary" href="#c-Button"><i data-nds-icon="grid"></i>Components</a>
           <a class="nds-btn nds-btn--secondary" href="#f-color"><i data-nds-icon="palette"></i>Foundations</a>
+          <a class="nds-btn nds-btn--secondary" href="#react-example">React example</a>
         </div>
       </div>
       <div class="pg-hero__art" aria-hidden="true"><div class="nds-pattern"></div><div class="pg-hero__sun"></div><div class="pg-hero__slab"></div></div>
@@ -275,6 +279,20 @@
       <div class="pg-art pg-art--wide" id="pg-illustrations"></div>
     </section>
 
+    <section class="pg-section" id="react-example" aria-labelledby="react-example-title">
+      <h2 class="nds-h2" id="react-example-title">React example: Project name</h2>
+      <p>A complete React 18/19 form with an accessible error and a preview. Copy it into your app, import one generated theme stylesheet, then render <code>&lt;ProjectName /&gt;</code>.</p>
+      <p><a class="nds-link" href="https://github.com/nirmalbrj7/NirmalDesignSystem/tree/main/packages#react">React setup guide</a> · <a class="nds-link" href="examples/ProjectName.tsx" download>Download TSX</a></p>
+      <div class="nds-codeblock">
+        <div class="nds-codeblock__head">
+          <span class="nds-codeblock__label">ProjectName.tsx</span>
+          <button class="nds-codeblock__copy" id="react-example-copy" type="button" hidden>Copy React code</button>
+        </div>
+        <pre tabindex="0" role="region" aria-label="ProjectName.tsx source"><code id="react-example-source"><!--REACT-EXAMPLE--></code></pre>
+      </div>
+      <p class="nds-body-sm" id="react-example-status" role="status"></p>
+    </section>
+
     <section class="pg-section" id="components">
       <h2 class="nds-h2">Components</h2>
       <p>Every component, live. Keyboard, screen reader and touch behaviour come from the behaviour layer.</p>
@@ -289,6 +307,18 @@
 
 <script>
 (function () {
+  var copyExample = document.getElementById('react-example-copy');
+  var copyStatus = document.getElementById('react-example-status');
+  var exampleSource = document.getElementById('react-example-source');
+  copyExample.hidden = false;
+  copyExample.addEventListener('click', async function () {
+    try {
+      await navigator.clipboard.writeText(exampleSource.textContent);
+      copyStatus.textContent = 'React code copied.';
+    } catch {
+      copyStatus.textContent = 'Copy is unavailable. Select the code or use Download TSX.';
+    }
+  });
   var params = new URLSearchParams(location.search);
   var themeSel = document.getElementById('pg-theme-select');
   var SWATCHES = ['nds-bg', 'nds-surface', 'nds-surface-raised', 'nds-surface-inverse', 'nds-text', 'nds-text-muted', 'nds-border', 'nds-primary', 'nds-primary-subtle', 'nds-accent', 'nds-accent-subtle', 'nds-highlight', 'nds-link', 'nds-focus', 'nds-success', 'nds-warning', 'nds-danger', 'nds-info'];

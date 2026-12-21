@@ -38,20 +38,27 @@ Swap `fuji` for `ichimatsu`, `asanoha`, `homura` or `newhope`. The theme script 
 
 ## React
 
-```tsx
-import { Button, TextField, Dialog } from '@nirmal/design-system-react';
+Start with [ProjectName.tsx](examples/react/ProjectName.tsx), a complete React
+18/19 example with a required field, keyboard submit, inline validation, and
+preview status. You can also copy it from the
+[playground](https://design-system.nirmalad.com.np/#react-example).
 
-export function Signup() {
-  const [open, setOpen] = useState(false);
-  return <>
-    <TextField label="Name" help="Your full name" />
-    <Button variant="primary" iconStart="plus" onClick={() => setOpen(true)}>Add</Button>
-    <Dialog open={open} onClose={() => setOpen(false)} title="Saved">Your story is safe.</Dialog>
-  </>;
-}
-```
+1. In the design-system checkout, run `npm ci` and `npm run build`.
+2. Copy `dist/ichimatsu/ichimatsu.css` to your React app's `src/` folder and
+   import `./ichimatsu.css` once from your app entry point. To use another
+   theme, copy that theme's full CSS instead. Do not load both theme files.
+3. Copy `ProjectName.tsx` beside your app entry point and render
+   `<ProjectName />` after importing `ProjectName` from `./ProjectName`.
 
-Controlled and uncontrolled props follow React habits: `value` with `onChange`, or `defaultValue`. Every component forwards extra props to its root element.
+This example uses the system's semantic HTML and CSS classes directly. React
+owns the form behavior, so the theme JavaScript and framework wrapper are not
+required. Set `data-theme="day"`, `"night"`, `"evening"`, or `"bright"` on
+`<html>` to change the appearance. The form does not send or save the name.
+
+Apps already using the React wrapper can use its `TextField` and `Button`
+components instead of writing the field and button markup. Controlled and
+uncontrolled props follow React habits: `value` with `onChange`, or
+`defaultValue`. Every component forwards extra props to its root element.
 
 ## Vue
 
