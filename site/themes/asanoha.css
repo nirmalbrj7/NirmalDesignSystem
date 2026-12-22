@@ -1792,6 +1792,8 @@ body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-t
 }
 [data-theme="bright"] {
   --ichi-on-ramp: #FFFFFF;
+  /* White text sits on coat-a in table headers: keep it as dark as the primary so it holds 7:1. */
+  --ichi-coat-a: var(--nds-primary);
   --sumi-scar: #8A3648;
   --sumi-crimson: #6C2535;
   --sumi-crimson-2: #6C2535;
