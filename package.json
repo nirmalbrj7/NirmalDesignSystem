@@ -3,8 +3,10 @@
   "version": "0.8.0",
   "description": "Nirmal Design System: one component library, five themes (Ichimatsu, Fuji, Asanoha, Homura, NewHope), four modes (Day, Night, Evening, Bright sun).",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "files": [
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md",
     "dist"
   ],
   "exports": {

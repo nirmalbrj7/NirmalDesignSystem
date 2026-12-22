@@ -3,12 +3,12 @@
   "version": "0.8.0",
   "description": "React components for the Nirmal Design System: all 81 components with the same markup, classes and accessibility as the CSS library, in every theme.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
-  "files": ["dist"],
+  "files": ["NOTICE", "THIRD_PARTY_NOTICES.md", "dist"],
   "dependencies": { "@nirmal/design-system-core": "0.8.0" },
   "peerDependencies": { "@nirmal/design-system": "^0.5.0", "react": ">=18", "react-dom": ">=18" }
 }
