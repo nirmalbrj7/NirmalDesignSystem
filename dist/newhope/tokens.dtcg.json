@@ -1,320 +1,376 @@
 {
   "$description": "Nirmal NewHope 0.8.0. Semantic colours are grouped per mode.",
   "primitive": {
-    "teal": {
+    "tyrian": {
       "50": {
         "$type": "color",
-        "$value": "#EEF9F8"
+        "$value": "#F0F8FE"
       },
       "100": {
         "$type": "color",
-        "$value": "#D5F0EE"
+        "$value": "#E1EFFA"
       },
       "200": {
         "$type": "color",
-        "$value": "#ABE0DC"
+        "$value": "#CFDFEC"
       },
       "300": {
         "$type": "color",
-        "$value": "#79C9C3"
+        "$value": "#B3C7D8"
       },
       "400": {
         "$type": "color",
-        "$value": "#46AEA8"
+        "$value": "#95ADC1"
       },
       "500": {
         "$type": "color",
-        "$value": "#1F918C"
+        "$value": "#7893A9"
       },
       "600": {
         "$type": "color",
-        "$value": "#0E7772"
+        "$value": "#5C7A92"
       },
       "700": {
         "$type": "color",
-        "$value": "#0B5F5C"
+        "$value": "#41617B"
       },
       "800": {
         "$type": "color",
-        "$value": "#0A4A48"
+        "$value": "#2A4B65"
       },
       "900": {
         "$type": "color",
-        "$value": "#073533"
+        "$value": "#12354E"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#00233A"
       }
     },
-    "dawn": {
+    "glaucous": {
       "50": {
         "$type": "color",
-        "$value": "#FFF6EC"
+        "$value": "#EBFAFE"
       },
       "100": {
         "$type": "color",
-        "$value": "#FFE8CC"
+        "$value": "#D6F3FA"
       },
       "200": {
         "$type": "color",
-        "$value": "#FFD09A"
+        "$value": "#C1E3EC"
       },
       "300": {
         "$type": "color",
-        "$value": "#FDB463"
+        "$value": "#A5C8D1"
       },
       "400": {
         "$type": "color",
-        "$value": "#F39A3A"
+        "$value": "#8EB0B9"
       },
       "500": {
         "$type": "color",
-        "$value": "#DB7F1F"
+        "$value": "#76959D"
       },
       "600": {
         "$type": "color",
-        "$value": "#B96511"
+        "$value": "#607B82"
       },
       "700": {
         "$type": "color",
-        "$value": "#944E0C"
+        "$value": "#4A6268"
       },
       "800": {
         "$type": "color",
-        "$value": "#6E3909"
+        "$value": "#384C51"
       },
       "900": {
         "$type": "color",
-        "$value": "#4A2606"
+        "$value": "#26363A"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#172326"
       }
     },
-    "stone": {
+    "slate": {
       "0": {
         "$type": "color",
         "$value": "#FFFFFF"
       },
       "50": {
         "$type": "color",
-        "$value": "#F6F7F6"
+        "$value": "#F3F8FA"
       },
       "100": {
         "$type": "color",
-        "$value": "#ECEEED"
+        "$value": "#E9EEF0"
       },
       "200": {
         "$type": "color",
-        "$value": "#D8DCDB"
+        "$value": "#D3DFE3"
       },
       "300": {
         "$type": "color",
-        "$value": "#BEC4C2"
+        "$value": "#BBC6CB"
       },
       "400": {
         "$type": "color",
-        "$value": "#A0A8A6"
+        "$value": "#A0ABB0"
       },
       "500": {
         "$type": "color",
-        "$value": "#828B89"
+        "$value": "#879196"
       },
       "600": {
         "$type": "color",
-        "$value": "#66706E"
+        "$value": "#6E787C"
       },
       "700": {
         "$type": "color",
-        "$value": "#4E5856"
+        "$value": "#565F64"
       },
       "800": {
         "$type": "color",
-        "$value": "#384140"
+        "$value": "#40494D"
       },
       "900": {
         "$type": "color",
-        "$value": "#232B2A"
+        "$value": "#2B3438"
       },
       "950": {
         "$type": "color",
-        "$value": "#121A19"
+        "$value": "#192226"
       }
     },
-    "sprout": {
+    "benzol": {
       "50": {
         "$type": "color",
-        "$value": "#F0FAEB"
+        "$value": "#ECFBF8"
       },
       "100": {
         "$type": "color",
-        "$value": "#DCF2D1"
+        "$value": "#D6F4F0"
       },
       "200": {
         "$type": "color",
-        "$value": "#BCE3A9"
+        "$value": "#B4E9E2"
       },
       "300": {
         "$type": "color",
-        "$value": "#94CF7C"
+        "$value": "#76D8CE"
       },
       "400": {
         "$type": "color",
-        "$value": "#6DB656"
+        "$value": "#50BEB3"
       },
       "500": {
         "$type": "color",
-        "$value": "#4F9A3B"
+        "$value": "#00978D"
       },
       "600": {
         "$type": "color",
-        "$value": "#3A7F2B"
+        "$value": "#08887F"
       },
       "700": {
         "$type": "color",
-        "$value": "#2D6622"
+        "$value": "#046C65"
       },
       "800": {
         "$type": "color",
-        "$value": "#214D1A"
+        "$value": "#05534E"
       },
       "900": {
         "$type": "color",
-        "$value": "#163511"
+        "$value": "#033C37"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#022724"
       }
     },
-    "sky": {
+    "olympic": {
       "50": {
         "$type": "color",
-        "$value": "#F0F6FE"
+        "$value": "#F1F7FF"
       },
       "100": {
         "$type": "color",
-        "$value": "#DCEAFC"
+        "$value": "#E1EEFE"
       },
       "200": {
         "$type": "color",
-        "$value": "#B9D3F7"
+        "$value": "#C6DFFE"
       },
       "300": {
         "$type": "color",
-        "$value": "#8DB6EF"
+        "$value": "#A2C7F5"
       },
       "400": {
         "$type": "color",
-        "$value": "#5F95E3"
+        "$value": "#85ACDD"
       },
       "500": {
         "$type": "color",
-        "$value": "#3D77CF"
+        "$value": "#6A92C3"
       },
       "600": {
         "$type": "color",
-        "$value": "#2B5FB3"
+        "$value": "#5A82B3"
       },
       "700": {
         "$type": "color",
-        "$value": "#224B91"
+        "$value": "#3B5F8C"
       },
       "800": {
         "$type": "color",
-        "$value": "#1B3A70"
+        "$value": "#284971"
       },
       "900": {
         "$type": "color",
-        "$value": "#13284F"
+        "$value": "#163456"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#07213E"
       }
     },
-    "amber": {
+    "diamine": {
       "50": {
         "$type": "color",
-        "$value": "#FFF7E6"
+        "$value": "#EFFAF2"
       },
       "100": {
         "$type": "color",
-        "$value": "#FFEBBF"
+        "$value": "#DDF4E3"
       },
       "200": {
         "$type": "color",
-        "$value": "#FFD68A"
+        "$value": "#C1E8CC"
       },
       "300": {
         "$type": "color",
-        "$value": "#FFBE4D"
+        "$value": "#97D5AB"
       },
       "400": {
         "$type": "color",
-        "$value": "#F5A524"
+        "$value": "#76BB8E"
       },
       "500": {
         "$type": "color",
-        "$value": "#D98A0B"
+        "$value": "#56A272"
       },
       "600": {
         "$type": "color",
-        "$value": "#B36F06"
+        "$value": "#368958"
       },
       "700": {
         "$type": "color",
-        "$value": "#8C5605"
+        "$value": "#1A7444"
       },
       "800": {
         "$type": "color",
-        "$value": "#664004"
+        "$value": "#02572E"
       },
       "900": {
         "$type": "color",
-        "$value": "#452B03"
+        "$value": "#013E20"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#012813"
       }
     },
-    "brick": {
+    "signal": {
       "50": {
         "$type": "color",
-        "$value": "#FFF3F1"
+        "$value": "#FEF5EC"
       },
       "100": {
         "$type": "color",
-        "$value": "#FFE2DD"
+        "$value": "#FCE9D7"
       },
       "200": {
         "$type": "color",
-        "$value": "#FFC3B9"
+        "$value": "#F6D6B6"
       },
       "300": {
         "$type": "color",
-        "$value": "#FB9A8B"
+        "$value": "#FFB25A"
       },
       "400": {
         "$type": "color",
-        "$value": "#EE6E5D"
+        "$value": "#F99D1B"
       },
       "500": {
         "$type": "color",
-        "$value": "#D84B3A"
+        "$value": "#C87B03"
       },
       "600": {
         "$type": "color",
-        "$value": "#B9352A"
+        "$value": "#A56502"
       },
       "700": {
         "$type": "color",
-        "$value": "#992A21"
+        "$value": "#845003"
       },
       "800": {
         "$type": "color",
-        "$value": "#76211A"
+        "$value": "#663D02"
       },
       "900": {
         "$type": "color",
-        "$value": "#521712"
+        "$value": "#4A2B01"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#311A00"
       }
     },
-    "paper": {
+    "crimson": {
       "50": {
         "$type": "color",
-        "$value": "#F7F6F2"
+        "$value": "#FFF4F5"
       },
       "100": {
         "$type": "color",
-        "$value": "#EFEEE8"
+        "$value": "#FFE6E8"
       },
       "200": {
         "$type": "color",
-        "$value": "#E4E2DA"
+        "$value": "#FFCED3"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#FEA9B3"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#F58091"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#DC6176"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#C2415C"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#A72144"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#880230"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#630221"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#430014"
       }
     }
   },
@@ -322,42 +378,42 @@
     "day": {
       "bg": {
         "$type": "color",
-        "$value": "{primitive.paper.50}",
-        "$description": "Page background behind every surface: warm paper by day."
+        "$value": "{primitive.slate.50}",
+        "$description": "Page background behind every surface: a cool, near-white mist by day that cuts glare without tinting text."
       },
       "bg-subtle": {
         "$type": "color",
-        "$value": "{primitive.paper.100}",
+        "$value": "{primitive.slate.100}",
         "$description": "Alternating sections, table zebra rows, sidebar ground."
       },
       "surface": {
         "$type": "color",
-        "$value": "{primitive.stone.0}",
+        "$value": "{primitive.slate.0}",
         "$description": "Cards, panels, inputs and sheets."
       },
       "surface-raised": {
         "$type": "color",
-        "$value": "{primitive.stone.0}",
+        "$value": "{primitive.slate.0}",
         "$description": "Menus, popovers and dialogs that float above a surface."
       },
       "surface-sunken": {
         "$type": "color",
-        "$value": "{primitive.paper.200}",
+        "$value": "{primitive.slate.200}",
         "$description": "Wells, code blocks, form-builder canvas, track of sliders and progress bars."
       },
       "surface-inverse": {
         "$type": "color",
-        "$value": "{primitive.stone.950}",
+        "$value": "{primitive.tyrian.950}",
         "$description": "Tooltips and toasts: the one surface that flips."
       },
       "scrim": {
         "$type": "color",
-        "$value": "rgba(18, 26, 25, 0.52)",
+        "$value": "rgba(11, 18, 23, 0.56)",
         "$description": "Overlay behind dialogs and sheets."
       },
       "glass": {
         "$type": "color",
-        "$value": "rgba(255, 255, 255, 0.82)",
+        "$value": "rgba(255, 255, 255, 0.86)",
         "$description": "Translucent material for sticky bars, map overlays and camera overlays. Opaque in Bright."
       },
       "glass-rim": {
@@ -367,914 +423,914 @@
       },
       "border-subtle": {
         "$type": "color",
-        "$value": "#DEDCD3",
+        "$value": "{primitive.slate.200}",
         "$description": "Dividers, table rules and card hairlines. Decorative, never the only boundary of a control."
       },
       "border": {
         "$type": "color",
-        "$value": "{primitive.stone.600}",
-        "$description": "Boundary of inputs, checkboxes and other controls; holds 3:1 on bg and surface."
+        "$value": "{primitive.slate.600}",
+        "$description": "Control edges: inputs, checkboxes, radios, secondary buttons. Holds 3:1 on every ground."
       },
       "border-strong": {
         "$type": "color",
-        "$value": "{primitive.stone.900}",
-        "$description": "Secondary buttons, selected outlines and strong frames."
+        "$value": "{primitive.slate.900}",
+        "$description": "Selected and pressed edges, table header rules."
       },
       "panel-edge": {
         "$type": "color",
-        "$value": "#D3D0C6",
-        "$description": "NewHope's quiet 1px panel edge on cards, lists, tables, menus and dialogs."
+        "$value": "{primitive.slate.200}",
+        "$description": "NewHope's quiet 1px edge on cards and panels."
       },
       "text": {
         "$type": "color",
-        "$value": "{primitive.stone.950}",
-        "$description": "Body copy and headings on bg, bg-subtle, surface and surface-raised."
+        "$value": "{primitive.slate.950}",
+        "$description": "Body text and headings."
       },
       "text-muted": {
         "$type": "color",
-        "$value": "{primitive.stone.700}",
-        "$description": "Secondary copy, helper text, placeholders and captions on bg, bg-subtle, surface and surface-raised."
+        "$value": "{primitive.slate.700}",
+        "$description": "Secondary text, captions, metadata. Holds 4.5:1 (7:1 in Bright)."
       },
       "text-inverse": {
         "$type": "color",
-        "$value": "{primitive.paper.50}",
-        "$description": "Text on surface-inverse (tooltips, toasts)."
+        "$value": "{primitive.slate.50}",
+        "$description": "Text on the inverse surface."
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{primitive.stone.500}",
-        "$description": "Disabled labels on disabled-bg. Exempt from contrast minimums but kept readable."
+        "$value": "{primitive.slate.500}",
+        "$description": "Disabled labels. Exempt from contrast rules, but never the only sign a control is off."
       },
       "link": {
         "$type": "color",
-        "$value": "{primitive.teal.700}",
-        "$description": "Inline links on bg and surface; always underlined."
+        "$value": "{primitive.tyrian.800}",
+        "$description": "Links, always underlined in NewHope."
       },
       "primary": {
         "$type": "color",
-        "$value": "{primitive.teal.700}",
-        "$description": "Primary action fill, selected state, progress."
+        "$value": "{primitive.tyrian.900}",
+        "$description": "Primary actions and selected states: Dark Tyrian Blue by day, Light Glaucous Blue on dark grounds."
       },
       "primary-hover": {
         "$type": "color",
-        "$value": "{primitive.teal.800}",
-        "$description": "Primary fill on hover."
+        "$value": "{primitive.tyrian.950}",
+        "$description": "Primary hover."
       },
       "primary-active": {
         "$type": "color",
-        "$value": "{primitive.teal.900}",
-        "$description": "Primary fill while pressed."
+        "$value": "#00182A",
+        "$description": "Primary pressed."
       },
       "on-primary": {
         "$type": "color",
-        "$value": "{primitive.stone.0}",
-        "$description": "Text and icons on primary, primary-hover and primary-active."
+        "$value": "{primitive.slate.0}",
+        "$description": "Text and icons on primary."
       },
       "primary-subtle": {
         "$type": "color",
-        "$value": "{primitive.teal.100}",
-        "$description": "Selected rows, active nav item, tinted chips, the selected field in the form builder."
+        "$value": "{primitive.tyrian.100}",
+        "$description": "Selected rows, active nav, info-neutral wells."
       },
       "on-primary-subtle": {
         "$type": "color",
-        "$value": "{primitive.teal.800}",
-        "$description": "Text and icons on primary-subtle."
+        "$value": "{primitive.tyrian.900}",
+        "$description": "Text on primary-subtle."
       },
       "accent": {
         "$type": "color",
-        "$value": "#BD6E14",
-        "$description": "The dawn sun: one moment per screen. Notification dots, the logo sun, a hero highlight, a new-item marker. Never a status colour."
+        "$value": "{primitive.benzol.700}",
+        "$description": "Lifeline teal: one moment per screen. Live markers, the next visit, notification dots. Never a status."
       },
       "accent-hover": {
         "$type": "color",
-        "$value": "{primitive.dawn.500}",
-        "$description": "Accent fill on hover."
+        "$value": "{primitive.benzol.800}",
+        "$description": "Accent hover."
       },
       "on-accent": {
         "$type": "color",
-        "$value": "{primitive.stone.950}",
-        "$description": "Text and icons on accent and accent-hover."
+        "$value": "{primitive.slate.0}",
+        "$description": "Text on accent."
       },
       "accent-subtle": {
         "$type": "color",
-        "$value": "{primitive.dawn.100}",
-        "$description": "Tinted ground for accent badges and callouts."
+        "$value": "{primitive.benzol.50}",
+        "$description": "Quiet accent wells."
       },
       "on-accent-subtle": {
         "$type": "color",
-        "$value": "{primitive.dawn.800}",
+        "$value": "{primitive.benzol.800}",
         "$description": "Text on accent-subtle."
       },
       "highlight": {
         "$type": "color",
-        "$value": "{primitive.dawn.200}",
-        "$description": "Marker highlight behind text, search hits, text selection."
+        "$value": "{primitive.glaucous.200}",
+        "$description": "Text selection and marked search hits: Light Glaucous Blue, not yellow."
       },
       "on-highlight": {
         "$type": "color",
-        "$value": "{primitive.stone.950}",
+        "$value": "{primitive.slate.950}",
         "$description": "Text on highlight."
       },
       "focus": {
         "$type": "color",
-        "$value": "{primitive.sky.700}",
-        "$description": "Focus ring, drawn 3px outside the control. Holds 3:1 on every ground and differs from primary."
+        "$value": "{primitive.olympic.700}",
+        "$description": "Focus ring, 3px with a 2px gap. Olympic Blue, a separate hue from the primary. Holds 3:1 on every ground."
       },
       "success": {
         "$type": "color",
-        "$value": "{primitive.sprout.700}",
-        "$description": "Success fill (badge, toast stripe, synced dot). Pair with an icon and a word."
+        "$value": "{primitive.diamine.500}",
+        "$description": "Safe, inspected, done. Always with a check icon and a word."
       },
       "on-success": {
         "$type": "color",
-        "$value": "{primitive.stone.0}",
+        "$value": "{primitive.slate.950}",
         "$description": "Text on success."
       },
       "success-subtle": {
         "$type": "color",
-        "$value": "{primitive.sprout.100}",
-        "$description": "Success banner ground."
+        "$value": "{primitive.diamine.50}",
+        "$description": "Success wells and banners."
       },
       "success-text": {
         "$type": "color",
-        "$value": "{primitive.sprout.800}",
-        "$description": "Success text and icons on success-subtle, surface and bg."
+        "$value": "{primitive.diamine.800}",
+        "$description": "Success text on light wells."
       },
       "warning": {
         "$type": "color",
-        "$value": "{primitive.amber.300}",
-        "$description": "Warning fill. Always carries dark on-warning text and a triangle icon."
+        "$value": "{primitive.signal.300}",
+        "$description": "Caution, restricted use. Yellow Orange fill with dark text, always with a triangle icon and a word."
       },
       "on-warning": {
         "$type": "color",
-        "$value": "{primitive.stone.950}",
+        "$value": "{primitive.slate.950}",
         "$description": "Text on warning."
       },
       "warning-subtle": {
         "$type": "color",
-        "$value": "{primitive.amber.100}",
-        "$description": "Warning banner ground, offline and queued states."
+        "$value": "{primitive.signal.50}",
+        "$description": "Warning wells and banners."
       },
       "warning-text": {
         "$type": "color",
-        "$value": "{primitive.amber.800}",
-        "$description": "Warning text and icons on warning-subtle, surface and bg."
+        "$value": "{primitive.signal.800}",
+        "$description": "Warning text on light wells."
       },
       "danger": {
         "$type": "color",
-        "$value": "{primitive.brick.700}",
-        "$description": "Destructive buttons, error fills and unsafe-building markers."
+        "$value": "{primitive.crimson.800}",
+        "$description": "Unsafe, do not enter, destructive. Always with an octagon icon and a word."
       },
       "on-danger": {
         "$type": "color",
-        "$value": "{primitive.stone.0}",
+        "$value": "{primitive.slate.0}",
         "$description": "Text on danger."
       },
       "danger-subtle": {
         "$type": "color",
-        "$value": "{primitive.brick.100}",
-        "$description": "Error banner ground, invalid field tint."
+        "$value": "{primitive.crimson.50}",
+        "$description": "Danger wells and banners."
       },
       "danger-text": {
         "$type": "color",
-        "$value": "{primitive.brick.700}",
-        "$description": "Error messages and icons on danger-subtle, surface and bg."
+        "$value": "{primitive.crimson.700}",
+        "$description": "Danger text on light wells."
       },
       "info": {
         "$type": "color",
-        "$value": "{primitive.sky.700}",
-        "$description": "Informational fill."
+        "$value": "{primitive.olympic.800}",
+        "$description": "Information and guidance."
       },
       "on-info": {
         "$type": "color",
-        "$value": "{primitive.stone.0}",
+        "$value": "{primitive.slate.0}",
         "$description": "Text on info."
       },
       "info-subtle": {
         "$type": "color",
-        "$value": "{primitive.sky.100}",
-        "$description": "Info banner ground."
+        "$value": "{primitive.olympic.50}",
+        "$description": "Info wells and banners."
       },
       "info-text": {
         "$type": "color",
-        "$value": "{primitive.sky.700}",
-        "$description": "Info text and icons on info-subtle, surface and bg."
+        "$value": "{primitive.olympic.800}",
+        "$description": "Info text on light wells."
       },
       "disabled-bg": {
         "$type": "color",
-        "$value": "{primitive.stone.100}",
-        "$description": "Fill of disabled controls."
+        "$value": "{primitive.slate.100}",
+        "$description": "Disabled control fill."
       },
       "chart-1": {
         "$type": "color",
-        "$value": "#00766A",
-        "$description": "Series 1, bluish green. From the Okabe-Ito colour-blind-safe set, darkened to hold 3:1."
+        "$value": "{primitive.tyrian.800}",
+        "$description": "Series 1: Dark Tyrian Blue."
       },
       "chart-2": {
         "$type": "color",
-        "$value": "#C25200",
-        "$description": "Series 2, vermilion."
+        "$value": "{primitive.signal.600}",
+        "$description": "Series 2: Yellow Orange."
       },
       "chart-3": {
         "$type": "color",
-        "$value": "#0068A8",
-        "$description": "Series 3, blue."
+        "$value": "{primitive.benzol.600}",
+        "$description": "Series 3: Benzol Green."
       },
       "chart-4": {
         "$type": "color",
-        "$value": "#856A00",
-        "$description": "Series 4, ochre. Also the one highlighted series in a focus chart."
+        "$value": "{primitive.crimson.600}",
+        "$description": "Series 4: Red, lightened so it is not read as danger."
       },
       "chart-5": {
         "$type": "color",
-        "$value": "#A8487F",
-        "$description": "Series 5, reddish purple."
+        "$value": "{primitive.olympic.500}",
+        "$description": "Series 5: Olympic Blue."
       },
       "chart-other": {
         "$type": "color",
-        "$value": "{primitive.stone.500}",
-        "$description": "Other, totals, baselines and de-emphasised context. A grey, never a sixth series."
+        "$value": "{primitive.slate.500}",
+        "$description": "Other, remainder and baseline series."
       },
       "chart-grid": {
         "$type": "color",
-        "$value": "#E4E2DA",
-        "$description": "Gridlines. Axis labels use text-muted."
+        "$value": "{primitive.slate.200}",
+        "$description": "Gridlines."
       },
       "pattern-a": {
         "$type": "color",
-        "$value": "#D9D5C9",
-        "$description": "Running-bond mortar lines, the foreground of the pattern."
+        "$value": "{primitive.glaucous.200}",
+        "$description": "Running-bond mortar lines."
       },
       "pattern-b": {
         "$type": "color",
-        "$value": "{primitive.paper.100}",
-        "$description": "Running-bond pattern ground."
+        "$value": "{primitive.slate.50}",
+        "$description": "Running-bond ground."
       },
       "logo-tile": {
         "$type": "color",
-        "$value": "{primitive.teal.700}",
-        "$description": "The teal tile of the mark."
+        "$value": "#12354E",
+        "$description": "Logo tile: Dark Tyrian Blue."
       },
       "logo-check": {
         "$type": "color",
-        "$value": "{primitive.dawn.200}",
-        "$description": "The roof line over the N."
+        "$value": "#A5C8D1",
+        "$description": "Logo roof line: Light Glaucous Blue."
       },
       "logo-ink": {
         "$type": "color",
-        "$value": "{primitive.stone.0}",
-        "$description": "The N in the logo tile."
+        "$value": "{primitive.slate.0}",
+        "$description": "Logo N."
       },
       "logo-sun": {
         "$type": "color",
-        "$value": "{primitive.dawn.400}",
-        "$description": "The dawn sun beside the tile."
+        "$value": "#F99D1B",
+        "$description": "Logo beacon: Yellow Orange, plate 2 with Dark Tyrian Blue. Brand only, never a status."
       },
       "anchor": {
         "$type": "color",
-        "$value": "#BD6E14",
-        "$description": "Map pin dot and leader line of spatial and AR labels."
+        "$value": "{primitive.benzol.700}",
+        "$description": "AR anchor leader lines and dots."
       }
     },
     "night": {
       "bg": {
         "$type": "color",
-        "$value": "#0E1716",
-        "$description": "Page background behind every surface: warm paper by day."
+        "$value": "#0B1217",
+        "$description": "Page background behind every surface: a cool, near-white mist by day that cuts glare without tinting text."
       },
       "bg-subtle": {
         "$type": "color",
-        "$value": "#131E1D",
+        "$value": "#0F181E",
         "$description": "Alternating sections, table zebra rows, sidebar ground."
       },
       "surface": {
         "$type": "color",
-        "$value": "#182423",
+        "$value": "#142028",
         "$description": "Cards, panels, inputs and sheets."
       },
       "surface-raised": {
         "$type": "color",
-        "$value": "#1F2D2C",
+        "$value": "#1A2832",
         "$description": "Menus, popovers and dialogs that float above a surface."
       },
       "surface-sunken": {
         "$type": "color",
-        "$value": "#0A1110",
+        "$value": "#071015",
         "$description": "Wells, code blocks, form-builder canvas, track of sliders and progress bars."
       },
       "surface-inverse": {
         "$type": "color",
-        "$value": "#EAF2F0",
+        "$value": "#E8EFF2",
         "$description": "Tooltips and toasts: the one surface that flips."
       },
       "scrim": {
         "$type": "color",
-        "$value": "rgba(0, 0, 0, 0.66)",
+        "$value": "rgba(0, 0, 0, 0.68)",
         "$description": "Overlay behind dialogs and sheets."
       },
       "glass": {
         "$type": "color",
-        "$value": "rgba(24, 36, 35, 0.84)",
+        "$value": "rgba(20, 32, 40, 0.86)",
         "$description": "Translucent material for sticky bars, map overlays and camera overlays. Opaque in Bright."
       },
       "glass-rim": {
         "$type": "color",
-        "$value": "rgba(234, 242, 240, 0.16)",
+        "$value": "rgba(232, 239, 242, 0.16)",
         "$description": "1px rim light on glass edges."
       },
       "border-subtle": {
         "$type": "color",
-        "$value": "#2A3837",
+        "$value": "#24333C",
         "$description": "Dividers, table rules and card hairlines. Decorative, never the only boundary of a control."
       },
       "border": {
         "$type": "color",
-        "$value": "#7E8E8B",
-        "$description": "Boundary of inputs, checkboxes and other controls; holds 3:1 on bg and surface."
+        "$value": "#7D8F99",
+        "$description": "Control edges: inputs, checkboxes, radios, secondary buttons. Holds 3:1 on every ground."
       },
       "border-strong": {
         "$type": "color",
-        "$value": "{primitive.stone.300}",
-        "$description": "Secondary buttons, selected outlines and strong frames."
+        "$value": "{primitive.slate.300}",
+        "$description": "Selected and pressed edges, table header rules."
       },
       "panel-edge": {
         "$type": "color",
-        "$value": "#2F3F3D",
-        "$description": "NewHope's quiet 1px panel edge on cards, lists, tables, menus and dialogs."
+        "$value": "#2A3A44",
+        "$description": "NewHope's quiet 1px edge on cards and panels."
       },
       "text": {
         "$type": "color",
-        "$value": "#EAF2F0",
-        "$description": "Body copy and headings on bg, bg-subtle, surface and surface-raised."
+        "$value": "#E8EFF2",
+        "$description": "Body text and headings."
       },
       "text-muted": {
         "$type": "color",
-        "$value": "#A9B8B5",
-        "$description": "Secondary copy, helper text, placeholders and captions on bg, bg-subtle, surface and surface-raised."
+        "$value": "#A6B6BE",
+        "$description": "Secondary text, captions, metadata. Holds 4.5:1 (7:1 in Bright)."
       },
       "text-inverse": {
         "$type": "color",
-        "$value": "#0E1716",
-        "$description": "Text on surface-inverse (tooltips, toasts)."
+        "$value": "#0B1217",
+        "$description": "Text on the inverse surface."
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "#5F6E6C",
-        "$description": "Disabled labels on disabled-bg. Exempt from contrast minimums but kept readable."
+        "$value": "#5C6C75",
+        "$description": "Disabled labels. Exempt from contrast rules, but never the only sign a control is off."
       },
       "link": {
         "$type": "color",
-        "$value": "{primitive.teal.300}",
-        "$description": "Inline links on bg and surface; always underlined."
+        "$value": "{primitive.glaucous.300}",
+        "$description": "Links, always underlined in NewHope."
       },
       "primary": {
         "$type": "color",
-        "$value": "{primitive.teal.300}",
-        "$description": "Primary action fill, selected state, progress."
+        "$value": "{primitive.glaucous.300}",
+        "$description": "Primary actions and selected states: Dark Tyrian Blue by day, Light Glaucous Blue on dark grounds."
       },
       "primary-hover": {
         "$type": "color",
-        "$value": "{primitive.teal.200}",
-        "$description": "Primary fill on hover."
+        "$value": "{primitive.glaucous.200}",
+        "$description": "Primary hover."
       },
       "primary-active": {
         "$type": "color",
-        "$value": "{primitive.teal.100}",
-        "$description": "Primary fill while pressed."
+        "$value": "{primitive.glaucous.100}",
+        "$description": "Primary pressed."
       },
       "on-primary": {
         "$type": "color",
-        "$value": "{primitive.stone.950}",
-        "$description": "Text and icons on primary, primary-hover and primary-active."
+        "$value": "{primitive.tyrian.950}",
+        "$description": "Text and icons on primary."
       },
       "primary-subtle": {
         "$type": "color",
-        "$value": "#173634",
-        "$description": "Selected rows, active nav item, tinted chips, the selected field in the form builder."
+        "$value": "#1B3444",
+        "$description": "Selected rows, active nav, info-neutral wells."
       },
       "on-primary-subtle": {
         "$type": "color",
-        "$value": "{primitive.teal.200}",
-        "$description": "Text and icons on primary-subtle."
+        "$value": "{primitive.glaucous.200}",
+        "$description": "Text on primary-subtle."
       },
       "accent": {
         "$type": "color",
-        "$value": "{primitive.dawn.400}",
-        "$description": "The dawn sun: one moment per screen. Notification dots, the logo sun, a hero highlight, a new-item marker. Never a status colour."
+        "$value": "{primitive.benzol.200}",
+        "$description": "Lifeline teal: one moment per screen. Live markers, the next visit, notification dots. Never a status."
       },
       "accent-hover": {
         "$type": "color",
-        "$value": "{primitive.dawn.300}",
-        "$description": "Accent fill on hover."
+        "$value": "{primitive.benzol.100}",
+        "$description": "Accent hover."
       },
       "on-accent": {
         "$type": "color",
-        "$value": "{primitive.stone.950}",
-        "$description": "Text and icons on accent and accent-hover."
+        "$value": "{primitive.tyrian.950}",
+        "$description": "Text on accent."
       },
       "accent-subtle": {
         "$type": "color",
-        "$value": "#3A2612",
-        "$description": "Tinted ground for accent badges and callouts."
+        "$value": "#123230",
+        "$description": "Quiet accent wells."
       },
       "on-accent-subtle": {
         "$type": "color",
-        "$value": "{primitive.dawn.200}",
+        "$value": "{primitive.benzol.200}",
         "$description": "Text on accent-subtle."
       },
       "highlight": {
         "$type": "color",
-        "$value": "{primitive.dawn.300}",
-        "$description": "Marker highlight behind text, search hits, text selection."
+        "$value": "{primitive.glaucous.400}",
+        "$description": "Text selection and marked search hits: Light Glaucous Blue, not yellow."
       },
       "on-highlight": {
         "$type": "color",
-        "$value": "{primitive.stone.950}",
+        "$value": "{primitive.tyrian.950}",
         "$description": "Text on highlight."
       },
       "focus": {
         "$type": "color",
-        "$value": "{primitive.sky.300}",
-        "$description": "Focus ring, drawn 3px outside the control. Holds 3:1 on every ground and differs from primary."
+        "$value": "{primitive.olympic.300}",
+        "$description": "Focus ring, 3px with a 2px gap. Olympic Blue, a separate hue from the primary. Holds 3:1 on every ground."
       },
       "success": {
         "$type": "color",
-        "$value": "{primitive.sprout.400}",
-        "$description": "Success fill (badge, toast stripe, synced dot). Pair with an icon and a word."
+        "$value": "{primitive.diamine.400}",
+        "$description": "Safe, inspected, done. Always with a check icon and a word."
       },
       "on-success": {
         "$type": "color",
-        "$value": "{primitive.stone.950}",
+        "$value": "{primitive.tyrian.950}",
         "$description": "Text on success."
       },
       "success-subtle": {
         "$type": "color",
-        "$value": "#16291A",
-        "$description": "Success banner ground."
+        "$value": "#12291D",
+        "$description": "Success wells and banners."
       },
       "success-text": {
         "$type": "color",
-        "$value": "{primitive.sprout.300}",
-        "$description": "Success text and icons on success-subtle, surface and bg."
+        "$value": "{primitive.diamine.300}",
+        "$description": "Success text on light wells."
       },
       "warning": {
         "$type": "color",
-        "$value": "{primitive.amber.300}",
-        "$description": "Warning fill. Always carries dark on-warning text and a triangle icon."
+        "$value": "{primitive.signal.300}",
+        "$description": "Caution, restricted use. Yellow Orange fill with dark text, always with a triangle icon and a word."
       },
       "on-warning": {
         "$type": "color",
-        "$value": "{primitive.stone.950}",
+        "$value": "{primitive.tyrian.950}",
         "$description": "Text on warning."
       },
       "warning-subtle": {
         "$type": "color",
-        "$value": "#2E2308",
-        "$description": "Warning banner ground, offline and queued states."
+        "$value": "#30230C",
+        "$description": "Warning wells and banners."
       },
       "warning-text": {
         "$type": "color",
-        "$value": "{primitive.amber.200}",
-        "$description": "Warning text and icons on warning-subtle, surface and bg."
+        "$value": "{primitive.signal.200}",
+        "$description": "Warning text on light wells."
       },
       "danger": {
         "$type": "color",
-        "$value": "{primitive.brick.400}",
-        "$description": "Destructive buttons, error fills and unsafe-building markers."
+        "$value": "{primitive.crimson.500}",
+        "$description": "Unsafe, do not enter, destructive. Always with an octagon icon and a word."
       },
       "on-danger": {
         "$type": "color",
-        "$value": "{primitive.stone.950}",
+        "$value": "{primitive.tyrian.950}",
         "$description": "Text on danger."
       },
       "danger-subtle": {
         "$type": "color",
-        "$value": "#3A1714",
-        "$description": "Error banner ground, invalid field tint."
+        "$value": "#3A1520",
+        "$description": "Danger wells and banners."
       },
       "danger-text": {
         "$type": "color",
-        "$value": "{primitive.brick.300}",
-        "$description": "Error messages and icons on danger-subtle, surface and bg."
+        "$value": "{primitive.crimson.300}",
+        "$description": "Danger text on light wells."
       },
       "info": {
         "$type": "color",
-        "$value": "{primitive.sky.400}",
-        "$description": "Informational fill."
+        "$value": "{primitive.olympic.300}",
+        "$description": "Information and guidance."
       },
       "on-info": {
         "$type": "color",
-        "$value": "{primitive.stone.950}",
+        "$value": "{primitive.tyrian.950}",
         "$description": "Text on info."
       },
       "info-subtle": {
         "$type": "color",
-        "$value": "#152337",
-        "$description": "Info banner ground."
+        "$value": "#172538",
+        "$description": "Info wells and banners."
       },
       "info-text": {
         "$type": "color",
-        "$value": "{primitive.sky.300}",
-        "$description": "Info text and icons on info-subtle, surface and bg."
+        "$value": "{primitive.olympic.200}",
+        "$description": "Info text on light wells."
       },
       "disabled-bg": {
         "$type": "color",
-        "$value": "#1F2D2C",
-        "$description": "Fill of disabled controls."
+        "$value": "#1A2832",
+        "$description": "Disabled control fill."
       },
       "chart-1": {
         "$type": "color",
-        "$value": "#3FBFA6",
-        "$description": "Series 1, bluish green. From the Okabe-Ito colour-blind-safe set, darkened to hold 3:1."
+        "$value": "{primitive.glaucous.400}",
+        "$description": "Series 1: Dark Tyrian Blue."
       },
       "chart-2": {
         "$type": "color",
-        "$value": "#F08A3C",
-        "$description": "Series 2, vermilion."
+        "$value": "{primitive.signal.400}",
+        "$description": "Series 2: Yellow Orange."
       },
       "chart-3": {
         "$type": "color",
-        "$value": "#5AAEE6",
-        "$description": "Series 3, blue."
+        "$value": "{primitive.benzol.600}",
+        "$description": "Series 3: Benzol Green."
       },
       "chart-4": {
         "$type": "color",
-        "$value": "#D6B43C",
-        "$description": "Series 4, ochre. Also the one highlighted series in a focus chart."
+        "$value": "{primitive.crimson.300}",
+        "$description": "Series 4: Red, lightened so it is not read as danger."
       },
       "chart-5": {
         "$type": "color",
-        "$value": "#DD8FC0",
-        "$description": "Series 5, reddish purple."
+        "$value": "{primitive.olympic.600}",
+        "$description": "Series 5: Olympic Blue."
       },
       "chart-other": {
         "$type": "color",
-        "$value": "#7E8E8B",
-        "$description": "Other, totals, baselines and de-emphasised context. A grey, never a sixth series."
+        "$value": "#7D8F99",
+        "$description": "Other, remainder and baseline series."
       },
       "chart-grid": {
         "$type": "color",
-        "$value": "#2A3837",
-        "$description": "Gridlines. Axis labels use text-muted."
+        "$value": "#24333C",
+        "$description": "Gridlines."
       },
       "pattern-a": {
         "$type": "color",
-        "$value": "#26403D",
-        "$description": "Running-bond mortar lines, the foreground of the pattern."
+        "$value": "#22394A",
+        "$description": "Running-bond mortar lines."
       },
       "pattern-b": {
         "$type": "color",
-        "$value": "#121D1C",
-        "$description": "Running-bond pattern ground."
+        "$value": "#0F1A21",
+        "$description": "Running-bond ground."
       },
       "logo-tile": {
         "$type": "color",
-        "$value": "{primitive.teal.300}",
-        "$description": "The teal tile of the mark."
+        "$value": "{primitive.glaucous.300}",
+        "$description": "Logo tile: Dark Tyrian Blue."
       },
       "logo-check": {
         "$type": "color",
-        "$value": "{primitive.stone.950}",
-        "$description": "The roof line over the N."
+        "$value": "{primitive.tyrian.950}",
+        "$description": "Logo roof line: Light Glaucous Blue."
       },
       "logo-ink": {
         "$type": "color",
-        "$value": "{primitive.stone.950}",
-        "$description": "The N in the logo tile."
+        "$value": "{primitive.tyrian.950}",
+        "$description": "Logo N."
       },
       "logo-sun": {
         "$type": "color",
-        "$value": "{primitive.dawn.400}",
-        "$description": "The dawn sun beside the tile."
+        "$value": "#F99D1B",
+        "$description": "Logo beacon: Yellow Orange, plate 2 with Dark Tyrian Blue. Brand only, never a status."
       },
       "anchor": {
         "$type": "color",
-        "$value": "{primitive.dawn.400}",
-        "$description": "Map pin dot and leader line of spatial and AR labels."
+        "$value": "{primitive.benzol.400}",
+        "$description": "AR anchor leader lines and dots."
       }
     },
     "evening": {
       "bg": {
         "$type": "color",
-        "$value": "#19140F",
-        "$description": "Page background behind every surface: warm paper by day."
+        "$value": "#141414",
+        "$description": "Page background behind every surface: a cool, near-white mist by day that cuts glare without tinting text."
       },
       "bg-subtle": {
         "$type": "color",
-        "$value": "#1F1913",
+        "$value": "#191918",
         "$description": "Alternating sections, table zebra rows, sidebar ground."
       },
       "surface": {
         "$type": "color",
-        "$value": "#261F18",
+        "$value": "#1F1E1D",
         "$description": "Cards, panels, inputs and sheets."
       },
       "surface-raised": {
         "$type": "color",
-        "$value": "#2E261D",
+        "$value": "#272625",
         "$description": "Menus, popovers and dialogs that float above a surface."
       },
       "surface-sunken": {
         "$type": "color",
-        "$value": "#120E0A",
+        "$value": "#0E0E0D",
         "$description": "Wells, code blocks, form-builder canvas, track of sliders and progress bars."
       },
       "surface-inverse": {
         "$type": "color",
-        "$value": "#F4E9DB",
+        "$value": "#ECE8E3",
         "$description": "Tooltips and toasts: the one surface that flips."
       },
       "scrim": {
         "$type": "color",
-        "$value": "rgba(10, 6, 4, 0.68)",
+        "$value": "rgba(0, 0, 0, 0.7)",
         "$description": "Overlay behind dialogs and sheets."
       },
       "glass": {
         "$type": "color",
-        "$value": "rgba(38, 31, 24, 0.84)",
+        "$value": "rgba(31, 30, 29, 0.86)",
         "$description": "Translucent material for sticky bars, map overlays and camera overlays. Opaque in Bright."
       },
       "glass-rim": {
         "$type": "color",
-        "$value": "rgba(244, 233, 219, 0.16)",
+        "$value": "rgba(236, 232, 227, 0.16)",
         "$description": "1px rim light on glass edges."
       },
       "border-subtle": {
         "$type": "color",
-        "$value": "#3A3026",
+        "$value": "#33312F",
         "$description": "Dividers, table rules and card hairlines. Decorative, never the only boundary of a control."
       },
       "border": {
         "$type": "color",
-        "$value": "#8F7D69",
-        "$description": "Boundary of inputs, checkboxes and other controls; holds 3:1 on bg and surface."
+        "$value": "#8D8780",
+        "$description": "Control edges: inputs, checkboxes, radios, secondary buttons. Holds 3:1 on every ground."
       },
       "border-strong": {
         "$type": "color",
-        "$value": "#D9C8B3",
-        "$description": "Secondary buttons, selected outlines and strong frames."
+        "$value": "#D6D0C8",
+        "$description": "Selected and pressed edges, table header rules."
       },
       "panel-edge": {
         "$type": "color",
-        "$value": "#43382C",
-        "$description": "NewHope's quiet 1px panel edge on cards, lists, tables, menus and dialogs."
+        "$value": "#3A3835",
+        "$description": "NewHope's quiet 1px edge on cards and panels."
       },
       "text": {
         "$type": "color",
-        "$value": "#F4E9DB",
-        "$description": "Body copy and headings on bg, bg-subtle, surface and surface-raised."
+        "$value": "#ECE8E3",
+        "$description": "Body text and headings."
       },
       "text-muted": {
         "$type": "color",
-        "$value": "#C9B8A3",
-        "$description": "Secondary copy, helper text, placeholders and captions on bg, bg-subtle, surface and surface-raised."
+        "$value": "#BDB6AE",
+        "$description": "Secondary text, captions, metadata. Holds 4.5:1 (7:1 in Bright)."
       },
       "text-inverse": {
         "$type": "color",
-        "$value": "#19140F",
-        "$description": "Text on surface-inverse (tooltips, toasts)."
+        "$value": "#141414",
+        "$description": "Text on the inverse surface."
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "#77685A",
-        "$description": "Disabled labels on disabled-bg. Exempt from contrast minimums but kept readable."
+        "$value": "#6E6A65",
+        "$description": "Disabled labels. Exempt from contrast rules, but never the only sign a control is off."
       },
       "link": {
         "$type": "color",
-        "$value": "#7FCFC6",
-        "$description": "Inline links on bg and surface; always underlined."
+        "$value": "{primitive.glaucous.300}",
+        "$description": "Links, always underlined in NewHope."
       },
       "primary": {
         "$type": "color",
-        "$value": "#7FCFC6",
-        "$description": "Primary action fill, selected state, progress."
+        "$value": "#A5C8D1",
+        "$description": "Primary actions and selected states: Dark Tyrian Blue by day, Light Glaucous Blue on dark grounds."
       },
       "primary-hover": {
         "$type": "color",
-        "$value": "#A3DED7",
-        "$description": "Primary fill on hover."
+        "$value": "{primitive.glaucous.200}",
+        "$description": "Primary hover."
       },
       "primary-active": {
         "$type": "color",
-        "$value": "#C6EBE6",
-        "$description": "Primary fill while pressed."
+        "$value": "{primitive.glaucous.100}",
+        "$description": "Primary pressed."
       },
       "on-primary": {
         "$type": "color",
-        "$value": "#19140F",
-        "$description": "Text and icons on primary, primary-hover and primary-active."
+        "$value": "#141414",
+        "$description": "Text and icons on primary."
       },
       "primary-subtle": {
         "$type": "color",
-        "$value": "#26302A",
-        "$description": "Selected rows, active nav item, tinted chips, the selected field in the form builder."
+        "$value": "#28302F",
+        "$description": "Selected rows, active nav, info-neutral wells."
       },
       "on-primary-subtle": {
         "$type": "color",
-        "$value": "#BFE5DF",
-        "$description": "Text and icons on primary-subtle."
+        "$value": "{primitive.glaucous.200}",
+        "$description": "Text on primary-subtle."
       },
       "accent": {
         "$type": "color",
-        "$value": "{primitive.dawn.300}",
-        "$description": "The dawn sun: one moment per screen. Notification dots, the logo sun, a hero highlight, a new-item marker. Never a status colour."
+        "$value": "{primitive.benzol.200}",
+        "$description": "Lifeline teal: one moment per screen. Live markers, the next visit, notification dots. Never a status."
       },
       "accent-hover": {
         "$type": "color",
-        "$value": "{primitive.dawn.200}",
-        "$description": "Accent fill on hover."
+        "$value": "{primitive.benzol.100}",
+        "$description": "Accent hover."
       },
       "on-accent": {
         "$type": "color",
-        "$value": "#19140F",
-        "$description": "Text and icons on accent and accent-hover."
+        "$value": "#141414",
+        "$description": "Text on accent."
       },
       "accent-subtle": {
         "$type": "color",
-        "$value": "#3D2914",
-        "$description": "Tinted ground for accent badges and callouts."
+        "$value": "#25302D",
+        "$description": "Quiet accent wells."
       },
       "on-accent-subtle": {
         "$type": "color",
-        "$value": "{primitive.dawn.200}",
+        "$value": "{primitive.benzol.200}",
         "$description": "Text on accent-subtle."
       },
       "highlight": {
         "$type": "color",
-        "$value": "{primitive.dawn.300}",
-        "$description": "Marker highlight behind text, search hits, text selection."
+        "$value": "{primitive.glaucous.300}",
+        "$description": "Text selection and marked search hits: Light Glaucous Blue, not yellow."
       },
       "on-highlight": {
         "$type": "color",
-        "$value": "#19140F",
+        "$value": "#141414",
         "$description": "Text on highlight."
       },
       "focus": {
         "$type": "color",
-        "$value": "{primitive.dawn.300}",
-        "$description": "Focus ring, drawn 3px outside the control. Holds 3:1 on every ground and differs from primary."
+        "$value": "{primitive.olympic.200}",
+        "$description": "Focus ring, 3px with a 2px gap. Olympic Blue, a separate hue from the primary. Holds 3:1 on every ground."
       },
       "success": {
         "$type": "color",
-        "$value": "{primitive.sprout.300}",
-        "$description": "Success fill (badge, toast stripe, synced dot). Pair with an icon and a word."
+        "$value": "{primitive.diamine.400}",
+        "$description": "Safe, inspected, done. Always with a check icon and a word."
       },
       "on-success": {
         "$type": "color",
-        "$value": "#19140F",
+        "$value": "#141414",
         "$description": "Text on success."
       },
       "success-subtle": {
         "$type": "color",
-        "$value": "#232B1C",
-        "$description": "Success banner ground."
+        "$value": "#1F2A22",
+        "$description": "Success wells and banners."
       },
       "success-text": {
         "$type": "color",
-        "$value": "{primitive.sprout.200}",
-        "$description": "Success text and icons on success-subtle, surface and bg."
+        "$value": "{primitive.diamine.200}",
+        "$description": "Success text on light wells."
       },
       "warning": {
         "$type": "color",
-        "$value": "{primitive.amber.300}",
-        "$description": "Warning fill. Always carries dark on-warning text and a triangle icon."
+        "$value": "{primitive.signal.300}",
+        "$description": "Caution, restricted use. Yellow Orange fill with dark text, always with a triangle icon and a word."
       },
       "on-warning": {
         "$type": "color",
-        "$value": "#19140F",
+        "$value": "#141414",
         "$description": "Text on warning."
       },
       "warning-subtle": {
         "$type": "color",
-        "$value": "#33270F",
-        "$description": "Warning banner ground, offline and queued states."
+        "$value": "#332914",
+        "$description": "Warning wells and banners."
       },
       "warning-text": {
         "$type": "color",
-        "$value": "{primitive.amber.200}",
-        "$description": "Warning text and icons on warning-subtle, surface and bg."
+        "$value": "{primitive.signal.200}",
+        "$description": "Warning text on light wells."
       },
       "danger": {
         "$type": "color",
-        "$value": "{primitive.brick.300}",
-        "$description": "Destructive buttons, error fills and unsafe-building markers."
+        "$value": "{primitive.crimson.500}",
+        "$description": "Unsafe, do not enter, destructive. Always with an octagon icon and a word."
       },
       "on-danger": {
         "$type": "color",
-        "$value": "#19140F",
+        "$value": "#141414",
         "$description": "Text on danger."
       },
       "danger-subtle": {
         "$type": "color",
-        "$value": "#3A1B16",
-        "$description": "Error banner ground, invalid field tint."
+        "$value": "#381D22",
+        "$description": "Danger wells and banners."
       },
       "danger-text": {
         "$type": "color",
-        "$value": "{primitive.brick.200}",
-        "$description": "Error messages and icons on danger-subtle, surface and bg."
+        "$value": "{primitive.crimson.200}",
+        "$description": "Danger text on light wells."
       },
       "info": {
         "$type": "color",
-        "$value": "{primitive.sky.300}",
-        "$description": "Informational fill."
+        "$value": "{primitive.olympic.300}",
+        "$description": "Information and guidance."
       },
       "on-info": {
         "$type": "color",
-        "$value": "#19140F",
+        "$value": "#141414",
         "$description": "Text on info."
       },
       "info-subtle": {
         "$type": "color",
-        "$value": "#1E2328",
-        "$description": "Info banner ground."
+        "$value": "#22262C",
+        "$description": "Info wells and banners."
       },
       "info-text": {
         "$type": "color",
-        "$value": "#B9CFDD",
-        "$description": "Info text and icons on info-subtle, surface and bg."
+        "$value": "{primitive.olympic.200}",
+        "$description": "Info text on light wells."
       },
       "disabled-bg": {
         "$type": "color",
-        "$value": "#2E261D",
-        "$description": "Fill of disabled controls."
+        "$value": "#272625",
+        "$description": "Disabled control fill."
       },
       "chart-1": {
         "$type": "color",
-        "$value": "#3FBFA6",
-        "$description": "Series 1, bluish green. From the Okabe-Ito colour-blind-safe set, darkened to hold 3:1."
+        "$value": "{primitive.glaucous.400}",
+        "$description": "Series 1: Dark Tyrian Blue."
       },
       "chart-2": {
         "$type": "color",
-        "$value": "#F08A3C",
-        "$description": "Series 2, vermilion."
+        "$value": "{primitive.signal.400}",
+        "$description": "Series 2: Yellow Orange."
       },
       "chart-3": {
         "$type": "color",
-        "$value": "#5AAEE6",
-        "$description": "Series 3, blue."
+        "$value": "{primitive.benzol.600}",
+        "$description": "Series 3: Benzol Green."
       },
       "chart-4": {
         "$type": "color",
-        "$value": "#D6B43C",
-        "$description": "Series 4, ochre. Also the one highlighted series in a focus chart."
+        "$value": "{primitive.crimson.300}",
+        "$description": "Series 4: Red, lightened so it is not read as danger."
       },
       "chart-5": {
         "$type": "color",
-        "$value": "#DD8FC0",
-        "$description": "Series 5, reddish purple."
+        "$value": "{primitive.olympic.600}",
+        "$description": "Series 5: Olympic Blue."
       },
       "chart-other": {
         "$type": "color",
-        "$value": "#8F7D69",
-        "$description": "Other, totals, baselines and de-emphasised context. A grey, never a sixth series."
+        "$value": "#8D8780",
+        "$description": "Other, remainder and baseline series."
       },
       "chart-grid": {
         "$type": "color",
-        "$value": "#3A3026",
-        "$description": "Gridlines. Axis labels use text-muted."
+        "$value": "#33312F",
+        "$description": "Gridlines."
       },
       "pattern-a": {
         "$type": "color",
-        "$value": "#45372A",
-        "$description": "Running-bond mortar lines, the foreground of the pattern."
+        "$value": "#3A3835",
+        "$description": "Running-bond mortar lines."
       },
       "pattern-b": {
         "$type": "color",
-        "$value": "#1E1812",
-        "$description": "Running-bond pattern ground."
+        "$value": "#191918",
+        "$description": "Running-bond ground."
       },
       "logo-tile": {
         "$type": "color",
-        "$value": "#7FCFC6",
-        "$description": "The teal tile of the mark."
+        "$value": "#A5C8D1",
+        "$description": "Logo tile: Dark Tyrian Blue."
       },
       "logo-check": {
         "$type": "color",
-        "$value": "#19140F",
-        "$description": "The roof line over the N."
+        "$value": "#141414",
+        "$description": "Logo roof line: Light Glaucous Blue."
       },
       "logo-ink": {
         "$type": "color",
-        "$value": "#19140F",
-        "$description": "The N in the logo tile."
+        "$value": "#141414",
+        "$description": "Logo N."
       },
       "logo-sun": {
         "$type": "color",
-        "$value": "{primitive.dawn.300}",
-        "$description": "The dawn sun beside the tile."
+        "$value": "{primitive.signal.300}",
+        "$description": "Logo beacon: Yellow Orange, plate 2 with Dark Tyrian Blue. Brand only, never a status."
       },
       "anchor": {
         "$type": "color",
-        "$value": "{primitive.dawn.300}",
-        "$description": "Map pin dot and leader line of spatial and AR labels."
+        "$value": "{primitive.benzol.300}",
+        "$description": "AR anchor leader lines and dots."
       }
     },
     "bright": {
       "bg": {
         "$type": "color",
-        "$value": "{primitive.stone.0}",
-        "$description": "Page background behind every surface: warm paper by day."
+        "$value": "{primitive.slate.0}",
+        "$description": "Page background behind every surface: a cool, near-white mist by day that cuts glare without tinting text."
       },
       "bg-subtle": {
         "$type": "color",
@@ -1283,12 +1339,12 @@
       },
       "surface": {
         "$type": "color",
-        "$value": "{primitive.stone.0}",
+        "$value": "{primitive.slate.0}",
         "$description": "Cards, panels, inputs and sheets."
       },
       "surface-raised": {
         "$type": "color",
-        "$value": "{primitive.stone.0}",
+        "$value": "{primitive.slate.0}",
         "$description": "Menus, popovers and dialogs that float above a surface."
       },
       "surface-sunken": {
@@ -1318,108 +1374,108 @@
       },
       "border-subtle": {
         "$type": "color",
-        "$value": "{primitive.stone.600}",
+        "$value": "{primitive.slate.600}",
         "$description": "Dividers, table rules and card hairlines. Decorative, never the only boundary of a control."
       },
       "border": {
         "$type": "color",
         "$value": "#000000",
-        "$description": "Boundary of inputs, checkboxes and other controls; holds 3:1 on bg and surface."
+        "$description": "Control edges: inputs, checkboxes, radios, secondary buttons. Holds 3:1 on every ground."
       },
       "border-strong": {
         "$type": "color",
         "$value": "#000000",
-        "$description": "Secondary buttons, selected outlines and strong frames."
+        "$description": "Selected and pressed edges, table header rules."
       },
       "panel-edge": {
         "$type": "color",
         "$value": "#000000",
-        "$description": "NewHope's quiet 1px panel edge on cards, lists, tables, menus and dialogs."
+        "$description": "NewHope's quiet 1px edge on cards and panels."
       },
       "text": {
         "$type": "color",
         "$value": "#000000",
-        "$description": "Body copy and headings on bg, bg-subtle, surface and surface-raised."
+        "$description": "Body text and headings."
       },
       "text-muted": {
         "$type": "color",
         "$value": "#1A1A1A",
-        "$description": "Secondary copy, helper text, placeholders and captions on bg, bg-subtle, surface and surface-raised."
+        "$description": "Secondary text, captions, metadata. Holds 4.5:1 (7:1 in Bright)."
       },
       "text-inverse": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Text on surface-inverse (tooltips, toasts)."
+        "$description": "Text on the inverse surface."
       },
       "text-disabled": {
         "$type": "color",
-        "$value": "{primitive.stone.700}",
-        "$description": "Disabled labels on disabled-bg. Exempt from contrast minimums but kept readable."
+        "$value": "{primitive.slate.700}",
+        "$description": "Disabled labels. Exempt from contrast rules, but never the only sign a control is off."
       },
       "link": {
         "$type": "color",
-        "$value": "{primitive.teal.900}",
-        "$description": "Inline links on bg and surface; always underlined."
+        "$value": "{primitive.tyrian.900}",
+        "$description": "Links, always underlined in NewHope."
       },
       "primary": {
         "$type": "color",
-        "$value": "{primitive.teal.800}",
-        "$description": "Primary action fill, selected state, progress."
+        "$value": "{primitive.tyrian.800}",
+        "$description": "Primary actions and selected states: Dark Tyrian Blue by day, Light Glaucous Blue on dark grounds."
       },
       "primary-hover": {
         "$type": "color",
-        "$value": "{primitive.teal.900}",
-        "$description": "Primary fill on hover."
+        "$value": "{primitive.tyrian.900}",
+        "$description": "Primary hover."
       },
       "primary-active": {
         "$type": "color",
-        "$value": "#04211F",
-        "$description": "Primary fill while pressed."
+        "$value": "#00182A",
+        "$description": "Primary pressed."
       },
       "on-primary": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Text and icons on primary, primary-hover and primary-active."
+        "$description": "Text and icons on primary."
       },
       "primary-subtle": {
         "$type": "color",
-        "$value": "{primitive.teal.100}",
-        "$description": "Selected rows, active nav item, tinted chips, the selected field in the form builder."
+        "$value": "{primitive.tyrian.100}",
+        "$description": "Selected rows, active nav, info-neutral wells."
       },
       "on-primary-subtle": {
         "$type": "color",
-        "$value": "{primitive.teal.900}",
-        "$description": "Text and icons on primary-subtle."
+        "$value": "{primitive.tyrian.900}",
+        "$description": "Text on primary-subtle."
       },
       "accent": {
         "$type": "color",
-        "$value": "{primitive.dawn.800}",
-        "$description": "The dawn sun: one moment per screen. Notification dots, the logo sun, a hero highlight, a new-item marker. Never a status colour."
+        "$value": "{primitive.benzol.800}",
+        "$description": "Lifeline teal: one moment per screen. Live markers, the next visit, notification dots. Never a status."
       },
       "accent-hover": {
         "$type": "color",
-        "$value": "{primitive.dawn.900}",
-        "$description": "Accent fill on hover."
+        "$value": "{primitive.benzol.900}",
+        "$description": "Accent hover."
       },
       "on-accent": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Text and icons on accent and accent-hover."
+        "$description": "Text on accent."
       },
       "accent-subtle": {
         "$type": "color",
-        "$value": "{primitive.dawn.100}",
-        "$description": "Tinted ground for accent badges and callouts."
+        "$value": "{primitive.benzol.50}",
+        "$description": "Quiet accent wells."
       },
       "on-accent-subtle": {
         "$type": "color",
-        "$value": "{primitive.dawn.900}",
+        "$value": "{primitive.benzol.900}",
         "$description": "Text on accent-subtle."
       },
       "highlight": {
         "$type": "color",
-        "$value": "{primitive.dawn.300}",
-        "$description": "Marker highlight behind text, search hits, text selection."
+        "$value": "{primitive.glaucous.300}",
+        "$description": "Text selection and marked search hits: Light Glaucous Blue, not yellow."
       },
       "on-highlight": {
         "$type": "color",
@@ -1428,13 +1484,13 @@
       },
       "focus": {
         "$type": "color",
-        "$value": "{primitive.sky.800}",
-        "$description": "Focus ring, drawn 3px outside the control. Holds 3:1 on every ground and differs from primary."
+        "$value": "{primitive.olympic.800}",
+        "$description": "Focus ring, 3px with a 2px gap. Olympic Blue, a separate hue from the primary. Holds 3:1 on every ground."
       },
       "success": {
         "$type": "color",
-        "$value": "{primitive.sprout.800}",
-        "$description": "Success fill (badge, toast stripe, synced dot). Pair with an icon and a word."
+        "$value": "{primitive.diamine.800}",
+        "$description": "Safe, inspected, done. Always with a check icon and a word."
       },
       "on-success": {
         "$type": "color",
@@ -1443,18 +1499,18 @@
       },
       "success-subtle": {
         "$type": "color",
-        "$value": "{primitive.sprout.100}",
-        "$description": "Success banner ground."
+        "$value": "{primitive.diamine.50}",
+        "$description": "Success wells and banners."
       },
       "success-text": {
         "$type": "color",
-        "$value": "{primitive.sprout.900}",
-        "$description": "Success text and icons on success-subtle, surface and bg."
+        "$value": "{primitive.diamine.900}",
+        "$description": "Success text on light wells."
       },
       "warning": {
         "$type": "color",
-        "$value": "{primitive.amber.300}",
-        "$description": "Warning fill. Always carries dark on-warning text and a triangle icon."
+        "$value": "{primitive.signal.300}",
+        "$description": "Caution, restricted use. Yellow Orange fill with dark text, always with a triangle icon and a word."
       },
       "on-warning": {
         "$type": "color",
@@ -1463,18 +1519,18 @@
       },
       "warning-subtle": {
         "$type": "color",
-        "$value": "{primitive.amber.100}",
-        "$description": "Warning banner ground, offline and queued states."
+        "$value": "{primitive.signal.50}",
+        "$description": "Warning wells and banners."
       },
       "warning-text": {
         "$type": "color",
-        "$value": "{primitive.amber.900}",
-        "$description": "Warning text and icons on warning-subtle, surface and bg."
+        "$value": "{primitive.signal.900}",
+        "$description": "Warning text on light wells."
       },
       "danger": {
         "$type": "color",
-        "$value": "{primitive.brick.800}",
-        "$description": "Destructive buttons, error fills and unsafe-building markers."
+        "$value": "{primitive.crimson.800}",
+        "$description": "Unsafe, do not enter, destructive. Always with an octagon icon and a word."
       },
       "on-danger": {
         "$type": "color",
@@ -1483,18 +1539,18 @@
       },
       "danger-subtle": {
         "$type": "color",
-        "$value": "{primitive.brick.100}",
-        "$description": "Error banner ground, invalid field tint."
+        "$value": "{primitive.crimson.50}",
+        "$description": "Danger wells and banners."
       },
       "danger-text": {
         "$type": "color",
-        "$value": "{primitive.brick.800}",
-        "$description": "Error messages and icons on danger-subtle, surface and bg."
+        "$value": "{primitive.crimson.800}",
+        "$description": "Danger text on light wells."
       },
       "info": {
         "$type": "color",
-        "$value": "{primitive.sky.800}",
-        "$description": "Informational fill."
+        "$value": "{primitive.olympic.800}",
+        "$description": "Information and guidance."
       },
       "on-info": {
         "$type": "color",
@@ -1503,88 +1559,88 @@
       },
       "info-subtle": {
         "$type": "color",
-        "$value": "{primitive.sky.100}",
-        "$description": "Info banner ground."
+        "$value": "{primitive.olympic.50}",
+        "$description": "Info wells and banners."
       },
       "info-text": {
         "$type": "color",
-        "$value": "{primitive.sky.900}",
-        "$description": "Info text and icons on info-subtle, surface and bg."
+        "$value": "{primitive.olympic.900}",
+        "$description": "Info text on light wells."
       },
       "disabled-bg": {
         "$type": "color",
-        "$value": "{primitive.stone.100}",
-        "$description": "Fill of disabled controls."
+        "$value": "{primitive.slate.100}",
+        "$description": "Disabled control fill."
       },
       "chart-1": {
         "$type": "color",
-        "$value": "#00766A",
-        "$description": "Series 1, bluish green. From the Okabe-Ito colour-blind-safe set, darkened to hold 3:1."
+        "$value": "{primitive.tyrian.800}",
+        "$description": "Series 1: Dark Tyrian Blue."
       },
       "chart-2": {
         "$type": "color",
-        "$value": "#C25200",
-        "$description": "Series 2, vermilion."
+        "$value": "{primitive.signal.700}",
+        "$description": "Series 2: Yellow Orange."
       },
       "chart-3": {
         "$type": "color",
-        "$value": "#0068A8",
-        "$description": "Series 3, blue."
+        "$value": "{primitive.benzol.700}",
+        "$description": "Series 3: Benzol Green."
       },
       "chart-4": {
         "$type": "color",
-        "$value": "#856A00",
-        "$description": "Series 4, ochre. Also the one highlighted series in a focus chart."
+        "$value": "{primitive.crimson.600}",
+        "$description": "Series 4: Red, lightened so it is not read as danger."
       },
       "chart-5": {
         "$type": "color",
-        "$value": "#A8487F",
-        "$description": "Series 5, reddish purple."
+        "$value": "{primitive.olympic.600}",
+        "$description": "Series 5: Olympic Blue."
       },
       "chart-other": {
         "$type": "color",
-        "$value": "{primitive.stone.700}",
-        "$description": "Other, totals, baselines and de-emphasised context. A grey, never a sixth series."
+        "$value": "{primitive.slate.700}",
+        "$description": "Other, remainder and baseline series."
       },
       "chart-grid": {
         "$type": "color",
-        "$value": "{primitive.stone.400}",
-        "$description": "Gridlines. Axis labels use text-muted."
+        "$value": "{primitive.slate.400}",
+        "$description": "Gridlines."
       },
       "pattern-a": {
         "$type": "color",
         "$value": "#000000",
-        "$description": "Running-bond mortar lines, the foreground of the pattern."
+        "$description": "Running-bond mortar lines."
       },
       "pattern-b": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Running-bond pattern ground."
+        "$description": "Running-bond ground."
       },
       "logo-tile": {
         "$type": "color",
         "$value": "#000000",
-        "$description": "The teal tile of the mark."
+        "$description": "Logo tile: Dark Tyrian Blue."
       },
       "logo-check": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "The roof line over the N."
+        "$description": "Logo roof line: Light Glaucous Blue."
       },
       "logo-ink": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "The N in the logo tile."
+        "$description": "Logo N."
       },
       "logo-sun": {
         "$type": "color",
         "$value": "#000000",
-        "$description": "The dawn sun beside the tile."
+        "$description": "Logo beacon: Yellow Orange, plate 2 with Dark Tyrian Blue. Brand only, never a status."
       },
       "anchor": {
         "$type": "color",
-        "$value": "{primitive.dawn.800}",
-        "$description": "Map pin dot and leader line of spatial and AR labels."
+        "$value": "{primitive.benzol.800}",
+        "$description": "AR anchor leader lines and dots."
       }
     }
   },
@@ -1955,7 +2011,7 @@
     "1": {
       "$type": "shadow",
       "$value": {
-        "day": "0 1px 2px rgba(18, 26, 25, 0.08), 0 1px 1px rgba(18, 26, 25, 0.04)",
+        "day": "0 1px 2px rgba(11, 30, 44, 0.08), 0 1px 1px rgba(11, 30, 44, 0.04)",
         "night": "0 1px 2px rgba(0, 0, 0, 0.5)",
         "evening": "0 1px 2px rgba(0, 0, 0, 0.5)",
         "bright": "none"
@@ -1965,7 +2021,7 @@
     "2": {
       "$type": "shadow",
       "$value": {
-        "day": "0 4px 12px rgba(18, 26, 25, 0.10), 0 1px 3px rgba(18, 26, 25, 0.06)",
+        "day": "0 4px 12px rgba(11, 30, 44, 0.10), 0 1px 3px rgba(11, 30, 44, 0.06)",
         "night": "0 4px 12px rgba(0, 0, 0, 0.55)",
         "evening": "0 4px 12px rgba(0, 0, 0, 0.55)",
         "bright": "none"
@@ -1975,7 +2031,7 @@
     "3": {
       "$type": "shadow",
       "$value": {
-        "day": "0 12px 32px rgba(18, 26, 25, 0.14), 0 2px 6px rgba(18, 26, 25, 0.06)",
+        "day": "0 12px 32px rgba(11, 30, 44, 0.14), 0 2px 6px rgba(11, 30, 44, 0.06)",
         "night": "0 12px 32px rgba(0, 0, 0, 0.6)",
         "evening": "0 12px 32px rgba(0, 0, 0, 0.6)",
         "bright": "0 0 0 2px #000000"
@@ -1985,7 +2041,7 @@
     "4": {
       "$type": "shadow",
       "$value": {
-        "day": "0 24px 56px rgba(18, 26, 25, 0.18), 0 4px 12px rgba(18, 26, 25, 0.08)",
+        "day": "0 24px 56px rgba(11, 30, 44, 0.18), 0 4px 12px rgba(11, 30, 44, 0.08)",
         "night": "0 24px 56px rgba(0, 0, 0, 0.7)",
         "evening": "0 24px 56px rgba(0, 0, 0, 0.7)",
         "bright": "0 0 0 3px #000000"
@@ -1995,12 +2051,12 @@
     "frame": {
       "$type": "shadow",
       "$value": {
-        "day": "inset 0 4px 0 #F39A3A, 0 4px 12px rgba(18, 26, 25, 0.10)",
-        "night": "inset 0 4px 0 #F39A3A, 0 4px 12px rgba(0, 0, 0, 0.55)",
-        "evening": "inset 0 4px 0 #FDB463, 0 4px 12px rgba(0, 0, 0, 0.55)",
+        "day": "inset 0 4px 0 #046C65, 0 4px 12px rgba(11, 30, 44, 0.10)",
+        "night": "inset 0 4px 0 #B4E9E2, 0 4px 12px rgba(0, 0, 0, 0.55)",
+        "evening": "inset 0 4px 0 #B4E9E2, 0 4px 12px rgba(0, 0, 0, 0.55)",
         "bright": "inset 0 4px 0 #000000"
       },
-      "$description": "The dawn rule: a 4px apricot top edge for the one featured card on a screen."
+      "$description": "The lifeline rule: a 4px teal top edge for the one featured card on a screen, such as the next visit."
     }
   },
   "duration": {

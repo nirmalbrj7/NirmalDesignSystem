@@ -1,6 +1,6 @@
 # Illustrations
 
-Spot illustrations are geometric scenes built from the theme's own parts: roof lines, brick courses, the dawn disc and plain shapes. They mark the big moments: welcome, empty, offline, error, success, permissions and onboarding for walking and spatial use. They never show faces, characters or crowds.
+Spot illustrations are geometric scenes built from the theme's own parts: roof lines, brick courses, the beacon disc and plain shapes. They mark the big moments: welcome, empty, offline, error, success, permissions and onboarding for walking and spatial use. They never show faces, characters or crowds.
 
 ## Using illustrations
 
@@ -27,4 +27,4 @@ Spot illustrations are geometric scenes built from the theme's own parts: roof l
 - One illustration per view, above the title of an empty state, permission request or onboarding step.
 - Illustrations explain; the words still carry the message. The alt text says what the picture shows in one sentence.
 - Keep the composition on a 320 by 240 frame with the ground colour from `{b}`, so it sits flush on `nds-bg`.
-- New illustrations reuse the vocabulary: pattern strips, the dawn sun as the single accent point, ink outlines at 3px, tints from `primary-subtle`. No gradients, no drop shadows, no people's faces, no copyrighted characters.
+- New illustrations reuse the vocabulary: pattern strips, the lifeline teal as the single accent point, ink outlines at 3px, tints from `primary-subtle`. No gradients, no drop shadows, no people's faces, no copyrighted characters.

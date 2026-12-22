@@ -5,636 +5,681 @@
   "reading": "kibō",
   "meaning": "hope",
   "title": "Nirmal NewHope",
-  "tagline": "Harbour teal and a dawn sun. A calm, plain-spoken theme for disaster recovery, housing, reconstruction, community support and non-profit work.",
+  "tagline": "Dark Tyrian Blue and Light Glaucous Blue from Sanzo Wada's plates. A calm, high-legibility theme for disaster resilience: damage assessment, shelter, reconstruction and community recovery in the field.",
   "personality": [
     "steady",
-    "clear",
-    "hopeful",
+    "legible",
+    "resilient",
     "inclusive"
   ],
-  "inspiration": "After a disaster, the first signs of recovery are quiet: a tarp replaced by a roof, a lamp in a window, a brick wall going up course by course. NewHope takes its colours from that scene: a deep harbour teal for trust and calm, a dawn apricot for hope, sprout green for progress and warm paper for the ground. Its pattern is the running bond of a rebuilt brick wall. Unlike the other four themes it does not draw on Sanzo Wada's plates or Japanese woodblock art; its only Japanese text is the name mark 希望, kibō, hope.",
-  "sources": [
+  "inspiration": "After a disaster, people read screens in hard light, on cracked phones, with little sleep and patchy signal, and a colour can decide whether a family goes back inside. NewHope takes its palette from five of Sanzo Wada's combinations. Plate 119 pairs Dark Tyrian Blue with Light Glaucous Blue: a deep, steady blue for action and a cool, clear blue-grey for the ground, so pages never look yellow or dirty in sunlight. Plate 251 sets red, yellow and Diamine Green against Slate Color, the same three signals as the green, yellow and red safety tags put on buildings after an earthquake, so NewHope's success, caution and danger follow that convention. Caution uses Yellow Orange from plate 2 instead of the pure yellow, which cannot hold contrast. Plate 54 gives Benzol Green for the one lifeline accent, and plate 67 gives Olympic Blue for information and focus. The pattern is the running bond of a rebuilt brick wall. Its only Japanese text is the name mark 希望, kibō, hope.",
+  "wada": [
     {
-      "name": "Harbour and dawn",
+      "plate": 119,
       "colors": [
         [
-          "Harbour teal",
-          "#0B5F5C"
+          "Light Glaucous Blue",
+          "#A5C8D1"
         ],
         [
-          "Dawn apricot",
-          "#F39A3A"
-        ],
-        [
-          "Warm paper",
-          "#F7F6F2"
-        ],
-        [
-          "Night slate",
-          "#0E1716"
+          "Dark Tyrian Blue",
+          "#12354E"
         ]
       ]
     },
     {
-      "name": "Rebuilding",
+      "plate": 251,
       "colors": [
         [
-          "Sprout green",
-          "#3A7F2B"
+          "Red",
+          "#A72144"
         ],
         [
-          "Brick",
-          "#B9352A"
+          "Yellow",
+          "#FFF200"
         ],
         [
-          "Sky",
-          "#2B5FB3"
+          "Diamine Green",
+          "#1A7444"
         ],
         [
-          "Concrete",
-          "#66706E"
+          "Slate Color",
+          "#34454C"
+        ]
+      ]
+    },
+    {
+      "plate": 2,
+      "colors": [
+        [
+          "Yellow Orange",
+          "#F99D1B"
+        ],
+        [
+          "Dark Tyrian Blue",
+          "#12354E"
+        ]
+      ]
+    },
+    {
+      "plate": 54,
+      "colors": [
+        [
+          "Benzol Green",
+          "#00978D"
+        ],
+        [
+          "Light Glaucous Blue",
+          "#A5C8D1"
+        ]
+      ]
+    },
+    {
+      "plate": 67,
+      "colors": [
+        [
+          "Olympic Blue",
+          "#5A82B3"
+        ],
+        [
+          "Dark Tyrian Blue",
+          "#12354E"
         ]
       ]
     }
   ],
   "primitives": {
-    "teal": {
-      "50": "#EEF9F8",
-      "100": "#D5F0EE",
-      "200": "#ABE0DC",
-      "300": "#79C9C3",
-      "400": "#46AEA8",
-      "500": "#1F918C",
-      "600": "#0E7772",
-      "700": "#0B5F5C",
-      "800": "#0A4A48",
-      "900": "#073533"
+    "tyrian": {
+      "50": "#F0F8FE",
+      "100": "#E1EFFA",
+      "200": "#CFDFEC",
+      "300": "#B3C7D8",
+      "400": "#95ADC1",
+      "500": "#7893A9",
+      "600": "#5C7A92",
+      "700": "#41617B",
+      "800": "#2A4B65",
+      "900": "#12354E",
+      "950": "#00233A"
     },
-    "dawn": {
-      "50": "#FFF6EC",
-      "100": "#FFE8CC",
-      "200": "#FFD09A",
-      "300": "#FDB463",
-      "400": "#F39A3A",
-      "500": "#DB7F1F",
-      "600": "#B96511",
-      "700": "#944E0C",
-      "800": "#6E3909",
-      "900": "#4A2606"
+    "glaucous": {
+      "50": "#EBFAFE",
+      "100": "#D6F3FA",
+      "200": "#C1E3EC",
+      "300": "#A5C8D1",
+      "400": "#8EB0B9",
+      "500": "#76959D",
+      "600": "#607B82",
+      "700": "#4A6268",
+      "800": "#384C51",
+      "900": "#26363A",
+      "950": "#172326"
     },
-    "stone": {
+    "slate": {
       "0": "#FFFFFF",
-      "50": "#F6F7F6",
-      "100": "#ECEEED",
-      "200": "#D8DCDB",
-      "300": "#BEC4C2",
-      "400": "#A0A8A6",
-      "500": "#828B89",
-      "600": "#66706E",
-      "700": "#4E5856",
-      "800": "#384140",
-      "900": "#232B2A",
-      "950": "#121A19"
+      "50": "#F3F8FA",
+      "100": "#E9EEF0",
+      "200": "#D3DFE3",
+      "300": "#BBC6CB",
+      "400": "#A0ABB0",
+      "500": "#879196",
+      "600": "#6E787C",
+      "700": "#565F64",
+      "800": "#40494D",
+      "900": "#2B3438",
+      "950": "#192226"
     },
-    "sprout": {
-      "50": "#F0FAEB",
-      "100": "#DCF2D1",
-      "200": "#BCE3A9",
-      "300": "#94CF7C",
-      "400": "#6DB656",
-      "500": "#4F9A3B",
-      "600": "#3A7F2B",
-      "700": "#2D6622",
-      "800": "#214D1A",
-      "900": "#163511"
+    "benzol": {
+      "50": "#ECFBF8",
+      "100": "#D6F4F0",
+      "200": "#B4E9E2",
+      "300": "#76D8CE",
+      "400": "#50BEB3",
+      "500": "#00978D",
+      "600": "#08887F",
+      "700": "#046C65",
+      "800": "#05534E",
+      "900": "#033C37",
+      "950": "#022724"
     },
-    "sky": {
-      "50": "#F0F6FE",
-      "100": "#DCEAFC",
-      "200": "#B9D3F7",
-      "300": "#8DB6EF",
-      "400": "#5F95E3",
-      "500": "#3D77CF",
-      "600": "#2B5FB3",
-      "700": "#224B91",
-      "800": "#1B3A70",
-      "900": "#13284F"
+    "olympic": {
+      "50": "#F1F7FF",
+      "100": "#E1EEFE",
+      "200": "#C6DFFE",
+      "300": "#A2C7F5",
+      "400": "#85ACDD",
+      "500": "#6A92C3",
+      "600": "#5A82B3",
+      "700": "#3B5F8C",
+      "800": "#284971",
+      "900": "#163456",
+      "950": "#07213E"
     },
-    "amber": {
-      "50": "#FFF7E6",
-      "100": "#FFEBBF",
-      "200": "#FFD68A",
-      "300": "#FFBE4D",
-      "400": "#F5A524",
-      "500": "#D98A0B",
-      "600": "#B36F06",
-      "700": "#8C5605",
-      "800": "#664004",
-      "900": "#452B03"
+    "diamine": {
+      "50": "#EFFAF2",
+      "100": "#DDF4E3",
+      "200": "#C1E8CC",
+      "300": "#97D5AB",
+      "400": "#76BB8E",
+      "500": "#56A272",
+      "600": "#368958",
+      "700": "#1A7444",
+      "800": "#02572E",
+      "900": "#013E20",
+      "950": "#012813"
     },
-    "brick": {
-      "50": "#FFF3F1",
-      "100": "#FFE2DD",
-      "200": "#FFC3B9",
-      "300": "#FB9A8B",
-      "400": "#EE6E5D",
-      "500": "#D84B3A",
-      "600": "#B9352A",
-      "700": "#992A21",
-      "800": "#76211A",
-      "900": "#521712"
+    "signal": {
+      "50": "#FEF5EC",
+      "100": "#FCE9D7",
+      "200": "#F6D6B6",
+      "300": "#FFB25A",
+      "400": "#F99D1B",
+      "500": "#C87B03",
+      "600": "#A56502",
+      "700": "#845003",
+      "800": "#663D02",
+      "900": "#4A2B01",
+      "950": "#311A00"
     },
-    "paper": {
-      "50": "#F7F6F2",
-      "100": "#EFEEE8",
-      "200": "#E4E2DA"
+    "crimson": {
+      "50": "#FFF4F5",
+      "100": "#FFE6E8",
+      "200": "#FFCED3",
+      "300": "#FEA9B3",
+      "400": "#F58091",
+      "500": "#DC6176",
+      "600": "#C2415C",
+      "700": "#A72144",
+      "800": "#880230",
+      "900": "#630221",
+      "950": "#430014"
     }
   },
   "keyColors": {
-    "brand": "teal.700",
-    "accent": "dawn.400",
-    "ink": "stone.950",
-    "highlight": "dawn.200",
-    "relief": "paper.50"
+    "brand": "tyrian.900",
+    "accent": "benzol.700",
+    "ink": "slate.950",
+    "highlight": "glaucous.200",
+    "relief": "slate.50"
   },
   "color": {
     "nds-bg": {
-      "day": "paper.50",
-      "night": "#0E1716",
-      "evening": "#19140F",
-      "bright": "stone.0",
-      "usage": "Page background behind every surface: warm paper by day."
+      "day": "slate.50",
+      "night": "#0B1217",
+      "evening": "#141414",
+      "bright": "slate.0",
+      "usage": "Page background behind every surface: a cool, near-white mist by day that cuts glare without tinting text."
     },
     "nds-bg-subtle": {
-      "day": "paper.100",
-      "night": "#131E1D",
-      "evening": "#1F1913",
+      "day": "slate.100",
+      "night": "#0F181E",
+      "evening": "#191918",
       "bright": "#F2F2F2",
       "usage": "Alternating sections, table zebra rows, sidebar ground."
     },
     "nds-surface": {
-      "day": "stone.0",
-      "night": "#182423",
-      "evening": "#261F18",
-      "bright": "stone.0",
+      "day": "slate.0",
+      "night": "#142028",
+      "evening": "#1F1E1D",
+      "bright": "slate.0",
       "usage": "Cards, panels, inputs and sheets."
     },
     "nds-surface-raised": {
-      "day": "stone.0",
-      "night": "#1F2D2C",
-      "evening": "#2E261D",
-      "bright": "stone.0",
+      "day": "slate.0",
+      "night": "#1A2832",
+      "evening": "#272625",
+      "bright": "slate.0",
       "usage": "Menus, popovers and dialogs that float above a surface."
     },
     "nds-surface-sunken": {
-      "day": "paper.200",
-      "night": "#0A1110",
-      "evening": "#120E0A",
+      "day": "slate.200",
+      "night": "#071015",
+      "evening": "#0E0E0D",
       "bright": "#F2F2F2",
       "usage": "Wells, code blocks, form-builder canvas, track of sliders and progress bars."
     },
     "nds-surface-inverse": {
-      "day": "stone.950",
-      "night": "#EAF2F0",
-      "evening": "#F4E9DB",
+      "day": "tyrian.950",
+      "night": "#E8EFF2",
+      "evening": "#ECE8E3",
       "bright": "#000000",
       "usage": "Tooltips and toasts: the one surface that flips."
     },
     "nds-scrim": {
-      "day": "rgba(18, 26, 25, 0.52)",
-      "night": "rgba(0, 0, 0, 0.66)",
-      "evening": "rgba(10, 6, 4, 0.68)",
+      "day": "rgba(11, 18, 23, 0.56)",
+      "night": "rgba(0, 0, 0, 0.68)",
+      "evening": "rgba(0, 0, 0, 0.7)",
       "bright": "rgba(0, 0, 0, 0.74)",
       "usage": "Overlay behind dialogs and sheets."
     },
     "nds-glass": {
-      "day": "rgba(255, 255, 255, 0.82)",
-      "night": "rgba(24, 36, 35, 0.84)",
-      "evening": "rgba(38, 31, 24, 0.84)",
+      "day": "rgba(255, 255, 255, 0.86)",
+      "night": "rgba(20, 32, 40, 0.86)",
+      "evening": "rgba(31, 30, 29, 0.86)",
       "bright": "#FFFFFF",
       "usage": "Translucent material for sticky bars, map overlays and camera overlays. Opaque in Bright."
     },
     "nds-glass-rim": {
       "day": "rgba(255, 255, 255, 0.92)",
-      "night": "rgba(234, 242, 240, 0.16)",
-      "evening": "rgba(244, 233, 219, 0.16)",
+      "night": "rgba(232, 239, 242, 0.16)",
+      "evening": "rgba(236, 232, 227, 0.16)",
       "bright": "#000000",
       "usage": "1px rim light on glass edges."
     },
     "nds-border-subtle": {
-      "day": "#DEDCD3",
-      "night": "#2A3837",
-      "evening": "#3A3026",
-      "bright": "stone.600",
+      "day": "slate.200",
+      "night": "#24333C",
+      "evening": "#33312F",
+      "bright": "slate.600",
       "usage": "Dividers, table rules and card hairlines. Decorative, never the only boundary of a control."
     },
     "nds-border": {
-      "day": "stone.600",
-      "night": "#7E8E8B",
-      "evening": "#8F7D69",
+      "day": "slate.600",
+      "night": "#7D8F99",
+      "evening": "#8D8780",
       "bright": "#000000",
-      "usage": "Boundary of inputs, checkboxes and other controls; holds 3:1 on bg and surface."
+      "usage": "Control edges: inputs, checkboxes, radios, secondary buttons. Holds 3:1 on every ground."
     },
     "nds-border-strong": {
-      "day": "stone.900",
-      "night": "stone.300",
-      "evening": "#D9C8B3",
+      "day": "slate.900",
+      "night": "slate.300",
+      "evening": "#D6D0C8",
       "bright": "#000000",
-      "usage": "Secondary buttons, selected outlines and strong frames."
+      "usage": "Selected and pressed edges, table header rules."
     },
     "nds-panel-edge": {
-      "day": "#D3D0C6",
-      "night": "#2F3F3D",
-      "evening": "#43382C",
+      "day": "slate.200",
+      "night": "#2A3A44",
+      "evening": "#3A3835",
       "bright": "#000000",
-      "usage": "NewHope's quiet 1px panel edge on cards, lists, tables, menus and dialogs."
+      "usage": "NewHope's quiet 1px edge on cards and panels."
     },
     "nds-text": {
-      "day": "stone.950",
-      "night": "#EAF2F0",
-      "evening": "#F4E9DB",
+      "day": "slate.950",
+      "night": "#E8EFF2",
+      "evening": "#ECE8E3",
       "bright": "#000000",
-      "usage": "Body copy and headings on bg, bg-subtle, surface and surface-raised."
+      "usage": "Body text and headings."
     },
     "nds-text-muted": {
-      "day": "stone.700",
-      "night": "#A9B8B5",
-      "evening": "#C9B8A3",
+      "day": "slate.700",
+      "night": "#A6B6BE",
+      "evening": "#BDB6AE",
       "bright": "#1A1A1A",
-      "usage": "Secondary copy, helper text, placeholders and captions on bg, bg-subtle, surface and surface-raised."
+      "usage": "Secondary text, captions, metadata. Holds 4.5:1 (7:1 in Bright)."
     },
     "nds-text-inverse": {
-      "day": "paper.50",
-      "night": "#0E1716",
-      "evening": "#19140F",
+      "day": "slate.50",
+      "night": "#0B1217",
+      "evening": "#141414",
       "bright": "#FFFFFF",
-      "usage": "Text on surface-inverse (tooltips, toasts)."
+      "usage": "Text on the inverse surface."
     },
     "nds-text-disabled": {
-      "day": "stone.500",
-      "night": "#5F6E6C",
-      "evening": "#77685A",
-      "bright": "stone.700",
-      "usage": "Disabled labels on disabled-bg. Exempt from contrast minimums but kept readable."
+      "day": "slate.500",
+      "night": "#5C6C75",
+      "evening": "#6E6A65",
+      "bright": "slate.700",
+      "usage": "Disabled labels. Exempt from contrast rules, but never the only sign a control is off."
     },
     "nds-link": {
-      "day": "teal.700",
-      "night": "teal.300",
-      "evening": "#7FCFC6",
-      "bright": "teal.900",
-      "usage": "Inline links on bg and surface; always underlined."
+      "day": "tyrian.800",
+      "night": "glaucous.300",
+      "evening": "glaucous.300",
+      "bright": "tyrian.900",
+      "usage": "Links, always underlined in NewHope."
     },
     "nds-primary": {
-      "day": "teal.700",
-      "night": "teal.300",
-      "evening": "#7FCFC6",
-      "bright": "teal.800",
-      "usage": "Primary action fill, selected state, progress."
+      "day": "tyrian.900",
+      "night": "glaucous.300",
+      "evening": "#A5C8D1",
+      "bright": "tyrian.800",
+      "usage": "Primary actions and selected states: Dark Tyrian Blue by day, Light Glaucous Blue on dark grounds."
     },
     "nds-primary-hover": {
-      "day": "teal.800",
-      "night": "teal.200",
-      "evening": "#A3DED7",
-      "bright": "teal.900",
-      "usage": "Primary fill on hover."
+      "day": "tyrian.950",
+      "night": "glaucous.200",
+      "evening": "glaucous.200",
+      "bright": "tyrian.900",
+      "usage": "Primary hover."
     },
     "nds-primary-active": {
-      "day": "teal.900",
-      "night": "teal.100",
-      "evening": "#C6EBE6",
-      "bright": "#04211F",
-      "usage": "Primary fill while pressed."
+      "day": "#00182A",
+      "night": "glaucous.100",
+      "evening": "glaucous.100",
+      "bright": "#00182A",
+      "usage": "Primary pressed."
     },
     "nds-on-primary": {
-      "day": "stone.0",
-      "night": "stone.950",
-      "evening": "#19140F",
+      "day": "slate.0",
+      "night": "tyrian.950",
+      "evening": "#141414",
       "bright": "#FFFFFF",
-      "usage": "Text and icons on primary, primary-hover and primary-active."
+      "usage": "Text and icons on primary."
     },
     "nds-primary-subtle": {
-      "day": "teal.100",
-      "night": "#173634",
-      "evening": "#26302A",
-      "bright": "teal.100",
-      "usage": "Selected rows, active nav item, tinted chips, the selected field in the form builder."
+      "day": "tyrian.100",
+      "night": "#1B3444",
+      "evening": "#28302F",
+      "bright": "tyrian.100",
+      "usage": "Selected rows, active nav, info-neutral wells."
     },
     "nds-on-primary-subtle": {
-      "day": "teal.800",
-      "night": "teal.200",
-      "evening": "#BFE5DF",
-      "bright": "teal.900",
-      "usage": "Text and icons on primary-subtle."
+      "day": "tyrian.900",
+      "night": "glaucous.200",
+      "evening": "glaucous.200",
+      "bright": "tyrian.900",
+      "usage": "Text on primary-subtle."
     },
     "nds-accent": {
-      "day": "#BD6E14",
-      "night": "dawn.400",
-      "evening": "dawn.300",
-      "bright": "dawn.800",
-      "usage": "The dawn sun: one moment per screen. Notification dots, the logo sun, a hero highlight, a new-item marker. Never a status colour."
+      "day": "benzol.700",
+      "night": "benzol.200",
+      "evening": "benzol.200",
+      "bright": "benzol.800",
+      "usage": "Lifeline teal: one moment per screen. Live markers, the next visit, notification dots. Never a status."
     },
     "nds-accent-hover": {
-      "day": "dawn.500",
-      "night": "dawn.300",
-      "evening": "dawn.200",
-      "bright": "dawn.900",
-      "usage": "Accent fill on hover."
+      "day": "benzol.800",
+      "night": "benzol.100",
+      "evening": "benzol.100",
+      "bright": "benzol.900",
+      "usage": "Accent hover."
     },
     "nds-on-accent": {
-      "day": "stone.950",
-      "night": "stone.950",
-      "evening": "#19140F",
+      "day": "slate.0",
+      "night": "tyrian.950",
+      "evening": "#141414",
       "bright": "#FFFFFF",
-      "usage": "Text and icons on accent and accent-hover."
+      "usage": "Text on accent."
     },
     "nds-accent-subtle": {
-      "day": "dawn.100",
-      "night": "#3A2612",
-      "evening": "#3D2914",
-      "bright": "dawn.100",
-      "usage": "Tinted ground for accent badges and callouts."
+      "day": "benzol.50",
+      "night": "#123230",
+      "evening": "#25302D",
+      "bright": "benzol.50",
+      "usage": "Quiet accent wells."
     },
     "nds-on-accent-subtle": {
-      "day": "dawn.800",
-      "night": "dawn.200",
-      "evening": "dawn.200",
-      "bright": "dawn.900",
+      "day": "benzol.800",
+      "night": "benzol.200",
+      "evening": "benzol.200",
+      "bright": "benzol.900",
       "usage": "Text on accent-subtle."
     },
     "nds-highlight": {
-      "day": "dawn.200",
-      "night": "dawn.300",
-      "evening": "dawn.300",
-      "bright": "dawn.300",
-      "usage": "Marker highlight behind text, search hits, text selection."
+      "day": "glaucous.200",
+      "night": "glaucous.400",
+      "evening": "glaucous.300",
+      "bright": "glaucous.300",
+      "usage": "Text selection and marked search hits: Light Glaucous Blue, not yellow."
     },
     "nds-on-highlight": {
-      "day": "stone.950",
-      "night": "stone.950",
-      "evening": "#19140F",
+      "day": "slate.950",
+      "night": "tyrian.950",
+      "evening": "#141414",
       "bright": "#000000",
       "usage": "Text on highlight."
     },
     "nds-focus": {
-      "day": "sky.700",
-      "night": "sky.300",
-      "evening": "dawn.300",
-      "bright": "sky.800",
-      "usage": "Focus ring, drawn 3px outside the control. Holds 3:1 on every ground and differs from primary."
+      "day": "olympic.700",
+      "night": "olympic.300",
+      "evening": "olympic.200",
+      "bright": "olympic.800",
+      "usage": "Focus ring, 3px with a 2px gap. Olympic Blue, a separate hue from the primary. Holds 3:1 on every ground."
     },
     "nds-success": {
-      "day": "sprout.700",
-      "night": "sprout.400",
-      "evening": "sprout.300",
-      "bright": "sprout.800",
-      "usage": "Success fill (badge, toast stripe, synced dot). Pair with an icon and a word."
+      "day": "diamine.500",
+      "night": "diamine.400",
+      "evening": "diamine.400",
+      "bright": "diamine.800",
+      "usage": "Safe, inspected, done. Always with a check icon and a word."
     },
     "nds-on-success": {
-      "day": "stone.0",
-      "night": "stone.950",
-      "evening": "#19140F",
+      "day": "slate.950",
+      "night": "tyrian.950",
+      "evening": "#141414",
       "bright": "#FFFFFF",
       "usage": "Text on success."
     },
     "nds-success-subtle": {
-      "day": "sprout.100",
-      "night": "#16291A",
-      "evening": "#232B1C",
-      "bright": "sprout.100",
-      "usage": "Success banner ground."
+      "day": "diamine.50",
+      "night": "#12291D",
+      "evening": "#1F2A22",
+      "bright": "diamine.50",
+      "usage": "Success wells and banners."
     },
     "nds-success-text": {
-      "day": "sprout.800",
-      "night": "sprout.300",
-      "evening": "sprout.200",
-      "bright": "sprout.900",
-      "usage": "Success text and icons on success-subtle, surface and bg."
+      "day": "diamine.800",
+      "night": "diamine.300",
+      "evening": "diamine.200",
+      "bright": "diamine.900",
+      "usage": "Success text on light wells."
     },
     "nds-warning": {
-      "day": "amber.300",
-      "night": "amber.300",
-      "evening": "amber.300",
-      "bright": "amber.300",
-      "usage": "Warning fill. Always carries dark on-warning text and a triangle icon."
+      "day": "signal.300",
+      "night": "signal.300",
+      "evening": "signal.300",
+      "bright": "signal.300",
+      "usage": "Caution, restricted use. Yellow Orange fill with dark text, always with a triangle icon and a word."
     },
     "nds-on-warning": {
-      "day": "stone.950",
-      "night": "stone.950",
-      "evening": "#19140F",
+      "day": "slate.950",
+      "night": "tyrian.950",
+      "evening": "#141414",
       "bright": "#000000",
       "usage": "Text on warning."
     },
     "nds-warning-subtle": {
-      "day": "amber.100",
-      "night": "#2E2308",
-      "evening": "#33270F",
-      "bright": "amber.100",
-      "usage": "Warning banner ground, offline and queued states."
+      "day": "signal.50",
+      "night": "#30230C",
+      "evening": "#332914",
+      "bright": "signal.50",
+      "usage": "Warning wells and banners."
     },
     "nds-warning-text": {
-      "day": "amber.800",
-      "night": "amber.200",
-      "evening": "amber.200",
-      "bright": "amber.900",
-      "usage": "Warning text and icons on warning-subtle, surface and bg."
+      "day": "signal.800",
+      "night": "signal.200",
+      "evening": "signal.200",
+      "bright": "signal.900",
+      "usage": "Warning text on light wells."
     },
     "nds-danger": {
-      "day": "brick.700",
-      "night": "brick.400",
-      "evening": "brick.300",
-      "bright": "brick.800",
-      "usage": "Destructive buttons, error fills and unsafe-building markers."
+      "day": "crimson.800",
+      "night": "crimson.500",
+      "evening": "crimson.500",
+      "bright": "crimson.800",
+      "usage": "Unsafe, do not enter, destructive. Always with an octagon icon and a word."
     },
     "nds-on-danger": {
-      "day": "stone.0",
-      "night": "stone.950",
-      "evening": "#19140F",
+      "day": "slate.0",
+      "night": "tyrian.950",
+      "evening": "#141414",
       "bright": "#FFFFFF",
       "usage": "Text on danger."
     },
     "nds-danger-subtle": {
-      "day": "brick.100",
-      "night": "#3A1714",
-      "evening": "#3A1B16",
-      "bright": "brick.100",
-      "usage": "Error banner ground, invalid field tint."
+      "day": "crimson.50",
+      "night": "#3A1520",
+      "evening": "#381D22",
+      "bright": "crimson.50",
+      "usage": "Danger wells and banners."
     },
     "nds-danger-text": {
-      "day": "brick.700",
-      "night": "brick.300",
-      "evening": "brick.200",
-      "bright": "brick.800",
-      "usage": "Error messages and icons on danger-subtle, surface and bg."
+      "day": "crimson.700",
+      "night": "crimson.300",
+      "evening": "crimson.200",
+      "bright": "crimson.800",
+      "usage": "Danger text on light wells."
     },
     "nds-info": {
-      "day": "sky.700",
-      "night": "sky.400",
-      "evening": "sky.300",
-      "bright": "sky.800",
-      "usage": "Informational fill."
+      "day": "olympic.800",
+      "night": "olympic.300",
+      "evening": "olympic.300",
+      "bright": "olympic.800",
+      "usage": "Information and guidance."
     },
     "nds-on-info": {
-      "day": "stone.0",
-      "night": "stone.950",
-      "evening": "#19140F",
+      "day": "slate.0",
+      "night": "tyrian.950",
+      "evening": "#141414",
       "bright": "#FFFFFF",
       "usage": "Text on info."
     },
     "nds-info-subtle": {
-      "day": "sky.100",
-      "night": "#152337",
-      "evening": "#1E2328",
-      "bright": "sky.100",
-      "usage": "Info banner ground."
+      "day": "olympic.50",
+      "night": "#172538",
+      "evening": "#22262C",
+      "bright": "olympic.50",
+      "usage": "Info wells and banners."
     },
     "nds-info-text": {
-      "day": "sky.700",
-      "night": "sky.300",
-      "evening": "#B9CFDD",
-      "bright": "sky.900",
-      "usage": "Info text and icons on info-subtle, surface and bg."
+      "day": "olympic.800",
+      "night": "olympic.200",
+      "evening": "olympic.200",
+      "bright": "olympic.900",
+      "usage": "Info text on light wells."
     },
     "nds-disabled-bg": {
-      "day": "stone.100",
-      "night": "#1F2D2C",
-      "evening": "#2E261D",
-      "bright": "stone.100",
-      "usage": "Fill of disabled controls."
+      "day": "slate.100",
+      "night": "#1A2832",
+      "evening": "#272625",
+      "bright": "slate.100",
+      "usage": "Disabled control fill."
     },
     "nds-chart-1": {
-      "day": "#00766A",
-      "night": "#3FBFA6",
-      "evening": "#3FBFA6",
-      "bright": "#00766A",
-      "usage": "Series 1, bluish green. From the Okabe-Ito colour-blind-safe set, darkened to hold 3:1."
+      "day": "tyrian.800",
+      "night": "glaucous.400",
+      "evening": "glaucous.400",
+      "bright": "tyrian.800",
+      "usage": "Series 1: Dark Tyrian Blue."
     },
     "nds-chart-2": {
-      "day": "#C25200",
-      "night": "#F08A3C",
-      "evening": "#F08A3C",
-      "bright": "#C25200",
-      "usage": "Series 2, vermilion."
+      "day": "signal.600",
+      "night": "signal.400",
+      "evening": "signal.400",
+      "bright": "signal.700",
+      "usage": "Series 2: Yellow Orange."
     },
     "nds-chart-3": {
-      "day": "#0068A8",
-      "night": "#5AAEE6",
-      "evening": "#5AAEE6",
-      "bright": "#0068A8",
-      "usage": "Series 3, blue."
+      "day": "benzol.600",
+      "night": "benzol.600",
+      "evening": "benzol.600",
+      "bright": "benzol.700",
+      "usage": "Series 3: Benzol Green."
     },
     "nds-chart-4": {
-      "day": "#856A00",
-      "night": "#D6B43C",
-      "evening": "#D6B43C",
-      "bright": "#856A00",
-      "usage": "Series 4, ochre. Also the one highlighted series in a focus chart."
+      "day": "crimson.600",
+      "night": "crimson.300",
+      "evening": "crimson.300",
+      "bright": "crimson.600",
+      "usage": "Series 4: Red, lightened so it is not read as danger."
     },
     "nds-chart-5": {
-      "day": "#A8487F",
-      "night": "#DD8FC0",
-      "evening": "#DD8FC0",
-      "bright": "#A8487F",
-      "usage": "Series 5, reddish purple."
+      "day": "olympic.500",
+      "night": "olympic.600",
+      "evening": "olympic.600",
+      "bright": "olympic.600",
+      "usage": "Series 5: Olympic Blue."
     },
     "nds-chart-other": {
-      "day": "stone.500",
-      "night": "#7E8E8B",
-      "evening": "#8F7D69",
-      "bright": "stone.700",
-      "usage": "Other, totals, baselines and de-emphasised context. A grey, never a sixth series."
+      "day": "slate.500",
+      "night": "#7D8F99",
+      "evening": "#8D8780",
+      "bright": "slate.700",
+      "usage": "Other, remainder and baseline series."
     },
     "nds-chart-grid": {
-      "day": "#E4E2DA",
-      "night": "#2A3837",
-      "evening": "#3A3026",
-      "bright": "stone.400",
-      "usage": "Gridlines. Axis labels use text-muted."
+      "day": "slate.200",
+      "night": "#24333C",
+      "evening": "#33312F",
+      "bright": "slate.400",
+      "usage": "Gridlines."
     },
     "nds-pattern-a": {
-      "day": "#D9D5C9",
-      "night": "#26403D",
-      "evening": "#45372A",
+      "day": "glaucous.200",
+      "night": "#22394A",
+      "evening": "#3A3835",
       "bright": "#000000",
-      "usage": "Running-bond mortar lines, the foreground of the pattern."
+      "usage": "Running-bond mortar lines."
     },
     "nds-pattern-b": {
-      "day": "paper.100",
-      "night": "#121D1C",
-      "evening": "#1E1812",
+      "day": "slate.50",
+      "night": "#0F1A21",
+      "evening": "#191918",
       "bright": "#FFFFFF",
-      "usage": "Running-bond pattern ground."
+      "usage": "Running-bond ground."
     },
     "nds-logo-tile": {
-      "day": "teal.700",
-      "night": "teal.300",
-      "evening": "#7FCFC6",
+      "day": "#12354E",
+      "night": "glaucous.300",
+      "evening": "#A5C8D1",
       "bright": "#000000",
-      "usage": "The teal tile of the mark."
+      "usage": "Logo tile: Dark Tyrian Blue."
     },
     "nds-logo-check": {
-      "day": "dawn.200",
-      "night": "stone.950",
-      "evening": "#19140F",
+      "day": "#A5C8D1",
+      "night": "tyrian.950",
+      "evening": "#141414",
       "bright": "#FFFFFF",
-      "usage": "The roof line over the N."
+      "usage": "Logo roof line: Light Glaucous Blue."
     },
     "nds-logo-ink": {
-      "day": "stone.0",
-      "night": "stone.950",
-      "evening": "#19140F",
+      "day": "slate.0",
+      "night": "tyrian.950",
+      "evening": "#141414",
       "bright": "#FFFFFF",
-      "usage": "The N in the logo tile."
+      "usage": "Logo N."
     },
     "nds-logo-sun": {
-      "day": "dawn.400",
-      "night": "dawn.400",
-      "evening": "dawn.300",
+      "day": "#F99D1B",
+      "night": "#F99D1B",
+      "evening": "signal.300",
       "bright": "#000000",
-      "usage": "The dawn sun beside the tile."
+      "usage": "Logo beacon: Yellow Orange, plate 2 with Dark Tyrian Blue. Brand only, never a status."
     },
     "nds-anchor": {
-      "day": "#BD6E14",
-      "night": "dawn.400",
-      "evening": "dawn.300",
-      "bright": "dawn.800",
-      "usage": "Map pin dot and leader line of spatial and AR labels."
+      "day": "benzol.700",
+      "night": "benzol.400",
+      "evening": "benzol.300",
+      "bright": "benzol.800",
+      "usage": "AR anchor leader lines and dots."
     }
   },
   "shadow": {
     "nds-shadow-1": {
-      "day": "0 1px 2px rgba(18, 26, 25, 0.08), 0 1px 1px rgba(18, 26, 25, 0.04)",
+      "day": "0 1px 2px rgba(11, 30, 44, 0.08), 0 1px 1px rgba(11, 30, 44, 0.04)",
       "night": "0 1px 2px rgba(0, 0, 0, 0.5)",
       "evening": "0 1px 2px rgba(0, 0, 0, 0.5)",
       "bright": "none",
       "usage": "Resting cards: a soft, close shadow."
     },
     "nds-shadow-2": {
-      "day": "0 4px 12px rgba(18, 26, 25, 0.10), 0 1px 3px rgba(18, 26, 25, 0.06)",
+      "day": "0 4px 12px rgba(11, 30, 44, 0.10), 0 1px 3px rgba(11, 30, 44, 0.06)",
       "night": "0 4px 12px rgba(0, 0, 0, 0.55)",
       "evening": "0 4px 12px rgba(0, 0, 0, 0.55)",
       "bright": "none",
       "usage": "Menus, popovers, sticky bars and hovered cards."
     },
     "nds-shadow-3": {
-      "day": "0 12px 32px rgba(18, 26, 25, 0.14), 0 2px 6px rgba(18, 26, 25, 0.06)",
+      "day": "0 12px 32px rgba(11, 30, 44, 0.14), 0 2px 6px rgba(11, 30, 44, 0.06)",
       "night": "0 12px 32px rgba(0, 0, 0, 0.6)",
       "evening": "0 12px 32px rgba(0, 0, 0, 0.6)",
       "bright": "0 0 0 2px #000000",
       "usage": "Dialogs and sheets."
     },
     "nds-shadow-4": {
-      "day": "0 24px 56px rgba(18, 26, 25, 0.18), 0 4px 12px rgba(18, 26, 25, 0.08)",
+      "day": "0 24px 56px rgba(11, 30, 44, 0.18), 0 4px 12px rgba(11, 30, 44, 0.08)",
       "night": "0 24px 56px rgba(0, 0, 0, 0.7)",
       "evening": "0 24px 56px rgba(0, 0, 0, 0.7)",
       "bright": "0 0 0 3px #000000",
       "usage": "Spatial windows and full-screen takeovers."
     },
     "nds-shadow-frame": {
-      "day": "inset 0 4px 0 #F39A3A, 0 4px 12px rgba(18, 26, 25, 0.10)",
-      "night": "inset 0 4px 0 #F39A3A, 0 4px 12px rgba(0, 0, 0, 0.55)",
-      "evening": "inset 0 4px 0 #FDB463, 0 4px 12px rgba(0, 0, 0, 0.55)",
+      "day": "inset 0 4px 0 #046C65, 0 4px 12px rgba(11, 30, 44, 0.10)",
+      "night": "inset 0 4px 0 #B4E9E2, 0 4px 12px rgba(0, 0, 0, 0.55)",
+      "evening": "inset 0 4px 0 #B4E9E2, 0 4px 12px rgba(0, 0, 0, 0.55)",
       "bright": "inset 0 4px 0 #000000",
-      "usage": "The dawn rule: a 4px apricot top edge for the one featured card on a screen."
+      "usage": "The lifeline rule: a 4px teal top edge for the one featured card on a screen, such as the next visit."
     }
   },
   "type": {
@@ -988,7 +1033,7 @@
   "motionMeaning": "dawn: things rise gently into place and settle, never bounce",
   "hapticName": "灯 Akari",
   "hapticMeaning": "lamplight: soft by default, firm enough to feel through work gloves when something needs attention",
-  "materialName": "Paper and brick",
+  "materialName": "Mist and brick",
   "logo": {
     "tileRx": 14,
     "tile": "<rect class=\"tile\" x=\"4\" y=\"4\" width=\"56\" height=\"56\" rx=\"14\"/>",
@@ -1028,13 +1073,13 @@
   },
   "defaultMode": "day",
   "words": {
-    "accent": "the dawn sun",
-    "statusHues": "Success is sprout green, danger is brick red, warning is amber and info is sky blue. Teal is never a status: it is the primary.",
-    "primitiveExample": "nds-teal-700",
-    "sequential": "the teal ramp from `nds-teal-100` to `nds-teal-800`; for a second sequential map at once, the sky ramp",
-    "diverging": "brick (`nds-brick-700` … `nds-brick-200`) through a neutral grey midpoint (`nds-stone-200`) to teal (`nds-teal-200` … `nds-teal-700`); never red to green",
-    "illustration": "roof lines, brick courses, the dawn disc and plain shapes",
-    "motif": "a roof line over the N with a dawn sun at the corner",
+    "accent": "the lifeline teal",
+    "statusHues": "Success is Diamine Green, warning is Yellow Orange, danger is Wada's Red and info is Olympic Blue, in the order of the building-safety tags: green inspected, yellow restricted, red unsafe. They also differ in lightness (danger darkest, caution lightest), so they stay apart for colour-blind readers. Dark Tyrian Blue is never a status: it is the primary.",
+    "primitiveExample": "nds-tyrian-900",
+    "sequential": "the tyrian ramp from `nds-tyrian-100` to `nds-tyrian-900`; for a second sequential map at once, the benzol ramp",
+    "diverging": "crimson (`nds-crimson-800` … `nds-crimson-200`) through a neutral grey midpoint (`nds-slate-200`) to tyrian (`nds-tyrian-200` … `nds-tyrian-900`); never red to green",
+    "illustration": "roof lines, brick courses, the beacon disc and plain shapes",
+    "motif": "a roof line over the N with a Yellow Orange beacon at the corner",
     "panel": "a quiet 1px edge and a soft, close shadow"
   },
   "css": "",

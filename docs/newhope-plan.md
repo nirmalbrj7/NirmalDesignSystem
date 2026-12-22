@@ -1,5 +1,7 @@
 # NewHope theme: implementation plan
 
+> Update, December 2026: the colour choices in this plan (harbour teal, dawn apricot, warm paper) were replaced by a palette from Sanzo Wada's plates 119, 251, 2, 54 and 67. See `src/themes/newhope.md` and the changelog.
+
 NewHope 希望 is the fifth theme of the Nirmal Design System, for disaster management, housing recovery, reconstruction, community support and non-profit organisations. Its first product is RetrofitTwin, a field data collection and case management system for housing retrofit after earthquakes.
 
 This plan lists every milestone and task in order. Each phase was finished and checked before the next began. Status: ✓ done in this branch, ○ waiting on review or a later step.
