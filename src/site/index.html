@@ -220,6 +220,7 @@
     .pg-bar [data-nds-mode-switch] > button { padding: 0 10px; min-width: 44px; justify-content: center; }
     .pg-mode-label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     .pg-card-tools { padding: var(--nds-space-2) var(--nds-space-4); }
+    .pg-card, .pg-section { scroll-margin-top: 140px; }
     .pg-card .nds-preview { padding: var(--nds-space-5) var(--nds-space-4); }
     [data-pg-theme="ichimatsu"] .pg-hero { background-size: 46% auto, 120px 120px, 44px 52px, 260px 260px; background-position: left -14px bottom -8px, right 30% top -10px, right 14px top 14px, 0 0; }
     [data-pg-theme="ichimatsu"] .pg-hero h1 { padding-right: 52px; font-size: clamp(36px, 11vw, 56px); }
@@ -416,7 +417,7 @@
   var cardsPg = Array.prototype.slice.call(document.querySelectorAll('.pg-card'));
   cardsPg.forEach(function (card) {
     var prev = card.querySelector('.nds-preview'), name = card.id.slice(2);
-    var source = dedent(prev.innerHTML);
+    var source = dedent(prev.innerHTML).replace(/ ([a-z][a-z-]*)=""/g, ' $1');
     card.__pgSource = source;
     var codeId = card.id + '-code';
     var code = document.createElement('div');
@@ -424,7 +425,7 @@
     code.innerHTML = '<div class="nds-codeblock__head"><span class="nds-codeblock__label">' + esc(name) + ' · HTML</span><button type="button" class="nds-codeblock__copy" data-pg-copy><i data-nds-icon="copy" class="nds-icon--sm"></i>Copy HTML</button></div><pre tabindex="0" role="region" aria-label="' + esc(name) + ' HTML"><code>' + esc(source) + '</code></pre>';
     var tools = document.createElement('div');
     tools.className = 'pg-card-tools';
-    tools.innerHTML = '<p class="pg-log" role="status" aria-live="polite">Try it: press, type or pick in the preview and what happens shows here.</p>' +
+    tools.innerHTML = '<p class="pg-log" role="status" aria-live="polite">Try the preview: what you press, type or pick shows here.</p>' +
       '<div class="pg-card-tools__btns"><button type="button" class="nds-btn nds-btn--ghost nds-btn--sm" data-pg-code aria-expanded="false" aria-controls="' + codeId + '"><i data-nds-icon="type"></i>Show code</button>' +
       '<button type="button" class="nds-btn nds-btn--ghost nds-btn--sm" data-pg-reset><i data-nds-icon="refresh"></i>Reset</button></div>';
     prev.after(code); code.after(tools);
