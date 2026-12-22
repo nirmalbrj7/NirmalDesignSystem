@@ -421,7 +421,7 @@
       "usage": "Text on highlight."
     },
     "nds-focus": {
-      "day": "olympic.700",
+      "day": "olympic.600",
       "night": "olympic.300",
       "evening": "olympic.200",
       "bright": "olympic.800",
@@ -639,7 +639,7 @@
     },
     "nds-anchor": {
       "day": "benzol.700",
-      "night": "benzol.400",
+      "night": "benzol.300",
       "evening": "benzol.300",
       "bright": "benzol.800",
       "usage": "AR anchor leader lines and dots."

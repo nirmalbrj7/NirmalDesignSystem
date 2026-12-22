@@ -40,9 +40,9 @@
 | day | `nds-border` | `nds-surface` | 4.53 | 3 | pass |
 | day | `nds-border-strong` | `nds-bg` | 11.88 | 3 | pass |
 | day | `nds-border-strong` | `nds-surface` | 12.72 | 3 | pass |
-| day | `nds-focus` | `nds-bg` | 6.13 | 3 | pass |
-| day | `nds-focus` | `nds-surface` | 6.56 | 3 | pass |
-| day | `nds-focus` | `nds-surface-raised` | 6.56 | 3 | pass |
+| day | `nds-focus` | `nds-bg` | 3.72 | 3 | pass |
+| day | `nds-focus` | `nds-surface` | 3.98 | 3 | pass |
+| day | `nds-focus` | `nds-surface-raised` | 3.98 | 3 | pass |
 | day | `nds-primary` | `nds-surface` | 12.77 | 3 | pass |
 | day | `nds-primary` | `nds-bg` | 11.93 | 3 | pass |
 | day | `nds-accent` | `nds-surface` | 6.29 | 3 | pass |
@@ -103,7 +103,7 @@
 | night | `nds-primary` | `nds-surface` | 9.30 | 3 | pass |
 | night | `nds-primary` | `nds-bg` | 10.58 | 3 | pass |
 | night | `nds-accent` | `nds-surface` | 12.39 | 3 | pass |
-| night | `nds-anchor` | `nds-surface` | 7.39 | 3 | pass |
+| night | `nds-anchor` | `nds-surface` | 9.85 | 3 | pass |
 | night | `nds-chart-1` | `nds-surface` | 7.15 | 3 | pass |
 | night | `nds-chart-1` | `nds-bg` | 8.14 | 3 | pass |
 | night | `nds-chart-2` | `nds-surface` | 7.79 | 3 | pass |

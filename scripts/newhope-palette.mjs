@@ -128,7 +128,7 @@ const T = {
   'nds-on-accent-subtle': ['benzol.800', 'benzol.200', 'benzol.200', 'benzol.900', 'Text on accent-subtle.'],
   'nds-highlight': ['glaucous.200', 'glaucous.400', 'glaucous.300', 'glaucous.300', 'Text selection and marked search hits: Light Glaucous Blue, not yellow.'],
   'nds-on-highlight': ['slate.950', 'tyrian.950', '#141414', '#000000', 'Text on highlight.'],
-  'nds-focus': ['olympic.700', 'olympic.300', 'olympic.200', 'olympic.800', 'Focus ring, 3px with a 2px gap. Olympic Blue, a separate hue from the primary. Holds 3:1 on every ground.'],
+  'nds-focus': ['olympic.600', 'olympic.300', 'olympic.200', 'olympic.800', 'Focus ring, 3px with a 2px gap. Olympic Blue, a separate hue from the primary. Holds 3:1 on every ground.'],
   'nds-success': ['diamine.500', 'diamine.400', 'diamine.400', 'diamine.800', 'Safe, inspected, done. Always with a check icon and a word.'],
   'nds-on-success': ['slate.950', 'tyrian.950', '#141414', '#FFFFFF', 'Text on success.'],
   'nds-success-subtle': ['diamine.50', '#12291D', '#1F2A22', 'diamine.50', 'Success wells and banners.'],
@@ -159,7 +159,7 @@ const T = {
   'nds-logo-check': ['#A5C8D1', 'tyrian.950', '#141414', '#FFFFFF', 'Logo roof line: Light Glaucous Blue.'],
   'nds-logo-ink': ['slate.0', 'tyrian.950', '#141414', '#FFFFFF', 'Logo N.'],
   'nds-logo-sun': ['#F99D1B', '#F99D1B', 'signal.300', '#000000', 'Logo beacon: Yellow Orange, plate 2 with Dark Tyrian Blue. Brand only, never a status.'],
-  'nds-anchor': ['benzol.700', 'benzol.400', 'benzol.300', 'benzol.800', 'AR anchor leader lines and dots.'],
+  'nds-anchor': ['benzol.700', 'benzol.300', 'benzol.300', 'benzol.800', 'AR anchor leader lines and dots.'],
 };
 
 export function apply() {

@@ -1114,7 +1114,7 @@
           "description": "Focus ring, 3px with a 2px gap. Olympic Blue, a separate hue from the primary. Holds 3:1 on every ground.",
           "values": {
             "Day": {
-              "alias": "Primitives/olympic/700"
+              "alias": "Primitives/olympic/600"
             },
             "Night": {
               "alias": "Primitives/olympic/300"
@@ -1628,7 +1628,7 @@
               "alias": "Primitives/benzol/700"
             },
             "Night": {
-              "alias": "Primitives/benzol/400"
+              "alias": "Primitives/benzol/300"
             },
             "Evening": {
               "alias": "Primitives/benzol/300"

@@ -31,7 +31,7 @@
   --nds-on-accent-subtle: var(--nds-benzol-800);
   --nds-highlight: var(--nds-glaucous-200);
   --nds-on-highlight: var(--nds-slate-950);
-  --nds-focus: var(--nds-olympic-700);
+  --nds-focus: var(--nds-olympic-600);
   --nds-success: var(--nds-diamine-500);
   --nds-on-success: var(--nds-slate-950);
   --nds-success-subtle: var(--nds-diamine-50);
@@ -221,7 +221,7 @@
   --nds-logo-check: var(--nds-tyrian-950);
   --nds-logo-ink: var(--nds-tyrian-950);
   --nds-logo-sun: #F99D1B;
-  --nds-anchor: var(--nds-benzol-400);
+  --nds-anchor: var(--nds-benzol-300);
   --nds-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
   --nds-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.55);
   --nds-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.6);

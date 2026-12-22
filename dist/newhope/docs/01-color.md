@@ -58,7 +58,7 @@ Each Wada colour sits unchanged on its own ramp step (for example `nds-tyrian-90
 | `nds-link` | `#2A4B65` tyrian.800 | `#A5C8D1` glaucous.300 | `#A5C8D1` glaucous.300 | `#12354E` tyrian.900 | Links, always underlined in NewHope. |
 | `nds-highlight` | `#C1E3EC` glaucous.200 | `#8EB0B9` glaucous.400 | `#A5C8D1` glaucous.300 | `#A5C8D1` glaucous.300 | Text selection and marked search hits: Light Glaucous Blue, not yellow. |
 | `nds-on-highlight` | `#192226` slate.950 | `#00233A` tyrian.950 | `#141414` | `#000000` | Text on highlight. |
-| `nds-focus` | `#3B5F8C` olympic.700 | `#A2C7F5` olympic.300 | `#C6DFFE` olympic.200 | `#284971` olympic.800 | Focus ring, 3px with a 2px gap. Olympic Blue, a separate hue from the primary. Holds 3:1 on every ground. |
+| `nds-focus` | `#5A82B3` olympic.600 | `#A2C7F5` olympic.300 | `#C6DFFE` olympic.200 | `#284971` olympic.800 | Focus ring, 3px with a 2px gap. Olympic Blue, a separate hue from the primary. Holds 3:1 on every ground. |
 
 ### Action and accent
 | Token | Day | Night | Evening | Bright sun | Use |
@@ -105,7 +105,7 @@ Each Wada colour sits unchanged on its own ramp step (for example `nds-tyrian-90
 | `nds-logo-check` | `#A5C8D1` | `#00233A` tyrian.950 | `#141414` | `#FFFFFF` | Logo roof line: Light Glaucous Blue. |
 | `nds-logo-ink` | `#FFFFFF` slate.0 | `#00233A` tyrian.950 | `#141414` | `#FFFFFF` | Logo N. |
 | `nds-logo-sun` | `#F99D1B` | `#F99D1B` | `#FFB25A` signal.300 | `#000000` | Logo beacon: Yellow Orange, plate 2 with Dark Tyrian Blue. Brand only, never a status. |
-| `nds-anchor` | `#046C65` benzol.700 | `#50BEB3` benzol.400 | `#76D8CE` benzol.300 | `#05534E` benzol.800 | AR anchor leader lines and dots. |
+| `nds-anchor` | `#046C65` benzol.700 | `#76D8CE` benzol.300 | `#76D8CE` benzol.300 | `#05534E` benzol.800 | AR anchor leader lines and dots. |
 
 ## Primitive ramps
 

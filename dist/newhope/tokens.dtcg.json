@@ -533,7 +533,7 @@
       },
       "focus": {
         "$type": "color",
-        "$value": "{primitive.olympic.700}",
+        "$value": "{primitive.olympic.600}",
         "$description": "Focus ring, 3px with a 2px gap. Olympic Blue, a separate hue from the primary. Holds 3:1 on every ground."
       },
       "success": {
@@ -1005,7 +1005,7 @@
       },
       "anchor": {
         "$type": "color",
-        "$value": "{primitive.benzol.400}",
+        "$value": "{primitive.benzol.300}",
         "$description": "AR anchor leader lines and dots."
       }
     },
