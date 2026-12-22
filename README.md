@@ -2,6 +2,8 @@
 
 The shared design language for Nirmal's products: locative stories, mixed reality research tools, studio apps and the website.
 
+[Live playground](https://design-system.nirmalad.com.np/) · [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md)
+
 The system is one component library with five themes. Each product picks one theme. Every theme works in four modes, from morning light to direct sun.
 
 | Theme | Kanji | Idea | Type | Home mode |
@@ -12,7 +14,7 @@ The system is one component library with five themes. Each product picks one the
 | **Homura** | 炎 | Flame on ivory paper. Fire red, sumi ink and gold, set like a poster, for launches and talks. Plates 190 and 298. | Dela Gothic One, Work Sans | Day |
 | **NewHope** | 希望 | Harbour and dawn. Steady teal, warm paper and one apricot sunrise, for disaster recovery, housing reconstruction, community support and non-profits. | Lexend, Atkinson Hyperlegible Next | Day |
 
-All four themes are complete in 0.2.0. Each has its own colours, type, corner radius, borders, shadows, motion, haptics, icon stroke, logo motif, pattern and illustration floor, on the same 50 components and the same token names. A product switches theme by loading a different stylesheet. From 0.3.0 a theme can also carry a motif layer and its own icon drawings; Ichimatsu is the first, with blade-cut icons and a checker-and-sun treatment on every component. From 0.4.0 that treatment is a shared woodblock layer, and Fuji, Asanoha and Homura carry their own art and icon drawings on it: wisteria, hemp-leaf and bamboo, and flame.
+The original four themes were introduced in 0.2.0. Each has its own colours, type, corner radius, borders, shadows, motion, haptics, icon stroke, logo motif, pattern and illustration floor, on the same 50 components and the same token names. A product switches theme by loading a different stylesheet. From 0.3.0 a theme can also carry a motif layer and its own icon drawings; Ichimatsu is the first, with blade-cut icons and a checker-and-sun treatment on every component. From 0.4.0 that treatment is a shared woodblock layer, and Fuji, Asanoha and Homura carry their own art and icon drawings on it: wisteria, hemp-leaf and bamboo, and flame.
 
 NewHope arrives in 0.6.0 for public-service work: case management, field data collection and community support. It is built for people under stress, on cheap phones, outdoors and offline. Body text is 17px in Atkinson Hyperlegible Next, controls are 48px and 56px for gloved hands, motion is calm with no bounce, and it adds a Records group of 17 components (sync status and queue, conflict resolver, data table, filter bar, form builder parts, severity scale, location, photo and signature capture, case timeline, map panel, permissions, secret field and AI suggestion) that every theme can use.
 
@@ -63,7 +65,7 @@ For finer control, load the parts separately: `fonts.css`, `tokens.css`, `../nds
 ## Build
 
 ```bash
-npm install
+npm ci
 ```
 
 ```bash
@@ -87,6 +89,10 @@ Source layout:
 - `src/js/nds.js`: the behaviour layer. `src/js/nds.d.ts` documents its API.
 - `src/docs/`: the foundation guide templates.
 
-## Licences
+## Contributing and support
 
-The code and assets in this repository are © Nirmal Adhikari, all rights reserved. The fonts (Bricolage Grotesque, Hanken Grotesk, Mukta, JetBrains Mono, Shippori Mincho) are loaded from Google Fonts under the SIL Open Font License 1.1.
+See the [contribution guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), [support guide](SUPPORT.md) and [private security reporting instructions](SECURITY.md).
+
+## License
+
+Original project code, documentation and assets are available under the [Apache License 2.0](LICENSE). The license does not grant trademark rights except as stated in its terms. Fonts and other third-party material retain their upstream licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).
