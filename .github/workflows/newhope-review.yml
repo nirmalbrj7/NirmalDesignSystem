@@ -1,0 +1,35 @@
+name: NewHope review screenshots
+on:
+  push:
+    branches: [newhope-resilience]
+    paths: ['.github/newhope-review/**', '.github/workflows/newhope-review.yml', 'src/**', 'site/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check out main's site for the before shots
+        run: git worktree add /tmp/before origin/main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and axe-core outside the repo
+        run: |
+          mkdir -p /tmp/tools && cd /tmp/tools && npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright@1 @axe-core/playwright@4
+          npx playwright install --with-deps chromium
+      - name: Capture
+        run: NODE_PATH=/tmp/tools/node_modules node .github/newhope-review/capture.cjs
+      - name: Commit screenshots and report
+        run: |
+          git config user.name "NA"
+          git config user.email "16522097+nirmalbrj7@users.noreply.github.com"
+          git add docs/screenshots/newhope-resilience
+          git commit -m "Add NewHope before and after screenshots and axe report" || exit 0
+          git pull --rebase origin newhope-resilience
+          git push origin HEAD:newhope-resilience
