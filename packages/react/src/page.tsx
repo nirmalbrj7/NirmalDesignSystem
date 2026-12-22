@@ -226,7 +226,7 @@ export function VideoEmbed({ title, src, poster, meta, className, ...rest }: Vid
     <div {...rest} className={cx('nds-video', className)}>
       {playing
         ? <iframe src={src} title={title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-        : <button type="button" className="nds-video__poster" aria-label={`Play: ${title}`} onClick={() => setPlaying(true)}>
+        : <button type="button" className="nds-video__poster" aria-label={`Play: ${meta ? `${title} · ${meta}` : title}`} onClick={() => setPlaying(true)}>
             {poster && <img src={poster} alt="" loading="lazy" decoding="async" />}
             <span className="nds-video__play"><Icon name="play" /></span>
             <span className="nds-video__title">{meta ? `${title} · ${meta}` : title}</span>

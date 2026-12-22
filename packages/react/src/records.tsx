@@ -397,7 +397,7 @@ export function MapPanel({ label, mapLabel, markers = [], legend = DAMAGE_LEVELS
   const tool = (icon: string, name: string, fn?: () => void) => <button type="button" className="nds-icon-btn" aria-label={name} onClick={fn}><Icon name={icon} /></button>;
   return (
     <section {...rest} className={cx('nds-mappanel', className)} aria-label={label}>
-      <div className="nds-mappanel__map" role="img" aria-label={mapLabel}>
+      <div className="nds-mappanel__map" role="group" aria-label={mapLabel}>
         {children}
         {markers.map((m) => <span key={m.id} className={cx('nds-mapmarker', m.count != null && 'nds-mapmarker--cluster')} data-level={m.level} style={{ left: `${m.x}%`, top: `${m.y}%` }} title={m.title}>{m.count}</span>)}
         <div className="nds-mappanel__tools nds-glass">{tool('plus', 'Zoom in', onZoomIn)}{tool('minus', 'Zoom out', onZoomOut)}{tool('locate', 'Show my location', onLocate)}{tool('layers', 'Map layers', onLayers)}</div>

@@ -634,12 +634,12 @@ export default function ProjectName() {
 </div></section>
 <section class="pg-card" id="c-Avatar"><header class="pg-card-head"><h2 class="nds-label-lg">Avatar</h2><span class="nds-caption">Selection</span></header><div class="nds-preview" data-preview="Avatar">
 <div class="nds-row" style="--nds-gap: 16px;">
-  <span class="nds-avatar nds-avatar--xl" aria-label="Nirmal Adhikari">NA</span>
-  <span class="nds-avatar nds-avatar--lg nds-avatar--alt" aria-label="Sita Rai">SR<span class="nds-avatar__status" aria-label="Online"></span></span>
-  <span class="nds-avatar" aria-label="Kenji Mori">KM</span>
-  <span class="nds-avatar nds-avatar--sm nds-avatar--alt" aria-label="Field team">FT</span>
-  <span class="nds-avatar nds-avatar--xs" aria-label="Ana Lima">AL</span>
-  <span class="nds-avatar-group" aria-label="5 collaborators">
+  <span class="nds-avatar nds-avatar--xl" role="img" aria-label="Nirmal Adhikari">NA</span>
+  <span class="nds-avatar nds-avatar--lg nds-avatar--alt" role="img" aria-label="Sita Rai, online">SR<span class="nds-avatar__status"></span></span>
+  <span class="nds-avatar" role="img" aria-label="Kenji Mori">KM</span>
+  <span class="nds-avatar nds-avatar--sm nds-avatar--alt" role="img" aria-label="Field team">FT</span>
+  <span class="nds-avatar nds-avatar--xs" role="img" aria-label="Ana Lima">AL</span>
+  <span class="nds-avatar-group" role="img" aria-label="5 collaborators">
     <span class="nds-avatar nds-avatar--sm">NA</span><span class="nds-avatar nds-avatar--sm nds-avatar--alt">SR</span><span class="nds-avatar nds-avatar--sm">KM</span><span class="nds-avatar nds-avatar--sm nds-avatar--more">+2</span>
   </span>
 </div>
@@ -767,7 +767,7 @@ export default function ProjectName() {
 </div></section>
 <section class="pg-card" id="c-VideoEmbed"><header class="pg-card-head"><h2 class="nds-label-lg">VideoEmbed</h2><span class="nds-caption">Content</span></header><div class="nds-preview" data-preview="VideoEmbed">
 <div class="nds-video" style="max-width: 520px;">
-  <button type="button" class="nds-video__poster" aria-label="Play: Stories in the courtyard, 3 minutes"><span class="nds-pattern" style="position: absolute; inset: 0;" aria-hidden="true"></span><span class="nds-video__play"><i data-nds-icon="play"></i></span><span class="nds-video__title">Stories in the courtyard · 3 min</span></button>
+  <button type="button" class="nds-video__poster" aria-label="Play: Stories in the courtyard · 3 min"><span class="nds-pattern" style="position: absolute; inset: 0;" aria-hidden="true"></span><span class="nds-video__play"><i data-nds-icon="play"></i></span><span class="nds-video__title">Stories in the courtyard · 3 min</span></button>
 </div>
 </div></section>
 <section class="pg-card" id="c-CodeBlock"><header class="pg-card-head"><h2 class="nds-label-lg">CodeBlock</h2><span class="nds-caption">Content</span></header><div class="nds-preview" data-preview="CodeBlock">
@@ -934,7 +934,7 @@ export default function ProjectName() {
 </div>
 </div></section>
 <section class="pg-card" id="c-Skeleton"><header class="pg-card-head"><h2 class="nds-label-lg">Skeleton</h2><span class="nds-caption">Feedback</span></header><div class="nds-preview" data-preview="Skeleton">
-<div class="nds-card" style="max-width: 360px;" aria-busy="true" aria-label="Loading story">
+<div class="nds-card" style="max-width: 360px;" role="status" aria-busy="true" aria-label="Loading story">
   <div class="nds-skeleton" style="height: 96px; border-radius: 0;"></div>
   <div class="nds-card__body">
     <div class="nds-skeleton" style="width: 30%; height: 12px;"></div>
@@ -1219,7 +1219,7 @@ export default function ProjectName() {
 </div></section>
 <section class="pg-card" id="c-MapPanel"><header class="pg-card-head"><h2 class="nds-label-lg">MapPanel</h2><span class="nds-caption">Records</span></header><div class="nds-preview" data-preview="MapPanel">
 <section class="nds-mappanel" aria-label="Households on the map">
-  <div class="nds-mappanel__map" role="img" aria-label="Map of ward 4 with 42 households">
+  <div class="nds-mappanel__map" role="group" aria-label="Map of ward 4 with 42 households">
     <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="300" style="fill:var(--nds-bg-subtle)"/><path d="M0 210C120 180 200 240 320 200S520 120 600 150" style="fill:none;stroke:var(--nds-info);stroke-width:10;opacity:.35"/><path d="M80 0V300M260 0V300M440 0V300M0 90H600M0 240H600" style="stroke:var(--nds-border-subtle);stroke-width:6"/></svg>
     <span class="nds-mapmarker" data-level="3" style="left: 30%; top: 40%;" title="Gurung household, severe"></span>
     <span class="nds-mapmarker" data-level="2" style="left: 52%; top: 28%;" title="Tamang household, moderate"></span>

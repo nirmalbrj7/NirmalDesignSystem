@@ -416,7 +416,7 @@ A map with records as markers, a legend that uses shape and colour together, and
 
 ```html preview
 <section class="nds-mappanel" aria-label="Households on the map">
-  <div class="nds-mappanel__map" role="img" aria-label="Map of ward 4 with 42 households">
+  <div class="nds-mappanel__map" role="group" aria-label="Map of ward 4 with 42 households">
     <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="300" style="fill:var(--nds-bg-subtle)"/><path d="M0 210C120 180 200 240 320 200S520 120 600 150" style="fill:none;stroke:var(--nds-info);stroke-width:10;opacity:.35"/><path d="M80 0V300M260 0V300M440 0V300M0 90H600M0 240H600" style="stroke:var(--nds-border-subtle);stroke-width:6"/></svg>
     <span class="nds-mapmarker" data-level="3" style="left: 30%; top: 40%;" title="Gurung household, severe"></span>
     <span class="nds-mapmarker" data-level="2" style="left: 52%; top: 28%;" title="Tamang household, moderate"></span>

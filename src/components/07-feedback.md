@@ -108,7 +108,7 @@ A short wait of unknown length, one to five seconds, inside a control or a small
 A placeholder shaped like the content that is loading, used for waits over 300ms on known layouts. A slow shimmer that stops under reduced motion.
 
 ```html preview
-<div class="nds-card" style="max-width: 360px;" aria-busy="true" aria-label="Loading story">
+<div class="nds-card" style="max-width: 360px;" role="status" aria-busy="true" aria-label="Loading story">
   <div class="nds-skeleton" style="height: 96px; border-radius: 0;"></div>
   <div class="nds-card__body">
     <div class="nds-skeleton" style="width: 30%; height: 12px;"></div>

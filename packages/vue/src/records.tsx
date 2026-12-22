@@ -399,7 +399,7 @@ export const MapPanel = defineComponent({
     const tool = (icon: string, name: string, ev: 'zoomIn' | 'zoomOut' | 'locate' | 'layers') => <button type="button" class="nds-icon-btn" aria-label={name} onClick={() => (emit as (e: string) => void)(ev)}>{iconNode(icon)}</button>;
     return () => (
       <section class="nds-mappanel" aria-label={props.label}>
-        <div class="nds-mappanel__map" role="img" aria-label={props.mapLabel}>
+        <div class="nds-mappanel__map" role="group" aria-label={props.mapLabel}>
           {slots.default?.()}
           {props.markers.map((m) => <span key={m.id} class={cx('nds-mapmarker', m.count != null && 'nds-mapmarker--cluster')} data-level={m.level} style={{ left: `${m.x}%`, top: `${m.y}%` }} title={m.title}>{m.count}</span>)}
           <div class="nds-mappanel__tools nds-glass">{tool('plus', 'Zoom in', 'zoomIn')}{tool('minus', 'Zoom out', 'zoomOut')}{tool('locate', 'Show my location', 'locate')}{tool('layers', 'Map layers', 'layers')}</div>
