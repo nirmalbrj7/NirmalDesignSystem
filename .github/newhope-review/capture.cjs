@@ -18,7 +18,8 @@ const CARDS = ['c-Banner', 'c-Badge', 'c-SeverityScale', 'c-Button', 'c-Stat', '
     const dir = path.join(OUT, variant);
     fs.mkdirSync(dir, { recursive: true });
     for (const mode of MODES) {
-      const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const page = await ctx.newPage();
       await page.goto('file://' + file + '?theme=newhope&mode=' + mode);
       await page.waitForTimeout(3000);
       await page.screenshot({ path: path.join(dir, `${mode}-01-hero.jpg`), type: 'jpeg', quality: 85 });
@@ -45,13 +46,14 @@ const CARDS = ['c-Banner', 'c-Badge', 'c-SeverityScale', 'c-Button', 'c-Stat', '
       }
       const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
       report[variant][mode] = axe.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help, targets: v.nodes.slice(0, 5).map((n) => n.target.join(' ')) }));
-      await page.close();
+      await ctx.close();
     }
-    const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    const pctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    const phone = await pctx.newPage();
     await phone.goto('file://' + file + '?theme=newhope&mode=day');
     await phone.waitForTimeout(3000);
     await phone.screenshot({ path: path.join(dir, 'phone-day-hero.jpg'), type: 'jpeg', quality: 80 });
-    await phone.close();
+    await pctx.close();
   }
   fs.writeFileSync(path.join(OUT, 'axe-report.json'), JSON.stringify(report, null, 2) + '\n');
   const lines = ['# axe-core audit, NewHope (WCAG 2.0 to 2.2 A and AA rules)', '', '| Mode | Before: rules failed (nodes) | After: rules failed (nodes) |', '| --- | --- | --- |'];
