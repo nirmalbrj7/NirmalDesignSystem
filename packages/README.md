@@ -62,8 +62,37 @@ uncontrolled props follow React habits: `value` with `onChange`, or
 
 ## Vue
 
+Start with [ProjectName.vue](examples/vue/ProjectName.vue), a complete Vue
+3.5 single-file component with a required field, keyboard submit, inline
+validation and a local preview. Copy or download it from the
+[playground](https://design-system.nirmalad.com.np/#vue-example).
+
+1. In the design-system checkout, run `npm ci` and `npm run build`.
+2. Copy `dist/ichimatsu/ichimatsu.css` to your Vue app's `src/` folder and
+   import `./ichimatsu.css` once from `src/main.ts`. To use another theme,
+   copy its full CSS instead; load only one theme stylesheet.
+3. Copy `ProjectName.vue` into `src/`. In `App.vue`, import it in
+   `<script setup lang="ts">` and render `<ProjectName />` in the template:
+
 ```vue
 <script setup lang="ts">
+import ProjectName from './ProjectName.vue';
+</script>
+<template>
+  <ProjectName />
+</template>
+```
+
+Vue owns this form's behavior; the theme JavaScript and framework wrapper are
+not required. Set `data-theme="day"`, `"night"`, `"evening"` or `"bright"`
+on `<html>` for the four modes. The form does not send or save the name.
+
+Apps already using the Vue wrapper can use its `TextField`, `Button` and
+other components. For example:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
 import { Button, TextField, Dialog } from '@nirmal/design-system-vue';
 const name = ref(''), open = ref(false);
 </script>
