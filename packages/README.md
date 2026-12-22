@@ -4,10 +4,10 @@ Every component of the HTML library (81 documented, including the 14 page parts 
 
 | Package | For | Version |
 |---|---|---|
-| `@nirmal/design-system-react` | React 18 and 19, server rendering included | 0.7.0 |
-| `@nirmal/design-system-vue` | Vue 3.5 | 0.7.0 |
-| `@nirmal/design-system-angular` | Angular 19 and 20, standalone and signals | 0.7.0 |
-| `@nirmal/design-system-core` | Shared helpers: icons, class names, modes, haptics, toasts, charts, calendar maths, Records helpers | 0.7.0 |
+| `@nirmal/design-system-react` | React 18 and 19, server rendering included | 0.8.0 |
+| `@nirmal/design-system-vue` | Vue 3.5 | 0.8.0 |
+| `@nirmal/design-system-angular` | Angular 19 and 20, standalone and signals | 0.8.0 |
+| `@nirmal/design-system-core` | Shared helpers: icons, class names, modes, haptics, toasts, charts, calendar maths, Records helpers | 0.8.0 |
 
 ## Page parts (0.6.0)
 

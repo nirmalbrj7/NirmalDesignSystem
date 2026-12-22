@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased (playground)
+
+The live playground is now a playground for every component, not only a gallery.
+
+- **Every card**: a line that says what you just did (pressed, typed, chose), **Show code** with the card's HTML and a copy button, and **Reset** to put the preview back.
+- **Demo behaviour**: input chips and filters can be removed, banners and suggestions dismissed, table columns sorted, editable rows added and removed, rules added and removed, form fields selected and moved, lightbox pictures paged, and code blocks copied.
+- **Links in previews** no longer jump to the top of the page; navigation demos move their current item instead.
+- **Contents**: the side list marks the section in view. On phones, where the list was hidden, a **Contents** button opens it.
+- **Phones**: the top bar is about half as tall, the mode switch shows icons without a scroll bar, and the Ichimatsu title no longer runs into the flame.
+- **Packages README** lists the packages at 0.8.0.
+
 ## 0.8.0 (Records for corrections and imports)
 
 Eight new **Records** components, taken from what RetrofitTwin's forms and admin screens needed. Each has docs, a live preview and styles in all five themes.
