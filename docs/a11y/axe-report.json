@@ -1,0 +1,63 @@
+{
+  "asanoha:day": [],
+  "asanoha:night": [],
+  "asanoha:evening": [],
+  "asanoha:bright": [
+    {
+      "id": "color-contrast",
+      "nodes": 17,
+      "targets": [
+        ".nds-table__sort",
+        "div[data-preview=\"Table\"] > .nds-table-wrap > .nds-table > thead > tr > th[scope=\"col\"]:nth-child(2)",
+        "div[data-preview=\"Table\"] > .nds-table-wrap > .nds-table > thead > tr > .is-num[scope=\"col\"]:nth-child(3)",
+        ".is-num[scope=\"col\"]:nth-child(4)",
+        "div[data-preview=\"Table\"] > .nds-table-wrap > .nds-table > thead > tr > th[scope=\"col\"]:nth-child(5)"
+      ]
+    }
+  ],
+  "fuji:day": [],
+  "fuji:night": [],
+  "fuji:evening": [],
+  "fuji:bright": [],
+  "homura:day": [
+    {
+      "id": "color-contrast",
+      "nodes": 1,
+      "targets": [
+        ".nds-entry--milestone > .nds-entry__meta"
+      ]
+    }
+  ],
+  "homura:night": [],
+  "homura:evening": [],
+  "homura:bright": [
+    {
+      "id": "color-contrast",
+      "nodes": 17,
+      "targets": [
+        ".nds-table__sort",
+        "div[data-preview=\"Table\"] > .nds-table-wrap > .nds-table > thead > tr > th[scope=\"col\"]:nth-child(2)",
+        "div[data-preview=\"Table\"] > .nds-table-wrap > .nds-table > thead > tr > .is-num[scope=\"col\"]:nth-child(3)",
+        ".is-num[scope=\"col\"]:nth-child(4)",
+        "div[data-preview=\"Table\"] > .nds-table-wrap > .nds-table > thead > tr > th[scope=\"col\"]:nth-child(5)"
+      ]
+    }
+  ],
+  "ichimatsu:day": [],
+  "ichimatsu:night": [],
+  "ichimatsu:evening": [],
+  "ichimatsu:bright": [],
+  "newhope:day": [
+    {
+      "id": "color-contrast",
+      "nodes": 2,
+      "targets": [
+        ".nds-card--featured > .nds-card__body > .nds-overline",
+        ".nds-entry--milestone > .nds-entry__meta"
+      ]
+    }
+  ],
+  "newhope:night": [],
+  "newhope:evening": [],
+  "newhope:bright": []
+}
