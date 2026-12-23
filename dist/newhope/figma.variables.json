@@ -8,528 +8,626 @@
       ],
       "variables": [
         {
-          "name": "teal/50",
+          "name": "tyrian/50",
           "type": "COLOR",
           "values": {
-            "Value": "#EEF9F8"
+            "Value": "#F0F8FE"
           }
         },
         {
-          "name": "teal/100",
+          "name": "tyrian/100",
           "type": "COLOR",
           "values": {
-            "Value": "#D5F0EE"
+            "Value": "#E1EFFA"
           }
         },
         {
-          "name": "teal/200",
+          "name": "tyrian/200",
           "type": "COLOR",
           "values": {
-            "Value": "#ABE0DC"
+            "Value": "#CFDFEC"
           }
         },
         {
-          "name": "teal/300",
+          "name": "tyrian/300",
           "type": "COLOR",
           "values": {
-            "Value": "#79C9C3"
+            "Value": "#B3C7D8"
           }
         },
         {
-          "name": "teal/400",
+          "name": "tyrian/400",
           "type": "COLOR",
           "values": {
-            "Value": "#46AEA8"
+            "Value": "#95ADC1"
           }
         },
         {
-          "name": "teal/500",
+          "name": "tyrian/500",
           "type": "COLOR",
           "values": {
-            "Value": "#1F918C"
+            "Value": "#7893A9"
           }
         },
         {
-          "name": "teal/600",
+          "name": "tyrian/600",
           "type": "COLOR",
           "values": {
-            "Value": "#0E7772"
+            "Value": "#5C7A92"
           }
         },
         {
-          "name": "teal/700",
+          "name": "tyrian/700",
           "type": "COLOR",
           "values": {
-            "Value": "#0B5F5C"
+            "Value": "#41617B"
           }
         },
         {
-          "name": "teal/800",
+          "name": "tyrian/800",
           "type": "COLOR",
           "values": {
-            "Value": "#0A4A48"
+            "Value": "#2A4B65"
           }
         },
         {
-          "name": "teal/900",
+          "name": "tyrian/900",
           "type": "COLOR",
           "values": {
-            "Value": "#073533"
+            "Value": "#12354E"
           }
         },
         {
-          "name": "dawn/50",
+          "name": "tyrian/950",
           "type": "COLOR",
           "values": {
-            "Value": "#FFF6EC"
+            "Value": "#00233A"
           }
         },
         {
-          "name": "dawn/100",
+          "name": "glaucous/50",
           "type": "COLOR",
           "values": {
-            "Value": "#FFE8CC"
+            "Value": "#EBFAFE"
           }
         },
         {
-          "name": "dawn/200",
+          "name": "glaucous/100",
           "type": "COLOR",
           "values": {
-            "Value": "#FFD09A"
+            "Value": "#D6F3FA"
           }
         },
         {
-          "name": "dawn/300",
+          "name": "glaucous/200",
           "type": "COLOR",
           "values": {
-            "Value": "#FDB463"
+            "Value": "#C1E3EC"
           }
         },
         {
-          "name": "dawn/400",
+          "name": "glaucous/300",
           "type": "COLOR",
           "values": {
-            "Value": "#F39A3A"
+            "Value": "#A5C8D1"
           }
         },
         {
-          "name": "dawn/500",
+          "name": "glaucous/400",
           "type": "COLOR",
           "values": {
-            "Value": "#DB7F1F"
+            "Value": "#8EB0B9"
           }
         },
         {
-          "name": "dawn/600",
+          "name": "glaucous/500",
           "type": "COLOR",
           "values": {
-            "Value": "#B96511"
+            "Value": "#76959D"
           }
         },
         {
-          "name": "dawn/700",
+          "name": "glaucous/600",
           "type": "COLOR",
           "values": {
-            "Value": "#944E0C"
+            "Value": "#607B82"
           }
         },
         {
-          "name": "dawn/800",
+          "name": "glaucous/700",
           "type": "COLOR",
           "values": {
-            "Value": "#6E3909"
+            "Value": "#4A6268"
           }
         },
         {
-          "name": "dawn/900",
+          "name": "glaucous/800",
           "type": "COLOR",
           "values": {
-            "Value": "#4A2606"
+            "Value": "#384C51"
           }
         },
         {
-          "name": "stone/0",
+          "name": "glaucous/900",
+          "type": "COLOR",
+          "values": {
+            "Value": "#26363A"
+          }
+        },
+        {
+          "name": "glaucous/950",
+          "type": "COLOR",
+          "values": {
+            "Value": "#172326"
+          }
+        },
+        {
+          "name": "slate/0",
           "type": "COLOR",
           "values": {
             "Value": "#FFFFFF"
           }
         },
         {
-          "name": "stone/50",
+          "name": "slate/50",
           "type": "COLOR",
           "values": {
-            "Value": "#F6F7F6"
+            "Value": "#F3F8FA"
           }
         },
         {
-          "name": "stone/100",
+          "name": "slate/100",
           "type": "COLOR",
           "values": {
-            "Value": "#ECEEED"
+            "Value": "#E9EEF0"
           }
         },
         {
-          "name": "stone/200",
+          "name": "slate/200",
           "type": "COLOR",
           "values": {
-            "Value": "#D8DCDB"
+            "Value": "#D3DFE3"
           }
         },
         {
-          "name": "stone/300",
+          "name": "slate/300",
           "type": "COLOR",
           "values": {
-            "Value": "#BEC4C2"
+            "Value": "#BBC6CB"
           }
         },
         {
-          "name": "stone/400",
+          "name": "slate/400",
           "type": "COLOR",
           "values": {
-            "Value": "#A0A8A6"
+            "Value": "#A0ABB0"
           }
         },
         {
-          "name": "stone/500",
+          "name": "slate/500",
           "type": "COLOR",
           "values": {
-            "Value": "#828B89"
+            "Value": "#879196"
           }
         },
         {
-          "name": "stone/600",
+          "name": "slate/600",
           "type": "COLOR",
           "values": {
-            "Value": "#66706E"
+            "Value": "#6E787C"
           }
         },
         {
-          "name": "stone/700",
+          "name": "slate/700",
           "type": "COLOR",
           "values": {
-            "Value": "#4E5856"
+            "Value": "#565F64"
           }
         },
         {
-          "name": "stone/800",
+          "name": "slate/800",
           "type": "COLOR",
           "values": {
-            "Value": "#384140"
+            "Value": "#40494D"
           }
         },
         {
-          "name": "stone/900",
+          "name": "slate/900",
           "type": "COLOR",
           "values": {
-            "Value": "#232B2A"
+            "Value": "#2B3438"
           }
         },
         {
-          "name": "stone/950",
+          "name": "slate/950",
           "type": "COLOR",
           "values": {
-            "Value": "#121A19"
+            "Value": "#192226"
           }
         },
         {
-          "name": "sprout/50",
+          "name": "benzol/50",
           "type": "COLOR",
           "values": {
-            "Value": "#F0FAEB"
+            "Value": "#ECFBF8"
           }
         },
         {
-          "name": "sprout/100",
+          "name": "benzol/100",
           "type": "COLOR",
           "values": {
-            "Value": "#DCF2D1"
+            "Value": "#D6F4F0"
           }
         },
         {
-          "name": "sprout/200",
+          "name": "benzol/200",
           "type": "COLOR",
           "values": {
-            "Value": "#BCE3A9"
+            "Value": "#B4E9E2"
           }
         },
         {
-          "name": "sprout/300",
+          "name": "benzol/300",
           "type": "COLOR",
           "values": {
-            "Value": "#94CF7C"
+            "Value": "#76D8CE"
           }
         },
         {
-          "name": "sprout/400",
+          "name": "benzol/400",
           "type": "COLOR",
           "values": {
-            "Value": "#6DB656"
+            "Value": "#50BEB3"
           }
         },
         {
-          "name": "sprout/500",
+          "name": "benzol/500",
           "type": "COLOR",
           "values": {
-            "Value": "#4F9A3B"
+            "Value": "#00978D"
           }
         },
         {
-          "name": "sprout/600",
+          "name": "benzol/600",
           "type": "COLOR",
           "values": {
-            "Value": "#3A7F2B"
+            "Value": "#08887F"
           }
         },
         {
-          "name": "sprout/700",
+          "name": "benzol/700",
           "type": "COLOR",
           "values": {
-            "Value": "#2D6622"
+            "Value": "#046C65"
           }
         },
         {
-          "name": "sprout/800",
+          "name": "benzol/800",
           "type": "COLOR",
           "values": {
-            "Value": "#214D1A"
+            "Value": "#05534E"
           }
         },
         {
-          "name": "sprout/900",
+          "name": "benzol/900",
           "type": "COLOR",
           "values": {
-            "Value": "#163511"
+            "Value": "#033C37"
           }
         },
         {
-          "name": "sky/50",
+          "name": "benzol/950",
           "type": "COLOR",
           "values": {
-            "Value": "#F0F6FE"
+            "Value": "#022724"
           }
         },
         {
-          "name": "sky/100",
+          "name": "olympic/50",
           "type": "COLOR",
           "values": {
-            "Value": "#DCEAFC"
+            "Value": "#F1F7FF"
           }
         },
         {
-          "name": "sky/200",
+          "name": "olympic/100",
           "type": "COLOR",
           "values": {
-            "Value": "#B9D3F7"
+            "Value": "#E1EEFE"
           }
         },
         {
-          "name": "sky/300",
+          "name": "olympic/200",
           "type": "COLOR",
           "values": {
-            "Value": "#8DB6EF"
+            "Value": "#C6DFFE"
           }
         },
         {
-          "name": "sky/400",
+          "name": "olympic/300",
           "type": "COLOR",
           "values": {
-            "Value": "#5F95E3"
+            "Value": "#A2C7F5"
           }
         },
         {
-          "name": "sky/500",
+          "name": "olympic/400",
           "type": "COLOR",
           "values": {
-            "Value": "#3D77CF"
+            "Value": "#85ACDD"
           }
         },
         {
-          "name": "sky/600",
+          "name": "olympic/500",
           "type": "COLOR",
           "values": {
-            "Value": "#2B5FB3"
+            "Value": "#6A92C3"
           }
         },
         {
-          "name": "sky/700",
+          "name": "olympic/600",
           "type": "COLOR",
           "values": {
-            "Value": "#224B91"
+            "Value": "#5A82B3"
           }
         },
         {
-          "name": "sky/800",
+          "name": "olympic/700",
           "type": "COLOR",
           "values": {
-            "Value": "#1B3A70"
+            "Value": "#3B5F8C"
           }
         },
         {
-          "name": "sky/900",
+          "name": "olympic/800",
           "type": "COLOR",
           "values": {
-            "Value": "#13284F"
+            "Value": "#284971"
           }
         },
         {
-          "name": "amber/50",
+          "name": "olympic/900",
           "type": "COLOR",
           "values": {
-            "Value": "#FFF7E6"
+            "Value": "#163456"
           }
         },
         {
-          "name": "amber/100",
+          "name": "olympic/950",
           "type": "COLOR",
           "values": {
-            "Value": "#FFEBBF"
+            "Value": "#07213E"
           }
         },
         {
-          "name": "amber/200",
+          "name": "diamine/50",
           "type": "COLOR",
           "values": {
-            "Value": "#FFD68A"
+            "Value": "#EFFAF2"
           }
         },
         {
-          "name": "amber/300",
+          "name": "diamine/100",
           "type": "COLOR",
           "values": {
-            "Value": "#FFBE4D"
+            "Value": "#DDF4E3"
           }
         },
         {
-          "name": "amber/400",
+          "name": "diamine/200",
           "type": "COLOR",
           "values": {
-            "Value": "#F5A524"
+            "Value": "#C1E8CC"
           }
         },
         {
-          "name": "amber/500",
+          "name": "diamine/300",
           "type": "COLOR",
           "values": {
-            "Value": "#D98A0B"
+            "Value": "#97D5AB"
           }
         },
         {
-          "name": "amber/600",
+          "name": "diamine/400",
           "type": "COLOR",
           "values": {
-            "Value": "#B36F06"
+            "Value": "#76BB8E"
           }
         },
         {
-          "name": "amber/700",
+          "name": "diamine/500",
           "type": "COLOR",
           "values": {
-            "Value": "#8C5605"
+            "Value": "#56A272"
           }
         },
         {
-          "name": "amber/800",
+          "name": "diamine/600",
           "type": "COLOR",
           "values": {
-            "Value": "#664004"
+            "Value": "#368958"
           }
         },
         {
-          "name": "amber/900",
+          "name": "diamine/700",
           "type": "COLOR",
           "values": {
-            "Value": "#452B03"
+            "Value": "#1A7444"
           }
         },
         {
-          "name": "brick/50",
+          "name": "diamine/800",
           "type": "COLOR",
           "values": {
-            "Value": "#FFF3F1"
+            "Value": "#02572E"
           }
         },
         {
-          "name": "brick/100",
+          "name": "diamine/900",
           "type": "COLOR",
           "values": {
-            "Value": "#FFE2DD"
+            "Value": "#013E20"
           }
         },
         {
-          "name": "brick/200",
+          "name": "diamine/950",
           "type": "COLOR",
           "values": {
-            "Value": "#FFC3B9"
+            "Value": "#012813"
           }
         },
         {
-          "name": "brick/300",
+          "name": "signal/50",
           "type": "COLOR",
           "values": {
-            "Value": "#FB9A8B"
+            "Value": "#FEF5EC"
           }
         },
         {
-          "name": "brick/400",
+          "name": "signal/100",
           "type": "COLOR",
           "values": {
-            "Value": "#EE6E5D"
+            "Value": "#FCE9D7"
           }
         },
         {
-          "name": "brick/500",
+          "name": "signal/200",
           "type": "COLOR",
           "values": {
-            "Value": "#D84B3A"
+            "Value": "#F6D6B6"
           }
         },
         {
-          "name": "brick/600",
+          "name": "signal/300",
           "type": "COLOR",
           "values": {
-            "Value": "#B9352A"
+            "Value": "#FFB25A"
           }
         },
         {
-          "name": "brick/700",
+          "name": "signal/400",
           "type": "COLOR",
           "values": {
-            "Value": "#992A21"
+            "Value": "#F99D1B"
           }
         },
         {
-          "name": "brick/800",
+          "name": "signal/500",
           "type": "COLOR",
           "values": {
-            "Value": "#76211A"
+            "Value": "#C87B03"
           }
         },
         {
-          "name": "brick/900",
+          "name": "signal/600",
           "type": "COLOR",
           "values": {
-            "Value": "#521712"
+            "Value": "#A56502"
           }
         },
         {
-          "name": "paper/50",
+          "name": "signal/700",
           "type": "COLOR",
           "values": {
-            "Value": "#F7F6F2"
+            "Value": "#845003"
           }
         },
         {
-          "name": "paper/100",
+          "name": "signal/800",
           "type": "COLOR",
           "values": {
-            "Value": "#EFEEE8"
+            "Value": "#663D02"
           }
         },
         {
-          "name": "paper/200",
+          "name": "signal/900",
           "type": "COLOR",
           "values": {
-            "Value": "#E4E2DA"
+            "Value": "#4A2B01"
+          }
+        },
+        {
+          "name": "signal/950",
+          "type": "COLOR",
+          "values": {
+            "Value": "#311A00"
+          }
+        },
+        {
+          "name": "crimson/50",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFF4F5"
+          }
+        },
+        {
+          "name": "crimson/100",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFE6E8"
+          }
+        },
+        {
+          "name": "crimson/200",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FFCED3"
+          }
+        },
+        {
+          "name": "crimson/300",
+          "type": "COLOR",
+          "values": {
+            "Value": "#FEA9B3"
+          }
+        },
+        {
+          "name": "crimson/400",
+          "type": "COLOR",
+          "values": {
+            "Value": "#F58091"
+          }
+        },
+        {
+          "name": "crimson/500",
+          "type": "COLOR",
+          "values": {
+            "Value": "#DC6176"
+          }
+        },
+        {
+          "name": "crimson/600",
+          "type": "COLOR",
+          "values": {
+            "Value": "#C2415C"
+          }
+        },
+        {
+          "name": "crimson/700",
+          "type": "COLOR",
+          "values": {
+            "Value": "#A72144"
+          }
+        },
+        {
+          "name": "crimson/800",
+          "type": "COLOR",
+          "values": {
+            "Value": "#880230"
+          }
+        },
+        {
+          "name": "crimson/900",
+          "type": "COLOR",
+          "values": {
+            "Value": "#630221"
+          }
+        },
+        {
+          "name": "crimson/950",
+          "type": "COLOR",
+          "values": {
+            "Value": "#430014"
           }
         }
       ]
@@ -546,15 +644,15 @@
         {
           "name": "bg",
           "type": "COLOR",
-          "description": "Page background behind every surface: warm paper by day.",
+          "description": "Page background behind every surface: a cool, near-white mist by day that cuts glare without tinting text.",
           "values": {
             "Day": {
-              "alias": "Primitives/paper/50"
+              "alias": "Primitives/slate/50"
             },
-            "Night": "#0E1716",
-            "Evening": "#19140F",
+            "Night": "#0B1217",
+            "Evening": "#141414",
             "Bright sun": {
-              "alias": "Primitives/stone/0"
+              "alias": "Primitives/slate/0"
             }
           }
         },
@@ -564,10 +662,10 @@
           "description": "Alternating sections, table zebra rows, sidebar ground.",
           "values": {
             "Day": {
-              "alias": "Primitives/paper/100"
+              "alias": "Primitives/slate/100"
             },
-            "Night": "#131E1D",
-            "Evening": "#1F1913",
+            "Night": "#0F181E",
+            "Evening": "#191918",
             "Bright sun": "#F2F2F2"
           }
         },
@@ -577,12 +675,12 @@
           "description": "Cards, panels, inputs and sheets.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/0"
+              "alias": "Primitives/slate/0"
             },
-            "Night": "#182423",
-            "Evening": "#261F18",
+            "Night": "#142028",
+            "Evening": "#1F1E1D",
             "Bright sun": {
-              "alias": "Primitives/stone/0"
+              "alias": "Primitives/slate/0"
             }
           }
         },
@@ -592,12 +690,12 @@
           "description": "Menus, popovers and dialogs that float above a surface.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/0"
+              "alias": "Primitives/slate/0"
             },
-            "Night": "#1F2D2C",
-            "Evening": "#2E261D",
+            "Night": "#1A2832",
+            "Evening": "#272625",
             "Bright sun": {
-              "alias": "Primitives/stone/0"
+              "alias": "Primitives/slate/0"
             }
           }
         },
@@ -607,10 +705,10 @@
           "description": "Wells, code blocks, form-builder canvas, track of sliders and progress bars.",
           "values": {
             "Day": {
-              "alias": "Primitives/paper/200"
+              "alias": "Primitives/slate/200"
             },
-            "Night": "#0A1110",
-            "Evening": "#120E0A",
+            "Night": "#071015",
+            "Evening": "#0E0E0D",
             "Bright sun": "#F2F2F2"
           }
         },
@@ -620,10 +718,10 @@
           "description": "Tooltips and toasts: the one surface that flips.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/950"
+              "alias": "Primitives/tyrian/950"
             },
-            "Night": "#EAF2F0",
-            "Evening": "#F4E9DB",
+            "Night": "#E8EFF2",
+            "Evening": "#ECE8E3",
             "Bright sun": "#000000"
           }
         },
@@ -632,9 +730,9 @@
           "type": "COLOR",
           "description": "Overlay behind dialogs and sheets.",
           "values": {
-            "Day": "rgba(18, 26, 25, 0.52)",
-            "Night": "rgba(0, 0, 0, 0.66)",
-            "Evening": "rgba(10, 6, 4, 0.68)",
+            "Day": "rgba(11, 18, 23, 0.56)",
+            "Night": "rgba(0, 0, 0, 0.68)",
+            "Evening": "rgba(0, 0, 0, 0.7)",
             "Bright sun": "rgba(0, 0, 0, 0.74)"
           }
         },
@@ -643,9 +741,9 @@
           "type": "COLOR",
           "description": "Translucent material for sticky bars, map overlays and camera overlays. Opaque in Bright.",
           "values": {
-            "Day": "rgba(255, 255, 255, 0.82)",
-            "Night": "rgba(24, 36, 35, 0.84)",
-            "Evening": "rgba(38, 31, 24, 0.84)",
+            "Day": "rgba(255, 255, 255, 0.86)",
+            "Night": "rgba(20, 32, 40, 0.86)",
+            "Evening": "rgba(31, 30, 29, 0.86)",
             "Bright sun": "#FFFFFF"
           }
         },
@@ -655,8 +753,8 @@
           "description": "1px rim light on glass edges.",
           "values": {
             "Day": "rgba(255, 255, 255, 0.92)",
-            "Night": "rgba(234, 242, 240, 0.16)",
-            "Evening": "rgba(244, 233, 219, 0.16)",
+            "Night": "rgba(232, 239, 242, 0.16)",
+            "Evening": "rgba(236, 232, 227, 0.16)",
             "Bright sun": "#000000"
           }
         },
@@ -665,283 +763,295 @@
           "type": "COLOR",
           "description": "Dividers, table rules and card hairlines. Decorative, never the only boundary of a control.",
           "values": {
-            "Day": "#DEDCD3",
-            "Night": "#2A3837",
-            "Evening": "#3A3026",
+            "Day": {
+              "alias": "Primitives/slate/200"
+            },
+            "Night": "#24333C",
+            "Evening": "#33312F",
             "Bright sun": {
-              "alias": "Primitives/stone/600"
+              "alias": "Primitives/slate/600"
             }
           }
         },
         {
           "name": "border",
           "type": "COLOR",
-          "description": "Boundary of inputs, checkboxes and other controls; holds 3:1 on bg and surface.",
+          "description": "Control edges: inputs, checkboxes, radios, secondary buttons. Holds 3:1 on every ground.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/600"
+              "alias": "Primitives/slate/600"
             },
-            "Night": "#7E8E8B",
-            "Evening": "#8F7D69",
+            "Night": "#7D8F99",
+            "Evening": "#8D8780",
             "Bright sun": "#000000"
           }
         },
         {
           "name": "border/strong",
           "type": "COLOR",
-          "description": "Secondary buttons, selected outlines and strong frames.",
+          "description": "Selected and pressed edges, table header rules.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/900"
+              "alias": "Primitives/slate/900"
             },
             "Night": {
-              "alias": "Primitives/stone/300"
+              "alias": "Primitives/slate/300"
             },
-            "Evening": "#D9C8B3",
+            "Evening": "#D6D0C8",
             "Bright sun": "#000000"
           }
         },
         {
           "name": "panel/edge",
           "type": "COLOR",
-          "description": "NewHope's quiet 1px panel edge on cards, lists, tables, menus and dialogs.",
+          "description": "NewHope's quiet 1px edge on cards and panels.",
           "values": {
-            "Day": "#D3D0C6",
-            "Night": "#2F3F3D",
-            "Evening": "#43382C",
+            "Day": {
+              "alias": "Primitives/slate/200"
+            },
+            "Night": "#2A3A44",
+            "Evening": "#3A3835",
             "Bright sun": "#000000"
           }
         },
         {
           "name": "text",
           "type": "COLOR",
-          "description": "Body copy and headings on bg, bg-subtle, surface and surface-raised.",
+          "description": "Body text and headings.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/950"
+              "alias": "Primitives/slate/950"
             },
-            "Night": "#EAF2F0",
-            "Evening": "#F4E9DB",
+            "Night": "#E8EFF2",
+            "Evening": "#ECE8E3",
             "Bright sun": "#000000"
           }
         },
         {
           "name": "text/muted",
           "type": "COLOR",
-          "description": "Secondary copy, helper text, placeholders and captions on bg, bg-subtle, surface and surface-raised.",
+          "description": "Secondary text, captions, metadata. Holds 4.5:1 (7:1 in Bright).",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/700"
+              "alias": "Primitives/slate/700"
             },
-            "Night": "#A9B8B5",
-            "Evening": "#C9B8A3",
+            "Night": "#A6B6BE",
+            "Evening": "#BDB6AE",
             "Bright sun": "#1A1A1A"
           }
         },
         {
           "name": "text/inverse",
           "type": "COLOR",
-          "description": "Text on surface-inverse (tooltips, toasts).",
+          "description": "Text on the inverse surface.",
           "values": {
             "Day": {
-              "alias": "Primitives/paper/50"
+              "alias": "Primitives/slate/50"
             },
-            "Night": "#0E1716",
-            "Evening": "#19140F",
+            "Night": "#0B1217",
+            "Evening": "#141414",
             "Bright sun": "#FFFFFF"
           }
         },
         {
           "name": "text/disabled",
           "type": "COLOR",
-          "description": "Disabled labels on disabled-bg. Exempt from contrast minimums but kept readable.",
+          "description": "Disabled labels. Exempt from contrast rules, but never the only sign a control is off.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/500"
+              "alias": "Primitives/slate/500"
             },
-            "Night": "#5F6E6C",
-            "Evening": "#77685A",
+            "Night": "#5C6C75",
+            "Evening": "#6E6A65",
             "Bright sun": {
-              "alias": "Primitives/stone/700"
+              "alias": "Primitives/slate/700"
             }
           }
         },
         {
           "name": "link",
           "type": "COLOR",
-          "description": "Inline links on bg and surface; always underlined.",
+          "description": "Links, always underlined in NewHope.",
           "values": {
             "Day": {
-              "alias": "Primitives/teal/700"
+              "alias": "Primitives/tyrian/800"
             },
             "Night": {
-              "alias": "Primitives/teal/300"
+              "alias": "Primitives/glaucous/300"
             },
-            "Evening": "#7FCFC6",
+            "Evening": {
+              "alias": "Primitives/glaucous/300"
+            },
             "Bright sun": {
-              "alias": "Primitives/teal/900"
+              "alias": "Primitives/tyrian/900"
             }
           }
         },
         {
           "name": "primary",
           "type": "COLOR",
-          "description": "Primary action fill, selected state, progress.",
+          "description": "Primary actions and selected states: Dark Tyrian Blue by day, Light Glaucous Blue on dark grounds.",
           "values": {
             "Day": {
-              "alias": "Primitives/teal/700"
+              "alias": "Primitives/tyrian/900"
             },
             "Night": {
-              "alias": "Primitives/teal/300"
+              "alias": "Primitives/glaucous/300"
             },
-            "Evening": "#7FCFC6",
+            "Evening": "#A5C8D1",
             "Bright sun": {
-              "alias": "Primitives/teal/800"
+              "alias": "Primitives/tyrian/800"
             }
           }
         },
         {
           "name": "primary/hover",
           "type": "COLOR",
-          "description": "Primary fill on hover.",
+          "description": "Primary hover.",
           "values": {
             "Day": {
-              "alias": "Primitives/teal/800"
+              "alias": "Primitives/tyrian/950"
             },
             "Night": {
-              "alias": "Primitives/teal/200"
+              "alias": "Primitives/glaucous/200"
             },
-            "Evening": "#A3DED7",
+            "Evening": {
+              "alias": "Primitives/glaucous/200"
+            },
             "Bright sun": {
-              "alias": "Primitives/teal/900"
+              "alias": "Primitives/tyrian/900"
             }
           }
         },
         {
           "name": "primary/active",
           "type": "COLOR",
-          "description": "Primary fill while pressed.",
+          "description": "Primary pressed.",
           "values": {
-            "Day": {
-              "alias": "Primitives/teal/900"
-            },
+            "Day": "#00182A",
             "Night": {
-              "alias": "Primitives/teal/100"
+              "alias": "Primitives/glaucous/100"
             },
-            "Evening": "#C6EBE6",
-            "Bright sun": "#04211F"
+            "Evening": {
+              "alias": "Primitives/glaucous/100"
+            },
+            "Bright sun": "#00182A"
           }
         },
         {
           "name": "on/primary",
           "type": "COLOR",
-          "description": "Text and icons on primary, primary-hover and primary-active.",
+          "description": "Text and icons on primary.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/0"
+              "alias": "Primitives/slate/0"
             },
             "Night": {
-              "alias": "Primitives/stone/950"
+              "alias": "Primitives/tyrian/950"
             },
-            "Evening": "#19140F",
+            "Evening": "#141414",
             "Bright sun": "#FFFFFF"
           }
         },
         {
           "name": "primary/subtle",
           "type": "COLOR",
-          "description": "Selected rows, active nav item, tinted chips, the selected field in the form builder.",
+          "description": "Selected rows, active nav, info-neutral wells.",
           "values": {
             "Day": {
-              "alias": "Primitives/teal/100"
+              "alias": "Primitives/tyrian/100"
             },
-            "Night": "#173634",
-            "Evening": "#26302A",
+            "Night": "#1B3444",
+            "Evening": "#28302F",
             "Bright sun": {
-              "alias": "Primitives/teal/100"
+              "alias": "Primitives/tyrian/100"
             }
           }
         },
         {
           "name": "on/primary/subtle",
           "type": "COLOR",
-          "description": "Text and icons on primary-subtle.",
+          "description": "Text on primary-subtle.",
           "values": {
             "Day": {
-              "alias": "Primitives/teal/800"
+              "alias": "Primitives/tyrian/900"
             },
             "Night": {
-              "alias": "Primitives/teal/200"
+              "alias": "Primitives/glaucous/200"
             },
-            "Evening": "#BFE5DF",
+            "Evening": {
+              "alias": "Primitives/glaucous/200"
+            },
             "Bright sun": {
-              "alias": "Primitives/teal/900"
+              "alias": "Primitives/tyrian/900"
             }
           }
         },
         {
           "name": "accent",
           "type": "COLOR",
-          "description": "The dawn sun: one moment per screen. Notification dots, the logo sun, a hero highlight, a new-item marker. Never a status colour.",
+          "description": "Lifeline teal: one moment per screen. Live markers, the next visit, notification dots. Never a status.",
           "values": {
-            "Day": "#BD6E14",
+            "Day": {
+              "alias": "Primitives/benzol/700"
+            },
             "Night": {
-              "alias": "Primitives/dawn/400"
+              "alias": "Primitives/benzol/200"
             },
             "Evening": {
-              "alias": "Primitives/dawn/300"
+              "alias": "Primitives/benzol/200"
             },
             "Bright sun": {
-              "alias": "Primitives/dawn/800"
+              "alias": "Primitives/benzol/800"
             }
           }
         },
         {
           "name": "accent/hover",
           "type": "COLOR",
-          "description": "Accent fill on hover.",
+          "description": "Accent hover.",
           "values": {
             "Day": {
-              "alias": "Primitives/dawn/500"
+              "alias": "Primitives/benzol/800"
             },
             "Night": {
-              "alias": "Primitives/dawn/300"
+              "alias": "Primitives/benzol/100"
             },
             "Evening": {
-              "alias": "Primitives/dawn/200"
+              "alias": "Primitives/benzol/100"
             },
             "Bright sun": {
-              "alias": "Primitives/dawn/900"
+              "alias": "Primitives/benzol/900"
             }
           }
         },
         {
           "name": "on/accent",
           "type": "COLOR",
-          "description": "Text and icons on accent and accent-hover.",
+          "description": "Text on accent.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/950"
+              "alias": "Primitives/slate/0"
             },
             "Night": {
-              "alias": "Primitives/stone/950"
+              "alias": "Primitives/tyrian/950"
             },
-            "Evening": "#19140F",
+            "Evening": "#141414",
             "Bright sun": "#FFFFFF"
           }
         },
         {
           "name": "accent/subtle",
           "type": "COLOR",
-          "description": "Tinted ground for accent badges and callouts.",
+          "description": "Quiet accent wells.",
           "values": {
             "Day": {
-              "alias": "Primitives/dawn/100"
+              "alias": "Primitives/benzol/50"
             },
-            "Night": "#3A2612",
-            "Evening": "#3D2914",
+            "Night": "#123230",
+            "Evening": "#25302D",
             "Bright sun": {
-              "alias": "Primitives/dawn/100"
+              "alias": "Primitives/benzol/50"
             }
           }
         },
@@ -951,35 +1061,35 @@
           "description": "Text on accent-subtle.",
           "values": {
             "Day": {
-              "alias": "Primitives/dawn/800"
+              "alias": "Primitives/benzol/800"
             },
             "Night": {
-              "alias": "Primitives/dawn/200"
+              "alias": "Primitives/benzol/200"
             },
             "Evening": {
-              "alias": "Primitives/dawn/200"
+              "alias": "Primitives/benzol/200"
             },
             "Bright sun": {
-              "alias": "Primitives/dawn/900"
+              "alias": "Primitives/benzol/900"
             }
           }
         },
         {
           "name": "highlight",
           "type": "COLOR",
-          "description": "Marker highlight behind text, search hits, text selection.",
+          "description": "Text selection and marked search hits: Light Glaucous Blue, not yellow.",
           "values": {
             "Day": {
-              "alias": "Primitives/dawn/200"
+              "alias": "Primitives/glaucous/200"
             },
             "Night": {
-              "alias": "Primitives/dawn/300"
+              "alias": "Primitives/glaucous/400"
             },
             "Evening": {
-              "alias": "Primitives/dawn/300"
+              "alias": "Primitives/glaucous/300"
             },
             "Bright sun": {
-              "alias": "Primitives/dawn/300"
+              "alias": "Primitives/glaucous/300"
             }
           }
         },
@@ -989,50 +1099,50 @@
           "description": "Text on highlight.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/950"
+              "alias": "Primitives/slate/950"
             },
             "Night": {
-              "alias": "Primitives/stone/950"
+              "alias": "Primitives/tyrian/950"
             },
-            "Evening": "#19140F",
+            "Evening": "#141414",
             "Bright sun": "#000000"
           }
         },
         {
           "name": "focus",
           "type": "COLOR",
-          "description": "Focus ring, drawn 3px outside the control. Holds 3:1 on every ground and differs from primary.",
+          "description": "Focus ring, 3px with a 2px gap. Olympic Blue, a separate hue from the primary. Holds 3:1 on every ground.",
           "values": {
             "Day": {
-              "alias": "Primitives/sky/700"
+              "alias": "Primitives/olympic/600"
             },
             "Night": {
-              "alias": "Primitives/sky/300"
+              "alias": "Primitives/olympic/300"
             },
             "Evening": {
-              "alias": "Primitives/dawn/300"
+              "alias": "Primitives/olympic/200"
             },
             "Bright sun": {
-              "alias": "Primitives/sky/800"
+              "alias": "Primitives/olympic/800"
             }
           }
         },
         {
           "name": "success",
           "type": "COLOR",
-          "description": "Success fill (badge, toast stripe, synced dot). Pair with an icon and a word.",
+          "description": "Safe, inspected, done. Always with a check icon and a word.",
           "values": {
             "Day": {
-              "alias": "Primitives/sprout/700"
+              "alias": "Primitives/diamine/500"
             },
             "Night": {
-              "alias": "Primitives/sprout/400"
+              "alias": "Primitives/diamine/400"
             },
             "Evening": {
-              "alias": "Primitives/sprout/300"
+              "alias": "Primitives/diamine/400"
             },
             "Bright sun": {
-              "alias": "Primitives/sprout/800"
+              "alias": "Primitives/diamine/800"
             }
           }
         },
@@ -1042,65 +1152,65 @@
           "description": "Text on success.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/0"
+              "alias": "Primitives/slate/950"
             },
             "Night": {
-              "alias": "Primitives/stone/950"
+              "alias": "Primitives/tyrian/950"
             },
-            "Evening": "#19140F",
+            "Evening": "#141414",
             "Bright sun": "#FFFFFF"
           }
         },
         {
           "name": "success/subtle",
           "type": "COLOR",
-          "description": "Success banner ground.",
+          "description": "Success wells and banners.",
           "values": {
             "Day": {
-              "alias": "Primitives/sprout/100"
+              "alias": "Primitives/diamine/50"
             },
-            "Night": "#16291A",
-            "Evening": "#232B1C",
+            "Night": "#12291D",
+            "Evening": "#1F2A22",
             "Bright sun": {
-              "alias": "Primitives/sprout/100"
+              "alias": "Primitives/diamine/50"
             }
           }
         },
         {
           "name": "success/text",
           "type": "COLOR",
-          "description": "Success text and icons on success-subtle, surface and bg.",
+          "description": "Success text on light wells.",
           "values": {
             "Day": {
-              "alias": "Primitives/sprout/800"
+              "alias": "Primitives/diamine/800"
             },
             "Night": {
-              "alias": "Primitives/sprout/300"
+              "alias": "Primitives/diamine/300"
             },
             "Evening": {
-              "alias": "Primitives/sprout/200"
+              "alias": "Primitives/diamine/200"
             },
             "Bright sun": {
-              "alias": "Primitives/sprout/900"
+              "alias": "Primitives/diamine/900"
             }
           }
         },
         {
           "name": "warning",
           "type": "COLOR",
-          "description": "Warning fill. Always carries dark on-warning text and a triangle icon.",
+          "description": "Caution, restricted use. Yellow Orange fill with dark text, always with a triangle icon and a word.",
           "values": {
             "Day": {
-              "alias": "Primitives/amber/300"
+              "alias": "Primitives/signal/300"
             },
             "Night": {
-              "alias": "Primitives/amber/300"
+              "alias": "Primitives/signal/300"
             },
             "Evening": {
-              "alias": "Primitives/amber/300"
+              "alias": "Primitives/signal/300"
             },
             "Bright sun": {
-              "alias": "Primitives/amber/300"
+              "alias": "Primitives/signal/300"
             }
           }
         },
@@ -1110,65 +1220,65 @@
           "description": "Text on warning.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/950"
+              "alias": "Primitives/slate/950"
             },
             "Night": {
-              "alias": "Primitives/stone/950"
+              "alias": "Primitives/tyrian/950"
             },
-            "Evening": "#19140F",
+            "Evening": "#141414",
             "Bright sun": "#000000"
           }
         },
         {
           "name": "warning/subtle",
           "type": "COLOR",
-          "description": "Warning banner ground, offline and queued states.",
+          "description": "Warning wells and banners.",
           "values": {
             "Day": {
-              "alias": "Primitives/amber/100"
+              "alias": "Primitives/signal/50"
             },
-            "Night": "#2E2308",
-            "Evening": "#33270F",
+            "Night": "#30230C",
+            "Evening": "#332914",
             "Bright sun": {
-              "alias": "Primitives/amber/100"
+              "alias": "Primitives/signal/50"
             }
           }
         },
         {
           "name": "warning/text",
           "type": "COLOR",
-          "description": "Warning text and icons on warning-subtle, surface and bg.",
+          "description": "Warning text on light wells.",
           "values": {
             "Day": {
-              "alias": "Primitives/amber/800"
+              "alias": "Primitives/signal/800"
             },
             "Night": {
-              "alias": "Primitives/amber/200"
+              "alias": "Primitives/signal/200"
             },
             "Evening": {
-              "alias": "Primitives/amber/200"
+              "alias": "Primitives/signal/200"
             },
             "Bright sun": {
-              "alias": "Primitives/amber/900"
+              "alias": "Primitives/signal/900"
             }
           }
         },
         {
           "name": "danger",
           "type": "COLOR",
-          "description": "Destructive buttons, error fills and unsafe-building markers.",
+          "description": "Unsafe, do not enter, destructive. Always with an octagon icon and a word.",
           "values": {
             "Day": {
-              "alias": "Primitives/brick/700"
+              "alias": "Primitives/crimson/800"
             },
             "Night": {
-              "alias": "Primitives/brick/400"
+              "alias": "Primitives/crimson/500"
             },
             "Evening": {
-              "alias": "Primitives/brick/300"
+              "alias": "Primitives/crimson/500"
             },
             "Bright sun": {
-              "alias": "Primitives/brick/800"
+              "alias": "Primitives/crimson/800"
             }
           }
         },
@@ -1178,65 +1288,65 @@
           "description": "Text on danger.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/0"
+              "alias": "Primitives/slate/0"
             },
             "Night": {
-              "alias": "Primitives/stone/950"
+              "alias": "Primitives/tyrian/950"
             },
-            "Evening": "#19140F",
+            "Evening": "#141414",
             "Bright sun": "#FFFFFF"
           }
         },
         {
           "name": "danger/subtle",
           "type": "COLOR",
-          "description": "Error banner ground, invalid field tint.",
+          "description": "Danger wells and banners.",
           "values": {
             "Day": {
-              "alias": "Primitives/brick/100"
+              "alias": "Primitives/crimson/50"
             },
-            "Night": "#3A1714",
-            "Evening": "#3A1B16",
+            "Night": "#3A1520",
+            "Evening": "#381D22",
             "Bright sun": {
-              "alias": "Primitives/brick/100"
+              "alias": "Primitives/crimson/50"
             }
           }
         },
         {
           "name": "danger/text",
           "type": "COLOR",
-          "description": "Error messages and icons on danger-subtle, surface and bg.",
+          "description": "Danger text on light wells.",
           "values": {
             "Day": {
-              "alias": "Primitives/brick/700"
+              "alias": "Primitives/crimson/700"
             },
             "Night": {
-              "alias": "Primitives/brick/300"
+              "alias": "Primitives/crimson/300"
             },
             "Evening": {
-              "alias": "Primitives/brick/200"
+              "alias": "Primitives/crimson/200"
             },
             "Bright sun": {
-              "alias": "Primitives/brick/800"
+              "alias": "Primitives/crimson/800"
             }
           }
         },
         {
           "name": "info",
           "type": "COLOR",
-          "description": "Informational fill.",
+          "description": "Information and guidance.",
           "values": {
             "Day": {
-              "alias": "Primitives/sky/700"
+              "alias": "Primitives/olympic/800"
             },
             "Night": {
-              "alias": "Primitives/sky/400"
+              "alias": "Primitives/olympic/300"
             },
             "Evening": {
-              "alias": "Primitives/sky/300"
+              "alias": "Primitives/olympic/300"
             },
             "Bright sun": {
-              "alias": "Primitives/sky/800"
+              "alias": "Primitives/olympic/800"
             }
           }
         },
@@ -1246,227 +1356,265 @@
           "description": "Text on info.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/0"
+              "alias": "Primitives/slate/0"
             },
             "Night": {
-              "alias": "Primitives/stone/950"
+              "alias": "Primitives/tyrian/950"
             },
-            "Evening": "#19140F",
+            "Evening": "#141414",
             "Bright sun": "#FFFFFF"
           }
         },
         {
           "name": "info/subtle",
           "type": "COLOR",
-          "description": "Info banner ground.",
+          "description": "Info wells and banners.",
           "values": {
             "Day": {
-              "alias": "Primitives/sky/100"
+              "alias": "Primitives/olympic/50"
             },
-            "Night": "#152337",
-            "Evening": "#1E2328",
+            "Night": "#172538",
+            "Evening": "#22262C",
             "Bright sun": {
-              "alias": "Primitives/sky/100"
+              "alias": "Primitives/olympic/50"
             }
           }
         },
         {
           "name": "info/text",
           "type": "COLOR",
-          "description": "Info text and icons on info-subtle, surface and bg.",
+          "description": "Info text on light wells.",
           "values": {
             "Day": {
-              "alias": "Primitives/sky/700"
+              "alias": "Primitives/olympic/800"
             },
             "Night": {
-              "alias": "Primitives/sky/300"
+              "alias": "Primitives/olympic/200"
             },
-            "Evening": "#B9CFDD",
+            "Evening": {
+              "alias": "Primitives/olympic/200"
+            },
             "Bright sun": {
-              "alias": "Primitives/sky/900"
+              "alias": "Primitives/olympic/900"
             }
           }
         },
         {
           "name": "disabled/bg",
           "type": "COLOR",
-          "description": "Fill of disabled controls.",
+          "description": "Disabled control fill.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/100"
+              "alias": "Primitives/slate/100"
             },
-            "Night": "#1F2D2C",
-            "Evening": "#2E261D",
+            "Night": "#1A2832",
+            "Evening": "#272625",
             "Bright sun": {
-              "alias": "Primitives/stone/100"
+              "alias": "Primitives/slate/100"
             }
           }
         },
         {
           "name": "chart/1",
           "type": "COLOR",
-          "description": "Series 1, bluish green. From the Okabe-Ito colour-blind-safe set, darkened to hold 3:1.",
+          "description": "Series 1: Dark Tyrian Blue.",
           "values": {
-            "Day": "#00766A",
-            "Night": "#3FBFA6",
-            "Evening": "#3FBFA6",
-            "Bright sun": "#00766A"
+            "Day": {
+              "alias": "Primitives/tyrian/800"
+            },
+            "Night": {
+              "alias": "Primitives/glaucous/400"
+            },
+            "Evening": {
+              "alias": "Primitives/glaucous/400"
+            },
+            "Bright sun": {
+              "alias": "Primitives/tyrian/800"
+            }
           }
         },
         {
           "name": "chart/2",
           "type": "COLOR",
-          "description": "Series 2, vermilion.",
+          "description": "Series 2: Yellow Orange.",
           "values": {
-            "Day": "#C25200",
-            "Night": "#F08A3C",
-            "Evening": "#F08A3C",
-            "Bright sun": "#C25200"
+            "Day": {
+              "alias": "Primitives/signal/600"
+            },
+            "Night": {
+              "alias": "Primitives/signal/400"
+            },
+            "Evening": {
+              "alias": "Primitives/signal/400"
+            },
+            "Bright sun": {
+              "alias": "Primitives/signal/700"
+            }
           }
         },
         {
           "name": "chart/3",
           "type": "COLOR",
-          "description": "Series 3, blue.",
+          "description": "Series 3: Benzol Green.",
           "values": {
-            "Day": "#0068A8",
-            "Night": "#5AAEE6",
-            "Evening": "#5AAEE6",
-            "Bright sun": "#0068A8"
+            "Day": {
+              "alias": "Primitives/benzol/600"
+            },
+            "Night": {
+              "alias": "Primitives/benzol/600"
+            },
+            "Evening": {
+              "alias": "Primitives/benzol/600"
+            },
+            "Bright sun": {
+              "alias": "Primitives/benzol/700"
+            }
           }
         },
         {
           "name": "chart/4",
           "type": "COLOR",
-          "description": "Series 4, ochre. Also the one highlighted series in a focus chart.",
+          "description": "Series 4: Red, lightened so it is not read as danger.",
           "values": {
-            "Day": "#856A00",
-            "Night": "#D6B43C",
-            "Evening": "#D6B43C",
-            "Bright sun": "#856A00"
+            "Day": {
+              "alias": "Primitives/crimson/600"
+            },
+            "Night": {
+              "alias": "Primitives/crimson/300"
+            },
+            "Evening": {
+              "alias": "Primitives/crimson/300"
+            },
+            "Bright sun": {
+              "alias": "Primitives/crimson/600"
+            }
           }
         },
         {
           "name": "chart/5",
           "type": "COLOR",
-          "description": "Series 5, reddish purple.",
+          "description": "Series 5: Olympic Blue.",
           "values": {
-            "Day": "#A8487F",
-            "Night": "#DD8FC0",
-            "Evening": "#DD8FC0",
-            "Bright sun": "#A8487F"
+            "Day": {
+              "alias": "Primitives/olympic/500"
+            },
+            "Night": {
+              "alias": "Primitives/olympic/600"
+            },
+            "Evening": {
+              "alias": "Primitives/olympic/600"
+            },
+            "Bright sun": {
+              "alias": "Primitives/olympic/600"
+            }
           }
         },
         {
           "name": "chart/other",
           "type": "COLOR",
-          "description": "Other, totals, baselines and de-emphasised context. A grey, never a sixth series.",
+          "description": "Other, remainder and baseline series.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/500"
+              "alias": "Primitives/slate/500"
             },
-            "Night": "#7E8E8B",
-            "Evening": "#8F7D69",
+            "Night": "#7D8F99",
+            "Evening": "#8D8780",
             "Bright sun": {
-              "alias": "Primitives/stone/700"
+              "alias": "Primitives/slate/700"
             }
           }
         },
         {
           "name": "chart/grid",
           "type": "COLOR",
-          "description": "Gridlines. Axis labels use text-muted.",
+          "description": "Gridlines.",
           "values": {
-            "Day": "#E4E2DA",
-            "Night": "#2A3837",
-            "Evening": "#3A3026",
+            "Day": {
+              "alias": "Primitives/slate/200"
+            },
+            "Night": "#24333C",
+            "Evening": "#33312F",
             "Bright sun": {
-              "alias": "Primitives/stone/400"
+              "alias": "Primitives/slate/400"
             }
           }
         },
         {
           "name": "pattern/a",
           "type": "COLOR",
-          "description": "Running-bond mortar lines, the foreground of the pattern.",
+          "description": "Running-bond mortar lines.",
           "values": {
-            "Day": "#D9D5C9",
-            "Night": "#26403D",
-            "Evening": "#45372A",
+            "Day": {
+              "alias": "Primitives/glaucous/200"
+            },
+            "Night": "#22394A",
+            "Evening": "#3A3835",
             "Bright sun": "#000000"
           }
         },
         {
           "name": "pattern/b",
           "type": "COLOR",
-          "description": "Running-bond pattern ground.",
+          "description": "Running-bond ground.",
           "values": {
             "Day": {
-              "alias": "Primitives/paper/100"
+              "alias": "Primitives/slate/50"
             },
-            "Night": "#121D1C",
-            "Evening": "#1E1812",
+            "Night": "#0F1A21",
+            "Evening": "#191918",
             "Bright sun": "#FFFFFF"
           }
         },
         {
           "name": "logo/tile",
           "type": "COLOR",
-          "description": "The teal tile of the mark.",
+          "description": "Logo tile: Dark Tyrian Blue.",
           "values": {
-            "Day": {
-              "alias": "Primitives/teal/700"
-            },
+            "Day": "#12354E",
             "Night": {
-              "alias": "Primitives/teal/300"
+              "alias": "Primitives/glaucous/300"
             },
-            "Evening": "#7FCFC6",
+            "Evening": "#A5C8D1",
             "Bright sun": "#000000"
           }
         },
         {
           "name": "logo/check",
           "type": "COLOR",
-          "description": "The roof line over the N.",
+          "description": "Logo roof line: Light Glaucous Blue.",
           "values": {
-            "Day": {
-              "alias": "Primitives/dawn/200"
-            },
+            "Day": "#A5C8D1",
             "Night": {
-              "alias": "Primitives/stone/950"
+              "alias": "Primitives/tyrian/950"
             },
-            "Evening": "#19140F",
+            "Evening": "#141414",
             "Bright sun": "#FFFFFF"
           }
         },
         {
           "name": "logo/ink",
           "type": "COLOR",
-          "description": "The N in the logo tile.",
+          "description": "Logo N.",
           "values": {
             "Day": {
-              "alias": "Primitives/stone/0"
+              "alias": "Primitives/slate/0"
             },
             "Night": {
-              "alias": "Primitives/stone/950"
+              "alias": "Primitives/tyrian/950"
             },
-            "Evening": "#19140F",
+            "Evening": "#141414",
             "Bright sun": "#FFFFFF"
           }
         },
         {
           "name": "logo/sun",
           "type": "COLOR",
-          "description": "The dawn sun beside the tile.",
+          "description": "Logo beacon: Yellow Orange, plate 2 with Dark Tyrian Blue. Brand only, never a status.",
           "values": {
-            "Day": {
-              "alias": "Primitives/dawn/400"
-            },
-            "Night": {
-              "alias": "Primitives/dawn/400"
-            },
+            "Day": "#F99D1B",
+            "Night": "#F99D1B",
             "Evening": {
-              "alias": "Primitives/dawn/300"
+              "alias": "Primitives/signal/300"
             },
             "Bright sun": "#000000"
           }
@@ -1474,17 +1622,19 @@
         {
           "name": "anchor",
           "type": "COLOR",
-          "description": "Map pin dot and leader line of spatial and AR labels.",
+          "description": "AR anchor leader lines and dots.",
           "values": {
-            "Day": "#BD6E14",
+            "Day": {
+              "alias": "Primitives/benzol/700"
+            },
             "Night": {
-              "alias": "Primitives/dawn/400"
+              "alias": "Primitives/benzol/300"
             },
             "Evening": {
-              "alias": "Primitives/dawn/300"
+              "alias": "Primitives/benzol/300"
             },
             "Bright sun": {
-              "alias": "Primitives/dawn/800"
+              "alias": "Primitives/benzol/800"
             }
           }
         }
@@ -2099,28 +2249,28 @@
   "effectStyles": [
     {
       "name": "elevation/1",
-      "day": "0 1px 2px rgba(18, 26, 25, 0.08), 0 1px 1px rgba(18, 26, 25, 0.04)",
+      "day": "0 1px 2px rgba(11, 30, 44, 0.08), 0 1px 1px rgba(11, 30, 44, 0.04)",
       "night": "0 1px 2px rgba(0, 0, 0, 0.5)"
     },
     {
       "name": "elevation/2",
-      "day": "0 4px 12px rgba(18, 26, 25, 0.10), 0 1px 3px rgba(18, 26, 25, 0.06)",
+      "day": "0 4px 12px rgba(11, 30, 44, 0.10), 0 1px 3px rgba(11, 30, 44, 0.06)",
       "night": "0 4px 12px rgba(0, 0, 0, 0.55)"
     },
     {
       "name": "elevation/3",
-      "day": "0 12px 32px rgba(18, 26, 25, 0.14), 0 2px 6px rgba(18, 26, 25, 0.06)",
+      "day": "0 12px 32px rgba(11, 30, 44, 0.14), 0 2px 6px rgba(11, 30, 44, 0.06)",
       "night": "0 12px 32px rgba(0, 0, 0, 0.6)"
     },
     {
       "name": "elevation/4",
-      "day": "0 24px 56px rgba(18, 26, 25, 0.18), 0 4px 12px rgba(18, 26, 25, 0.08)",
+      "day": "0 24px 56px rgba(11, 30, 44, 0.18), 0 4px 12px rgba(11, 30, 44, 0.08)",
       "night": "0 24px 56px rgba(0, 0, 0, 0.7)"
     },
     {
       "name": "elevation/frame",
-      "day": "inset 0 4px 0 #F39A3A, 0 4px 12px rgba(18, 26, 25, 0.10)",
-      "night": "inset 0 4px 0 #F39A3A, 0 4px 12px rgba(0, 0, 0, 0.55)"
+      "day": "inset 0 4px 0 #046C65, 0 4px 12px rgba(11, 30, 44, 0.10)",
+      "night": "inset 0 4px 0 #B4E9E2, 0 4px 12px rgba(0, 0, 0, 0.55)"
     }
   ]
 }

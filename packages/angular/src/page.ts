@@ -230,7 +230,7 @@ export class NdsGallery {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { 'class': 'nds-video' },
   template: `@if (playing()) {<iframe [src]="trusted()" [title]="title()" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>}
-    @else {<button type="button" class="nds-video__poster" [attr.aria-label]="'Play: ' + title()" (click)="playing.set(true)">
+    @else {<button type="button" class="nds-video__poster" [attr.aria-label]="'Play: ' + (meta() ? title() + ' · ' + meta() : title())" (click)="playing.set(true)">
       @if (poster()) {<img [attr.src]="poster()" alt="" loading="lazy" decoding="async" />}
       <span class="nds-video__play"><svg ndsIcon="play"></svg></span>
       <span class="nds-video__title">{{ meta() ? title() + ' · ' + meta() : title() }}</span>

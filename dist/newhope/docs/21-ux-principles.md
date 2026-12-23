@@ -4,7 +4,7 @@
 2. **Readable by everyone, everywhere.** Atkinson Hyperlegible was drawn for low vision, so similar letters (I, l, 1; O, 0) are easy to tell apart on a cracked phone in the sun. Body text starts at 17px, touch targets at 48px, focus rings at 3px, and Bright mode holds 7:1.
 3. **Works offline, says so honestly.** Every record shows where it lives: saved on this device, waiting to sync, synced or in conflict. Nothing is lost silently, and nothing claims to be sent before it is.
 4. **Dignity first.** People are households and neighbours, not cases or victims. Interfaces ask only what is needed, say who will see it and why, and let people correct their own records.
-5. **Hope, rationed.** Teal carries trust and action. The dawn apricot is the one warm moment on a screen: a finished home, a new record, the logo sun. Status colours always come with an icon and a word.
+5. **Signals people already know.** Safe, caution and unsafe use the green, yellow and red of the building-safety tags put up after earthquakes, and nothing else on the screen borrows those colours. Each status also has its own lightness, icon shape and word, so it reads in glare, in greyscale and for colour-blind people. Dark Tyrian Blue carries action; Benzol Green is the one lifeline accent; the Yellow Orange beacon lives only in the logo.
 6. **Many languages, one voice.** English and Nepali (Devanagari) sit side by side at the same weight, with Nepali one size up. The only Japanese is the name mark 希望, kibō, hope.
 
 These principles apply to every Nirmal theme. NewHope sets the look; the rules below set how products behave.

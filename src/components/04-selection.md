@@ -79,16 +79,16 @@ A short status or count attached to something else. Status badges always pair co
 <!-- meta: group="Selection" height=170 -->
 A person or team: photo, or initials on a tinted ground when there is no photo. Groups overlap and end with a count.
 
-**Consumer provides**: `<span class="nds-avatar">` with an `<img alt>` or initials text and `aria-label`; size modifiers `--xs` 24, `--sm` 32, default 40, `--lg` 56, `--xl` 80. Presence uses `.nds-avatar__status`.
+**Consumer provides**: `<span class="nds-avatar">` with an `<img alt>` or initials text, `role="img"` and `aria-label` (add ", online" to the name when it shows presence); size modifiers `--xs` 24, `--sm` 32, default 40, `--lg` 56, `--xl` 80. Presence uses `.nds-avatar__status`.
 
 ```html preview
 <div class="nds-row" style="--nds-gap: 16px;">
-  <span class="nds-avatar nds-avatar--xl" aria-label="Nirmal Adhikari">NA</span>
-  <span class="nds-avatar nds-avatar--lg nds-avatar--alt" aria-label="Sita Rai">SR<span class="nds-avatar__status" aria-label="Online"></span></span>
-  <span class="nds-avatar" aria-label="Kenji Mori">KM</span>
-  <span class="nds-avatar nds-avatar--sm nds-avatar--alt" aria-label="Field team">FT</span>
-  <span class="nds-avatar nds-avatar--xs" aria-label="Ana Lima">AL</span>
-  <span class="nds-avatar-group" aria-label="5 collaborators">
+  <span class="nds-avatar nds-avatar--xl" role="img" aria-label="Nirmal Adhikari">NA</span>
+  <span class="nds-avatar nds-avatar--lg nds-avatar--alt" role="img" aria-label="Sita Rai, online">SR<span class="nds-avatar__status"></span></span>
+  <span class="nds-avatar" role="img" aria-label="Kenji Mori">KM</span>
+  <span class="nds-avatar nds-avatar--sm nds-avatar--alt" role="img" aria-label="Field team">FT</span>
+  <span class="nds-avatar nds-avatar--xs" role="img" aria-label="Ana Lima">AL</span>
+  <span class="nds-avatar-group" role="img" aria-label="5 collaborators">
     <span class="nds-avatar nds-avatar--sm">NA</span><span class="nds-avatar nds-avatar--sm nds-avatar--alt">SR</span><span class="nds-avatar nds-avatar--sm">KM</span><span class="nds-avatar nds-avatar--sm nds-avatar--more">+2</span>
   </span>
 </div>

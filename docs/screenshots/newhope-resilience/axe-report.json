@@ -1,0 +1,256 @@
+{
+  "before": {
+    "day": [
+      {
+        "id": "aria-prohibited-attr",
+        "impact": "serious",
+        "nodes": 2,
+        "help": "Elements must only use permitted ARIA attributes",
+        "targets": [
+          ".nds-avatar__status",
+          "div[aria-label=\"Loading story\"]"
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": 2,
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "targets": [
+          ".nds-card--featured > .nds-card__body > .nds-overline",
+          ".nds-entry--milestone > .nds-entry__meta"
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "Elements must have their visible text as part of their accessible name",
+        "targets": [
+          ".nds-video__poster"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "Interactive controls must not be nested",
+        "targets": [
+          ".nds-mappanel__map"
+        ]
+      }
+    ],
+    "night": [
+      {
+        "id": "aria-prohibited-attr",
+        "impact": "serious",
+        "nodes": 2,
+        "help": "Elements must only use permitted ARIA attributes",
+        "targets": [
+          ".nds-avatar__status",
+          "div[aria-label=\"Loading story\"]"
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "Elements must have their visible text as part of their accessible name",
+        "targets": [
+          ".nds-video__poster"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "Interactive controls must not be nested",
+        "targets": [
+          ".nds-mappanel__map"
+        ]
+      }
+    ],
+    "evening": [
+      {
+        "id": "aria-prohibited-attr",
+        "impact": "serious",
+        "nodes": 2,
+        "help": "Elements must only use permitted ARIA attributes",
+        "targets": [
+          ".nds-avatar__status",
+          "div[aria-label=\"Loading story\"]"
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "Elements must have their visible text as part of their accessible name",
+        "targets": [
+          ".nds-video__poster"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "Interactive controls must not be nested",
+        "targets": [
+          ".nds-mappanel__map"
+        ]
+      }
+    ],
+    "bright": [
+      {
+        "id": "aria-prohibited-attr",
+        "impact": "serious",
+        "nodes": 2,
+        "help": "Elements must only use permitted ARIA attributes",
+        "targets": [
+          ".nds-avatar__status",
+          "div[aria-label=\"Loading story\"]"
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "Elements must have their visible text as part of their accessible name",
+        "targets": [
+          ".nds-video__poster"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "Interactive controls must not be nested",
+        "targets": [
+          ".nds-mappanel__map"
+        ]
+      }
+    ]
+  },
+  "after": {
+    "day": [
+      {
+        "id": "aria-prohibited-attr",
+        "impact": "serious",
+        "nodes": 2,
+        "help": "Elements must only use permitted ARIA attributes",
+        "targets": [
+          ".nds-avatar__status",
+          "div[aria-label=\"Loading story\"]"
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "Elements must have their visible text as part of their accessible name",
+        "targets": [
+          ".nds-video__poster"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "Interactive controls must not be nested",
+        "targets": [
+          ".nds-mappanel__map"
+        ]
+      }
+    ],
+    "night": [
+      {
+        "id": "aria-prohibited-attr",
+        "impact": "serious",
+        "nodes": 2,
+        "help": "Elements must only use permitted ARIA attributes",
+        "targets": [
+          ".nds-avatar__status",
+          "div[aria-label=\"Loading story\"]"
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "Elements must have their visible text as part of their accessible name",
+        "targets": [
+          ".nds-video__poster"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "Interactive controls must not be nested",
+        "targets": [
+          ".nds-mappanel__map"
+        ]
+      }
+    ],
+    "evening": [
+      {
+        "id": "aria-prohibited-attr",
+        "impact": "serious",
+        "nodes": 2,
+        "help": "Elements must only use permitted ARIA attributes",
+        "targets": [
+          ".nds-avatar__status",
+          "div[aria-label=\"Loading story\"]"
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "Elements must have their visible text as part of their accessible name",
+        "targets": [
+          ".nds-video__poster"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "Interactive controls must not be nested",
+        "targets": [
+          ".nds-mappanel__map"
+        ]
+      }
+    ],
+    "bright": [
+      {
+        "id": "aria-prohibited-attr",
+        "impact": "serious",
+        "nodes": 2,
+        "help": "Elements must only use permitted ARIA attributes",
+        "targets": [
+          ".nds-avatar__status",
+          "div[aria-label=\"Loading story\"]"
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "Elements must have their visible text as part of their accessible name",
+        "targets": [
+          ".nds-video__poster"
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": "serious",
+        "nodes": 1,
+        "help": "Interactive controls must not be nested",
+        "targets": [
+          ".nds-mappanel__map"
+        ]
+      }
+    ]
+  }
+}

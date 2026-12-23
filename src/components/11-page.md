@@ -244,11 +244,11 @@ A set of Figures. The grid fills the width in even columns; the strip scrolls si
 <!-- meta: group="Content" height=360 -->
 A video from another site that loads nothing until someone asks for it: a poster, the title and a play button. Pressing play swaps in the player, so pages stay fast and no third-party cookies are set before then.
 
-**Consumer provides**: `<div class="nds-video">` with a `button.nds-video__poster` (the poster `img` with empty `alt`, `nds-video__play`, and `nds-video__title`) named "Play: title"; on press replace the button with the `iframe` (title set, `allow="autoplay; encrypted-media; picture-in-picture"`).
+**Consumer provides**: `<div class="nds-video">` with a `button.nds-video__poster` (the poster `img` with empty `alt`, `nds-video__play`, and `nds-video__title`) named "Play: " followed by the visible title text, so the spoken name contains what is on screen; on press replace the button with the `iframe` (title set, `allow="autoplay; encrypted-media; picture-in-picture"`).
 
 ```html preview
 <div class="nds-video" style="max-width: 520px;">
-  <button type="button" class="nds-video__poster" aria-label="Play: Stories in the courtyard, 3 minutes"><span class="nds-pattern" style="position: absolute; inset: 0;" aria-hidden="true"></span><span class="nds-video__play"><i data-nds-icon="play"></i></span><span class="nds-video__title">Stories in the courtyard · 3 min</span></button>
+  <button type="button" class="nds-video__poster" aria-label="Play: Stories in the courtyard · 3 min"><span class="nds-pattern" style="position: absolute; inset: 0;" aria-hidden="true"></span><span class="nds-video__play"><i data-nds-icon="play"></i></span><span class="nds-video__title">Stories in the courtyard · 3 min</span></button>
 </div>
 ```
 

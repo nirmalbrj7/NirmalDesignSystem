@@ -23,18 +23,18 @@ Series take colours in this fixed order and keep them when filters change. A six
 
 | Series | Day | Night | Evening | Bright sun |
 | --- | --- | --- | --- | --- |
-| `nds-chart-1` | `#00766A` | `#3FBFA6` | `#3FBFA6` | `#00766A` |
-| `nds-chart-2` | `#C25200` | `#F08A3C` | `#F08A3C` | `#C25200` |
-| `nds-chart-3` | `#0068A8` | `#5AAEE6` | `#5AAEE6` | `#0068A8` |
-| `nds-chart-4` | `#856A00` | `#D6B43C` | `#D6B43C` | `#856A00` |
-| `nds-chart-5` | `#A8487F` | `#DD8FC0` | `#DD8FC0` | `#A8487F` |
+| `nds-chart-1` | `#2A4B65` tyrian.800 | `#8EB0B9` glaucous.400 | `#8EB0B9` glaucous.400 | `#2A4B65` tyrian.800 |
+| `nds-chart-2` | `#A56502` signal.600 | `#F99D1B` signal.400 | `#F99D1B` signal.400 | `#845003` signal.700 |
+| `nds-chart-3` | `#08887F` benzol.600 | `#08887F` benzol.600 | `#08887F` benzol.600 | `#046C65` benzol.700 |
+| `nds-chart-4` | `#C2415C` crimson.600 | `#FEA9B3` crimson.300 | `#FEA9B3` crimson.300 | `#C2415C` crimson.600 |
+| `nds-chart-5` | `#6A92C3` olympic.500 | `#5A82B3` olympic.600 | `#5A82B3` olympic.600 | `#5A82B3` olympic.600 |
 
 `nds-chart-other` is the grey for "Other", totals, baselines and context. `nds-chart-grid` draws gridlines. Each mode's set was run through the palette validator (lightness band, chroma floor, colour-vision separation of neighbours, normal-vision separation, 3:1 against the surface) on that mode's surface.
 
 ## Sequential and diverging
 
-- **Sequential**: one hue, light to dark. Use the teal ramp from `nds-teal-100` to `nds-teal-800`; for a second sequential map at once, the sky ramp.
-- **Diverging**: brick (`nds-brick-700` … `nds-brick-200`) through a neutral grey midpoint (`nds-stone-200`) to teal (`nds-teal-200` … `nds-teal-700`); never red to green. Never put a hue at the midpoint.
+- **Sequential**: one hue, light to dark. Use the tyrian ramp from `nds-tyrian-100` to `nds-tyrian-900`; for a second sequential map at once, the benzol ramp.
+- **Diverging**: crimson (`nds-crimson-800` … `nds-crimson-200`) through a neutral grey midpoint (`nds-slate-200`) to tyrian (`nds-tyrian-200` … `nds-tyrian-900`); never red to green. Never put a hue at the midpoint.
 - **Status** colours (success, warning, danger) never stand in for series.
 
 ## Marks and anatomy

@@ -1,6 +1,6 @@
 # Logo
 
-The mark is a rounded teal tile with a roof line drawn over the N in pale apricot, like a home rebuilt, and a dawn sun rising at the top-right corner. On dark grounds the tile turns pale teal and the roof and N turn slate. Below 24px the sun grows so it survives as a dot. The wordmark is "nirmal" in lowercase Lexend Bold: open, plain and steady.
+The mark is a rounded Dark Tyrian Blue tile with a roof line drawn over the N in Light Glaucous Blue, like a home rebuilt, and a Yellow Orange beacon at the top-right corner: plate 2's pairing, unchanged. On dark grounds the tile turns Light Glaucous Blue and the roof and N turn deep blue. Below 24px the beacon grows so it survives as a dot. The wordmark is "nirmal" in lowercase Lexend Bold: open, plain and steady.
 
 ## Files
 
@@ -19,4 +19,4 @@ The Logos asset group and `dist/newhope/logos/` hold: `mark-day.svg`, `mark-nigh
 - Put the mark on the pattern, on busy photos, or inside another shape.
 - Stretch, rotate, outline, add shadows or effects.
 - Rebuild the wordmark in another font.
-- Use the old navy tile mark beside this one. Every theme shares the N; the tile, its motif and the accent mark tell them apart. In NewHope the motif is a roof line over the N with a dawn sun at the corner.
+- Use the old navy tile mark beside this one. Every theme shares the N; the tile, its motif and the accent mark tell them apart. In NewHope the motif is a roof line over the N with a Yellow Orange beacon at the corner.

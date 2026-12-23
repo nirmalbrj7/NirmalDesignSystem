@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased (NewHope for disaster resilience)
+
+NewHope is redrawn for disaster-resilience work, with its colours now taken from Sanzo Wada's plates like the other four themes.
+
+- **Palette**: plates 119 (Light Glaucous Blue, Dark Tyrian Blue), 251 (Red, Yellow, Diamine Green, Slate Color), 2 (Yellow Orange), 54 (Benzol Green) and 67 (Olympic Blue). Each Wada colour sits unchanged on its ramp; `scripts/newhope-palette.mjs` builds the ramps and the colour tokens.
+- **No yellow grounds**: warm paper, the apricot hero wash and brown Evening grounds are gone. Day is a cool mist (`#F3F8FA`) with white surfaces; Evening is neutral graphite with little blue light.
+- **Safety-tag status colours**: safe is Diamine Green, caution is Yellow Orange, unsafe is Wada's Red, following the green, yellow and red building-safety tags. They also differ in lightness, so they stay apart under protanopia, deuteranopia and in greyscale (checked by simulation), and always come with an icon shape and a word.
+- **Primary and accent**: Dark Tyrian Blue (12.8:1 with white) by day and Light Glaucous Blue on dark grounds. Benzol Green is the one lifeline accent and never a status. Olympic Blue is info and the focus ring. The Yellow Orange beacon appears only in the logo.
+- **Banners**: a 6px solid status edge, a status-coloured title and icon, and body text at full contrast for reading in glare.
+- **Primitives renamed**: `teal`, `dawn`, `stone`, `sprout`, `sky`, `amber`, `brick`, `paper` are now `tyrian`, `glaucous`, `slate`, `benzol`, `olympic`, `diamine`, `signal`, `crimson`. Semantic token names are unchanged.
+- **Contrast**: 232 pairs, 0 failures in Day, Night, Evening and Bright sun.
+
 ## Unreleased (playground)
 
 The live playground is now a playground for every component, not only a gallery.
