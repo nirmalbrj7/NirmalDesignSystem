@@ -26,7 +26,7 @@ How Nirmal documents themes, tokens and components, so every page reads the same
 - Use sentence case, active voice, "you" for the reader, and numerals with units.
 - Show, then tell: a working example beats a paragraph.
 - Name tokens in code style (`nds-primary`) and components by their name (SyncStatus).
-- Keep examples realistic and respectful. In NewHope that means: roof lines, brick courses, the dawn disc and plain shapes in art, and real tasks in copy.
+- Keep examples realistic and respectful. In NewHope that means: roof lines, brick courses, the beacon disc and plain shapes in art, and real tasks in copy.
 - Document a decision once, where it is made, and link to it elsewhere.
 
 ## Review checklist for a documentation change

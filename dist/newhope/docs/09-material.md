@@ -1,6 +1,6 @@
 # Material
 
-The material is warm paper with a running bond: the brick-course pattern of a wall being rebuilt, in quiet mortar lines on paper by day and teal-grey on slate at night. It marks moments of progress and welcome: onboarding, empty states, a completed home. It never sits under text, forms, maps or data. Glass (`nds-glass`) is kept for sticky bars, map overlays and camera overlays.
+The material is a cool mist with a running bond: the brick-course pattern of a wall being rebuilt, in Light Glaucous Blue mortar on mist by day and blue-slate at night. It marks moments of progress and welcome: onboarding, empty states, a completed home. It never sits under text, forms, maps or data. Glass (`nds-glass`) is kept for sticky bars, map overlays and camera overlays.
 
 ## Materials
 

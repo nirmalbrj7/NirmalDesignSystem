@@ -435,7 +435,7 @@ export interface MapMarker { id: string; x: number; y: number; title: string; le
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: CONTENTS,
   template: `<section class="nds-mappanel" [attr.aria-label]="label()">
-    <div class="nds-mappanel__map" role="img" [attr.aria-label]="mapLabel()">
+    <div class="nds-mappanel__map" role="group" [attr.aria-label]="mapLabel()">
       <ng-content />
       @for (m of markers(); track m.id) {<span [class]="markerClass(m)" [attr.data-level]="m.level ?? null" [style.left]="m.x + '%'" [style.top]="m.y + '%'" [attr.title]="m.title">{{ m.count }}</span>}
       <div class="nds-mappanel__tools nds-glass">

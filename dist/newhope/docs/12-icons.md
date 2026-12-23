@@ -2,7 +2,7 @@
 
 Icons are drawn with round caps and joins at a 2px stroke on a 24px grid with 2px padding, the same set as every Nirmal theme. NewHope adds field and recovery icons that every theme can use: house-crack, hard hat, hammer, clipboard, checklist, sync, cloud-off, layers, key and hand-heart. Icons in NewHope are always paired with a visible label in navigation and actions; icon-only buttons need an accessible name and a tooltip. Status icons differ in shape as well as colour: a circle-check for success, a triangle for warning, an octagon for danger and a circle-i for information.
 
-NewHope uses no woodblock layer. Its own layer adds 48px touch targets, underlined links, the dawn rule on the featured card and a teal-to-apricot horizon line under page headers. 153 icons ship in ten categories.
+NewHope uses no woodblock layer. Its own layer adds 48px touch targets, underlined links, a status edge on banners, the lifeline rule on the featured card and a blue-to-teal horizon line under page headers. 153 icons ship in ten categories.
 
 ## Using icons
 

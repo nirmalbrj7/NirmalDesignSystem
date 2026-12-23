@@ -190,7 +190,7 @@ export const VideoEmbed = defineComponent({
       <div class="nds-video">
         {playing.value
           ? <iframe src={props.src} title={props.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" />
-          : <button type="button" class="nds-video__poster" aria-label={`Play: ${props.title}`} onClick={() => { playing.value = true; }}>
+          : <button type="button" class="nds-video__poster" aria-label={`Play: ${props.meta ? `${props.title} · ${props.meta}` : props.title}`} onClick={() => { playing.value = true; }}>
               {props.poster && <img src={props.poster} alt="" loading="lazy" decoding="async" />}
               <span class="nds-video__play">{iconNode('play')}</span>
               <span class="nds-video__title">{props.meta ? `${props.title} · ${props.meta}` : props.title}</span>

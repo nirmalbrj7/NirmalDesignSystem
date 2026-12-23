@@ -2929,6 +2929,8 @@ body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-t
 }
 [data-theme="bright"] {
   --ichi-on-ramp: #FFFFFF;
+  /* White text sits on coat-a in table headers: keep it as dark as the primary so it holds 7:1. */
+  --ichi-coat-a: var(--nds-primary);
   --sumi-scar: #9A2800;
   --sumi-crimson: #761C00;
   --sumi-crimson-2: #761C00;
@@ -2953,3 +2955,7 @@ body { background-color: var(--sumi-washi); background-image: var(--sumi-washi-t
 .nds-badge:not(.nds-badge--count):not(.nds-badge--dot) { border-radius: 2px; }
 .nds-badge--count { color: var(--ichi-on-ramp); }
 .nds-tabs__list [role="tab"][aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--manga-ink), inset 0 -5px 0 var(--ichi-flame-a); }
+
+/* Milestone dates: the gold accent is too light for text on a light ground, so Day uses a deeper gold (7:1). */
+.nds-entry--milestone .nds-entry__meta { color: var(--nds-gold-700); }
+:is([data-theme="night"], [data-theme="evening"], [data-theme="bright"]) .nds-entry--milestone .nds-entry__meta { color: var(--nds-accent-hover); }
