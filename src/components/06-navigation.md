@@ -150,7 +150,7 @@ Shows where a page sits in a hierarchy and lets people step back up. Use for thr
 
 ## Pagination
 <!-- meta: group="Navigation" height=120 -->
-Moves through long result sets page by page. Show the first, last, current and its neighbours; on phones show only previous, "Page 3 of 12" and next.
+Moves through long result sets page by page. Show the first, last, current and its neighbours. Links wrap in narrow containers without changing their source order or hiding page choices; keep each link keyboard accessible. Use real destinations and mark the current page with `aria-current="page"`.
 
 ```html preview
 <nav class="nds-pagination" aria-label="Results pages">
@@ -161,7 +161,8 @@ Moves through long result sets page by page. Show the first, last, current and i
 ```
 
 ```css
-.nds-pagination { display: flex; align-items: center; gap: var(--nds-space-1); font-variant-numeric: tabular-nums; }
+.nds-pagination { display: flex; flex-wrap: wrap; align-items: center; min-inline-size: 0; gap: var(--nds-space-2) var(--nds-space-1); font-variant-numeric: tabular-nums; }
+.nds-pagination > * { flex: none; }
 .nds-pagination > a:not(.nds-icon-btn), .nds-pagination > span { display: inline-grid; place-items: center; min-width: var(--nds-size-touch); height: var(--nds-size-touch); padding: 0 var(--nds-space-2); border-radius: var(--nds-radius-md); color: var(--nds-text); font-weight: 600; font-size: 14px; text-decoration: none; }
 .nds-pagination > span { color: var(--nds-text-muted); }
 .nds-pagination > a:not(.nds-icon-btn):hover { background: color-mix(in srgb, var(--nds-text) 6%, transparent); }
