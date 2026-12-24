@@ -264,7 +264,7 @@ Picks a value from a continuous or stepped range where the exact number matters 
 <!-- meta: group="Inputs" height=170 -->
 Switches between two to five views or modes of the same content: Map, List, AR. Acts at once, like tabs, but sits inline with other controls.
 
-**Consumer provides**: `.nds-segmented` with `role="radiogroup"` and either native radios inside labels or buttons with `role="radio"` and `aria-checked` (arrow keys move the choice; `NDS.init` wires this).
+**Consumer provides**: `.nds-segmented` with `role="radiogroup"` and either native radios inside labels or buttons with `role="radio"` and `aria-checked` (arrow keys move the choice; `NDS.init` wires this). Use a unique native radio name for each group. Choices wrap within narrow containers, including long labels; their order and single-choice behavior stay the same. Use native `disabled` for unavailable inputs or buttons (or `aria-disabled="true"` on button-based radios); arrow keys skip unavailable choices.
 
 ```html preview
 <div class="nds-segmented" role="radiogroup" aria-label="View">
@@ -279,18 +279,29 @@ Switches between two to five views or modes of the same content: Map, List, AR. 
 ```
 
 ```css
-.nds-segmented { display: inline-flex; width: fit-content; padding: 3px; gap: 2px; border-radius: var(--nds-radius-md); background: var(--nds-surface-sunken); border: var(--nds-border-hairline) solid var(--nds-border-subtle); max-width: 100%; overflow-x: auto; }
+.nds-segmented { display: inline-flex; width: fit-content; padding: 3px; gap: 2px; border-radius: var(--nds-radius-md); background: var(--nds-surface-sunken); border: var(--nds-border-hairline) solid var(--nds-border-subtle); max-width: 100%; min-inline-size: 0; flex-wrap: wrap; }
 .nds-segmented > label, .nds-segmented > button {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--nds-space-2);
   min-height: calc(var(--nds-size-control-md) - 8px); padding: 0 var(--nds-space-4); border: 0; border-radius: calc(var(--nds-radius-md) - 2px);
-  background: transparent; color: var(--nds-text-muted); font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  background: transparent; color: var(--nds-text-muted); font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer; white-space: normal; overflow-wrap: anywhere; text-align: center; min-inline-size: 0; max-inline-size: 100%;
   transition: background-color var(--nds-duration-quick) var(--nds-ease-standard), color var(--nds-duration-quick);
 }
+.nds-segmented > label > .nds-icon, .nds-segmented > button > .nds-icon { flex: none; }
 .nds-segmented > label > input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .nds-segmented > label:hover, .nds-segmented > button:hover { color: var(--nds-text); }
 .nds-segmented > label:has(:checked), .nds-segmented > button[aria-checked="true"] { background: var(--nds-surface); color: var(--nds-text); box-shadow: var(--nds-shadow-1), inset 0 0 0 var(--nds-border-control) var(--nds-panel-edge); }
-.nds-segmented > label:has(:focus-visible) { outline: var(--nds-focus-width) solid var(--nds-focus); outline-offset: 1px; }
+.nds-segmented > label:has(:focus-visible), .nds-segmented > button:focus-visible { outline: var(--nds-focus-width) solid var(--nds-focus); outline-offset: 1px; z-index: 1; }
+.nds-segmented > label:has(input:disabled), .nds-segmented > button:is(:disabled, [aria-disabled="true"]) { color: var(--nds-text-disabled); cursor: not-allowed; }
+.nds-segmented > label > input:disabled { cursor: not-allowed; }
 .nds-segmented--sm > label, .nds-segmented--sm > button { min-height: calc(var(--nds-size-control-sm) - 8px); padding: 0 var(--nds-space-3); font-size: 13px; }
+@media (forced-colors: active) {
+  .nds-segmented[role="radiogroup"] { border-color: CanvasText; }
+  .nds-segmented[role="radiogroup"] > label:has(input:checked),
+  .nds-segmented[role="radiogroup"] > button[aria-checked="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; box-shadow: none; }
+  .nds-segmented[role="radiogroup"] > label:has(input:disabled),
+  .nds-segmented[role="radiogroup"] > button:is(:disabled, [aria-disabled="true"]) { color: GrayText; }
+  .nds-segmented[role="radiogroup"] > label:has(:focus-visible), .nds-segmented[role="radiogroup"] > button:focus-visible { outline-color: CanvasText; }
+}
 ```
 
 ## ColorField

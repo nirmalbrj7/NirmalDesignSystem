@@ -128,8 +128,18 @@
     unfollow: function () { follow.on = false; clearInterval(follow.timer); follow.mqs.forEach(function (p) { p[0].removeEventListener && p[0].removeEventListener('change', p[1]); }); follow.mqs = []; },
     restore: function () { var saved = store.get('nds-mode'); if (saved) mode.set(saved, { persist: false }); return saved; }
   };
+  function radioEnabled(b) { return !b.disabled && b.getAttribute('aria-disabled') !== 'true'; }
+  function radioTabStop(items) {
+    return items.find(function (b) { return radioEnabled(b) && b.getAttribute('aria-checked') === 'true'; }) || items.find(radioEnabled);
+  }
   function syncSwitches(choice) {
-    $all('[data-nds-mode-switch] [data-mode]').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-mode') === choice)); });
+    $all('[data-nds-mode-switch]').forEach(function (g) {
+      var buttons = $all('[data-mode]', g);
+      buttons.forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-mode') === choice)); });
+      var radios = buttons.filter(function (b) { return b.matches('button[role="radio"]'); });
+      var active = radioTabStop(radios);
+      radios.forEach(function (b) { b.tabIndex = b === active ? 0 : -1; });
+    });
   }
 
   /* ---------- haptics ---------- */
@@ -195,20 +205,23 @@
     $all('[role="radiogroup"]', scope).forEach(function (g) {
       var items = $all('button[role="radio"]', g);
       if (!items.length || !once(g, 'radios')) return;
+      var active = radioTabStop(items);
       var pick = function (b, focus) {
+        if (!radioEnabled(b)) return;
         items.forEach(function (x) { var on = x === b; x.setAttribute('aria-checked', String(on)); x.tabIndex = on ? 0 : -1; });
         if (focus) b.focus();
         haptic('select');
         if (g.hasAttribute('data-nds-mode-switch')) mode.set(b.getAttribute('data-mode'));
         emit(g, 'nds:change', { value: b.getAttribute('data-mode') || b.value || b.textContent.trim() });
       };
-      items.forEach(function (b, i) {
-        b.tabIndex = b.getAttribute('aria-checked') === 'true' ? 0 : -1;
-        b.addEventListener('click', function () { pick(b); });
+      items.forEach(function (b) {
+        b.tabIndex = b === active ? 0 : -1;
+        b.addEventListener('click', function (e) { if (!radioEnabled(b)) { e.preventDefault(); return; } pick(b); });
         b.addEventListener('keydown', function (e) {
-          var n = items.length, j = null;
-          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n; else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
-          if (j != null) { e.preventDefault(); pick(items[j], true); }
+          var choices = items.filter(radioEnabled), n = choices.length, i = choices.indexOf(b), j = null;
+          if (!n) return;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n; else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = i < 0 ? n - 1 : (i - 1 + n) % n;
+          if (j != null) { e.preventDefault(); pick(choices[j], true); }
         });
       });
     });
