@@ -2,6 +2,7 @@
 export const data = {
   opts: [{ value: 'fuji', label: 'Fuji' }, { value: 'asanoha', label: 'Asanoha' }],
   seg: ['Day', 'Night', 'Evening'],
+  segLong: [{ value: 'map', label: 'Map', icon: 'map' }, { value: 'ar', label: 'Augmented reality view', icon: 'scan' }, { value: 'long', label: 'LongUnbreakableSegmentLabelForNarrowScreen' }],
   people: [{ name: 'Rina Sato' }, { name: 'Kai Mori' }, { name: 'Ana Ito' }, { name: 'Leo Ono' }],
   cols: [{ key: 'name', label: 'Name', sortable: true }, { key: 'pts', label: 'Points', numeric: true }],
   rows: [{ name: 'Fuji', pts: 12 }, { name: 'Homura', pts: 9 }],
@@ -60,6 +61,7 @@ export const fixtures = [
   { name: 'Switch', react: (R, h) => h(R.Switch, { label: 'Wi-Fi', description: 'Home network', checked: true, onChange: () => {} }), vue: (V, h) => h(V.Switch, { label: 'Wi-Fi', description: 'Home network', modelValue: true }), ng: `<nds-switch [label]="'Wi-Fi'" [description]="'Home network'" [checked]="true" />` },
   { name: 'Slider', react: (R, h) => h(R.Slider, { label: 'Volume', value: 40, unit: '%', onChange: () => {} }), vue: (V, h) => h(V.Slider, { label: 'Volume', modelValue: 40, unit: '%' }), ng: `<nds-slider [label]="'Volume'" [value]="40" [unit]="'%'" />` },
   { name: 'SegmentedControl', react: (R, h) => h(R.SegmentedControl, { label: 'Mode', options: data.seg, value: 'Night', name: 'm', onChange: () => {} }), vue: (V, h) => h(V.SegmentedControl, { label: 'Mode', options: data.seg, modelValue: 'Night', name: 'm' }), ng: `<nds-segmented-control [label]="'Mode'" [options]="seg" [value]="'Night'" [name]="'m'" />` },
+  { name: 'SegmentedControlSmallLongLabels', react: (R, h) => h(R.SegmentedControl, { label: 'Views', options: data.segLong, value: 'ar', size: 'sm', name: 'views', onChange: () => {} }), vue: (V, h) => h(V.SegmentedControl, { label: 'Views', options: data.segLong, modelValue: 'ar', size: 'sm', name: 'views' }), ng: `<nds-segmented-control [label]="'Views'" [options]="segLong" [value]="'ar'" [size]="'sm'" [name]="'views'" />` },
   { name: 'Search', react: (R, h) => h(R.Search, { label: 'Search stories', value: 'fuji', onChange: () => {} }), vue: (V, h) => h(V.Search, { label: 'Search stories', modelValue: 'fuji' }), ng: `<nds-search [label]="'Search stories'" [value]="'fuji'" />` },
   { name: 'Calendar', react: (R, h) => h(R.Calendar, { value: '2026-12-15', onChange: () => {} }), vue: (V, h) => h(V.Calendar, { modelValue: '2026-12-15' }), ng: `<nds-calendar [value]="'2026-12-15'" />` },
   { name: 'DatePicker', react: (R, h) => h(R.DatePicker, { label: 'Start', value: '2026-12-15', onChange: () => {} }), vue: (V, h) => h(V.DatePicker, { label: 'Start', modelValue: '2026-12-15' }), ng: `<nds-date-picker [label]="'Start'" [value]="'2026-12-15'" />` },
