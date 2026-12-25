@@ -76,7 +76,7 @@ Side navigation for apps with five or more destinations: studio tools, dashboard
 
 ## BottomNav
 <!-- meta: group="Navigation" height=170 -->
-Three to five top destinations on phones, always with icon and label. Sits above the home indicator; hides only in full-screen camera or AR.
+Three to five top destinations on phones, always with icon and label. Sits above the home indicator; hides only in full-screen camera or AR. Keep labels short when possible: longer labels wrap without truncation, and destinations wrap onto another row only when the available space cannot fit their minimum touch targets. Keep natural link order and mark the current destination with `aria-current="page"`.
 
 ```html preview
 <nav class="nds-bottomnav" aria-label="Main">
@@ -89,12 +89,21 @@ Three to five top destinations on phones, always with icon and label. Sits above
 ```
 
 ```css
-.nds-bottomnav { display: flex; justify-content: space-around; align-items: stretch; min-height: var(--nds-size-bottom-nav); padding-bottom: env(safe-area-inset-bottom, 0); background: var(--nds-surface); border-top: var(--nds-border-panel) solid var(--nds-panel-edge); }
-.nds-bottomnav a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 64px; color: var(--nds-text-muted); font-size: 12px; line-height: 16px; font-weight: 600; text-decoration: none; }
-.nds-bottomnav a .nds-icon { --nds-icon-size: var(--nds-icon-lg); padding: 2px 16px; box-sizing: content-box; border-radius: var(--nds-radius-full); transition: background-color var(--nds-duration-quick); }
+.nds-bottomnav { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: stretch; min-inline-size: 0; min-height: var(--nds-size-bottom-nav); padding-bottom: env(safe-area-inset-bottom, 0); background: var(--nds-surface); border-top: var(--nds-border-panel) solid var(--nds-panel-edge); }
+.nds-bottomnav a { flex: 1 0 var(--nds-size-touch); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--nds-space-1); min-inline-size: min(var(--nds-size-touch), 100%); min-block-size: var(--nds-size-touch); padding-block: var(--nds-space-1); color: var(--nds-text-muted); font-size: 12px; line-height: 16px; font-weight: 600; text-decoration: none; text-align: center; }
+.nds-bottomnav a > span { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
+.nds-bottomnav a .nds-icon { --nds-icon-size: var(--nds-icon-lg); padding-block: 2px; padding-inline: min(var(--nds-space-4), max(0px, calc((100% - var(--nds-icon-lg)) / 2))); box-sizing: content-box; border-radius: var(--nds-radius-full); transition: background-color var(--nds-duration-quick); }
+/* Reserve space for the primary icon’s optional theme frame. */
+.nds-bottomnav a.nds-bottomnav__primary .nds-icon { padding-inline: min(var(--nds-space-4), max(0px, calc((100% - var(--nds-icon-lg) - 2 * var(--nds-space-1)) / 2))); }
+.nds-bottomnav a:focus-visible { outline-offset: calc(-1 * var(--nds-focus-width)); }
 .nds-bottomnav a[aria-current="page"] { color: var(--nds-text); }
 .nds-bottomnav a[aria-current="page"] .nds-icon { background: var(--nds-primary-subtle); color: var(--nds-on-primary-subtle); }
 .nds-bottomnav__primary .nds-icon { background: var(--nds-primary); color: var(--nds-on-primary); }
+@media (forced-colors: active) {
+  .nds-bottomnav__primary .nds-icon { outline: 2px dashed CanvasText; outline-offset: -2px; }
+  .nds-bottomnav a[aria-current="page"] .nds-icon { outline: 2px solid Highlight; outline-offset: -2px; }
+  .nds-bottomnav a:focus-visible { outline-color: CanvasText; }
+}
 ```
 
 ## Tabs
