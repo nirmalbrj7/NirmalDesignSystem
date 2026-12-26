@@ -125,9 +125,9 @@ A placeholder shaped like the content that is loading, used for waits over 300ms
 
 ## Tooltip
 <!-- meta: group="Feedback" height=180 -->
-A short label that names an icon-only control or explains a term, shown on hover and keyboard focus. Never put essential information or interactive content in a tooltip; on touch screens it appears on long press only.
+A short label that names an icon-only control or explains a term, shown on hover and keyboard focus. Never put essential information or interactive content in a tooltip. Touch-only users cannot rely on hover; provide an accessible name or visible label and keep essential instructions outside the tooltip.
 
-**Consumer provides**: a wrapper `.nds-tooltip` around the trigger and a `role="tooltip"` element with an id that the trigger references through `aria-describedby`.
+**Consumer provides**: a wrapper `.nds-tooltip` around the trigger and a `role="tooltip"` element with an id that the trigger references through `aria-describedby`. Browsers with scoped CSS anchor positioning keep the bubble within the viewport and can place it below the trigger if space above is insufficient. Older browsers retain centered-above placement with wrapping text; allow sufficient room around triggers. The plain CSS tooltip is passive (not hoverable or Escape-dismissible); use a disclosure for information that needs persistent access.
 
 ```html preview
 <div class="nds-row" style="--nds-gap: 40px; padding-top: 44px;">
@@ -139,8 +139,17 @@ A short label that names an icon-only control or explains a term, shown on hover
 
 ```css
 .nds-tooltip { position: relative; display: inline-flex; }
-.nds-tooltip > [role="tooltip"] { position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: var(--nds-z-tooltip); width: max-content; max-width: 240px; padding: 6px 10px; border-radius: var(--nds-radius-sm); background: var(--nds-surface-inverse); color: var(--nds-text-inverse); font-size: 13px; line-height: 18px; font-weight: 500; text-align: center; pointer-events: none; opacity: 0; transform: translate(-50%, 4px); transition: opacity var(--nds-duration-quick) var(--nds-ease-standard), transform var(--nds-duration-quick) var(--nds-ease-standard); }
+.nds-tooltip > [role="tooltip"] { position: absolute; bottom: calc(100% + 8px); left: 50%; z-index: var(--nds-z-tooltip); width: max-content; max-width: min(240px, calc(100vw - 16px)); overflow-wrap: anywhere; padding: 6px 10px; border-radius: var(--nds-radius-sm); background: var(--nds-surface-inverse); color: var(--nds-text-inverse); font-size: 13px; line-height: 18px; font-weight: 500; text-align: center; pointer-events: none; opacity: 0; transform: translate(-50%, 4px); transition: opacity var(--nds-duration-quick) var(--nds-ease-standard), transform var(--nds-duration-quick) var(--nds-ease-standard); }
 .nds-tooltip:hover > [role="tooltip"], .nds-tooltip:focus-within > [role="tooltip"], .nds-tooltip--open > [role="tooltip"] { opacity: 1; transform: translate(-50%, 0); transition-delay: 300ms; }
 .nds-tooltip--open > [role="tooltip"] { transition-delay: 0ms; }
+/* Progressive enhancement: a scoped name keeps neighboring tooltips independent.
+   Anchor-center safely shifts near the inline viewport edges; flip the block side near the top. */
+@supports (anchor-scope: --nds-tooltip-anchor) and (position-area: top span-all) and (position-try-fallbacks: flip-block) {
+  .nds-tooltip { anchor-name: --nds-tooltip-anchor; anchor-scope: --nds-tooltip-anchor; }
+  .nds-tooltip > [role="tooltip"] { position: fixed; inset: auto; position-anchor: --nds-tooltip-anchor; position-area: top span-all; justify-self: anchor-center; position-try-fallbacks: flip-block; position-visibility: anchors-visible; margin: 8px; transform: translateY(4px); }
+  .nds-tooltip:hover > [role="tooltip"], .nds-tooltip:focus-within > [role="tooltip"], .nds-tooltip--open > [role="tooltip"] { transform: translateY(0); }
+}
+@media (forced-colors: active) { .nds-tooltip > [role="tooltip"] { outline: 1px solid CanvasText; } }
+@media (prefers-reduced-motion: reduce) { .nds-tooltip > [role="tooltip"], .nds-tooltip:hover > [role="tooltip"], .nds-tooltip:focus-within > [role="tooltip"], .nds-tooltip--open > [role="tooltip"] { transition: none; } }
 .nds-term { text-decoration: underline dotted; text-underline-offset: 0.2em; cursor: help; }
 ```
