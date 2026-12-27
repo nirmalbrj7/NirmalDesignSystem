@@ -622,9 +622,9 @@ function createCharts(global, getStyle) {
     var solid = function (i) { return series[i] && series[i].muted ? 'var(--nds-chart-other)' : hue(i); };
     var paint = function (i) { return series[i].muted ? solid(i) : barFill(uid, i); };
     var legend = '';
-    if (type === 'heatmap') legend = '<li>Fewer ' + HEAT.map(function (_, i) { return '<span class="nds-chart__key" style="background:' + heat(i) + '"></span>'; }).join('') + ' More</li>';
-    else if (type === 'range') legend = '<li><span class="nds-chart__key nds-chart__key--dot" style="background:' + hue(0) + '"></span>' + esc(series[1].name) + '</li><li><span class="nds-chart__key nds-chart__key--line" style="background:' + hue(0) + '"></span>' + esc(series[0].name) + ' to ' + esc(series[2].name).toLowerCase() + '</li>';
-    else if (series.length > 1 && type !== 'hbar' && type !== 'funnel') legend = series.map(function (s, i) { return '<li><span class="nds-chart__key' + (type === 'line' ? ' nds-chart__key--line' : '') + '" style="background:' + solid(i) + '"></span>' + esc(s.name) + '</li>'; }).join('');
+    if (type === 'heatmap') legend = '<li class="nds-chart__legend-scale"><span>Fewer</span><span class="nds-chart__scale-keys" aria-hidden="true">' + HEAT.map(function (_, i) { return '<span class="nds-chart__key" style="background:' + heat(i) + '"></span>'; }).join('') + '</span><span>More</span></li>';
+    else if (type === 'range') legend = '<li><span class="nds-chart__key nds-chart__key--dot" aria-hidden="true" style="background:' + hue(0) + '"></span><span class="nds-chart__legend-label">' + esc(series[1].name) + '</span></li><li><span class="nds-chart__key nds-chart__key--line" aria-hidden="true" style="background:' + hue(0) + '"></span><span class="nds-chart__legend-label">' + esc(series[0].name) + ' to ' + esc(series[2].name).toLowerCase() + '</span></li>';
+    else if (series.length > 1 && type !== 'hbar' && type !== 'funnel') legend = series.map(function (s, i) { return '<li><span class="nds-chart__key' + (type === 'line' ? ' nds-chart__key--line' : '') + '" aria-hidden="true" style="background:' + solid(i) + '"></span><span class="nds-chart__legend-label">' + esc(s.name) + '</span></li>'; }).join('');
     if (legend) { var lg = doc.createElement('ul'); lg.className = 'nds-chart__legend'; lg.innerHTML = legend; el.appendChild(lg); }
 
     var box = global.getComputedStyle(el), side = parseFloat(box.paddingLeft) + parseFloat(box.paddingRight) || 0;
