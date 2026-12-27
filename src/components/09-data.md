@@ -2,7 +2,7 @@
 
 ## Chart
 <!-- meta: group="Data" height=1240 -->
-Bar, horizontal bar, line, stacked, funnel, range and heatmap charts drawn as inline SVG from data attributes, painted with the theme's validated chart tokens so they follow every mode. Each chart ships a legend for two or more series, a hover tooltip, and a table view.
+Bar, horizontal bar, line, stacked, funnel, range and heatmap charts drawn as inline SVG from data attributes, painted with the theme's validated chart tokens so they follow every mode. Charts include a hover tooltip and a table view; multi-series charts use a legend where needed. Legends wrap long names without hiding series and the heatmap scale keeps its five swatches together.
 
 **Pick the form first**: change over time is a line; comparing categories is bars (horizontal when labels are long or the list is ranked); a single headline number is a Stat, not a chart. Never use two y-axes: draw two charts. For programmes and cases:
 
@@ -51,7 +51,14 @@ Bar, horizontal bar, line, stacked, funnel, range and heatmap charts drawn as in
 .nds-chart { margin: 0; display: flex; flex-direction: column; gap: var(--nds-space-3); padding: var(--nds-space-4); background: var(--nds-surface); border: var(--nds-border-panel) solid var(--nds-panel-edge); border-radius: var(--nds-radius-lg); position: relative; min-width: 0; }
 .nds-chart > figcaption { display: flex; flex-direction: column; }
 .nds-chart__legend { display: flex; flex-wrap: wrap; gap: var(--nds-space-4); margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 18px; color: var(--nds-text); }
-.nds-chart__legend li { display: inline-flex; align-items: center; gap: var(--nds-space-2); }
+.nds-chart__legend li { display: inline-flex; align-items: flex-start; gap: var(--nds-space-2); min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.nds-chart__legend-label { min-width: 0; }
+.nds-chart__legend li > .nds-chart__key { margin-block-start: 3px; }
+.nds-chart__legend li > .nds-chart__key--line { margin-block-start: 7px; }
+.nds-chart__legend li.nds-chart__legend-scale { flex-wrap: wrap; align-items: center; gap: var(--nds-space-1); }
+.nds-chart__scale-keys { display: inline-flex; align-items: center; gap: var(--nds-space-1); max-width: 100%; min-width: 0; padding: 3px; box-sizing: border-box; }
+.nds-chart__scale-keys .nds-chart__key { flex: 0 1 12px; }
+@media (forced-colors: active) { .nds-chart__key { outline: 1px solid CanvasText; outline-offset: -1px; } }
 .nds-chart__key { width: 12px; height: 12px; border-radius: 3px; flex: none; }
 .nds-chart__key--dot { border-radius: 50%; }
 .nds-chart__key--line { height: 3px; border-radius: 2px; width: 16px; }
