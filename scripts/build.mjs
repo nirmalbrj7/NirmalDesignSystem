@@ -345,6 +345,7 @@ function buildSite() {
   const nav = GROUP_ORDER.map((g) => { const items = components.filter((c) => c.meta.group === g); return items.length ? `<p class="nds-overline">${g}</p>` + items.map((c) => `<a href="#c-${c.name}">${c.name}</a>`).join('') : ''; }).join('');
   const reactExample = read('packages/examples/react/ProjectName.tsx');
   const vueExample = read('packages/examples/vue/ProjectName.vue');
+  const angularExample = read('packages/examples/angular/project-name.component.ts');
   const html = read('src/site/index.html')
     .replace('<!--THEMES-->', themes.map((t) => `<option value="${t.id}">${t.name} ${t.kanji}</option>`).join(''))
     .replace('<!--MODES-->', F.modes.map((m) => `<option value="${m.id}">${m.name} · ${m.native}</option>`).join(''))
@@ -352,10 +353,12 @@ function buildSite() {
     .replace('<!--CARDS-->', cards)
     .replace('<!--REACT-EXAMPLE-->', () => esc(reactExample))
     .replace('<!--VUE-EXAMPLE-->', () => esc(vueExample))
+    .replace('<!--ANGULAR-EXAMPLE-->', () => esc(angularExample))
     .replace(/__VERSION__/g, VERSION);
   write('site/index.html', html);
   write('site/examples/ProjectName.tsx', reactExample);
   write('site/examples/ProjectName.vue', vueExample);
+  write('site/examples/project-name.component.ts', angularExample);
   for (const t of themes) {
     const d = `dist/${t.id}`;
     if (!fs.existsSync(path.join(ROOT, d, 'tokens.css'))) continue;

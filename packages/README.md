@@ -107,6 +107,41 @@ Or register every component as `Nds<Name>` with `app.use(NirmalDesignSystem)`. I
 
 ## Angular
 
+Start with [project-name.component.ts](examples/angular/project-name.component.ts),
+a complete Angular 20 standalone component with a required field, keyboard
+submit, inline validation and a local preview. Copy or download it from the
+[playground](https://design-system.nirmalad.com.np/#angular-example).
+
+1. In the design-system checkout (for example, [revision 36811c4](https://github.com/nirmalbrj7/NirmalDesignSystem/tree/36811c443fa4777e0b52adc354e52e876ec7e98b)
+   for the tested styles), run `npm ci` and `npm run build`.
+2. Copy the full `dist/ichimatsu/ichimatsu.css` into your Angular app's
+   `src/` folder. Add `@import './ichimatsu.css';` to the start of your
+   app's global `src/styles.css`. To use a different theme, copy and import
+   that theme's full stylesheet instead; load only one.
+3. Copy `project-name.component.ts` beside your standalone parent component.
+   Import it and add it to the parent's `imports`, as in this example:
+
+```ts
+import { Component } from '@angular/core';
+import { ProjectNameComponent } from './project-name.component';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [ProjectNameComponent],
+  template: `<app-project-name idPrefix="project"></app-project-name>`,
+})
+export class AppComponent {}
+```
+
+For repeated forms, assign each a different, stable ID prefix without spaces
+(e.g. `project-a` and `project-b`), including in server-rendered markup.
+Angular owns this form's behavior; no theme JavaScript or wrapper package is
+needed. Set `data-theme="day"`, `"night"`, `"evening"` or `"bright"` on
+`<html>` to change appearance. The form does not send or save the name.
+
+Apps already using the Angular wrapper can use its components instead:
+
 ```ts
 import { NdsButton, NdsTextField, NdsDialog } from '@nirmal/design-system-angular';
 
