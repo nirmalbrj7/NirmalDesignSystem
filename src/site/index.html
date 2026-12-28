@@ -39,9 +39,9 @@
   [data-pg-theme="newhope"] .pg-hero__slab { height: 64px; background-color: var(--nds-primary); background-image: linear-gradient(var(--nds-primary-hover) 2px, transparent 2px), linear-gradient(90deg, var(--nds-primary-hover) 2px, transparent 2px); background-size: 48px 32px, 48px 32px; background-position: 0 0, 0 0; }
   [data-theme="bright"][data-pg-theme="newhope"] .pg-hero { background: var(--nds-surface); }
   .pg-section { margin: var(--nds-space-12) 0 var(--nds-space-6); scroll-margin-top: 96px; }
-  #react-example, #vue-example { scroll-margin-top: var(--pg-example-scroll-margin, 96px); }
-  #react-example .nds-codeblock__head, #vue-example .nds-codeblock__head { flex-wrap: wrap; }
-  #react-example-copy[hidden], #vue-example-copy[hidden] { display: none; }
+  #react-example, #vue-example, #angular-example { scroll-margin-top: var(--pg-example-scroll-margin, 96px); }
+  #react-example .nds-codeblock__head, #vue-example .nds-codeblock__head, #angular-example .nds-codeblock__head { flex-wrap: wrap; }
+  #react-example-copy[hidden], #vue-example-copy[hidden], #angular-example-copy[hidden] { display: none; }
   .pg-section > h2 { margin: 0 0 var(--nds-space-2); }
   .pg-section > p { margin: 0 0 var(--nds-space-6); color: var(--nds-text-muted); max-width: 68ch; }
   .pg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--nds-space-3); }
@@ -222,7 +222,7 @@
     .pg-mode-label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     .pg-card-tools { padding: var(--nds-space-2) var(--nds-space-4); }
     .pg-card, .pg-section { scroll-margin-top: 140px; }
-    #react-example, #vue-example { scroll-margin-top: var(--pg-example-scroll-margin, 180px); }
+    #react-example, #vue-example, #angular-example { scroll-margin-top: var(--pg-example-scroll-margin, 180px); }
     .pg-card .nds-preview { padding: var(--nds-space-5) var(--nds-space-4); }
     [data-pg-theme="ichimatsu"] .pg-hero { background-size: 46% auto, 120px 120px, 44px 52px, 260px 260px; background-position: left -14px bottom -8px, right 30% top -10px, right 14px top 14px, 0 0; }
     [data-pg-theme="ichimatsu"] .pg-hero h1 { padding-right: 52px; font-size: clamp(36px, 11vw, 56px); }
@@ -256,6 +256,7 @@
     <a href="#f-color">Colour</a><a href="#f-type">Typography</a><a href="#f-icons">Icons</a><a href="#f-illicons">Illicons</a><a href="#f-illustrations">Illustrations</a>
     <a href="#react-example">React example</a>
     <a href="#vue-example">Vue example</a>
+    <a href="#angular-example">Angular example</a>
     <!--NAV-->
   </nav>
 
@@ -270,6 +271,7 @@
           <a class="nds-btn nds-btn--secondary" href="#f-color"><i data-nds-icon="palette"></i>Foundations</a>
           <a class="nds-btn nds-btn--secondary" href="#react-example">React example</a>
           <a class="nds-btn nds-btn--secondary" href="#vue-example">Vue example</a>
+          <a class="nds-btn nds-btn--secondary" href="#angular-example">Angular example</a>
         </div>
       </div>
       <div class="pg-hero__art" aria-hidden="true"><div class="nds-pattern"></div><div class="pg-hero__sun"></div><div class="pg-hero__slab"></div></div>
@@ -345,6 +347,20 @@
       <p class="nds-body-sm" id="vue-example-status" role="status"></p>
     </section>
 
+    <section class="pg-section" id="angular-example" aria-labelledby="angular-example-title">
+      <h2 class="nds-h2" id="angular-example-title">Angular example: Project name</h2>
+      <p>A complete Angular 20 standalone component with a required field, accessible validation and local preview. Import one generated theme stylesheet and the component into your app, then render <code>&lt;app-project-name idPrefix="project"&gt;&lt;/app-project-name&gt;</code>. Give every instance a unique, stable ID prefix. No wrapper or theme JavaScript is required.</p>
+      <p><a class="nds-link" href="https://github.com/nirmalbrj7/NirmalDesignSystem/tree/main/packages#angular">Angular setup guide</a> · <a class="nds-link" href="examples/project-name.component.ts" download>Download TypeScript</a></p>
+      <div class="nds-codeblock">
+        <div class="nds-codeblock__head">
+          <span class="nds-codeblock__label">project-name.component.ts</span>
+          <button class="nds-codeblock__copy" id="angular-example-copy" type="button" hidden>Copy Angular code</button>
+        </div>
+        <pre tabindex="0" role="region" aria-label="project-name.component.ts source"><code id="angular-example-source"><!--ANGULAR-EXAMPLE--></code></pre>
+      </div>
+      <p class="nds-body-sm" id="angular-example-status" role="status"></p>
+    </section>
+
     <section class="pg-section" id="components">
       <h2 class="nds-h2">Components</h2>
       <p>Every component, live. Keyboard, screen reader and touch behaviour come from the behaviour layer.</p>
@@ -376,6 +392,7 @@
   }
   wireExampleCopy('react-example', 'React', 'Download TSX');
   wireExampleCopy('vue-example', 'Vue', 'Download Vue file');
+  wireExampleCopy('angular-example', 'Angular', 'Download TypeScript');
 
   // The sticky bar can wrap to more than one line on phones.
   var exampleBar = document.querySelector('.pg-bar');
