@@ -645,12 +645,15 @@ function createCharts(global, getStyle) {
       var h = hits[+r.getAttribute('data-hit')];
       tip.innerHTML = '<b>' + esc(labels[h.i]) + '</b>' + h.s.map(function (si) {
         var v = series[si].values[h.i], share = percent && h.total ? ' (' + Math.round(v / h.total * 100) + '%)' : '';
-        return '<span><i style="background:' + (type === 'range' || type === 'heatmap' ? hue(0) : solid(si)) + '"></i>' + esc(series[si].name) + ': ' + esc(v == null ? empty : fmt(v)) + share + '</span>';
-      }).join('') + (h.note ? '<span>' + esc(h.note) + '</span>' : '');
+        return '<span class="nds-chart__tip-row"><i aria-hidden="true" style="background:' + (type === 'range' || type === 'heatmap' ? hue(0) : solid(si)) + '"></i><span class="nds-chart__tip-text">' + esc(series[si].name) + ': ' + esc(v == null ? empty : fmt(v)) + share + '</span></span>';
+      }).join('') + (h.note ? '<div>' + esc(h.note) + '</div>' : '');
       tip.hidden = false;
-      var b = el.getBoundingClientRect(), px = e.clientX - b.left + 14;
-      if (px + tip.offsetWidth > b.width) px = Math.max(0, px - tip.offsetWidth - 28);
-      tip.style.left = px + 'px'; tip.style.top = (e.clientY - b.top + 14) + 'px';
+      // The positioned containing block starts at the inside of the figure's border.
+      var b = el.getBoundingClientRect(), x = e.clientX - b.left - el.clientLeft;
+      var px = x + 14, right = Math.max(0, el.clientWidth - tip.offsetWidth);
+      if (px > right) px = x - tip.offsetWidth - 14;
+      tip.style.left = Math.max(0, Math.min(px, right)) + 'px';
+      tip.style.top = (e.clientY - b.top - el.clientTop + 14) + 'px';
       if (cross && h.cx != null) { cross.setAttribute('x1', h.cx); cross.setAttribute('x2', h.cx); cross.setAttribute('visibility', 'visible'); }
     });
     svgEl.addEventListener('pointerleave', hide);

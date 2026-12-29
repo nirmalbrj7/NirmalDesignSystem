@@ -2,7 +2,7 @@
 
 ## Chart
 <!-- meta: group="Data" height=1240 -->
-Bar, horizontal bar, line, stacked, funnel, range and heatmap charts drawn as inline SVG from data attributes, painted with the theme's validated chart tokens so they follow every mode. Charts include a hover tooltip and a table view; multi-series charts use a legend where needed. Legends wrap long names without hiding series and the heatmap scale keeps its five swatches together.
+Bar, horizontal bar, line, stacked, funnel, range and heatmap charts drawn as inline SVG from data attributes, painted with the theme's validated chart tokens so they follow every mode. Charts include a hover tooltip and a table view; multi-series charts use a legend where needed. Legends wrap long names without hiding series and the heatmap scale keeps its five swatches together. Pointer tooltips wrap long labels and values within the chart width; the data table remains the keyboard-accessible way to read exact values.
 
 **Pick the form first**: change over time is a line; comparing categories is bars (horizontal when labels are long or the list is ranked); a single headline number is a Stat, not a chart. Never use two y-axes: draw two charts. For programmes and cases:
 
@@ -78,10 +78,12 @@ Bar, horizontal bar, line, stacked, funnel, range and heatmap charts drawn as in
 .nds-chart .direct-label { fill: var(--nds-text); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .nds-chart .hit { fill: transparent; cursor: crosshair; }
 .nds-chart .crosshair { stroke: var(--nds-text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
-.nds-chart__tip { position: absolute; z-index: var(--nds-z-tooltip); pointer-events: none; min-width: 140px; padding: 8px 10px; border-radius: var(--nds-radius-sm); background: var(--nds-surface-inverse); color: var(--nds-text-inverse); font-size: 12px; line-height: 18px; box-shadow: var(--nds-shadow-2); font-variant-numeric: tabular-nums; }
+.nds-chart__tip { position: absolute; z-index: var(--nds-z-tooltip); pointer-events: none; box-sizing: border-box; width: max-content; min-width: min(140px, 100%); max-width: min(24rem, 100%); overflow-wrap: anywhere; padding: 8px 10px; border-radius: var(--nds-radius-sm); background: var(--nds-surface-inverse); color: var(--nds-text-inverse); font-size: 12px; line-height: 18px; box-shadow: var(--nds-shadow-2); font-variant-numeric: tabular-nums; }
 .nds-chart__tip b { display: block; font-size: 12px; margin-bottom: 2px; }
-.nds-chart__tip span { display: flex; align-items: center; gap: 6px; }
-.nds-chart__tip i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.nds-chart__tip-row { display: flex; align-items: flex-start; gap: var(--nds-space-1, 4px); }
+.nds-chart__tip-text { min-width: 0; }
+.nds-chart__tip i { width: 8px; height: 8px; border-radius: 2px; flex: none; display: inline-block; margin-block-start: 5px; }
+@media (forced-colors: active) { .nds-chart__tip, .nds-chart__tip i { outline: 1px solid CanvasText; outline-offset: -1px; } }
 .nds-chart__empty { margin: 0; color: var(--nds-text-muted); }
 .nds-chart__scroll { overflow-x: auto; }
 .nds-chart__table summary { font-size: 13px; font-weight: 600; color: var(--nds-link); cursor: pointer; width: max-content; }
