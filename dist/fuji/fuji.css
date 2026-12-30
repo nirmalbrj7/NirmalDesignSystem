@@ -1357,10 +1357,15 @@ button.nds-chip::after, .nds-chip--input > button::after { content: ""; position
 .nds-chart__tip i { width: 8px; height: 8px; border-radius: 2px; flex: none; display: inline-block; margin-block-start: 5px; }
 @media (forced-colors: active) { .nds-chart__tip, .nds-chart__tip i { outline: 1px solid CanvasText; outline-offset: -1px; } }
 .nds-chart__empty { margin: 0; color: var(--nds-text-muted); }
-.nds-chart__scroll { overflow-x: auto; }
+.nds-chart__scroll { overflow-x: auto; max-width: 100%; }
+.nds-chart__scroll:focus-visible { outline: var(--nds-focus-width, 2px) solid var(--nds-focus, currentColor); outline-offset: -2px; }
+.nds-chart__scroll-hint { margin: var(--nds-space-2) 0 0; font-size: 12px; line-height: 18px; color: var(--nds-text-muted); }
+.nds-chart__scroll-hint[hidden] { display: none; }
+@media (forced-colors: active) { .nds-chart__scroll:focus-visible { outline-color: CanvasText; } }
 .nds-chart__table summary { font-size: 13px; font-weight: 600; color: var(--nds-link); cursor: pointer; width: max-content; }
 .nds-chart__table table { margin-top: var(--nds-space-2); width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .nds-chart__table th, .nds-chart__table td { padding: 4px 8px; border-bottom: 1px solid var(--nds-border-subtle); text-align: right; }
+.nds-chart__table th { min-width: 6rem; max-width: 18rem; overflow-wrap: anywhere; }
 .nds-chart__table th:first-child, .nds-chart__table td:first-child { text-align: left; }
 @media (forced-colors: active) { .nds-chart .bar, .nds-chart .part, .nds-chart .cell { stroke: CanvasText; stroke-width: 1; } }
 

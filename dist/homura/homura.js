@@ -660,12 +660,12 @@ function createCharts(global, getStyle) {
       if (cross && h.cx != null) { cross.setAttribute('x1', h.cx); cross.setAttribute('x2', h.cx); cross.setAttribute('visibility', 'visible'); }
     });
     svgEl.addEventListener('pointerleave', hide);
-    el.appendChild(table(type, labels, series, fmt, empty));
+    el.appendChild(table(type, labels, series, fmt, empty, cap ? cap.textContent.trim() : ''));
     watch(el);
   }
 
   /** The same numbers as text. In a heatmap the rows are series, as they are drawn. */
-  function table(type, labels, series, fmt, empty) {
+  function table(type, labels, series, fmt, empty, title) {
     var box = doc.createElement('details'); box.className = 'nds-chart__table';
     var cell = function (v) { return '<td>' + esc(v == null ? empty : fmt(v)) + '</td>'; };
     var head = function (names) { return '<thead><tr><td></td>' + names.map(function (n) { return '<th scope="col">' + esc(n) + '</th>'; }).join('') + '</tr></thead>'; };
@@ -673,8 +673,18 @@ function createCharts(global, getStyle) {
     var body = type === 'heatmap'
       ? head(labels) + '<tbody>' + series.map(function (s) { return row(s.name, labels.map(function (_, i) { return cell(s.values[i]); })); }).join('')
       : head(series.map(function (s) { return s.name; })) + '<tbody>' + labels.map(function (l, i) { return row(l, series.map(function (s) { return cell(s.values[i]); })); }).join('');
-    box.innerHTML = '<summary>Show data table</summary><div class="nds-chart__scroll"><table>' + body + '</tbody></table></div>';
+    box.innerHTML = '<summary>Show data table</summary><p class="nds-chart__scroll-hint" hidden>Scroll sideways to see more columns.</p><div class="nds-chart__scroll" role="region" tabindex="0"><table>' + body + '</tbody></table></div>';
+    box.querySelector('.nds-chart__scroll').setAttribute('aria-label', title ? title + ': data table' : 'Chart data table');
+    box.addEventListener('toggle', function () { updateTableScroll(box); });
     return box;
+  }
+
+  function updateTableScroll(box) {
+    if (!box || !box.open) return;
+    var scroll = box.querySelector('.nds-chart__scroll');
+    var overflow = scroll.scrollWidth > scroll.clientWidth + 1;
+    scroll.tabIndex = overflow ? 0 : -1;
+    box.querySelector('.nds-chart__scroll-hint').hidden = !overflow;
   }
 
   /** Redraws on a change of width, with whatever data the chart was last given. */
@@ -682,11 +692,22 @@ function createCharts(global, getStyle) {
     if (el.__ndsRO || !global.ResizeObserver) return;
     var last = el.clientWidth;
     el.__ndsRO = new global.ResizeObserver(function () {
-      if (Math.abs(el.clientWidth - last) <= 24) return;
+      var open = el.querySelector('.nds-chart__table[open]');
+      if (Math.abs(el.clientWidth - last) <= 24) return updateTableScroll(open);
       last = el.clientWidth;
-      var open = el.querySelector('details[open]');
+      var active = doc.activeElement, oldScroll = open && open.querySelector('.nds-chart__scroll');
+      var focused = open && open.contains(active) && (active === oldScroll ? '.nds-chart__scroll' : 'summary');
+      var offset = oldScroll ? oldScroll.scrollLeft : 0;
+      var summaryFocused = !open && active === el.querySelector('.nds-chart__table summary');
       chart(el, el.__ndsChart);
-      if (open) el.querySelector('details').open = true;
+      var next = el.querySelector('.nds-chart__table');
+      if (!next) return;
+      if (open) {
+        next.open = true;
+        updateTableScroll(next);
+        next.querySelector('.nds-chart__scroll').scrollLeft = offset;
+      }
+      if (focused || summaryFocused) next.querySelector(focused || 'summary').focus({ preventScroll: true });
     });
     el.__ndsRO.observe(el);
   }
