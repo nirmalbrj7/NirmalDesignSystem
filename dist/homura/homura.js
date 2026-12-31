@@ -573,10 +573,24 @@ function createCharts(global, getStyle) {
     if (line) {
       var cx = function (i) { return pl + step * i + step / 2; }, ends = [];
       series.forEach(function (s, si) {
-        var d = '', pen = false;
-        s.values.forEach(function (v, i) { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + cx(i).toFixed(1) + ' ' + y(v).toFixed(1); pen = true; });
-        if (c.cs.area && si < 5) svg += '<path class="series-area" d="' + d + 'L' + cx(s.values.length - 1).toFixed(1) + ' ' + y(0) + 'L' + cx(0).toFixed(1) + ' ' + y(0) + 'Z" fill="url(#' + c.uid + '-a' + si + ')"/>';
-        svg += '<path class="series-line" d="' + d + '" stroke="' + c.solid(si) + '"/>';
+        var d = '', area = '', run = '', first = -1, last = -1;
+        // Close every uninterrupted run under its own endpoints. A missing
+        // value must break both the stroke and the area, not just the stroke.
+        function finishRun() {
+          if (!run) return;
+          d += run;
+          if (last > first) area += run + 'L' + cx(last).toFixed(1) + ' ' + y(0) + 'L' + cx(first).toFixed(1) + ' ' + y(0) + 'Z';
+          run = '';
+        }
+        s.values.forEach(function (v, i) {
+          if (v == null) { finishRun(); return; }
+          if (!run) first = i;
+          run += (run ? 'L' : 'M') + cx(i).toFixed(1) + ' ' + y(v).toFixed(1);
+          last = i;
+        });
+        finishRun();
+        if (area && c.cs.area && si < 5) svg += '<path class="series-area" d="' + area + '" fill="url(#' + c.uid + '-a' + si + ')"/>';
+        if (d) svg += '<path class="series-line" d="' + d + '" stroke="' + c.solid(si) + '"/>';
         s.values.forEach(function (v, i) { if (v != null) svg += marker(cx(i), y(v), c.solid(si)); });
         var lv = s.values[s.values.length - 1];
         if (lv != null && (named || series.length === 1)) ends.push({ y: y(lv) + 4, name: series.length === 1 ? c.fmt(lv) : s.name });
