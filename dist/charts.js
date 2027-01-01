@@ -191,7 +191,7 @@ function createCharts(global, getStyle) {
       ends.forEach(function (e, i) { if (i && e.y - ends[i - 1].y < 15) e.y = ends[i - 1].y + 15; });
       var over = ends.length ? ends[ends.length - 1].y - (H - pb) : 0;
       if (over > 0) for (g = ends.length - 1; g >= 0; g--) { var cap = g === ends.length - 1 ? H - pb : ends[g + 1].y - 15; if (ends[g].y > cap) ends[g].y = cap; }
-      ends.forEach(function (e) { svg += text(cx(labels.length - 1) + 10, e.y, e.name, null, 'direct-label'); });
+      ends.forEach(function (e) { svg += text(cx(labels.length - 1) + 10, e.y, e.name, null, 'direct-label' + (named ? ' line-end-name' : '')); });
       svg += '<line class="crosshair" x1="0" x2="0" y1="' + pt + '" y2="' + (pt + ih) + '" visibility="hidden"/>';
       labels.forEach(function (l, i) { hits.push({ x: pl + step * i, y: pt, w: step, h: ih, i: i, cx: cx(i), s: series.map(function (_, k) { return k; }) }); });
     } else {
@@ -243,6 +243,7 @@ function createCharts(global, getStyle) {
     wrap.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + out.H + '" width="' + W + '" height="' + out.H + '" role="img" aria-label="' + esc((cap ? cap.textContent.trim() + '. ' : '') + 'Chart; open the data table below for values.') + '">' + svg + '</svg>';
     var svgEl = wrap.firstChild;
     el.appendChild(svgEl);
+    fitLineEndNames(svgEl, W);
     var tip = doc.createElement('div'); tip.className = 'nds-chart__tip'; tip.hidden = true;
     el.appendChild(tip);
     var cross = svgEl.querySelector('.crosshair');
@@ -267,6 +268,37 @@ function createCharts(global, getStyle) {
     svgEl.addEventListener('pointerleave', hide);
     el.appendChild(table(type, labels, series, fmt, empty, cap ? cap.textContent.trim() : ''));
     watch(el);
+  }
+
+  /** End names duplicate the legend and table. Fit their visual text to the
+   * right margin using the actual rendered font, not a character-width guess.
+   * Keep the full series name in the legend, data table and pointer tooltip. */
+  function fitLineEndNames(svg, W) {
+    var names = Array.prototype.map.call(svg.querySelectorAll('.line-end-name'), function (node) {
+      return { node: node, full: node.textContent };
+    });
+    if (!names.length) return;
+    function fit() {
+      if (!svg.isConnected) return;
+      names.forEach(function (entry) {
+        var node = entry.node, full = entry.full, edge = W - 4;
+        node.textContent = full;
+        function inside() { var b = node.getBBox(); return b.x >= 0 && b.x + b.width <= edge; }
+        if (inside()) return;
+        var chars = Array.from(full), low = 0, high = chars.length;
+        // Binary search for a prefix, including the ellipsis in every measurement.
+        while (low < high) {
+          var mid = Math.ceil((low + high) / 2);
+          node.textContent = chars.slice(0, mid).join('') + '…';
+          if (inside()) low = mid; else high = mid - 1;
+        }
+        node.textContent = chars.slice(0, low).join('') + '…';
+        if (!inside()) node.textContent = '';
+      });
+    }
+    fit();
+    // Webfont loading can change glyph widths without changing the figure width.
+    if (doc.fonts && doc.fonts.status === 'loading') doc.fonts.ready.then(fit);
   }
 
   /** The same numbers as text. In a heatmap the rows are series, as they are drawn. */
